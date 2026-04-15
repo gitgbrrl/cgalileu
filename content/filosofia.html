@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filosofia | Resumo e Quiz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;      /* Indigo 600 */
+            --primary-dark: #4338ca; /* Indigo 700 */
+            --secondary: #f59e0b;    /* Amber 500 */
+            --secondary-dark: #d97706;/* Amber 600 */
+            --bg-body: #f8fafc;      /* Slate 50 */
+            --bg-card: #ffffff;      /* White */
+            --text-main: #334155;    /* Slate 700 */
+            --text-light: #64748b;   /* Slate 500 */
+            --success: #10b981;      /* Emerald 500 */
+            --success-bg: #d1fae5;   /* Emerald 100 */
+            --error: #ef4444;        /* Red 500 */
+            --error-bg: #fee2e2;     /* Red 100 */
+            --border: #e2e8f0;       /* Slate 200 */
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.7;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary), #8b5cf6);
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+            border-bottom-left-radius: 3rem;
+            border-bottom-right-radius: 3rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 0 0 1rem 0;
+            letter-spacing: -0.05em;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+            opacity: 0.9;
+        }
+
+        .btn-jump {
+            background-color: var(--secondary);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(245, 158, 11, 0.4);
+        }
+
+        .btn-jump:hover {
+            background-color: var(--secondary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px -3px rgba(245, 158, 11, 0.5);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 900px;
+            margin: -3rem auto 3rem auto;
+            padding: 0 1.5rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .tag {
+            background: #e0e7ff;
+            color: var(--primary-dark);
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        h2 {
+            color: var(--primary-dark);
+            font-size: 2rem;
+            margin-top: 0;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        h3 {
+            color: var(--text-main);
+            font-size: 1.35rem;
+            margin-top: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h3::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: var(--secondary);
+            border-radius: 50%;
+        }
+
+        .highlight-box {
+            background-color: #fef3c7;
+            border-left: 4px solid var(--secondary);
+            padding: 1.5rem;
+            border-radius: 0 0.75rem 0.75rem 0;
+            margin: 2rem 0;
+            font-style: italic;
+            color: #92400e;
+        }
+
+        .info-box {
+            background-color: #f1f5f9;
+            border-left: 4px solid var(--primary);
+            padding: 1.5rem;
+            border-radius: 0 0.75rem 0.75rem 0;
+            margin: 1.5rem 0;
+        }
+
+        .info-box h4 {
+            margin-top: 0;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        ul li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        ul li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* Quiz Section */
+        #quiz-section {
+            margin-top: 4rem;
+        }
+
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .quiz-header h2 {
+            border: none;
+            color: var(--primary);
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .question-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .question-card:hover {
+            border-color: #cbd5e1;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+        }
+
+        .q-number {
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .q-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 1.5rem;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            border: 2px solid var(--border);
+            border-radius: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 1rem;
+            background: var(--bg-card);
+        }
+
+        .option-label:hover {
+            border-color: var(--primary);
+            background-color: #f1f5f9;
+        }
+
+        .option-input {
+            margin-right: 1rem;
+            accent-color: var(--primary);
+            width: 1.25rem;
+            height: 1.25rem;
+            cursor: pointer;
+        }
+
+        /* Status Classes for JS */
+        .option-label.selected {
+            border-color: var(--primary);
+            background-color: #e0e7ff;
+        }
+        
+        .option-label.correct {
+            border-color: var(--success);
+            background-color: var(--success-bg);
+            color: #065f46;
+            font-weight: 600;
+        }
+
+        .option-label.wrong {
+            border-color: var(--error);
+            background-color: var(--error-bg);
+            color: #991b1b;
+            opacity: 0.8;
+        }
+
+        .btn-submit {
+            background-color: var(--success);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 1.25rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            border-radius: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-submit:hover {
+            background-color: #059669;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.4);
+        }
+
+        #result-container {
+            display: none;
+            text-align: center;
+            background: var(--bg-card);
+            border: 2px solid var(--success);
+            border-radius: 1.5rem;
+            padding: 3rem 2rem;
+            margin-top: 3rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            animation: slideUp 0.5s ease forwards;
+        }
+
+        .score-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--success-bg);
+            color: var(--success);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin: 0 auto 1.5rem auto;
+            border: 4px solid var(--success);
+        }
+
+        .result-message {
+            font-size: 1.5rem;
+            color: var(--text-main);
+            margin-bottom: 1rem;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Floating Nav to Quiz */
+        .floating-nav {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--text-main);
+            color: white;
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            z-index: 100;
+            opacity: 0.7;
+        }
+        .floating-nav:hover {
+            opacity: 1;
+            transform: scale(1.1);
+            background: var(--primary);
+        }
+
+        .galileu-back-wrap {
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            z-index: 300;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .card { padding: 1.5rem; }
+            .btn-jump { width: 100%; justify-content: center; box-sizing: border-box;}
+        }
+    </style>
+</head>
+<body>
+
+    <div class="galileu-back-wrap">
+        <a href="../index.html" class="devlib-back-btn" aria-label="Voltar ao Colégio Galileu" style="
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #f8fafc;
+    padding: 8px 16px;
+    border-radius: 99px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+" onmouseover="this.style.background='rgba(30, 41, 59, 1)'; this.style.transform='translateY(-2px)'; this.style.borderColor='rgba(99, 102, 241, 0.6)';" onmouseout="this.style.background='rgba(15, 23, 42, 0.85)'; this.style.transform='translateY(0)'; this.style.borderColor='rgba(255, 255, 255, 0.2)';">
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 18l-6-6 6-6"/>
+    </svg>
+    <span>Galileu</span>
+</a>
+    </div>
+
+    <header class="hero">
+        <h1>Roteiro de estudo: Filosofia</h1>
+        <p>Resumo completo dos Capítulos 1 e 2 + Simulador interativo com 50 questões para você gabaritar sua prova.</p>
+        <a href="#quiz-section" class="btn-jump">
+            Ir direto para o Quiz 
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+        </a>
+    </header>
+
+    <main class="container">
+        
+        <!-- RESUMO CAPITULO 1 -->
+        <article class="card">
+            <span class="tag">Capítulo 1</span>
+            <h2>A Busca pelo Conhecimento</h2>
+            
+            <h3>Por que nós buscamos saber as coisas?</h3>
+            <p>Você já parou para pensar por que nós, humanos, somos tão curiosos? Diferente de uma árvore ou de uma pedra, nós queremos entender como o universo funciona, de onde viemos e o que somos. Essa "busca pelo conhecimento" não é apenas um capricho; é uma <strong>necessidade humana profunda</strong>. Assim como precisamos comer, dormir e beber água para manter nosso corpo vivo, precisamos conhecer o mundo para dar sentido à nossa existência.</p>
+
+            <div class="highlight-box">
+                "O homem busca conhecer não porque isso sempre vai dar dinheiro ou ter uma utilidade prática imediata, mas simplesmente porque somos seres racionais e precisamos saber."
+            </div>
+
+            <h3>As formas de entender o mundo: Imaginação e Mito</h3>
+            <p>Muito antes da ciência e da razão metódica, as pessoas já tentavam explicar o mundo através da <strong>imaginação</strong>. A imaginação é uma força poderosa que nos permite criar realidades, projetar o futuro e dar formas ao invisível. Foi através dela que nasceram os <strong>Mitos</strong>.</p>
+            <p>O poeta grego <strong>Hesíodo</strong> (aprox. 800 a.C.) escreveu a <strong>Teogonia</strong> ("Nascimento dos deuses"). Através de histórias míticas, ele usava a imaginação para tentar explicar a origem do universo e dos fenômenos naturais (chuva, raios, estações do ano). O mito não é apenas uma "mentira", mas sim uma verdade simbólica que dava sentido e organização para as sociedades antigas.</p>
+
+            <h3>Manifestações Artísticas</h3>
+            <p>Além do mito, a <strong>Arte (manifestações artísticas)</strong> é outra forma riquíssima de conhecer e expressar a realidade. O artista traduz o mundo não através de equações matemáticas, mas através da intuição, da estética, dos sentimentos e, novamente, da imaginação. Pinturas, músicas e poemas são janelas que nos mostram como o ser humano enxerga o mundo e a si mesmo.</p>
+
+            <h3>Senso Comum vs. Razão</h3>
+            <p>Com o tempo, desenvolvemos maneiras diferentes de lidar com a realidade:</p>
+            <ul>
+                <li><strong>Senso Comum:</strong> É o conhecimento do dia a dia. É prático, passado de geração em geração (tradição, costumes, crendices). Não exige provas e não questiona o "porquê" profundo das coisas (Ex: "Chá de boldo é bom pro estômago"). É útil, mas muitas vezes raso, acrítico e cheio de preconceitos.</li>
+                <li><strong>Razão:</strong> É a capacidade humana de pensar de forma lógica, analítica e metódica. Diferente da imaginação que cria livremente, a razão busca fundamentos, provas e conexões coerentes. É a base da Filosofia e da Ciência moderna, que não se contentam com as aparências do senso comum e buscam investigar a verdadeira essência da realidade.</li>
+            </ul>
+
+            <h3>O Ser Humano x Os Animais: Natureza e Cultura</h3>
+            <p><strong>Aristóteles</strong> nos definiu como <em>"Zoon Logikon"</em> (animal racional). Nossa essência é pensar, guiados pela razão.</p>
+            <p>Já <strong>Blaise Pascal</strong> (séc. XVII) dizia que o homem é um <strong>"caniço pensante"</strong>. Nosso corpo é frágil, a natureza pode nos destruir facilmente. Mas a nossa grande força é o pensamento. Os animais agem 100% pelos instintos. O ser humano, porém, é uma síntese de:</p>
+            <ul>
+                <li><strong>Natureza:</strong> Nosso corpo e necessidades físicas biológicas.</li>
+                <li><strong>Cultura:</strong> Nossa capacidade racional de criar o que não existe na natureza. A cultura é tudo que o homem constrói material e simbolicamente (linguagem, leis, tecnologia).</li>
+            </ul>
+        </article>
+
+        <!-- RESUMO CAPITULO 2 -->
+        <article class="card">
+            <span class="tag">Capítulo 2</span>
+            <h2>O Conhecimento e o Mundo</h2>
+
+            <h3>O que é o Conhecimento?</h3>
+            <p>O conhecimento é uma relação entre o <strong>Sujeito Cognoscente</strong> (você, quem estuda/percebe) e o <strong>Objeto Cognoscível</strong> (aquilo que está sendo estudado/percebido). Ele ocorre quando o sujeito consegue formar na mente uma representação exata do objeto.</p>
+            <p>Lembre-se do exemplo de <em>O Pequeno Príncipe</em>: O menino desenha uma jiboia engolindo um elefante, mas os adultos veem um chapéu. Isso nos alerta que nossa percepção e nossos sentidos podem falhar ao tentar representar o objeto real.</p>
+
+            <h3>Doxa vs. Episteme</h3>
+            <ul>
+                <li><strong>Doxa (Opinião):</strong> O famoso "Eu acho". Conhecimento semelhante ao <em>Senso Comum</em>. É raso, superficial, sem método e muitas vezes enganoso.</li>
+                <li><strong>Episteme (Ciência/Verdade):</strong> O "Eu tenho certeza" fundamentado. É o conhecimento metódico, seguro e refletido. (Ex: o diagnóstico preciso de um médico baseia-se em episteme, não em doxa).</li>
+            </ul>
+
+            <div class="info-box">
+                <h4>O que é a Verdade?</h4>
+                <p>Na filosofia clássica, a verdade é definida como a "adequação do intelecto à realidade" (o que eu penso corresponde perfeitamente ao que existe fora da minha mente).</p>
+                <ul style="margin-top: 10px; margin-bottom: 0;">
+                    <li><strong>Parmênides:</strong> Defendia seguir a Via da Verdade (Episteme) e fugir das opiniões enganosas.</li>
+                    <li><strong>Platão:</strong> Acreditava que o mundo físico era ilusório. A essência verdadeira das coisas estava apenas no <em>Mundo Inteligível (Mundo das Ideias)</em>.</li>
+                    <li><strong>Aristóteles:</strong> Discordava de seu mestre. Para ele, a verdade se encontra nas coisas deste mundo material. O falso, para ele, seria afirmar sobre algo o que ele não é.</li>
+                </ul>
+            </div>
+
+            <h3>Dogmatismo vs. Ceticismo</h3>
+            <p>Diante da busca pela verdade, as pessoas e os pensadores podem assumir posturas bem diferentes:</p>
+            <ul>
+                <li><strong>Dogmatismo:</strong> É a postura de quem acredita possuir verdades absolutas, definitivas e inquestionáveis. O indivíduo dogmático não aceita críticas e não reflete sobre suas próprias crenças. Na filosofia e na ciência, o dogmatismo exagerado impede o avanço do conhecimento.</li>
+                <li><strong>Ceticismo:</strong> O exato oposto. Fundada por <strong>Pirro de Élida</strong>, esta corrente duvida que o ser humano, com seus sentidos limitados, possa alcançar a Verdade Absoluta com total certeza. O cético mantém uma atitude constante de dúvida e questionamento.</li>
+            </ul>
+
+            <h3>Juízo de Fato e Juízo de Valor</h3>
+            <p>Sempre que expressamos um conhecimento ou uma afirmação sobre o mundo, emitimos um "Juízo" (um julgamento). A filosofia divide esses juízos em duas grandes categorias:</p>
+            <ul>
+                <li><strong>Juízo de Fato:</strong> É uma afirmação descritiva e objetiva. Diz apenas como a realidade <strong>é</strong>, sem julgar se é bom ou ruim. <br><em>Exemplo: "A água ferve a 100 graus Celsius" ou "Está chovendo agora".</em></li>
+                <li><strong>Juízo de Valor:</strong> É uma afirmação normativa, avaliativa e subjetiva. Expressa nossa visão sobre como as coisas <strong>deveriam ser</strong>, baseada em nossa cultura, moral ou gosto estético (o que é certo/errado, bonito/feio, justo/injusto). <br><em>Exemplo: "O dia chuvoso é muito triste" ou "Mentir é errado".</em></li>
+            </ul>
+        </article>
+
+        <!-- QUIZ SECTION -->
+        <section id="quiz-section">
+            <div class="quiz-header">
+                <h2>Simulador de Conhecimento</h2>
+                <p>Responda às 50 questões abaixo para testar seu domínio sobre o conteúdo.</p>
+            </div>
+
+            <form id="quiz-form">
+                <div id="questions-container">
+                    <!-- Questions will be injected here by JS -->
+                </div>
+                <button type="button" class="btn-submit" onclick="submitQuiz()">Finalizar e Ver Nota</button>
+            </form>
+
+            <div id="result-container">
+                <div class="score-circle" id="score-circle">0%</div>
+                <h3 class="result-message" id="result-message">Mensagem</h3>
+                <p id="result-details">Você acertou X de Y questões.</p>
+                <button type="button" class="btn-jump" style="margin-top: 1.5rem;" onclick="location.reload()">Tentar Novamente</button>
+            </div>
+        </section>
+
+    </main>
+
+    <a href="#" class="floating-nav" title="Voltar ao topo">
+        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path></svg>
+    </a>
+
+    <script>
+        // Data for the 50 questions
+        const questionsData = [
+            {q: "Qual é a necessidade exclusiva dos seres humanos segundo o Capítulo 1?", options: ["Dormir bastante", "Buscar o conhecimento", "Voar e correr", "Caçar animais"], answer: 1},
+            {q: "O que o ser humano usa para entender o mundo, o universo e a si mesmo?", options: ["Apenas o instinto", "A racionalidade e o conhecimento", "A força bruta", "A velocidade"], answer: 1},
+            {q: "Quem foi o poeta grego que explicou a origem dos deuses através da mitologia?", options: ["Sócrates", "Aristóteles", "Hesíodo", "Platão"], answer: 2},
+            {q: "Qual é o nome da obra de Hesíodo que explica a origem dos deuses?", options: ["A República", "Teogonia", "O Banquete", "Metafísica"], answer: 1},
+            {q: "O que significa a palavra 'Teogonia'?", options: ["Nascimento ou origem dos deuses", "Fim do mundo", "Guerra dos deuses", "Conhecimento absoluto"], answer: 0},
+            {q: "Como o mito tentava explicar a origem do universo e dos fenômenos naturais?", options: ["Apenas com equações matemáticas", "Através de histórias míticas, símbolos e da imaginação", "Ignorando completamente a natureza", "Através de laboratórios de física"], answer: 1},
+            {q: "De acordo com o texto, a vontade de conhecer é:", options: ["Uma invenção moderna", "Uma necessidade humana como comer e beber", "Algo inútil", "Um hobby passageiro"], answer: 1},
+            {q: "Por que grandes nações investem bilhões para conhecer o espaço?", options: ["Para morar em outros planetas imediatamente", "Porque somos seres racionais e buscamos conhecer", "Para gastar dinheiro à toa", "Para esconder tecnologias"], answer: 1},
+            {q: "Qual filósofo disse que o homem é um 'Zoon Logikon'?", options: ["Aristóteles", "Pascal", "Pirro", "Parmênides"], answer: 0},
+            {q: "O que significa a expressão 'Zoon Logikon'?", options: ["Animal forte", "Animal racional", "Ser mitológico", "Deus vivo"], answer: 1},
+            {q: "Qual filósofo francês afirmou que o homem é um 'caniço pensante'?", options: ["René Descartes", "Jean-Paul Sartre", "Blaise Pascal", "Voltaire"], answer: 2},
+            {q: "Na frase de Pascal, o que representa o 'caniço'?", options: ["A força extrema do homem", "A fragilidade humana diante da natureza", "A imortalidade", "A velocidade humana"], answer: 1},
+            {q: "Qual é a grande vantagem do ser humano sobre o Universo, segundo Pascal?", options: ["Sua força física", "Seu tamanho", "O fato de que o homem pensa e tem consciência", "Sua visão apurada"], answer: 2},
+            {q: "Ao contrário dos seres humanos, como os animais agem?", options: ["Livres e criativos", "Determinados por sua natureza e instintos", "Racionalmente", "Eles criam cultura"], answer: 1},
+            {q: "O que permite ao ser humano superar suas limitações naturais (como não ter asas ou garras)?", options: ["A racionalidade, criando ferramentas e tecnologias", "A magia", "A evolução biológica rápida", "O tamanho do cérebro apenas"], answer: 0},
+            {q: "O ser humano é definido no texto como uma síntese de duas coisas. Quais são?", options: ["Corpo e alma", "Fogo e água", "Natureza e Cultura", "Doxa e Episteme"], answer: 2},
+            {q: "O que representa a 'Natureza' no ser humano?", options: ["O pensamento abstrato", "Conjunto de características biológicas e instintos herdados", "As roupas que usamos", "Os livros que lemos"], answer: 1},
+            {q: "O que representa a 'Cultura' no ser humano?", options: ["Capacidade humana de pensar, transformar o mundo e criar o que precisa", "Apenas as danças folclóricas", "O clima onde vive", "A cor dos olhos"], answer: 0},
+            {q: "Por que o ser humano é considerado livre em relação aos seus instintos?", options: ["Porque não sente fome", "Porque não tem instintos", "Porque pode administrar, racionalizar e controlar seus instintos", "Porque vive isolado"], answer: 2},
+            {q: "Qual é a diferença básica entre Imaginação e Razão citada no texto?", options: ["A razão cria ilusões e a imaginação busca a ciência", "A imaginação cria realidades e formas de modo livre, enquanto a razão busca fundamentos e provas lógicas", "Ambas são exatamente a mesma coisa e têm a mesma função", "Os animais possuem razão e os humanos apenas imaginação"], answer: 1},
+            {q: "O ser humano já nasce com a cultura pronta?", options: ["Sim, está no DNA", "Não, ele se torna humano pelo processo de socialização", "Sim, já nasce falando", "Não, mas aprende sozinho sem ninguém"], answer: 1},
+            {q: "Se um bebê humano fosse criado por animais longe da sociedade, ele...", options: ["Falaria várias línguas", "Não desenvolveria a linguagem simbólica nem comportamentos humanos", "Andaria perfeitamente sobre duas pernas e faria fogo", "Se tornaria um filósofo"], answer: 1},
+            {q: "O que caracteriza o 'Senso Comum'?", options: ["Conhecimento prático do dia a dia, passado por tradição e sem exigência de provas rigorosas", "Conhecimento científico altamente rigoroso e testado", "Uma teoria filosófica criada na Grécia Antiga", "Conhecimento restrito apenas aos professores e cientistas"], answer: 0},
+            {q: "No processo do conhecimento, quem é o 'sujeito cognoscente'?", options: ["Aquele que formula a ideia e busca conhecer", "A coisa que está sendo estudada", "O professor de filosofia", "O livro"], answer: 0},
+            {q: "No processo do conhecimento, o que é o 'objeto cognoscível'?", options: ["Aquele que estuda", "O objeto de investigação, aquilo que se quer conhecer", "Apenas objetos inanimados", "O cérebro humano"], answer: 1},
+            {q: "O conhecimento é visto como:", options: ["Uma ilusão", "A representação mental ou retrato do objeto na mente do sujeito", "Um processo físico", "Uma invenção inútil"], answer: 1},
+            {q: "Qual livro infantil é citado para mostrar diferentes visões de um mesmo objeto?", options: ["Alice no País das Maravilhas", "Peter Pan", "O Pequeno Príncipe", "Cinderela"], answer: 2},
+            {q: "No livro citado, o que o desenho representava para a criança?", options: ["Um chapéu", "Uma jiboia digerindo um elefante", "Uma montanha", "Uma nuvem"], answer: 1},
+            {q: "O que os adultos achavam que era o desenho no Pequeno Príncipe?", options: ["Uma cobra", "Um chapéu", "Um elefante", "Uma pedra"], answer: 1},
+            {q: "Como a Arte se diferencia da Ciência na forma de expressar a realidade?", options: ["A Arte usa apenas o método científico rígido", "A Arte traduz o mundo através da intuição, da estética, dos sentimentos e da imaginação", "A Arte não expressa a realidade, apenas a Ciência faz isso", "A Arte e a Ciência usam as mesmas equações para explicar o mundo"], answer: 1},
+            {q: "O que é a 'Razão' na busca pelo conhecimento moderno?", options: ["Capacidade de pensar de forma lógica, analítica e metódica, buscando provas", "O hábito de acreditar em tudo sem questionar", "A mesma coisa que o Senso Comum", "A criação de contos e mitos antigos"], answer: 0},
+            {q: "Como é o conhecimento baseado na 'Doxa'?", options: ["Seguro e provado", "Metodológico", "Acrítico, superficial, baseado no 'eu acho'", "Exclusivo dos cientistas"], answer: 2},
+            {q: "Qual termo grego é utilizado para designar Ciência ou Conhecimento Verdadeiro?", options: ["Doxa", "Episteme", "Sofia", "Logos"], answer: 1},
+            {q: "Qual é a característica principal da 'Episteme'?", options: ["É um conhecimento sobre o qual não há dúvida ou incerteza", "Baseia-se no achismo", "Muda o tempo todo", "É feito sem método"], answer: 0},
+            {q: "O que significa ter uma postura de 'Dogmatismo'?", options: ["Duvidar de tudo o que os outros dizem", "Acreditar possuir verdades absolutas, definitivas e inquestionáveis", "Pesquisar constantemente para mudar de opinião", "Acreditar que a verdade não existe"], answer: 1},
+            {q: "Como a Filosofia define classicamente a 'Verdade'?", options: ["A opinião da maioria", "Aquilo que a ciência não consegue explicar", "A adequação (correspondência) do intelecto à realidade", "Qualquer ideia na mente"], answer: 2},
+            {q: "Quem foi Parmênides de Eleia?", options: ["Filósofo que dividiu o caminho entre a Via da Opinião e a Via da Verdade", "Autor do Pequeno Príncipe", "O criador da NASA", "O primeiro cético"], answer: 0},
+            {q: "Para Parmênides, o homem deve se dedicar a quê?", options: ["À Doxa", "À Via da Verdade e não se enganar com falsas opiniões", "A inventar mitos", "Às ciências exatas"], answer: 1},
+            {q: "Segundo Platão, onde se encontra a verdadeira essência das coisas?", options: ["No mundo sensível", "No fundo do mar", "Na forma inteligível (Mundo das Ideias)", "Nas opiniões"], answer: 2},
+            {q: "Por que Platão achava que o mundo sensível (físico) não trazia a verdade?", options: ["Porque é marcado pela mutabilidade e pelo engano", "Porque não existe", "Porque é perfeito demais", "Porque as ideias mudam"], answer: 0},
+            {q: "Onde Aristóteles buscava a essência ou verdade dos seres?", options: ["No mundo inteligível de Platão", "Na própria realidade dos seres, no mundo material", "Apenas no pensamento", "No mundo dos deuses"], answer: 1},
+            {q: "Para Aristóteles, o que é o 'Falso'?", options: ["Dizer do que é que é", "Dizer do que é que não é, ou do que não é que é", "Dizer a verdade", "Falar bonito"], answer: 1},
+            {q: "Qual das alternativas abaixo é um exemplo de 'Juízo de Fato'?", options: ["Está chovendo muito forte lá fora agora", "O dia chuvoso é deprimente e muito triste", "Essa música é a melhor do ano", "Mentir é o pior dos defeitos humanos"], answer: 0},
+            {q: "O que é o 'Ceticismo'?", options: ["A crença de que a verdade é fácil de achar", "Corrente filosófica que questiona a possibilidade humana de alcançar a verdade com certeza absoluta", "A certeza de tudo", "A opinião popular"], answer: 1},
+            {q: "Quem é o pensador grego criador do Ceticismo?", options: ["Pirro de Élida", "Parmênides", "Platão", "Pascal"], answer: 0},
+            {q: "Qual é a atitude de um cético frente a uma suposta verdade?", options: ["Aceita imediatamente", "Duvida que possamos ter certeza absoluta sobre ela", "Transforma em mito", "Ignora"], answer: 1},
+            {q: "Por que o dogmatismo exagerado é considerado um problema para a ciência?", options: ["Porque ele impede o avanço do conhecimento ao não permitir questionamentos", "Porque ele faz as pessoas estudarem demais", "Porque ele gera muita dúvida nas pessoas", "Porque os dogmáticos mudam de ideia o tempo todo"], answer: 0},
+            {q: "O que define um 'Juízo de Fato'?", options: ["Uma afirmação que julga se algo é bom, ruim, feio ou bonito", "Uma afirmação descritiva e objetiva, que diz apenas como a realidade é", "Uma mentira contada de propósito", "Uma opinião puramente baseada no gosto pessoal"], answer: 1},
+            {q: "O que define um 'Juízo de Valor'?", options: ["Uma constatação científica comprovada em laboratório", "Uma descrição exata do peso e altura de um objeto", "Uma afirmação normativa e subjetiva, que expressa como as coisas deveriam ser (bom/mau, certo/errado)", "Uma equação matemática sem solução"], answer: 2},
+            {q: "Qual das alternativas abaixo é um exemplo clássico de 'Juízo de Valor'?", options: ["A água entra em ebulição aos 100°C", "O Brasil está localizado na América do Sul", "O céu está nublado hoje", "A atitude daquele juiz foi completamente injusta e imoral"], answer: 3}
+        ];
+
+        const container = document.getElementById('questions-container');
+
+        // Render Questions
+        questionsData.forEach((q, index) => {
+            const questionHTML = `
+                <div class="question-card" id="qcard-${index}">
+                    <span class="q-number">Questão ${index + 1} de 50</span>
+                    <div class="q-text">${q.q}</div>
+                    <div class="options-grid">
+                        ${q.options.map((opt, i) => `
+                            <label class="option-label" id="label-${index}-${i}">
+                                <input type="radio" class="option-input" name="q${index}" value="${i}" onchange="selectOption(${index}, ${i})">
+                                <span>${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            container.innerHTML += questionHTML;
+        });
+
+        // Handle visual selection highlight
+        function selectOption(qIndex, optIndex) {
+            // Remove selected class from all options in this question
+            for(let i=0; i<4; i++) {
+                const label = document.getElementById(`label-${qIndex}-${i}`);
+                if(label) label.classList.remove('selected');
+            }
+            // Add to the clicked one
+            document.getElementById(`label-${qIndex}-${optIndex}`).classList.add('selected');
+        }
+
+        // Submit and Grade
+        function submitQuiz() {
+            let score = 0;
+            const total = questionsData.length;
+
+            questionsData.forEach((q, index) => {
+                const radios = document.getElementsByName(`q${index}`);
+                let selectedValue = -1;
+                
+                // Find selected radio
+                for(let i=0; i<radios.length; i++) {
+                    if(radios[i].checked) {
+                        selectedValue = parseInt(radios[i].value);
+                        break;
+                    }
+                }
+
+                // Reset all classes
+                for(let i=0; i<4; i++) {
+                    const lbl = document.getElementById(`label-${index}-${i}`);
+                    if(lbl) {
+                        lbl.classList.remove('selected', 'correct', 'wrong');
+                    }
+                }
+
+                // Check answer and style
+                if (selectedValue !== -1) {
+                    if (selectedValue === q.answer) {
+                        score++;
+                        document.getElementById(`label-${index}-${selectedValue}`).classList.add('correct');
+                        document.getElementById(`qcard-${index}`).style.borderColor = 'var(--success)';
+                    } else {
+                        document.getElementById(`label-${index}-${selectedValue}`).classList.add('wrong');
+                        // highlight the correct one as well so the user learns
+                        document.getElementById(`label-${index}-${q.answer}`).classList.add('correct');
+                        document.getElementById(`qcard-${index}`).style.borderColor = 'var(--error)';
+                    }
+                } else {
+                    // if left blank, show the correct one
+                    document.getElementById(`label-${index}-${q.answer}`).classList.add('correct');
+                    document.getElementById(`qcard-${index}`).style.borderColor = 'var(--error)';
+                }
+            });
+
+            // Show results
+            const percentage = Math.round((score / total) * 100);
+            const resultContainer = document.getElementById('result-container');
+            const scoreCircle = document.getElementById('score-circle');
+            const resultMsg = document.getElementById('result-message');
+            const resultDetails = document.getElementById('result-details');
+
+            scoreCircle.innerText = `${percentage}%`;
+
+            if(percentage === 100) {
+                resultMsg.innerText = "Perfeito! Você gabaritou!";
+                resultMsg.style.color = "var(--success)";
+                scoreCircle.style.borderColor = "var(--success)";
+                scoreCircle.style.color = "var(--success)";
+            } else if(percentage >= 80) {
+                resultMsg.innerText = "Excelente trabalho!";
+            } else if(percentage >= 60) {
+                resultMsg.innerText = "Muito bom! Mas você pode revisar alguns pontos.";
+                scoreCircle.style.borderColor = "var(--secondary)";
+                scoreCircle.style.color = "var(--secondary)";
+            } else {
+                resultMsg.innerText = "Não desanime! Revise o resumo e tente novamente.";
+                scoreCircle.style.borderColor = "var(--error)";
+                scoreCircle.style.color = "var(--error)";
+            }
+
+            resultDetails.innerHTML = `Você acertou <strong>${score}</strong> de ${total} questões.`;
+            
+            // Hide the submit button and show the result block
+            document.querySelector('.btn-submit').style.display = 'none';
+            resultContainer.style.display = 'block';
+
+            // Scroll down to the result slowly
+            setTimeout(() => {
+                resultContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
+        }
+    </script>
+</body>
+</html>
