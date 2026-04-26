@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matemática | Resumo e Exercícios</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0ea5e9;
+            --primary-dark: #0284c7;
+            --primary-light: #e0f2fe;
+            --secondary: #f59e0b;
+            --secondary-dark: #d97706;
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #334155;
+            --text-light: #64748b;
+            --success: #10b981;
+            --border: #e2e8f0;
+            --modal-bg: rgba(15, 23, 42, 0.75);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.7;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-dark), #3b82f6);
+            color: white;
+            padding: 4rem 1.5rem;
+            text-align: center;
+            border-bottom-left-radius: 2rem;
+            border-bottom-right-radius: 2rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin: 0 0 1rem 0;
+            letter-spacing: -0.05em;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            max-width: 700px;
+            margin: 0 auto 2rem auto;
+            opacity: 0.9;
+        }
+
+        .btn-jump {
+            background-color: var(--secondary);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 6px -1px rgba(245, 158, 11, 0.4);
+        }
+
+        .btn-jump:hover {
+            background-color: var(--secondary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px -3px rgba(245, 158, 11, 0.5);
+        }
+
+        /* Container & Cards */
+        .container {
+            max-width: 950px;
+            margin: -2rem auto 3rem auto;
+            padding: 0 1.5rem;
+            position: relative;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+        }
+
+        .tag {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            padding: 0.4rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        h2 {
+            color: var(--primary-dark);
+            font-size: 1.8rem;
+            margin-top: 0;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        h3 {
+            color: var(--text-main);
+            font-size: 1.25rem;
+            margin-top: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h3::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: var(--secondary);
+            border-radius: 50%;
+        }
+
+        .formula-box {
+            background-color: #f8fafc;
+            border: 2px dashed var(--primary);
+            padding: 1.25rem;
+            border-radius: 0.75rem;
+            margin: 1.5rem 0;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            letter-spacing: 1px;
+            overflow-x: auto;
+        }
+
+        .step-box {
+            background-color: #fef3c7;
+            border-left: 4px solid var(--secondary);
+            padding: 1.5rem;
+            border-radius: 0 0.75rem 0.75rem 0;
+            margin: 1.5rem 0;
+        }
+
+        .step-box h4 {
+            margin-top: 0;
+            color: #92400e;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Exercises Section */
+        #exercicios-section {
+            margin-top: 4rem;
+        }
+
+        .filters-container {
+            width: 100%;
+            overflow-x: auto;
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+            scrollbar-width: thin;
+        }
+
+        .filters {
+            display: flex;
+            gap: 0.5rem;
+            min-width: max-content;
+        }
+
+        .filter-btn {
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            color: var(--text-light);
+            padding: 0.6rem 1.2rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--primary-light);
+            background: var(--primary-light);
+            color: var(--primary-dark);
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(14, 165, 233, 0.4);
+        }
+
+        .exercises-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .exercise-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+        }
+
+        .exercise-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            transform: translateY(-3px);
+        }
+
+        .ex-tag {
+            font-size: 0.75rem;
+            background: #f1f5f9;
+            color: var(--text-light);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-weight: 700;
+            float: right;
+        }
+
+        .ex-number {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-transform: uppercase;
+        }
+
+        .ex-equation {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin: 1.5rem 0;
+            text-align: center;
+        }
+
+        .btn-solve {
+            background-color: var(--primary-light);
+            color: var(--primary-dark);
+            border: none;
+            width: 100%;
+            padding: 0.75rem;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-solve:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Modal / Janela Flutuante */
+        .modal-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--modal-bg);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-backdrop.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            width: 90%;
+            max-width: 550px;
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            position: relative;
+            transform: scale(0.9);
+            transition: all 0.3s ease;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-backdrop.show .modal-content {
+            transform: scale(1);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 1.2rem;
+            right: 1.5rem;
+            background: #f1f5f9;
+            border: none;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--text-main);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .close-btn:hover {
+            background: #e2e8f0;
+            color: var(--error);
+        }
+
+        .modal-header {
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            color: var(--primary-dark);
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .modal-question {
+            font-size: 1.7rem;
+            font-weight: 800;
+            text-align: center;
+            margin: 1rem 0;
+            color: var(--text-main);
+        }
+
+        .modal-steps {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            border-left: 4px solid var(--primary);
+            font-size: 1rem;
+        }
+
+        .modal-result {
+            text-align: center;
+            background: var(--success);
+            color: white;
+            padding: 1.2rem;
+            border-radius: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+            box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.4);
+        }
+
+        .galileu-back-wrap {
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            z-index: 300;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+
+            .modal-content {
+                padding: 1.5rem;
+            }
+
+            .exercises-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .formula-box {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="galileu-back-wrap">
+        <a href="../index.html" class="devlib-back-btn" aria-label="Voltar ao Colégio Galileu" style="
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #f8fafc;
+    padding: 8px 16px;
+    border-radius: 99px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+" onmouseover="this.style.background='rgba(30, 41, 59, 1)'; this.style.transform='translateY(-2px)'; this.style.borderColor='rgba(99, 102, 241, 0.6)';"
+            onmouseout="this.style.background='rgba(15, 23, 42, 0.85)'; this.style.transform='translateY(0)'; this.style.borderColor='rgba(255, 255, 255, 0.2)';">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 18l-6-6 6-6" />
+            </svg>
+            <span>Galileu</span>
+        </a>
+    </div>
+
+    <header class="hero">
+        <h1>Produtos Notáveis e Fatoração</h1>
+        <p>Aprenda a dominar Álgebra Básica. Confira a teoria completa com os 12 tópicos essenciais e treine com nossa
+            lista de 240 exercícios gerados passo a passo.</p>
+        <button onclick="document.getElementById('exercicios-section').scrollIntoView();" class="btn-jump">
+            Ir para os Exercícios
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3">
+                </path>
+            </svg>
+        </button>
+    </header>
+
+    <main class="container">
+
+        <!-- TEORIA - TÓPICO 1 -->
+        <article class="card">
+            <span class="tag">Tópico 1</span>
+            <h2>Quadrado da Soma de Dois Termos</h2>
+            <p>Ocorre quando temos a soma de dois números ou letras elevada ao quadrado. A regra prática nos diz que não
+                precisamos aplicar a distributiva se lembrarmos do padrão.</p>
+            <div class="formula-box">(a + b)² = a² + 2ab + b²</div>
+            <h3>Regra Prática</h3>
+            <p>O quadrado do 1º termo <strong>MAIS</strong> duas vezes o 1º pelo 2º <strong>MAIS</strong> o quadrado do
+                2º termo.</p>
+            <div class="step-box">
+                <h4>Exemplo: (x + 3)²</h4>
+                <p>1º termo: <strong>x</strong> | 2º termo: <strong>3</strong><br>
+                    Resultado: (x)² + 2.(x).(3) + (3)² = <strong>x² + 6x + 9</strong></p>
+            </div>
+        </article>
+
+        <!-- TEORIA - TÓPICO 2 -->
+        <article class="card">
+            <span class="tag">Tópico 2</span>
+            <h2>Quadrado da Diferença de Dois Termos</h2>
+            <p>Segue a mesma lógica da soma, porém, como os termos estão subtraindo, o sinal do termo do meio na
+                resposta final será negativo.</p>
+            <div class="formula-box">(a - b)² = a² - 2ab + b²</div>
+            <h3>Regra Prática</h3>
+            <p>O quadrado do 1º termo <strong>MENOS</strong> duas vezes o 1º pelo 2º <strong>MAIS</strong> o quadrado do
+                2º termo.</p>
+            <div class="step-box">
+                <h4>Exemplo: (y - 5)²</h4>
+                <p>1º termo: <strong>y</strong> | 2º termo: <strong>5</strong><br>
+                    Resultado: (y)² - 2.(y).(5) + (5)² = <strong>y² - 10y + 25</strong></p>
+            </div>
+        </article>
+
+        <!-- TEORIA - TÓPICO 3 -->
+        <article class="card">
+            <span class="tag">Tópico 3</span>
+            <h2>Produto da Soma pela Diferença</h2>
+            <p>Quando multiplicamos a soma de dois termos pela diferença desses mesmos dois termos, os termos do meio se
+                anulam.</p>
+            <div class="formula-box">(a + b)(a - b) = a² - b²</div>
+            <h3>Regra Prática</h3>
+            <p>Basta calcular o quadrado do primeiro termo <strong>MENOS</strong> o quadrado do segundo termo.</p>
+            <div class="step-box">
+                <h4>Exemplo: (x + 7)(x - 7)</h4>
+                <p>Quadrado do 1º: x² | Quadrado do 2º: 7² = 49<br>
+                    Resultado: <strong>x² - 49</strong></p>
+            </div>
+        </article>
+
+        <!-- TEORIA - TÓPICO 4 -->
+        <article class="card">
+            <span class="tag">Tópico 4</span>
+            <h2>Cubo da Soma de Dois Termos</h2>
+            <p>Elevamos a soma de dois termos à terceira potência. O padrão gera quatro termos no resultado.</p>
+            <div class="formula-box">(a + b)³ = a³ + 3a²b + 3ab² + b³</div>
+            <h3>Regra Prática</h3>
+            <p>O cubo do 1º + 3 vezes o quadrado do 1º pelo 2º + 3 vezes o 1º pelo quadrado do 2º + cubo do 2º.</p>
+            <div class="step-box">
+                <h4>Exemplo: (x + 2)³</h4>
+                <p>x³ + 3.(x²).(2) + 3.(x).(2²) + 2³ <br> = <strong>x³ + 6x² + 12x + 8</strong></p>
+            </div>
+        </article>
+
+        <!-- TEORIA - TÓPICO 5 -->
+        <article class="card">
+            <span class="tag">Tópico 5</span>
+            <h2>Cubo da Diferença de Dois Termos</h2>
+            <p>Similar ao cubo da soma, mas os sinais dos termos resultantes se alternam (+, -, +, -).</p>
+            <div class="formula-box">(a - b)³ = a³ - 3a²b + 3ab² - b³</div>
+            <div class="step-box">
+                <h4>Exemplo: (x - 2)³</h4>
+                <p>x³ - 3.(x²).(2) + 3.(x).(2²) - 2³ <br> = <strong>x³ - 6x² + 12x - 8</strong></p>
+            </div>
+        </article>
+
+        <!-- TEORIA - TÓPICO 6 -->
+        <article class="card">
+            <span class="tag">Tópico 6</span>
+            <h2>Produto de Stevin</h2>
+            <p>Multiplicação do tipo (x + a)(x + b), onde há um termo comum (x) e dois termos diferentes constantes.</p>
+            <div class="formula-box">(x + a)(x + b) = x² + (a + b)x + ab</div>
+            <h3>Regra Prática</h3>
+            <p>Quadrado do termo comum + (Soma dos diferentes).x + (Produto dos diferentes).</p>
+            <div class="step-box">
+                <h4>Exemplo: (x + 3)(x + 4)</h4>
+                <p>Soma: 3+4=7 | Produto: 3.4=12<br>
+                    Resultado: <strong>x² + 7x + 12</strong></p>
+            </div>
+        </article>
+
+        <!-- TEORIA - TÓPICO 7 -->
+        <article class="card">
+            <span class="tag">Tópico 7</span>
+            <h2>Racionalização de Denominadores (3 Casos)</h2>
+            <p>Racionalizar é eliminar a raiz (o radical) do denominador de uma fração, multiplicando numerador e
+                denominador por um "fator racionalizante".</p>
+
+            <h3>Caso 1: Raiz Quadrada Simples</h3>
+            <p>Fator é a própria raiz. <br>Ex: <code>3 / √2</code> → Multiplica por <code>√2 / √2</code> = <strong>3√2 /
+                    2</strong></p>
+
+            <h3>Caso 2: Raiz de Índice Maior (ex: Cúbica)</h3>
+            <p>Para <code>1 / ∛x</code>, o fator é <code>∛x²</code> para completar o cubo. <br>Ex: <code>5 / ∛2</code> →
+                Multiplica por <code>∛2² / ∛2²</code> = <strong>5∛4 / 2</strong></p>
+
+            <h3>Caso 3: Soma ou Diferença com Raiz</h3>
+            <p>Multiplica-se pelo "Conjugado" (inverte o sinal do meio), usando a regra do Produto da Soma pela
+                Diferença. <br>Ex: <code>1 / (√3 + 1)</code> → Fator é <code>(√3 - 1)</code>. O denominador vira
+                <code>(√3)² - 1² = 3 - 1 = 2</code>. Resultado: <strong>(√3 - 1) / 2</strong></p>
+        </article>
+
+        <!-- TEORIA - TÓPICO 8 -->
+        <article class="card">
+            <span class="tag">Tópico 8</span>
+            <h2>Fatoração: Evidência e Agrupamento</h2>
+            <p>A fatoração transforma somas em multiplicações (caminho inverso do produto notável).</p>
+            <h3>Evidência</h3>
+            <p>Encontra-se o fator comum a todos os termos e "coloca-se em evidência" (fora do parênteses).<br>
+            <div class="formula-box">ax + ay = a(x + y)</div>
+            </p>
+
+            <h3>Agrupamento</h3>
+            <p>Quando não há fator comum para todos, agrupamos os termos de dois em dois.<br>
+            <div class="formula-box">ax + ay + bx + by = a(x+y) + b(x+y) = (x+y)(a+b)</div>
+            </p>
+        </article>
+
+        <!-- TEORIA - TÓPICO 9 -->
+        <article class="card">
+            <span class="tag">Tópico 9</span>
+            <h2>Fatoração: Trinômio Quadrado Perfeito (TQP)</h2>
+            <p>Processo inverso do Quadrado da Soma/Diferença. Se as raízes dos extremos, multiplicadas por 2,
+                resultarem no termo do meio, é um TQP.</p>
+            <div class="formula-box">x² ± 2xy + y² = (x ± y)²</div>
+            <div class="step-box">
+                <h4>Exemplo: x² + 10x + 25</h4>
+                <p>Raiz de x² = x | Raiz de 25 = 5. O meio é 2.(x).(5) = 10x? Sim.<br>
+                    Resultado: <strong>(x + 5)²</strong></p>
+            </div>
+        </article>
+
+        <!-- TEORIA - TÓPICO 10 -->
+        <article class="card">
+            <span class="tag">Tópico 10</span>
+            <h2>Fatoração: Diferença de Dois Quadrados</h2>
+            <p>Quando temos a subtração de dois termos elevados ao quadrado, fatoramos abrindo em dois parênteses (um
+                com +, outro com -).</p>
+            <div class="formula-box">a² - b² = (a + b)(a - b)</div>
+            <div class="step-box">
+                <h4>Exemplo: x² - 81</h4>
+                <p>Raízes: x e 9.<br>
+                    Resultado: <strong>(x + 9)(x - 9)</strong></p>
+            </div>
+        </article>
+
+        <!-- TEORIA - TÓPICO 11 -->
+        <article class="card">
+            <span class="tag">Tópico 11</span>
+            <h2>Fatoração: Cubo Perfeito</h2>
+            <p>Verificamos se o polinômio com 4 termos é resultado do Cubo da Soma ou Diferença, extraindo a raiz cúbica
+                dos extremos.</p>
+            <div class="formula-box">a³ ± 3a²b + 3ab² ± b³ = (a ± b)³</div>
+            <div class="step-box">
+                <h4>Exemplo: x³ + 6x² + 12x + 8</h4>
+                <p>Raiz cúbica de x³ = x | Raiz cúbica de 8 = 2.<br>
+                    Como todos os sinais são positivos, o resultado é: <strong>(x + 2)³</strong></p>
+            </div>
+        </article>
+
+        <!-- TEORIA - TÓPICO 12 -->
+        <article class="card">
+            <span class="tag">Tópico 12</span>
+            <h2>Fatoração de Stevin (Soma e Produto)</h2>
+            <p>Usado para fatorar trinômios do 2º grau <code>x² + Sx + P</code> que não são quadrados perfeitos.
+                Procuramos dois números cuja <strong>Soma seja o coeficiente central</strong> e o <strong>Produto seja o
+                    termo independente</strong>.</p>
+            <div class="formula-box">x² + Sx + P = (x + a)(x + b)</div>
+            <div class="step-box">
+                <h4>Exemplo: x² + 5x + 6</h4>
+                <p>Produto = 6 | Soma = 5. Quais números multiplicados dão 6 e somados dão 5? O 2 e o 3.<br>
+                    Resultado: <strong>(x + 2)(x + 3)</strong></p>
+            </div>
+        </article>
+
+        <!-- EXERCISES SECTION -->
+        <section id="exercicios-section">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <h2 style="border: none; margin-bottom: 0;">Central de Exercícios (240 Questões)</h2>
+                <p>Selecione o tópico abaixo. São 20 exercícios detalhados para cada um dos 12 tópicos!</p>
+            </div>
+
+            <div class="filters-container">
+                <div class="filters" id="filter-buttons">
+                    <button class="filter-btn active" onclick="filterExercises('all', this)">Todos</button>
+                    <button class="filter-btn" onclick="filterExercises('t1', this)">1. Quadrado da Soma</button>
+                    <button class="filter-btn" onclick="filterExercises('t2', this)">2. Quadrado da Dif</button>
+                    <button class="filter-btn" onclick="filterExercises('t3', this)">3. Prod Soma x Dif</button>
+                    <button class="filter-btn" onclick="filterExercises('t4', this)">4. Cubo da Soma</button>
+                    <button class="filter-btn" onclick="filterExercises('t5', this)">5. Cubo da Dif</button>
+                    <button class="filter-btn" onclick="filterExercises('t6', this)">6. Prod de Stevin</button>
+                    <button class="filter-btn" onclick="filterExercises('t7', this)">7. Racionalização</button>
+                    <button class="filter-btn" onclick="filterExercises('t8', this)">8. Evidência/Agrup</button>
+                    <button class="filter-btn" onclick="filterExercises('t9', this)">9. TQP</button>
+                    <button class="filter-btn" onclick="filterExercises('t10', this)">10. Dif Quadrados</button>
+                    <button class="filter-btn" onclick="filterExercises('t11', this)">11. Cubo Perfeito</button>
+                    <button class="filter-btn" onclick="filterExercises('t12', this)">12. Fatoração Stevin</button>
+                </div>
+            </div>
+
+            <div class="exercises-grid" id="exercises-container">
+                <!-- Injetado via Javascript -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal Passo a Passo -->
+    <div class="modal-backdrop" id="solution-modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">×</button>
+            <div class="modal-header">
+                <h3 class="modal-title" id="modal-title">Questão</h3>
+            </div>
+            <div class="modal-question" id="modal-question">Equação</div>
+            <div style="font-weight: 700; color: var(--text-light); margin-bottom: 0.5rem;">Passo a Passo:</div>
+            <div class="modal-steps" id="modal-steps">Passos...</div>
+            <div style="font-weight: 700; color: var(--text-light); margin-bottom: 0.5rem; text-align:center;">Resultado
+                Final:</div>
+            <div class="modal-result" id="modal-result">Res</div>
+        </div>
+    </div>
+
+    <script>
+        // --- DATA GENERATION (240 Exercícios - 20 por Tópico) ---
+        const exercisesData = [];
+        let idCounter = 1;
+
+        // T1: Quadrado da Soma (a+b)²
+        for (let i = 1; i <= 20; i++) {
+            let a = (i % 3 === 0) ? 2 : 1;
+            let b = (i % 7) + 1;
+            let aStr = a === 1 ? "" : a;
+            let q = `(${aStr}x + ${b})²`;
+
+            let t1 = a === 1 ? "x²" : `${a * a}x²`;
+            let meio = 2 * a * b;
+            let t2 = `+ ${meio}x`;
+            let t3 = `+ ${b * b}`;
+
+            let steps = `1. Quadrado do 1º: (${aStr}x)² = ${t1}<br>
+                         2. Duas vezes o 1º pelo 2º: 2.(${aStr}x).(${b}) = ${meio}x<br>
+                         3. Quadrado do 2º: (${b})² = ${b * b}`;
+            exercisesData.push({ id: idCounter++, type: 't1', tag: 'Quadrado da Soma', q, steps, answer: `${t1} ${t2} ${t3}` });
+        }
+
+        // T2: Quadrado da Diferença (a-b)²
+        for (let i = 1; i <= 20; i++) {
+            let a = (i % 4 === 0) ? 3 : 1;
+            let b = (i % 6) + 1;
+            let aStr = a === 1 ? "" : a;
+            let q = `(${aStr}x - ${b})²`;
+
+            let t1 = a === 1 ? "x²" : `${a * a}x²`;
+            let meio = 2 * a * b;
+            let t2 = `- ${meio}x`;
+            let t3 = `+ ${b * b}`;
+
+            let steps = `1. Quadrado do 1º: (${aStr}x)² = ${t1}<br>
+                         2. Menos duas vezes o 1º pelo 2º: -2.(${aStr}x).(${b}) = -${meio}x<br>
+                         3. Quadrado do 2º: (-${b})² = +${b * b}`;
+            exercisesData.push({ id: idCounter++, type: 't2', tag: 'Quadrado da Dif', q, steps, answer: `${t1} ${t2} ${t3}` });
+        }
+
+        // T3: Prod Soma x Diferença (a+b)(a-b)
+        for (let i = 1; i <= 20; i++) {
+            let a = (i % 5 === 0) ? 2 : 1;
+            let b = i; // de 1 a 20
+            let aStr = a === 1 ? "" : a;
+            let q = `(${aStr}x + ${b})(${aStr}x - ${b})`;
+
+            let t1 = a === 1 ? "x²" : `${a * a}x²`;
+            let t2 = `- ${b * b}`;
+
+            let steps = `1. Quadrado do 1º termo: (${aStr}x)² = ${t1}<br>
+                         2. Menos o Quadrado do 2º termo: -(${b})² = ${t2}`;
+            exercisesData.push({ id: idCounter++, type: 't3', tag: 'Soma x Dif', q, steps, answer: `${t1} ${t2}` });
+        }
+
+        // T4: Cubo da Soma (a+b)³
+        for (let i = 1; i <= 20; i++) {
+            let b = (i % 5) + 1; // 1 a 5
+            let q = `(x + ${b})³`;
+
+            let t1 = `x³`;
+            let t2 = `+ ${3 * b}x²`;
+            let t3 = `+ ${3 * b * b}x`;
+            let t4 = `+ ${b * b * b}`;
+
+            let steps = `Fórmula: a³ + 3a²b + 3ab² + b³<br>
+                         1. Cubo do 1º: (x)³ = x³<br>
+                         2. +3.(x²).(${b}) = ${3 * b}x²<br>
+                         3. +3.(x).(${b})² = ${3 * b * b}x<br>
+                         4. Cubo do 2º: (${b})³ = ${b * b * b}`;
+            exercisesData.push({ id: idCounter++, type: 't4', tag: 'Cubo da Soma', q, steps, answer: `${t1} ${t2} ${t3} ${t4}` });
+        }
+
+        // T5: Cubo da Diferença (a-b)³
+        for (let i = 1; i <= 20; i++) {
+            let b = (i % 5) + 1; // 1 a 5
+            let q = `(x - ${b})³`;
+
+            let t1 = `x³`;
+            let t2 = `- ${3 * b}x²`;
+            let t3 = `+ ${3 * b * b}x`;
+            let t4 = `- ${b * b * b}`;
+
+            let steps = `Fórmula: a³ - 3a²b + 3ab² - b³<br>
+                         1. Cubo do 1º: (x)³ = x³<br>
+                         2. -3.(x²).(${b}) = -${3 * b}x²<br>
+                         3. +3.(x).(${b})² = +${3 * b * b}x<br>
+                         4. Menos o Cubo do 2º: -(${b})³ = -${b * b * b}`;
+            exercisesData.push({ id: idCounter++, type: 't5', tag: 'Cubo da Dif', q, steps, answer: `${t1} ${t2} ${t3} ${t4}` });
+        }
+
+        // T6: Produto de Stevin (x+a)(x+b)
+        let stevinPairs = [[1, 2], [1, 3], [2, 3], [3, 4], [4, 5], [1, 5], [2, 4], [2, 5], [1, 6], [2, 6], [3, 5], [4, 6], [1, 7], [2, 7], [3, 6], [1, 8], [2, 8], [3, 7], [4, 7], [5, 6]];
+        for (let i = 0; i < 20; i++) {
+            let a = stevinPairs[i][0];
+            let b = stevinPairs[i][1];
+            let q = `(x + ${a})(x + ${b})`;
+
+            let soma = a + b;
+            let prod = a * b;
+
+            let steps = `Fórmula: x² + (Soma)x + (Produto)<br>
+                         1. Soma das constantes: ${a} + ${b} = ${soma}<br>
+                         2. Produto das constantes: ${a} . ${b} = ${prod}`;
+            exercisesData.push({ id: idCounter++, type: 't6', tag: 'Stevin (Prod)', q, steps, answer: `x² + ${soma}x + ${prod}` });
+        }
+
+        // T7: Racionalização (Misturado os 3 Casos - total 20)
+        for (let i = 1; i <= 20; i++) {
+            let q, steps, answer;
+            let c = (i % 3) + 2; // Num de cima
+            if (i <= 7) { // Caso 1: raiz quadrada
+                let a = (i % 5) + 2;
+                q = `${c} / √${a}`;
+                steps = `Caso 1: Multiplicar numerador e denominador pelo próprio radical (√${a}).<br>
+                         Num: ${c} . √${a} = ${c}√${a}<br>
+                         Denom: √${a} . √${a} = ${a}`;
+                answer = `(${c}√${a}) / ${a}`;
+            } else if (i <= 13) { // Caso 2: Raiz cúbica
+                let a = (i % 4) + 2;
+                q = `${c} / ∛${a}`;
+                steps = `Caso 2: Multiplicar pelo fator completador, que é ∛${a}² (ou seja, ∛${a * a}).<br>
+                         Num: ${c} . ∛${a * a} = ${c}∛${a * a}<br>
+                         Denom: ∛${a} . ∛${a * a} = ∛${a * a * a} = ${a}`;
+                answer = `(${c}∛${a * a}) / ${a}`;
+            } else { // Caso 3: Soma no denom
+                let a = (i % 4) + 3; // ex 3
+                let b = (i % 2) + 1; // ex 1 (numero sem raiz ou raiz)
+                q = `${c} / (√${a} + ${b})`;
+                steps = `Caso 3: Multiplicar numerador e denominador pelo conjugado (√${a} - ${b}).<br>
+                         Num: ${c}.(√${a} - ${b})<br>
+                         Denom: (√${a} + ${b})(√${a} - ${b}) = (√${a})² - (${b})² = ${a} - ${b * b} = ${a - b * b}`;
+
+                let denRes = a - b * b;
+                if (denRes === 1) answer = `${c}(√${a} - ${b})`;
+                else answer = `${c}(√${a} - ${b}) / ${denRes}`;
+            }
+            exercisesData.push({ id: idCounter++, type: 't7', tag: 'Racionalização', q, steps, answer });
+        }
+
+        // T8: Fatoração (Evidência 10x, Agrupamento 10x)
+        for (let i = 1; i <= 20; i++) {
+            let q, steps, answer;
+            if (i <= 10) {
+                let k = i + 1;
+                q = `${k}x² + ${k * 2}x`;
+                steps = `Evidência: O que tem em comum nos dois termos?<br>
+                         Temos o fator número "${k}" e a letra "x".<br>
+                         Colocando ${k}x em evidência e dividindo os termos por ele:<br>
+                         (${k}x²) / ${k}x = x<br>
+                         (${k * 2}x) / ${k}x = 2`;
+                answer = `${k}x(x + 2)`;
+            } else {
+                let a = i - 9;
+                q = `ax + ${a}a + bx + ${a}b`;
+                steps = `Agrupamento:<br>
+                         1. Agrupar de dois em dois: (ax + ${a}a) + (bx + ${a}b)<br>
+                         2. Evidência no 1º grupo: a(x + ${a})<br>
+                         3. Evidência no 2º grupo: b(x + ${a})<br>
+                         4. Temos: a(x + ${a}) + b(x + ${a}). O termo comum é (x + ${a}).<br>
+                         Coloca-se a expressão inteira em evidência.`;
+                answer = `(x + ${a})(a + b)`;
+            }
+            exercisesData.push({ id: idCounter++, type: 't8', tag: 'Evid. & Agrup.', q, steps, answer });
+        }
+
+        // T9: TQP (x² ± 2xy + y²)
+        for (let i = 1; i <= 20; i++) {
+            let k = i;
+            let isPlus = (i % 2 === 0);
+            let sinal = isPlus ? '+' : '-';
+            let q = `x² ${sinal} ${2 * k}x + ${k * k}`;
+
+            let steps = `1. Raiz quadrada do 1º termo (x²) = x<br>
+                         2. Raiz quadrada do 3º termo (${k * k}) = ${k}<br>
+                         3. O termo do meio é 2.(x).(${k}) = ${2 * k}x? Sim.<br>
+                         4. Copia o sinal do meio: "${sinal}"`;
+            let answer = `(x ${sinal} ${k})²`;
+            exercisesData.push({ id: idCounter++, type: 't9', tag: 'Trinômio QP', q, steps, answer });
+        }
+
+        // T10: Dif Quadrados (a² - b²)
+        for (let i = 1; i <= 20; i++) {
+            let k = i + 1; // 2 a 21
+            let q = `x² - ${k * k}`;
+            let steps = `Diferença de quadrados perfeitos:<br>
+                         1. Raiz quadrada de x² = x<br>
+                         2. Raiz quadrada de ${k * k} = ${k}<br>
+                         3. Aplica a regra: (Raiz1 + Raiz2)(Raiz1 - Raiz2)`;
+            exercisesData.push({ id: idCounter++, type: 't10', tag: 'Dif Quadrados', q, steps, answer: `(x + ${k})(x - ${k})` });
+        }
+
+        // T11: Cubo Perfeito
+        for (let i = 1; i <= 20; i++) {
+            let k = (i % 5) + 1;
+            let isPlus = (i % 2 !== 0);
+            let s1 = isPlus ? '+' : '-';
+            let s2 = '+';
+            let s3 = isPlus ? '+' : '-';
+
+            let q = `x³ ${s1} ${3 * k}x² ${s2} ${3 * k * k}x ${s3} ${k * k * k}`;
+            let steps = `Verificar raízes cúbicas das pontas:<br>
+                         1. Raiz cúbica de x³ = x<br>
+                         2. Raiz cúbica de ${isPlus ? '' : '-'}${k * k * k} = ${isPlus ? '' : '-'}${k}<br>
+                         3. Confirmando os sinais, é um cubo perfeito exato da forma (a ${s1} b)³.`;
+            exercisesData.push({ id: idCounter++, type: 't11', tag: 'Cubo Perfeito', q, steps, answer: `(x ${s1} ${k})³` });
+        }
+
+        // T12: Fatoração Stevin (Soma e Produto Inverso)
+        let fatRoots = [[1, 3], [2, 3], [2, 4], [2, 5], [3, 4], [3, 5], [4, 5], [3, 7], [-1, 2], [-2, 3], [-3, 4], [2, -1], [3, -1], [3, -2], [2, -3], [4, -2], [2, -4], [5, -2], [-2, -5], [-3, -3]];
+        for (let i = 0; i < 20; i++) {
+            let r1 = fatRoots[i][0];
+            let r2 = fatRoots[i][1];
+            let soma = r1 + r2;
+            let prod = r1 * r2;
+
+            let sumStr = soma === 1 ? "+ x" : soma === -1 ? "- x" : soma > 0 ? `+ ${soma}x` : `- ${Math.abs(soma)}x`;
+            if (soma === 0) sumStr = "";
+            let prodStr = prod > 0 ? `+ ${prod}` : `- ${Math.abs(prod)}`;
+
+            let q = `x² ${sumStr} ${prodStr}`;
+
+            let steps = `1. Identificamos: Soma (S) = ${soma} | Produto (P) = ${prod}<br>
+                         2. Procuramos dois números cuja multiplicação dê ${prod} e soma dê ${soma}.<br>
+                         3. Testando: (${r1}) + (${r2}) = ${soma} e (${r1}) . (${r2}) = ${prod}. Os números são ${r1} e ${r2}.<br>
+                         4. Montamos a forma fatorada (x + a)(x + b).`;
+
+            let ans1 = r1 > 0 ? `+ ${r1}` : `- ${Math.abs(r1)}`;
+            let ans2 = r2 > 0 ? `+ ${r2}` : `- ${Math.abs(r2)}`;
+            let answer = `(x ${ans1})(x ${ans2})`;
+
+            exercisesData.push({ id: idCounter++, type: 't12', tag: 'Fat Stevin', q, steps, answer });
+        }
+
+        // --- RENDER & LOGIC UI ---
+        const container = document.getElementById('exercises-container');
+        const modal = document.getElementById('solution-modal');
+
+        function renderExercises(filterType) {
+            container.innerHTML = '';
+            let filtered = filterType === 'all' ? exercisesData : exercisesData.filter(ex => ex.type === filterType);
+
+            filtered.forEach((ex) => {
+                const card = document.createElement('div');
+                card.className = 'exercise-card';
+                card.innerHTML = `
+                    <div>
+                        <div style="margin-bottom:0.5rem">
+                            <span class="ex-number">Q${ex.id}</span>
+                            <span class="ex-tag">${ex.tag}</span>
+                        </div>
+                        <div class="ex-equation">${ex.q}</div>
+                    </div>
+                    <button class="btn-solve" onclick="openModal(${ex.id})">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                        Ver Passo a Passo
+                    </button>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Handle Filter Buttons UI
+        function filterExercises(type, btnElement) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+            renderExercises(type);
+        }
+
+        // Modal Logic
+        function openModal(id) {
+            const ex = exercisesData.find(e => e.id === id);
+            if (!ex) return;
+
+            document.getElementById('modal-title').innerText = `Questão ${ex.id} (${ex.tag})`;
+            document.getElementById('modal-question').innerText = ex.q;
+            document.getElementById('modal-steps').innerHTML = ex.steps;
+            document.getElementById('modal-result').innerText = ex.answer;
+
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+
+        modal.addEventListener('click', function (e) {
+            if (e.target === modal) closeModal();
+        });
+
+        // Initialize with all exercises
+        renderExercises('all');
+    </script>
+</body>
+
+</html>
