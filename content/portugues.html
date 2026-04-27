@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Português | Resumo e Quiz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #8b5cf6;
+            /* Violet 500 */
+            --primary-dark: #6d28d9;
+            /* Violet 700 */
+            --primary-light: #ede9fe;
+            /* Violet 100 */
+            --secondary: #ec4899;
+            /* Pink 500 */
+            --secondary-dark: #be185d;
+            /* Pink 700 */
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #334155;
+            --text-light: #64748b;
+            --success: #10b981;
+            --error: #ef4444;
+            --border: #e2e8f0;
+            --modal-bg: rgba(15, 23, 42, 0.75);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.7;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-dark), var(--secondary));
+            color: white;
+            padding: 4rem 1.5rem;
+            text-align: center;
+            border-bottom-left-radius: 2rem;
+            border-bottom-right-radius: 2rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin: 0 0 1rem 0;
+            letter-spacing: -0.05em;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            max-width: 700px;
+            margin: 0 auto 2rem auto;
+            opacity: 0.9;
+        }
+
+        .btn-jump {
+            background-color: var(--bg-card);
+            color: var(--primary-dark);
+            padding: 1rem 2rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-jump:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Container & Cards */
+        .container {
+            max-width: 950px;
+            margin: -2rem auto 3rem auto;
+            padding: 0 1.5rem;
+            position: relative;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+        }
+
+        .tag {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            padding: 0.4rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        h2 {
+            color: var(--primary-dark);
+            font-size: 1.8rem;
+            margin-top: 0;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        h3 {
+            color: var(--text-main);
+            font-size: 1.25rem;
+            margin-top: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h3::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: var(--secondary);
+            border-radius: 50%;
+        }
+
+        .tip-box {
+            background-color: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 1.5rem;
+            border-radius: 0 0.75rem 0.75rem 0;
+            margin: 1.5rem 0;
+        }
+
+        .tip-box h4 {
+            margin-top: 0;
+            color: #92400e;
+            margin-bottom: 0.5rem;
+        }
+
+        .example-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid var(--success);
+            padding: 1.5rem;
+            border-radius: 0 0.75rem 0.75rem 0;
+            margin: 1.5rem 0;
+            font-style: italic;
+            color: #166534;
+        }
+
+        /* Exercises Section */
+        #exercicios-section {
+            margin-top: 4rem;
+        }
+
+        .question-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .question-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+        }
+
+        .q-number {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .q-text {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 1.5rem;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            border: 2px solid var(--border);
+            border-radius: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 1rem;
+            background: var(--bg-card);
+        }
+
+        .option-label:hover {
+            border-color: var(--primary);
+            background-color: #f1f5f9;
+        }
+
+        .option-input {
+            margin-right: 1rem;
+            accent-color: var(--primary);
+            width: 1.25rem;
+            height: 1.25rem;
+            cursor: pointer;
+        }
+
+        .open-textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 1rem;
+            border: 2px solid var(--border);
+            border-radius: 0.75rem;
+            font-family: inherit;
+            font-size: 1rem;
+            resize: vertical;
+            transition: border-color 0.2s;
+            box-sizing: border-box;
+        }
+
+        .open-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* Status Classes for JS */
+        .option-label.selected {
+            border-color: var(--primary);
+            background-color: var(--primary-light);
+        }
+
+        .option-label.correct {
+            border-color: var(--success);
+            background-color: #d1fae5;
+            color: #065f46;
+            font-weight: 600;
+        }
+
+        .option-label.wrong {
+            border-color: var(--error);
+            background-color: #fee2e2;
+            color: #991b1b;
+            opacity: 0.8;
+        }
+
+        .open-feedback {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            display: none;
+            font-weight: 600;
+        }
+
+        .open-feedback.coherent {
+            background-color: #d1fae5;
+            color: #065f46;
+            border-left: 4px solid var(--success);
+            display: block;
+        }
+
+        .open-feedback.incoherent {
+            background-color: #fee2e2;
+            color: #991b1b;
+            border-left: 4px solid var(--error);
+            display: block;
+        }
+
+        .btn-submit {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 1.25rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            border-radius: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(139, 92, 246, 0.3);
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        #result-container {
+            display: none;
+            text-align: center;
+            background: var(--bg-card);
+            border: 2px solid var(--primary);
+            border-radius: 1.5rem;
+            padding: 3rem 2rem;
+            margin-top: 3rem;
+        }
+
+        .score-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin: 0 auto 1.5rem auto;
+            border: 4px solid var(--primary);
+        }
+
+        .galileu-back-wrap {
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            z-index: 300;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+
+            .btn-jump {
+                width: 100%;
+                justify-content: center;
+                box-sizing: border-box;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="galileu-back-wrap">
+        <a href="../index.html" class="devlib-back-btn" aria-label="Voltar ao Colégio Galileu" style="
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #f8fafc;
+    padding: 8px 16px;
+    border-radius: 99px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+" onmouseover="this.style.background='rgba(30, 41, 59, 1)'; this.style.transform='translateY(-2px)'; this.style.borderColor='rgba(99, 102, 241, 0.6)';"
+            onmouseout="this.style.background='rgba(15, 23, 42, 0.85)'; this.style.transform='translateY(0)'; this.style.borderColor='rgba(255, 255, 255, 0.2)';">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 18l-6-6 6-6" />
+            </svg>
+            <span>Galileu</span>
+        </a>
+    </div>
+
+    <header class="hero">
+        <h1>Resumo de Português</h1>
+        <p>Resumo completo sobre Interpretação de Textos Publicitários, Diferenciação Institucional e Sintaxe
+            (Predicativos). Avalie-se com nosso Quiz Inteligente!</p>
+        <button onclick="document.getElementById('exercicios-section').scrollIntoView();" class="btn-jump">
+            Ir para o Quiz de 30 Questões
+        </button>
+    </header>
+
+    <main class="container">
+
+        <!-- TEORIA 1: Textos Publicitários -->
+        <article class="card">
+            <span class="tag">Interpretação e Gêneros</span>
+            <h2>Textos Publicitários e Propaganda</h2>
+            <p>O texto publicitário está em todo lugar: redes sociais, ruas, televisão. O principal objetivo desse
+                gênero é <strong>convencer, persuadir e influenciar</strong> o comportamento do público, seja para
+                comprar algo ou adotar uma atitude.</p>
+
+            <h3>Publicidade vs. Propaganda</h3>
+            <p>Embora usemos as palavras como sinônimos no dia a dia, para exames e redações elas têm diferenças
+                cruciais:</p>
+            <ul>
+                <li><strong>Publicidade:</strong> Tem fins comerciais e lucrativos. O objetivo é vender um produto, um
+                    serviço ou uma marca. <em>Ex: Comercial de um novo celular.</em></li>
+                <li><strong>Propaganda Institucional:</strong> Não vende um produto, mas divulga uma <strong>ideia,
+                        causa ou ideologia</strong>. Tem objetivo de conscientização social. <em>Ex: Campanha sobre
+                        ceder o assento no ônibus para pessoas com deficiências não visíveis.</em></li>
+            </ul>
+
+            <div class="tip-box">
+                <h4>Pegadinha Comum:</h4>
+                <p>Muitas provas colocam um texto do Ministério da Saúde (ex: vacinação) e perguntam o objetivo.
+                    Lembre-se: o objetivo ali NÃO é vender um serviço, é <strong>conscientizar</strong> e alterar um
+                    comportamento (Propaganda Institucional).</p>
+            </div>
+        </article>
+
+        <!-- TEORIA 2: Predicativos -->
+        <article class="card">
+            <span class="tag">Sintaxe</span>
+            <h2>Predicativos (O que são e como identificar)</h2>
+            <p>O <strong>predicativo</strong> é o termo da oração que funciona como um "adjetivo" estrutural. Ele
+                atribui uma <strong>qualidade, estado ou característica</strong> a um outro termo da frase (que pode ser
+                o sujeito ou o objeto).</p>
+
+            <h3>1. Predicativo do Sujeito (PS)</h3>
+            <p>Atribui uma característica ao <strong>Sujeito</strong> da oração. Quase sempre vem acompanhado de um
+                <strong>verbo de ligação</strong> (ser, estar, permanecer, ficar, tornar-se, andar, parecer, virar,
+                continuar).</p>
+            <div class="example-box">
+                "A propaganda institucional é <strong>necessária</strong>."<br>
+                <em>Sujeito:</em> A propaganda institucional.<br>
+                <em>Verbo de ligação:</em> é (verbo ser).<br>
+                <em>Predicativo do Sujeito:</em> <strong>necessária</strong> (característica do sujeito).
+            </div>
+
+            <h3>2. Predicativo do Objeto (PO)</h3>
+            <p>Atribui uma característica ao <strong>Objeto</strong> (Direto ou Indireto) da oração. Quem dá essa
+                característica geralmente é o sujeito que pratica a ação de "achar", "julgar", "considerar", "deixar",
+                "tornar".</p>
+            <div class="example-box">
+                "Os consumidores consideraram o novo celular <strong>caro</strong>."<br>
+                <em>Sujeito:</em> Os consumidores.<br>
+                <em>Verbo Transitivo:</em> consideraram.<br>
+                <em>Objeto Direto:</em> o novo celular.<br>
+                <em>Predicativo do Objeto:</em> <strong>caro</strong> (é uma característica do objeto 'celular', e não
+                dos consumidores).
+            </div>
+
+            <div class="tip-box">
+                <h4>Dica de Ouro: Como não errar!</h4>
+                <p>Se você estiver em dúvida se a palavra é um <em>Adjunto Adnominal</em> ou um <em>Predicativo do
+                        Objeto</em>, tente substituir o objeto por um pronome (o, a, os, as). O predicativo fica de fora
+                    da substituição!</p>
+                <p><em>Ex: "O juiz julgou o réu culpado." -> "O juiz julgou-o <strong>culpado</strong>." (Culpado
+                        sobrou, então é Predicativo do Objeto).</em></p>
+            </div>
+        </article>
+
+        <!-- TEORIA 3: Economia Circular -->
+        <article class="card">
+            <span class="tag">Temas Transversais</span>
+            <h2>Economia Circular e Consumismo</h2>
+            <p>Textos sobre consumismo são frequentes em provas de linguagens. O conceito de <strong>Economia
+                    Linear</strong> é aquele em que extraímos, produzimos, consumimos e jogamos fora (fim-de-vida).</p>
+            <p>A <strong>Economia Circular</strong> opõe-se a isso. É um conceito focado na <strong>redução,
+                    reutilização, recuperação e reciclagem</strong> de materiais. O objetivo é dissociar o crescimento
+                econômico do consumo irresponsável de recursos, mantendo os produtos em ciclo de uso constante.</p>
+        </article>
+
+        <!-- EXERCISES SECTION -->
+        <section id="exercicios-section">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <h2 style="border: none; margin-bottom: 0;">Quiz (30 Questões)</h2>
+                <p>As questões 1 a 25 são de múltipla escolha (cuidado com as pegadinhas!). As questões 26 a 30 são
+                    discursivas, e nossa IA integrada irá ler sua resposta para avaliar a coerência.</p>
+            </div>
+
+            <form id="quiz-form">
+                <div id="questions-container">
+                    <!-- Injetado via Javascript -->
+                </div>
+                <button type="button" class="btn-submit" onclick="submitQuiz()">Finalizar Exame e Ver Nota</button>
+            </form>
+
+            <div id="result-container">
+                <div class="score-circle" id="score-circle">0%</div>
+                <h3 class="result-message" id="result-message">Mensagem</h3>
+                <p id="result-details">Você acertou X de 25 questões objetivas.</p>
+                <p id="open-details" style="font-weight: 600; color: var(--primary-dark);"></p>
+                <button type="button" class="btn-jump" style="margin-top: 1.5rem;" onclick="location.reload()">Tentar
+                    Novamente</button>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // --- DATA GENERATION (30 Questões: 25 Fechadas, 5 Abertas) ---
+        const questionsData = [
+            // --- BLOCO 1: Publicidade e Propaganda (1-10) ---
+            { type: 'closed', q: "Qual a diferença fundamental entre Publicidade e Propaganda, de acordo com o sentido estrito do marketing cobrado em provas?", options: ["A publicidade vende produtos visando lucro; a propaganda difunde ideias, ideologias ou causas sem fim comercial primário.", "Não há diferença, ambas são estratégias focadas exclusivamente na venda de serviços e bens de consumo.", "A propaganda utiliza apenas imagens e a publicidade utiliza textos verbais persuasivos.", "A publicidade é feita pelo governo, enquanto a propaganda é feita por empresas privadas."], answer: 0 },
+            { type: 'closed', q: "Um cartaz diz: 'Dê a preferência. Exercite a empatia. Nem toda deficiência é visível.' Este texto classifica-se predominantemente como:", options: ["Publicidade comercial, pois busca vender um assento melhor no ônibus.", "Propaganda institucional, pois visa conscientizar o público e alterar um comportamento social.", "Informativo técnico, pois apenas relata estatísticas sobre deficiências.", "Artigo de opinião focado na economia das empresas de transporte."], answer: 1 },
+            { type: 'closed', q: "A função de linguagem predominante nos textos publicitários, que foca no receptor utilizando verbos no imperativo ('Compre', 'Participe'), é a:", options: ["Função Emotiva.", "Função Metalinguística.", "Função Apelativa (ou Conativa).", "Função Fática."], answer: 2 },
+            { type: 'closed', q: "Ao criar um anúncio para um novo celular, a empresa afirma: 'O único que entende você!'. Qual estratégia argumentativa está sendo usada para atrair o consumidor?", options: ["Apelo à racionalidade financeira e cálculo de juros.", "Uso de linguagem estritamente denotativa e objetiva.", "Persuasão baseada no apelo emocional e exclusividade.", "Citação de dados científicos de engenharia de software."], answer: 2 },
+            { type: 'closed', q: "A Economia Linear se caracteriza por:", options: ["Reaproveitamento de todos os recursos após o uso.", "Extrair, produzir, consumir e descartar, gerando o conceito de 'fim de vida' do produto.", "Evitar o consumismo exagerado mantendo fluxos circulares.", "Estimular as pessoas a pararem de consumir qualquer produto industrializado."], answer: 1 },
+            { type: 'closed', q: "O conceito de 'Economia Circular' baseia-se fortemente em quais ações?", options: ["Produção em massa, descarte imediato, queima de lixo e exportação.", "Redução, reutilização, recuperação e reciclagem de materiais.", "Inexorabilidade do crescimento econômico através de exploração mineral linear.", "Abandono total da tecnologia em prol de um consumo puramente artesanal."], answer: 1 },
+            { type: 'closed', q: "Ao ler uma campanha sobre 'Não beba antes de dirigir', estamos diante de uma:", options: ["Estratégia de marketing voltada a aumentar as vendas de refrigerantes.", "Propaganda de utilidade pública ou institucional.", "Peça de publicidade comercial das fábricas de automóveis.", "Campanha de economia circular e reciclagem de garrafas."], answer: 1 },
+            { type: 'closed', q: "Um texto publicitário geralmente mistura linguagem verbal (palavras) e linguagem não verbal (imagens). A essa característica chamamos de:", options: ["Texto monomodal.", "Texto estritamente literário.", "Texto híbrido ou multimodal.", "Texto científico e imparcial."], answer: 2 },
+            { type: 'closed', q: "Assinale a alternativa que traz uma PEGADINHA sobre publicidade:", options: ["O texto publicitário sempre tenta convencer o leitor de algo.", "Todo texto que apresenta imagens e cores vibrantes tem por finalidade única e exclusiva vender um produto físico.", "Um texto publicitário pode utilizar humor e ironia para atrair o leitor.", "Campanhas de vacinação não visam lucro direto para quem as anuncia."], answer: 1 },
+            { type: 'closed', q: "No trecho 'Economia circular é vista como um elemento chave para promover a dissociação entre o crescimento econômico e o aumento no consumo de recursos', a palavra 'dissociação' significa:", options: ["União obrigatória.", "Separação ou rompimento da ligação.", "Multiplicação descontrolada.", "Aprovação unânime."], answer: 1 },
+
+            // --- BLOCO 2: Predicativos e Sintaxe (11-20) ---
+            { type: 'closed', q: "Na frase 'O consumidor anda preocupado com os preços', o termo 'preocupado' exerce a função sintática de:", options: ["Objeto Indireto.", "Adjunto Adverbial de modo.", "Predicativo do Objeto.", "Predicativo do Sujeito."], answer: 3 },
+            { type: 'closed', q: "Aponte a frase que contém um Predicativo do Objeto:", options: ["O juiz considerou a propaganda abusiva.", "A propaganda abusiva foi retirada do ar.", "Os clientes permaneceram calados durante o evento.", "A modelo da campanha publicitária é belíssima."], answer: 0 },
+            { type: 'closed', q: "Na oração 'A economia parecia estagnada', a palavra 'estagnada' é predicativo do sujeito. Qual é o verbo de ligação?", options: ["A", "economia", "parecia", "estagnada (é o próprio verbo)"], answer: 2 },
+            { type: 'closed', q: "Qual a diferença sintática entre 'O cliente nervoso reclamou' e 'O cliente reclamou nervoso'?", options: ["Ambos são Adjuntos Adnominais.", "Na primeira, 'nervoso' é Adjunto Adnominal; na segunda, é Predicativo do Sujeito.", "Na primeira, é Predicativo do Objeto; na segunda é Objeto Direto.", "Não há diferença sintática, apenas mudança na ordem das palavras sem alterar a função."], answer: 1 },
+            { type: 'closed', q: "Na frase 'O diretor deixou a equipe maravilhada com a nova campanha', quem é o núcleo do Objeto Direto e qual é o seu Predicativo, respectivamente?", options: ["diretor / maravilhada", "equipe / maravilhada", "campanha / deixou", "equipe / nova"], answer: 1 },
+            { type: 'closed', q: "Assinale a alternativa que NÃO apresenta um verbo de ligação típico:", options: ["Ficar.", "Permanecer.", "Comprar.", "Parecer."], answer: 2 },
+            { type: 'closed', q: "Em 'As embalagens recicláveis tornaram-se essenciais', o termo 'essenciais' é:", options: ["Objeto Direto.", "Predicativo do Sujeito.", "Predicativo do Objeto.", "Adjunto Adverbial."], answer: 1 },
+            { type: 'closed', q: "PEGADINHA: Na frase 'Eles acharam o celular perdido', a palavra 'perdido' é Adjunto Adnominal. Mas em 'Eles acharam o celular caro', a palavra 'caro' é:", options: ["Adjunto Adnominal também.", "Predicativo do Objeto, pois indica uma avaliação/opinião momentânea dada ao objeto.", "Predicativo do Sujeito.", "Objeto Direto preposicionado."], answer: 1 },
+            { type: 'closed', q: "Qual oração possui, ao mesmo tempo, Objeto Direto e Predicativo do Objeto?", options: ["O homem é mortal e frágil.", "A mulher comprou um carro muito rápido ontem.", "O tribunal declarou o réu inocente.", "As ruas ficaram alagadas após a chuva."], answer: 2 },
+            { type: 'closed', q: "Na expressão 'O mundo está ordenado', a palavra 'ordenado' concorda em gênero e número com o sujeito 'O mundo'. Essa é uma característica fundamental do:", options: ["Adjunto Adverbial.", "Verbo Intransitivo.", "Predicativo do Sujeito.", "Complemento Nominal."], answer: 2 },
+
+            // --- BLOCO 3: Revisão Geral (21-25) ---
+            { type: 'closed', q: "Leia: 'A água envolve a terra, (...) o sol produz as mudanças da geração...'. Essa linguagem descritiva e impessoal, sem buscar vender nada, aproxima-se mais de qual tipo de texto?", options: ["Publicitário persuasivo.", "Expositivo / Científico.", "Romance literário.", "Propaganda ideológica."], answer: 1 },
+            { type: 'closed', q: "Se a palavra 'Inexorável' significa algo contra o qual nada pode ser feito, uma 'mudança inexorável' é uma mudança:", options: ["Evitável.", "Temporária.", "Inevitável.", "Desnecessária."], answer: 2 },
+            { type: 'closed', q: "O consumismo, frequentemente apontado como um dos males da pós-modernidade, difere do consumo básico porque:", options: ["O consumismo refere-se à compra apenas de itens de necessidade básica (comida, água).", "O consumo é sempre ilegal, enquanto o consumismo é regulamentado.", "O consumismo envolve compras compulsivas e desnecessárias estimuladas pelo desejo e status, além da necessidade.", "Não há diferença, são sinônimos perfeitos na linguística."], answer: 2 },
+            { type: 'closed', q: "Na oração 'A leitura forma cidadãos críticos', se quisermos transformar 'críticos' em Predicativo do Objeto, qual construção abaixo estaria correta?", options: ["Cidadãos críticos leem muito.", "A leitura julga os cidadãos críticos.", "A leitura torna os cidadãos críticos.", "A crítica é formada por cidadãos que leem."], answer: 2 },
+            { type: 'closed', q: "Se um texto publicitário falha em sua persuasão e não atinge o público-alvo, diz-se que houve uma falha primariamente na:", options: ["Função Metalinguística, pois as cores não combinaram.", "Função Apelativa (ou Conativa), pois não conseguiu convencer o receptor.", "Função Fática, pois o canal de TV estava com defeito físico.", "Predicação do sujeito, pois o verbo de ligação estava oculto."], answer: 1 },
+
+            // --- BLOCO 4: Questões Abertas Discursivas (26-30) ---
+            {
+                type: 'open',
+                q: "Discursiva 1: Com suas palavras, explique qual é a principal diferença entre a PUBLICIDADE e a PROPAGANDA INSTITUCIONAL.",
+                keywords: ['vender', 'produto', 'serviço', 'lucro', 'comercial', 'ideia', 'ideologia', 'conscientização', 'institucional', 'causa', 'comportamento'],
+                minMatch: 2,
+                correctFeedback: "Coerente! Você compreendeu que a publicidade foca em vender produtos/serviços (fins comerciais), enquanto a propaganda promove ideias, conscientização ou mudanças de comportamento.",
+                wrongFeedback: "Incoerente ou incompleto. Lembre-se de mencionar que a Publicidade visa a venda (produtos/lucro) e a Propaganda foca em conscientização ou ideias institucionais."
+            },
+            {
+                type: 'open',
+                q: "Discursiva 2: Defina o que é o 'Predicativo do Sujeito' e cite quais tipos de verbos geralmente o acompanham.",
+                keywords: ['característica', 'qualidade', 'estado', 'atributo', 'sujeito', 'ligação', 'ser', 'estar', 'parecer', 'ficar'],
+                minMatch: 2,
+                correctFeedback: "Muito bom! O predicativo do sujeito é o termo que dá uma qualidade ou estado ao sujeito, e é ligado a ele por um verbo de ligação (ser, estar, etc).",
+                wrongFeedback: "Reveja o conceito. O Predicativo do Sujeito atribui uma qualidade ou estado ao sujeito e normalmente vem após um verbo de ligação."
+            },
+            {
+                type: 'open',
+                q: "Discursiva 3: Segundo o material, o que é a Economia Circular e quais são suas principais ações?",
+                keywords: ['redução', 'reduzir', 'reutilização', 'reutilizar', 'recuperação', 'recuperar', 'reciclagem', 'reciclar', 'ciclo', 'descarte'],
+                minMatch: 2,
+                correctFeedback: "Correto! A economia circular baseia-se em manter os recursos em uso o maior tempo possível (reduzir, reutilizar, reciclar, recuperar).",
+                wrongFeedback: "Sua resposta precisa conter os pilares da economia circular: reduzir, reutilizar, recuperar ou reciclar."
+            },
+            {
+                type: 'open',
+                q: "Discursiva 4: Como você pode diferenciar sintaticamente um Predicativo do Sujeito de um Predicativo do Objeto em uma oração?",
+                keywords: ['sujeito', 'objeto', 'característica', 'qualidade', 'ação', 'verbo', 'transitivo', 'substituir', 'pronome'],
+                minMatch: 2,
+                correctFeedback: "Exato! O predicativo do sujeito dá característica ao emissor da ação (sujeito), já o predicativo do objeto dá característica ao termo que sofre a ação (objeto direto/indireto).",
+                wrongFeedback: "Incompleto. A diferença principal é quem recebe a característica: se for o termo principal (sujeito) é PS, se for o complemento do verbo (objeto) é PO."
+            },
+            {
+                type: 'open',
+                q: "Discursiva 5: Qual é a função de linguagem predominante nos textos publicitários e por que ela é usada?",
+                keywords: ['apelativa', 'conativa', 'convencer', 'persuadir', 'receptor', 'imperativo', 'influenciar', 'ordem'],
+                minMatch: 2,
+                correctFeedback: "Perfeito! A função predominante é a Apelativa (ou Conativa), e é usada justamente porque o objetivo do texto é persuadir e convencer o receptor a fazer algo.",
+                wrongFeedback: "Lembre-se das funções da linguagem: a função voltada a convencer o leitor/receptor e que usa verbos no imperativo é a função Apelativa (ou Conativa)."
+            }
+        ];
+
+        const container = document.getElementById('questions-container');
+
+        // Renderizar Questões
+        questionsData.forEach((q, index) => {
+            const card = document.createElement('div');
+            card.className = 'question-card';
+            card.id = `qcard-${index}`;
+
+            if (q.type === 'closed') {
+                let optionsHtml = q.options.map((opt, i) => `
+                    <label class="option-label" id="label-${index}-${i}">
+                        <input type="radio" class="option-input" name="q${index}" value="${i}" onchange="selectOption(${index}, ${i})">
+                        <span>${opt}</span>
+                    </label>
+                `).join('');
+
+                card.innerHTML = `
+                    <span class="q-number">Questão ${index + 1} (Objetiva)</span>
+                    <div class="q-text">${q.q}</div>
+                    <div class="options-grid">${optionsHtml}</div>
+                `;
+            } else {
+                card.innerHTML = `
+                    <span class="q-number" style="color: var(--secondary)">Questão ${index + 1} (Discursiva)</span>
+                    <div class="q-text">${q.q}</div>
+                    <textarea class="open-textarea" id="open-input-${index}" placeholder="Digite sua resposta aqui..."></textarea>
+                    <div class="open-feedback" id="open-feedback-${index}"></div>
+                `;
+            }
+            container.appendChild(card);
+        });
+
+        // Função de seleção visual para radio buttons
+        function selectOption(qIndex, optIndex) {
+            for (let i = 0; i < 4; i++) {
+                const label = document.getElementById(`label-${qIndex}-${i}`);
+                if (label) label.classList.remove('selected');
+            }
+            document.getElementById(`label-${qIndex}-${optIndex}`).classList.add('selected');
+        }
+
+        // Corrigir Respostas Abertas usando algoritmo de Palavras-Chave
+        function validateOpenAnswer(userText, keywords, minMatch) {
+            if (!userText || userText.trim().length < 5) return false;
+
+            // Remove pontuações e acentos para facilitar
+            const normalize = str => str.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+            const normalizedText = normalize(userText);
+
+            let matches = 0;
+            keywords.forEach(kw => {
+                if (normalizedText.includes(normalize(kw))) matches++;
+            });
+
+            return matches >= minMatch;
+        }
+
+        function submitQuiz() {
+            let closedScore = 0;
+            let openScore = 0;
+            const totalClosed = 25;
+            const totalOpen = 5;
+
+            questionsData.forEach((q, index) => {
+                const card = document.getElementById(`qcard-${index}`);
+
+                if (q.type === 'closed') {
+                    const radios = document.getElementsByName(`q${index}`);
+                    let selectedValue = -1;
+
+                    for (let i = 0; i < radios.length; i++) {
+                        if (radios[i].checked) { selectedValue = parseInt(radios[i].value); break; }
+                    }
+
+                    // Reset classes
+                    for (let i = 0; i < 4; i++) {
+                        const lbl = document.getElementById(`label-${index}-${i}`);
+                        if (lbl) lbl.classList.remove('selected', 'correct', 'wrong');
+                    }
+
+                    if (selectedValue !== -1) {
+                        if (selectedValue === q.answer) {
+                            closedScore++;
+                            document.getElementById(`label-${index}-${selectedValue}`).classList.add('correct');
+                            card.style.borderColor = 'var(--success)';
+                        } else {
+                            document.getElementById(`label-${index}-${selectedValue}`).classList.add('wrong');
+                            document.getElementById(`label-${index}-${q.answer}`).classList.add('correct');
+                            card.style.borderColor = 'var(--error)';
+                        }
+                    } else {
+                        document.getElementById(`label-${index}-${q.answer}`).classList.add('correct');
+                        card.style.borderColor = 'var(--error)';
+                    }
+                } else {
+                    // Open Question Validation
+                    const userInput = document.getElementById(`open-input-${index}`).value;
+                    const feedbackDiv = document.getElementById(`open-feedback-${index}`);
+                    const isCoherent = validateOpenAnswer(userInput, q.keywords, q.minMatch);
+
+                    feedbackDiv.classList.remove('coherent', 'incoherent');
+                    if (isCoherent) {
+                        openScore++;
+                        feedbackDiv.innerHTML = "✔️ " + q.correctFeedback;
+                        feedbackDiv.classList.add('coherent');
+                        card.style.borderColor = 'var(--success)';
+                    } else {
+                        feedbackDiv.innerHTML = "❌ " + q.wrongFeedback;
+                        feedbackDiv.classList.add('incoherent');
+                        card.style.borderColor = 'var(--error)';
+                    }
+                }
+            });
+
+            // Show Results
+            const percentage = Math.round((closedScore / totalClosed) * 100);
+            const resultContainer = document.getElementById('result-container');
+            const scoreCircle = document.getElementById('score-circle');
+            const resultMsg = document.getElementById('result-message');
+            const resultDetails = document.getElementById('result-details');
+            const openDetails = document.getElementById('open-details');
+
+            scoreCircle.innerText = `${percentage}%`;
+
+            if (percentage >= 80) {
+                resultMsg.innerText = "Excelente! Seu nível em gramática e interpretação é alto!";
+                scoreCircle.style.borderColor = "var(--success)";
+                scoreCircle.style.color = "var(--success)";
+            } else if (percentage >= 60) {
+                resultMsg.innerText = "Muito bom! Mas cuidado com as pegadinhas nos predicativos.";
+                scoreCircle.style.borderColor = "var(--secondary)";
+                scoreCircle.style.color = "var(--secondary)";
+            } else {
+                resultMsg.innerText = "Revisão necessária! Leia o resumo no topo com atenção e tente de novo.";
+                scoreCircle.style.borderColor = "var(--error)";
+                scoreCircle.style.color = "var(--error)";
+            }
+
+            resultDetails.innerHTML = `Você acertou <strong>${closedScore}</strong> de ${totalClosed} questões fechadas.`;
+            openDetails.innerHTML = `Nossa IA avaliou que suas respostas discursivas tiveram coerência em <strong>${openScore} de ${totalOpen}</strong> questões.`;
+
+            document.querySelector('.btn-submit').style.display = 'none';
+            resultContainer.style.display = 'block';
+
+            setTimeout(() => {
+                resultContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
+        }
+    </script>
+</body>
+
+</html>
