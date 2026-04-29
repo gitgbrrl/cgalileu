@@ -504,10 +504,30 @@
       transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
     }
 
+    .prova-card.status-passed {
+      background: linear-gradient(135deg, #f5f5f5 0%, #ebebeb 100%);
+      opacity: 0.75;
+      border-left-color: #9ca3af !important;
+    }
+
+    .prova-card.status-today {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-left: 4px solid #f59e0b !important;
+      box-shadow: 0 8px 28px rgba(245, 158, 11, 0.2);
+    }
+
+    .prova-card.status-soon {
+      border-left-color: var(--accent) !important;
+    }
+
+    .prova-card.status-ok {
+      border-left-color: var(--green) !important;
+    }
+
     .prova-card:hover {
       transform: translateX(4px);
       box-shadow: 0 12px 36px rgba(67, 97, 238, 0.18);
-      border-color: rgba(67, 97, 238, 0.35);
     }
 
     .prova-date-box {
@@ -547,21 +567,43 @@
 
     .prova-chip {
       margin-left: auto;
-      padding: 4px 10px;
+      padding: 5px 12px;
       border-radius: 20px;
-      font-size: 0.7rem;
-      font-weight: 700;
+      font-size: 0.72rem;
+      font-weight: 800;
       flex-shrink: 0;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
     }
 
     .chip-soon {
       background: #FFE8F0;
-      color: var(--accent);
+      color: #c4176a;
+      border: 1px solid rgba(247, 37, 133, 0.25);
     }
 
     .chip-ok {
       background: #E8FBF5;
-      color: var(--green);
+      color: #047857;
+      border: 1px solid rgba(6, 214, 160, 0.3);
+    }
+
+    .chip-today {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      animation: pulse-today 2s ease-in-out infinite;
+    }
+
+    .chip-passed {
+      background: #f1f3f4;
+      color: #6b7280;
+      border: 1px solid rgba(107, 114, 128, 0.3);
+    }
+
+    @keyframes pulse-today {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
     }
 
     /* ── DETALHE PROVA ── */
@@ -2429,6 +2471,17 @@
       const diff = t1 - t0;
       return diff >= 0 && diff <= 5 * 86400000;
     }
+
+    function provaStatus(p) {
+      const exam = provaToDate(p);
+      const t0 = new Date(HOJE.getFullYear(), HOJE.getMonth(), HOJE.getDate());
+      const t1 = new Date(exam.getFullYear(), exam.getMonth(), exam.getDate());
+      const diff = t1 - t0;
+      if (diff < 0) return 'passed';
+      if (diff === 0) return 'today';
+      if (diff <= 5 * 86400000) return 'soon';
+      return 'ok';
+    }
     function provaDateKey(p) {
       if (p.dateISO) return p.dateISO;
       const t = provaToDate(p);
@@ -2543,6 +2596,7 @@
         "mes": "Abr",
         "dateISO": "2026-04-29",
         "trimestre": "2º Bimestre",
+        "link": "content/fisica.html",
         "conteudo": ["Conteúdo a preencher"],
         "resumo": "Resumo a preencher.",
         "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
@@ -2853,37 +2907,53 @@
 
     function renderHorarioProvas() {
       const list = document.getElementById('horarioProvaList');
-      list.innerHTML = provas.map(p => `
-    <div class="prova-card" onclick="openProva(${p.id})" style="border-left-color:${p.soon ? 'var(--accent)' : 'var(--green)'}">
-      <div class="prova-date-box" style="${p.soon ? 'background:#FFE8F0' : 'background:#E8FBF5'}">
-        <div class="prova-day" style="${p.soon ? 'color:var(--accent)' : 'color:var(--green)'}">${p.dia}</div>
+      list.innerHTML = provas.map(p => {
+        const st = provaStatus(p);
+        const chipClass = { passed: 'chip-passed', today: 'chip-today', soon: 'chip-soon', ok: 'chip-ok' }[st];
+        const chipLabel = { passed: 'Passou', today: 'HOJE!', soon: 'Em breve', ok: 'OK' }[st];
+        const dateBg = { passed: '#f1f3f4', today: '#fef3c7', soon: '#FFE8F0', ok: '#E8FBF5' }[st];
+        const dateColor = { passed: '#9ca3af', today: '#92400e', soon: 'var(--accent)', ok: 'var(--green)' }[st];
+        const borderColor = { passed: '#9ca3af', today: '#f59e0b', soon: 'var(--accent)', ok: 'var(--green)' }[st];
+        return `
+    <div class="prova-card status-${st}" onclick="openProva(${p.id})" style="border-left-color:${borderColor}">
+      <div class="prova-date-box" style="background:${dateBg}; border-color:transparent">
+        <div class="prova-day" style="color:${dateColor}">${p.dia}</div>
         <div class="prova-month">${p.mes}</div>
       </div>
       <div class="prova-info">
         <h3>${p.emoji} ${p.materia}</h3>
         <p>📅 ${p.dia} de ${p.mes} · ${p.trimestre || p.bimestre || '1º Trimestre'}</p>
       </div>
-      <div class="prova-chip ${p.soon ? 'chip-soon' : 'chip-ok'}">${p.soon ? 'Em breve' : 'Tranquilo'}</div>
+      <div class="prova-chip ${chipClass}">${chipLabel}</div>
     </div>
-  `).join('');
+  `;
+      }).join('');
     }
 
     // ── PROVAS LIST ──
     function renderProvaList() {
       const list = document.getElementById('provaList');
-      list.innerHTML = provas.map(p => `
-    <div class="prova-card" onclick="openProva(${p.id})" style="border-left-color:${p.soon ? 'var(--accent)' : 'var(--green)'}">
-      <div class="prova-date-box" style="${p.soon ? 'background:#FFE8F0' : 'background:#E8FBF5'}">
-        <div class="prova-day" style="${p.soon ? 'color:var(--accent)' : 'color:var(--green)'}">${p.dia}</div>
+      list.innerHTML = provas.map(p => {
+        const st = provaStatus(p);
+        const chipClass = { passed: 'chip-passed', today: 'chip-today', soon: 'chip-soon', ok: 'chip-ok' }[st];
+        const chipLabel = { passed: 'Passou', today: 'HOJE!', soon: 'Em breve', ok: 'OK' }[st];
+        const dateBg = { passed: '#f1f3f4', today: '#fef3c7', soon: '#FFE8F0', ok: '#E8FBF5' }[st];
+        const dateColor = { passed: '#9ca3af', today: '#92400e', soon: 'var(--accent)', ok: 'var(--green)' }[st];
+        const borderColor = { passed: '#9ca3af', today: '#f59e0b', soon: 'var(--accent)', ok: 'var(--green)' }[st];
+        return `
+    <div class="prova-card status-${st}" onclick="openProva(${p.id})" style="border-left-color:${borderColor}">
+      <div class="prova-date-box" style="background:${dateBg}; border-color:transparent">
+        <div class="prova-day" style="color:${dateColor}">${p.dia}</div>
         <div class="prova-month">${p.mes}</div>
       </div>
       <div class="prova-info">
         <h3>${p.emoji} ${p.materia}</h3>
         <p>📅 ${p.dia} de ${p.mes} · ${p.trimestre || p.bimestre || '1º Trimestre'}</p>
       </div>
-      <div class="prova-chip ${p.soon ? 'chip-soon' : 'chip-ok'}">${p.soon ? 'Em breve' : 'Tranquilo'}</div>
+      <div class="prova-chip ${chipClass}">${chipLabel}</div>
     </div>
-  `).join('');
+  `;
+      }).join('');
     }
 
     function openProva(id) {

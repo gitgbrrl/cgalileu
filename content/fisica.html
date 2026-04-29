@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Física | Resumo e Quiz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #14b8a6;
+            /* Teal 500 */
+            --primary-dark: #0f766e;
+            /* Teal 700 */
+            --primary-light: #ccfbf1;
+            /* Teal 100 */
+            --secondary: #f59e0b;
+            /* Amber 500 */
+            --secondary-dark: #d97706;
+            /* Amber 600 */
+            --bg-body: #f8fafc;
+            /* Slate 50 */
+            --bg-card: #ffffff;
+            /* White */
+            --text-main: #334155;
+            /* Slate 700 */
+            --text-light: #64748b;
+            /* Slate 500 */
+            --success: #10b981;
+            /* Emerald 500 */
+            --error: #ef4444;
+            /* Red 500 */
+            --border: #e2e8f0;
+            /* Slate 200 */
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.7;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-dark), #06b6d4);
+            color: white;
+            padding: 4rem 1.5rem;
+            text-align: center;
+            border-bottom-left-radius: 2rem;
+            border-bottom-right-radius: 2rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin: 0 0 1rem 0;
+            letter-spacing: -0.05em;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            max-width: 700px;
+            margin: 0 auto 2rem auto;
+            opacity: 0.9;
+        }
+
+        .btn-jump {
+            background-color: var(--bg-card);
+            color: var(--primary-dark);
+            padding: 1rem 2rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-jump:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Container & Cards */
+        .container {
+            max-width: 950px;
+            margin: -2rem auto 3rem auto;
+            padding: 0 1.5rem;
+            position: relative;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+        }
+
+        .tag {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            padding: 0.4rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        h2 {
+            color: var(--primary-dark);
+            font-size: 1.8rem;
+            margin-top: 0;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        h3 {
+            color: var(--text-main);
+            font-size: 1.25rem;
+            margin-top: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h3::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: var(--secondary);
+            border-radius: 50%;
+        }
+
+        .formula-box {
+            background-color: #f8fafc;
+            border: 2px dashed var(--primary);
+            padding: 1.25rem;
+            border-radius: 0.75rem;
+            margin: 1.5rem 0;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            letter-spacing: 1px;
+            overflow-x: auto;
+        }
+
+        .step-box {
+            background-color: #fef3c7;
+            border-left: 4px solid var(--secondary);
+            padding: 1.5rem;
+            border-radius: 0 0.75rem 0.75rem 0;
+            margin: 1.5rem 0;
+        }
+
+        .step-box h4 {
+            margin-top: 0;
+            color: #92400e;
+            margin-bottom: 0.5rem;
+        }
+
+        .tip-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid var(--success);
+            padding: 1.5rem;
+            border-radius: 0 0.75rem 0.75rem 0;
+            margin: 1.5rem 0;
+            font-style: italic;
+            color: #166534;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            box-shadow: 0 0 0 1px var(--border);
+        }
+
+        th,
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+        }
+
+        th {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            font-weight: 700;
+        }
+
+        /* Metodo DPFC */
+        .dpfc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .dpfc-box {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            border-top: 4px solid var(--secondary);
+            text-align: center;
+            border: 1px solid var(--border);
+            border-top-width: 4px;
+        }
+
+        .dpfc-box h4 {
+            font-size: 2rem;
+            margin: 0 0 0.5rem 0;
+            color: var(--secondary);
+        }
+
+        /* Exercises Section */
+        #exercicios-section {
+            margin-top: 4rem;
+        }
+
+        .question-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .question-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+        }
+
+        .q-number {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .q-text {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 1.5rem;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            border: 2px solid var(--border);
+            border-radius: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 1rem;
+            background: var(--bg-card);
+        }
+
+        .option-label:hover {
+            border-color: var(--primary);
+            background-color: #f1f5f9;
+        }
+
+        .option-input {
+            margin-right: 1rem;
+            accent-color: var(--primary);
+            width: 1.25rem;
+            height: 1.25rem;
+            cursor: pointer;
+        }
+
+        /* Status Classes for JS */
+        .option-label.selected {
+            border-color: var(--primary);
+            background-color: var(--primary-light);
+        }
+
+        .option-label.correct {
+            border-color: var(--success);
+            background-color: #d1fae5;
+            color: #065f46;
+            font-weight: 600;
+        }
+
+        .option-label.wrong {
+            border-color: var(--error);
+            background-color: #fee2e2;
+            color: #991b1b;
+            opacity: 0.8;
+        }
+
+        .btn-submit {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 1.25rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            border-radius: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(20, 184, 166, 0.3);
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        #result-container {
+            display: none;
+            text-align: center;
+            background: var(--bg-card);
+            border: 2px solid var(--primary);
+            border-radius: 1.5rem;
+            padding: 3rem 2rem;
+            margin-top: 3rem;
+        }
+
+        .score-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin: 0 auto 1.5rem auto;
+            border: 4px solid var(--primary);
+        }
+
+        .galileu-back-wrap {
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            z-index: 300;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+
+            .btn-jump {
+                width: 100%;
+                justify-content: center;
+                box-sizing: border-box;
+            }
+
+            .formula-box {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="galileu-back-wrap">
+        <a href="../index.html" class="devlib-back-btn" aria-label="Voltar ao Colégio Galileu" style="
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #f8fafc;
+    padding: 8px 16px;
+    border-radius: 99px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+" onmouseover="this.style.background='rgba(30, 41, 59, 1)'; this.style.transform='translateY(-2px)'; this.style.borderColor='rgba(20, 184, 166, 0.6)';"
+            onmouseout="this.style.background='rgba(15, 23, 42, 0.85)'; this.style.transform='translateY(0)'; this.style.borderColor='rgba(255, 255, 255, 0.2)';">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 18l-6-6 6-6" />
+            </svg>
+            <span>Galileu</span>
+        </a>
+    </div>
+
+    <header class="hero">
+        <h1>Resumo de Física</h1>
+        <p>Aprenda o roteiro perfeito para interpretar as questões de Notação Científica e as
+            conversões que salvam vidas na hora da prova.</p>
+        <button onclick="document.getElementById('exercicios-section').scrollIntoView();" class="btn-jump">
+            Ir para o Quiz de 20 Questões
+        </button>
+    </header>
+
+    <main class="container">
+
+        <!-- TEORIA 1 -->
+        <article class="card">
+            <span class="tag">Matemática Básica</span>
+            <h2>1. O Guia Definitivo da Notação Científica</h2>
+            <p>Muitas questões de astronomia e cinemática falham aqui. O segredo na divisão (ou multiplicação) é tratar
+                os "números da frente" e as "potências de 10" como se estivessem em salas diferentes.</p>
+
+            <h3>A Regra de Ouro da Divisão:</h3>
+            <ol>
+                <li>Divida os números normais.</li>
+                <li>Mantenha a base 10.</li>
+                <li><strong>Subtraia</strong> o expoente de baixo do expoente de cima.</li>
+            </ol>
+
+            <div class="step-box">
+                <h4>Exemplo Clássico (Expoente Positivo)</h4>
+                <p>Dividir a distância (8,4 &middot; 10<sup>13</sup> km) pelo tempo (2,1 &middot; 10<sup>4</sup> h).</p>
+                <p>
+                    1. Números: 8,4 &divide; 2,1 = <strong>4</strong> <br>
+                    2. Potências: 10<sup>13</sup> &divide; 10<sup>4</sup> = 10<sup>(13 - 4)</sup> =
+                    <strong>10<sup>9</sup></strong> <br>
+                    3. Resultado Final: <strong>4 &middot; 10<sup>9</sup> km/h</strong>
+                </p>
+            </div>
+
+            <div class="step-box" style="border-left-color: var(--error); background-color: #fee2e2;">
+                <h4 style="color: #991b1b;">O Cuidado! (Quando o de baixo é maior)</h4>
+                <p>Dividir (2 &middot; 10<sup>5</sup>) por (5 &middot; 10<sup>8</sup>).</p>
+                <p>
+                    1. Números: 2 &divide; 5 = <strong>0,4</strong> <br>
+                    2. Potências: 10<sup>(5 - 8)</sup> = <strong>10<sup>-3</sup></strong> <br>
+                    3. Ajuste: 0,4 &middot; 10<sup>-3</sup> &rarr; Andamos a vírgula para a direita (diminui 1 no
+                    expoente).<br>
+                    4. Resultado Correto: <strong>4 &middot; 10<sup>-4</sup></strong>
+                </p>
+            </div>
+        </article>
+
+        <!-- TEORIA 2 -->
+        <article class="card">
+            <span class="tag">Cinemática</span>
+            <h2>2. O Trio da Velocidade</h2>
+            <p>Você não precisa de três fórmulas. Você só precisa de uma e saber "girar" ela dependendo do que a questão
+                pede.</p>
+
+            <table>
+                <tr>
+                    <th>O que você quer?</th>
+                    <th>Fórmula</th>
+                    <th>Como ler mentalmente</th>
+                </tr>
+                <tr>
+                    <td><strong>Velocidade (v)</strong></td>
+                    <td style="font-family: monospace; font-size: 1.1rem; font-weight: bold;">v = &Delta;s / &Delta;t
+                    </td>
+                    <td>Distância dividida pelo tempo.</td>
+                </tr>
+                <tr>
+                    <td><strong>Tempo (&Delta;t)</strong></td>
+                    <td style="font-family: monospace; font-size: 1.1rem; font-weight: bold;">&Delta;t = &Delta;s / v
+                    </td>
+                    <td>Distância dividida pela velocidade.</td>
+                </tr>
+                <tr>
+                    <td><strong>Distância (&Delta;s)</strong></td>
+                    <td style="font-family: monospace; font-size: 1.1rem; font-weight: bold;">&Delta;s = v &middot;
+                        &Delta;t</td>
+                    <td>Velocidade multiplicada pelo tempo.</td>
+                </tr>
+            </table>
+
+            <div class="tip-box">
+                <h4>Exemplo Prático:</h4>
+                <p>Quanto tempo a luz do Sol (v = 300.000 km/s) leva para chegar na Terra (150.000.000 km)?</p>
+                <p>&Delta;t = (1,5 &middot; 10<sup>8</sup>) &divide; (3 &middot; 10<sup>5</sup>)<br>
+                    Resultado: 0,5 &middot; 10<sup>3</sup> = <strong>500 segundos</strong> (cerca de 8 minutos).</p>
+            </div>
+        </article>
+
+        <!-- TEORIA 3 -->
+        <article class="card">
+            <span class="tag">Metodologia</span>
+            <h2>3. Conversões "Salva-Vidas" e a Regra D-P-F-C</h2>
+            <p>Muitas vezes o problema te dá km/h, mas a gravidade está em m/s². Você <strong>precisa</strong> igualar
+                as unidades antes de resolver!</p>
+
+            <ul>
+                <li>De <strong>km/h</strong> para <strong>m/s</strong>: Divida por 3,6</li>
+                <li>De <strong>m/s</strong> para <strong>km/h</strong>: Multiplique por 3,6</li>
+                <li><strong>1 UA (Unidade Astronômica)</strong>: 1,5 &middot; 10<sup>8</sup> km</li>
+                <li><strong>1 Ano-Luz</strong>: 9,5 &middot; 10<sup>12</sup> km</li>
+            </ul>
+
+            <h3>O Roteiro Mental (D-P-F-C)</h3>
+            <p>Sempre que ler um problema longo, desenhe esse esquema na folha:</p>
+
+            <div class="dpfc-grid">
+                <div class="dpfc-box">
+                    <h4>D</h4>
+                    <strong>DADOS</strong><br>O que o texto deu? <br><span style="color:var(--text-light)">Ex: m = 10, g
+                        = 10</span>
+                </div>
+                <div class="dpfc-box">
+                    <h4>P</h4>
+                    <strong>PERGUNTA</strong><br>O que ele quer? <br><span style="color:var(--text-light)">Ex:
+                        Peso?</span>
+                </div>
+                <div class="dpfc-box">
+                    <h4>F</h4>
+                    <strong>FÓRMULA</strong><br>Qual se encaixa? <br><span style="color:var(--text-light)">Ex: P = m
+                        &middot; g</span>
+                </div>
+                <div class="dpfc-box">
+                    <h4>C</h4>
+                    <strong>CÁLCULO</strong><br>Substitua e resolva a conta!
+                </div>
+            </div>
+        </article>
+
+        <!-- TEORIA 4 -->
+        <article class="card">
+            <span class="tag">Dinâmica e Hidrostática</span>
+            <h2>4. Massa, Peso e Densidade</h2>
+
+            <h3>Massa vs. Peso (Cuidado com a Pegadinha)</h3>
+            <p>A <strong>Massa (m)</strong> é a quantidade de matéria. Ela <strong>NUNCA MUDA</strong>. Se você tem 80kg
+                na Terra, terá 80kg em Marte.</p>
+            <p>O <strong>Peso (P)</strong> é a força da gravidade puxando a massa. Esse sim muda de planeta para
+                planeta!</p>
+            <div class="formula-box">P = m &middot; g</div>
+            <p><em>Exemplo: Astronauta de 80kg viaja para Marte (g = 3,7 m/s²). O Peso dele lá será P = 80 &middot; 3,7
+                    = <strong>296 N</strong>. (Mas a massa continua 80kg!)</em></p>
+
+            <h3>Densidade e Volume</h3>
+            <p>A densidade (d) relaciona a massa (m) de um objeto com o espaço que ele ocupa (Volume - V).</p>
+            <div class="formula-box">d = m / V</div>
+            <p><em>Exemplo: Satélite de 500 kg com densidade de 5.000 kg/m³. Qual o Volume? <br>V = m / d &rarr; V = 500
+                    / 5.000 = <strong>0,1 m³</strong>.</em></p>
+
+            <div class="step-box" style="border-left-color: var(--primary); background-color: var(--primary-light);">
+                <h4 style="color: var(--primary-dark);">Dica de Prova: O "Corta Zeros"</h4>
+                <p>Em divisões difíceis como 38.400 &divide; 240, corte os zeros correspondentes para facilitar: 3.840
+                    &divide; 24.</p>
+            </div>
+        </article>
+
+        <!-- EXERCISES SECTION -->
+        <section id="exercicios-section">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <h2 style="border: none; margin-bottom: 0;">Treinamento: 20 Questões de Prova</h2>
+                <p>Pegue papel e caneta! As questões abaixo exigem cálculo, conversão e cuidado com as pegadinhas
+                    teóricas abordadas no resumo.</p>
+            </div>
+
+            <form id="quiz-form">
+                <div id="questions-container">
+                    <!-- Injetado via Javascript -->
+                </div>
+                <button type="button" class="btn-submit" onclick="submitQuiz()">Finalizar Treinamento</button>
+            </form>
+
+            <div id="result-container">
+                <div class="score-circle" id="score-circle">0%</div>
+                <h3 class="result-message" id="result-message">Mensagem</h3>
+                <p id="result-details" style="color: var(--text-light); font-size: 1.1rem; margin-bottom: 2rem;">Você
+                    acertou X de 20 questões.</p>
+                <button type="button" class="btn-jump" onclick="location.reload()">Refazer o Treino</button>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Array com 20 questões abordando Notação Científica, Velocidade, DPFC, PesoxMassa e Densidade.
+        const questionsData = [
+            // --- NOTAÇÃO CIENTÍFICA ---
+            { q: "A distância entre duas galáxias é 8,4 &middot; 10<sup>13</sup> km e uma nave viaja a 2,1 &middot; 10<sup>4</sup> km/h. Quanto tempo leva a viagem?", options: ["4 &middot; 10<sup>17</sup> horas", "4 &middot; 10<sup>9</sup> horas", "6,3 &middot; 10<sup>9</sup> horas", "4 &middot; 10<sup>-9</sup> horas"], answer: 1 },
+            { q: "Resolva a divisão com cuidado: (2 &middot; 10<sup>5</sup>) &divide; (5 &middot; 10<sup>8</sup>). Qual é o resultado correto ajustado na notação científica?", options: ["0,4 &middot; 10<sup>3</sup>", "4 &middot; 10<sup>-3</sup>", "4 &middot; 10<sup>-4</sup>", "2,5 &middot; 10<sup>-3</sup>"], answer: 2 },
+            { q: "Em uma multiplicação de notação científica: (3 &middot; 10<sup>8</sup>) &times; (2 &middot; 10<sup>5</sup>). Qual é a regra e o resultado?", options: ["Multiplica-se os números e somam-se os expoentes. Resulta em 6 &middot; 10<sup>13</sup>", "Multiplica-se os números e multiplicam-se os expoentes. Resulta em 6 &middot; 10<sup>40</sup>", "Soma-se os números e somam-se os expoentes. Resulta em 5 &middot; 10<sup>13</sup>", "Multiplica-se os números e subtrai-se os expoentes. Resulta em 6 &middot; 10<sup>3</sup>"], answer: 0 },
+            { q: "A luz viaja a 3 &middot; 10<sup>5</sup> km/s. O Sol está a 1,5 &middot; 10<sup>8</sup> km da Terra. Utilizando a fórmula &Delta;t = &Delta;s / v, qual o tempo de viagem da luz?", options: ["0,5 &middot; 10<sup>13</sup> segundos", "5 &middot; 10<sup>3</sup> segundos", "500 segundos", "50 segundos"], answer: 2 },
+            { q: "Se o seu cálculo deu 0,05 &middot; 10<sup>6</sup> e você precisa colocar na notação científica padrão (um número entre 1 e 9 antes da vírgula), como fica?", options: ["5 &middot; 10<sup>8</sup>", "5 &middot; 10<sup>4</sup>", "5 &middot; 10<sup>6</sup>", "0,5 &middot; 10<sup>5</sup>"], answer: 1 },
+
+            // --- CINEMÁTICA E CONVERSÕES ---
+            { q: "Um carro de fórmula 1 atinge uma velocidade de 360 km/h na reta principal. Qual é essa velocidade em metros por segundo (m/s)?", options: ["1000 m/s", "3600 m/s", "100 m/s", "10 m/s"], answer: 2 },
+            { q: "Um trem viaja a uma velocidade constante de 20 m/s. Qual a distância que ele percorre em 10 segundos?", options: ["200 metros", "2 metros", "0,5 metros", "2000 metros"], answer: 0 },
+            { q: "O planeta B está a uma distância de 2 UA (Unidades Astronômicas) da Terra. Sabendo que 1 UA = 1,5 &middot; 10<sup>8</sup> km, qual a distância em km?", options: ["3 &middot; 10<sup>16</sup> km", "3 &middot; 10<sup>8</sup> km", "1,5 &middot; 10<sup>16</sup> km", "3,5 &middot; 10<sup>8</sup> km"], answer: 1 },
+            { q: "Se um drone percorre uma distância de 4 &middot; 10<sup>5</sup> metros em 2 &middot; 10<sup>2</sup> segundos. Qual a sua velocidade?", options: ["2 &middot; 10<sup>7</sup> m/s", "8 &middot; 10<sup>10</sup> m/s", "2 &middot; 10<sup>3</sup> m/s", "2 &middot; 10<sup>2,5</sup> m/s"], answer: 2 },
+            { q: "Você tem a velocidade em km/h e precisa jogar na fórmula da gravidade que está em m/s². Qual a regra de conversão?", options: ["Dividir o km/h por 3,6", "Multiplicar o km/h por 3,6", "Dividir por 10", "Apenas trocar a letra, o número continua o mesmo"], answer: 0 },
+
+            // --- MASSA VS PESO ---
+            { q: "PEGADINHA! Um astronauta tem massa de 90 kg na Terra (g = 10 m/s²). Ele viaja para a Lua, onde a gravidade é 1,6 m/s². Qual a MASSA do astronauta na Lua?", options: ["144 kg", "90 kg", "14,4 kg", "900 kg"], answer: 1 },
+            { q: "Qual é o PESO do astronauta da questão anterior quando ele estava na Terra (g = 10 m/s²)?", options: ["90 N", "9 N", "900 N", "9000 N"], answer: 2 },
+            { q: "E qual será o PESO desse mesmo astronauta (m=90kg) na superfície da Lua (g = 1,6 m/s²)?", options: ["144 N", "90 N", "56,25 N", "1440 N"], answer: 0 },
+            { q: "Um robô em Marte (g = 3,7 m/s²) registrou na balança um Peso de 370 N. Qual é a massa desse robô?", options: ["100 kg", "37 kg", "1369 kg", "10 kg"], answer: 0 },
+            { q: "O conceito de Peso e Massa costuma confundir. Assinale a alternativa correta:", options: ["O peso é a quantidade de matéria, e a massa é a força da gravidade.", "A massa depende da gravidade do planeta, o peso é imutável.", "A massa é a quantidade de matéria (imutável), e o peso é uma força que muda dependendo da gravidade.", "Ambos são medidos em Newtons (N) e significam a mesma coisa."], answer: 2 },
+
+            // --- DENSIDADE, VOLUME E MÉTODO ---
+            { q: "Um bloco de ferro tem 200 kg de massa e ocupa um volume de 2 m³. Qual é a sua densidade (d = m / V)?", options: ["400 kg/m³", "100 kg/m³", "0,01 kg/m³", "202 kg/m³"], answer: 1 },
+            { q: "Um satélite pesando 500 kg foi construído com material cuja densidade é 5.000 kg/m³. Qual o Volume ocupado (V = m / d)?", options: ["10 m³", "0,1 m³", "2.500.000 m³", "250 m³"], answer: 1 },
+            { q: "Uma caixa d'água tem o volume de 3 m³. Se a densidade da água é de 1000 kg/m³, qual a massa de água dentro da caixa completamente cheia?", options: ["333,3 kg", "0,003 kg", "3000 kg", "300 kg"], answer: 2 },
+            { q: "Um pequeno objeto tem massa de 2 kg e ocupa um volume de 0,5 m³. A sua densidade é de:", options: ["1 kg/m³", "4 kg/m³", "0,25 kg/m³", "2,5 kg/m³"], answer: 1 },
+            { q: "Ao aplicar a metodologia de resolução 'D-P-F-C' ensinada no resumo, qual é a primeira coisa que você deve fazer ao ler um problema de física?", options: ["Tentar adivinhar a fórmula olhando para as alternativas.", "Realizar o Cálculo (C) imediatamente com os dois primeiros números que vir.", "Escrever a Pergunta (P) e tentar responder de cabeça.", "Anotar os Dados (D), ou seja, separar e escrever os números e unidades que o texto forneceu."], answer: 3 }
+        ];
+
+        const container = document.getElementById('questions-container');
+
+        // Renderizar Questões
+        questionsData.forEach((q, index) => {
+            const card = document.createElement('div');
+            card.className = 'question-card';
+            card.id = `qcard-${index}`;
+
+            let optionsHtml = q.options.map((opt, i) => `
+                <label class="option-label" id="label-${index}-${i}">
+                    <input type="radio" class="option-input" name="q${index}" value="${i}" onchange="selectOption(${index}, ${i})">
+                    <span>${opt}</span>
+                </label>
+            `).join('');
+
+            card.innerHTML = `
+                <span class="q-number">Questão ${index + 1} de 20</span>
+                <div class="q-text">${q.q}</div>
+                <div class="options-grid">${optionsHtml}</div>
+            `;
+            container.appendChild(card);
+        });
+
+        // Função de seleção visual para radio buttons
+        function selectOption(qIndex, optIndex) {
+            for (let i = 0; i < 4; i++) {
+                const label = document.getElementById(`label-${qIndex}-${i}`);
+                if (label) label.classList.remove('selected');
+            }
+            document.getElementById(`label-${qIndex}-${optIndex}`).classList.add('selected');
+        }
+
+        // Submeter Quiz
+        function submitQuiz() {
+            let score = 0;
+            const total = 20;
+
+            questionsData.forEach((q, index) => {
+                const card = document.getElementById(`qcard-${index}`);
+                const radios = document.getElementsByName(`q${index}`);
+                let selectedValue = -1;
+
+                for (let i = 0; i < radios.length; i++) {
+                    if (radios[i].checked) { selectedValue = parseInt(radios[i].value); break; }
+                }
+
+                // Limpar classes antigas
+                for (let i = 0; i < 4; i++) {
+                    const lbl = document.getElementById(`label-${index}-${i}`);
+                    if (lbl) lbl.classList.remove('selected', 'correct', 'wrong');
+                }
+
+                // Avaliar e Pintar
+                if (selectedValue !== -1) {
+                    if (selectedValue === q.answer) {
+                        score++;
+                        document.getElementById(`label-${index}-${selectedValue}`).classList.add('correct');
+                        card.style.borderColor = 'var(--success)';
+                    } else {
+                        document.getElementById(`label-${index}-${selectedValue}`).classList.add('wrong');
+                        document.getElementById(`label-${index}-${q.answer}`).classList.add('correct');
+                        card.style.borderColor = 'var(--error)';
+                    }
+                } else {
+                    document.getElementById(`label-${index}-${q.answer}`).classList.add('correct');
+                    card.style.borderColor = 'var(--error)';
+                }
+            });
+
+            // Mostrar Resultados
+            const percentage = Math.round((score / total) * 100);
+            const resultContainer = document.getElementById('result-container');
+            const scoreCircle = document.getElementById('score-circle');
+            const resultMsg = document.getElementById('result-message');
+            const resultDetails = document.getElementById('result-details');
+
+            scoreCircle.innerText = `${percentage}%`;
+
+            // Correção da variável CSS que estava gerando o SyntaxError
+            if (percentage >= 80) {
+                resultMsg.innerText = "Nível Físico Espacial! 🚀";
+                scoreCircle.style.borderColor = "var(--success)";
+                scoreCircle.style.color = "var(--success)";
+            } else if (percentage >= 60) {
+                resultMsg.innerText = "Muito Bom! Apenas ajustes nos cálculos.";
+                scoreCircle.style.borderColor = "var(--secondary)";
+                scoreCircle.style.color = "var(--secondary)";
+            } else {
+                resultMsg.innerText = "Use a técnica DPFC e tente de novo!";
+                scoreCircle.style.borderColor = "var(--error)";
+                scoreCircle.style.color = "var(--error)";
+            }
+
+            resultDetails.innerHTML = `Você acertou <strong>${score}</strong> de ${total} questões.`;
+
+            document.querySelector('.btn-submit').style.display = 'none';
+            resultContainer.style.display = 'block';
+
+            setTimeout(() => {
+                resultContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
+        }
+    </script>
+</body>
+
+</html>
