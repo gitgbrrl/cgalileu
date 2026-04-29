@@ -517,6 +517,13 @@
       box-shadow: 0 8px 28px rgba(245, 158, 11, 0.2);
     }
 
+    .prova-card.status-tomorrow {
+      background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+      border: 1px solid rgba(234, 88, 12, 0.35);
+      border-left: 4px solid #ea580c !important;
+      box-shadow: 0 8px 28px rgba(234, 88, 12, 0.15);
+    }
+
     .prova-card.status-soon {
       border-left-color: var(--accent) !important;
     }
@@ -593,6 +600,12 @@
       color: #92400e;
       border: 1px solid rgba(245, 158, 11, 0.4);
       animation: pulse-today 2s ease-in-out infinite;
+    }
+
+    .chip-tomorrow {
+      background: #ffedd5;
+      color: #9a3412;
+      border: 1px solid rgba(234, 88, 12, 0.35);
     }
 
     .chip-passed {
@@ -2479,6 +2492,7 @@
       const diff = t1 - t0;
       if (diff < 0) return 'passed';
       if (diff === 0) return 'today';
+      if (diff <= 86400000) return 'tomorrow';
       if (diff <= 5 * 86400000) return 'soon';
       return 'ok';
     }
@@ -2609,9 +2623,10 @@
         "mes": "Abr",
         "dateISO": "2026-04-30",
         "trimestre": "2º Bimestre",
-        "conteudo": ["Conteúdo a preencher"],
-        "resumo": "Resumo a preencher.",
-        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
+        "link": "content/biologia.html",
+        "conteudo": ["Resumo e quiz na página dedicada."],
+        "resumo": "",
+        "quiz": []
       },
       {
         "id": 6,
@@ -2909,11 +2924,11 @@
       const list = document.getElementById('horarioProvaList');
       list.innerHTML = provas.map(p => {
         const st = provaStatus(p);
-        const chipClass = { passed: 'chip-passed', today: 'chip-today', soon: 'chip-soon', ok: 'chip-ok' }[st];
-        const chipLabel = { passed: 'Passou', today: 'HOJE!', soon: 'Em breve', ok: 'OK' }[st];
-        const dateBg = { passed: '#f1f3f4', today: '#fef3c7', soon: '#FFE8F0', ok: '#E8FBF5' }[st];
-        const dateColor = { passed: '#9ca3af', today: '#92400e', soon: 'var(--accent)', ok: 'var(--green)' }[st];
-        const borderColor = { passed: '#9ca3af', today: '#f59e0b', soon: 'var(--accent)', ok: 'var(--green)' }[st];
+        const chipClass = { passed: 'chip-passed', today: 'chip-today', tomorrow: 'chip-tomorrow', soon: 'chip-soon', ok: 'chip-ok' }[st];
+        const chipLabel = { passed: 'Passou', today: 'HOJE!', tomorrow: 'Amanhã', soon: 'Em breve', ok: 'OK' }[st];
+        const dateBg = { passed: '#f1f3f4', today: '#fef3c7', tomorrow: '#ffedd5', soon: '#FFE8F0', ok: '#E8FBF5' }[st];
+        const dateColor = { passed: '#9ca3af', today: '#92400e', tomorrow: '#9a3412', soon: 'var(--accent)', ok: 'var(--green)' }[st];
+        const borderColor = { passed: '#9ca3af', today: '#f59e0b', tomorrow: '#ea580c', soon: 'var(--accent)', ok: 'var(--green)' }[st];
         return `
     <div class="prova-card status-${st}" onclick="openProva(${p.id})" style="border-left-color:${borderColor}">
       <div class="prova-date-box" style="background:${dateBg}; border-color:transparent">
@@ -2935,11 +2950,11 @@
       const list = document.getElementById('provaList');
       list.innerHTML = provas.map(p => {
         const st = provaStatus(p);
-        const chipClass = { passed: 'chip-passed', today: 'chip-today', soon: 'chip-soon', ok: 'chip-ok' }[st];
-        const chipLabel = { passed: 'Passou', today: 'HOJE!', soon: 'Em breve', ok: 'OK' }[st];
-        const dateBg = { passed: '#f1f3f4', today: '#fef3c7', soon: '#FFE8F0', ok: '#E8FBF5' }[st];
-        const dateColor = { passed: '#9ca3af', today: '#92400e', soon: 'var(--accent)', ok: 'var(--green)' }[st];
-        const borderColor = { passed: '#9ca3af', today: '#f59e0b', soon: 'var(--accent)', ok: 'var(--green)' }[st];
+        const chipClass = { passed: 'chip-passed', today: 'chip-today', tomorrow: 'chip-tomorrow', soon: 'chip-soon', ok: 'chip-ok' }[st];
+        const chipLabel = { passed: 'Passou', today: 'HOJE!', tomorrow: 'Amanhã', soon: 'Em breve', ok: 'OK' }[st];
+        const dateBg = { passed: '#f1f3f4', today: '#fef3c7', tomorrow: '#ffedd5', soon: '#FFE8F0', ok: '#E8FBF5' }[st];
+        const dateColor = { passed: '#9ca3af', today: '#92400e', tomorrow: '#9a3412', soon: 'var(--accent)', ok: 'var(--green)' }[st];
+        const borderColor = { passed: '#9ca3af', today: '#f59e0b', tomorrow: '#ea580c', soon: 'var(--accent)', ok: 'var(--green)' }[st];
         return `
     <div class="prova-card status-${st}" onclick="openProva(${p.id})" style="border-left-color:${borderColor}">
       <div class="prova-date-box" style="background:${dateBg}; border-color:transparent">
