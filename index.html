@@ -2065,6 +2065,19 @@
     </div>
   </div>
 
+  <!-- ══════════ MODAL ESCOLHA MATÉRIA ══════════ -->
+  <div class="modal-overlay" id="escolhaMateriaModal" style="display:none">
+    <div class="modal-box" style="text-align: center;">
+      <h2>📚 Escolha a Matéria</h2>
+      <p class="modal-sub" style="margin-bottom: 24px;">Qual matéria você deseja estudar?</p>
+      <div style="display: flex; gap: 12px; margin-bottom: 12px;">
+        <button class="btn btn-primary" onclick="window.location.href='content/historia.html'" style="background: #FF9F1C; flex: 1;">História</button>
+        <button class="btn btn-primary" onclick="window.location.href='content/redacao.html'" style="background: #9B59B6; flex: 1;">Redação</button>
+      </div>
+      <button class="btn btn-secondary" onclick="closeModal('escolhaMateriaModal')" style="width: 100%;">Cancelar</button>
+    </div>
+  </div>
+
   <!-- ══════════ MODAL SLOT HORÁRIO ══════════ -->
   <div class="modal-overlay" id="scheduleModal" style="display:none">
     <div class="modal-box">
@@ -2974,6 +2987,12 @@
     function openProva(id) {
       selectedProva = provas.find(p => p.id === id);
       if (!selectedProva) return;
+      
+      if (selectedProva.materia === "Redação e História") {
+        document.getElementById('escolhaMateriaModal').style.display = 'flex';
+        return;
+      }
+
       if (selectedProva.link) {
         window.location.href = selectedProva.link;
         return;
@@ -3353,7 +3372,7 @@ let avisos = ${JSON.stringify(avisos, null, 2)};
     }
 
     function closeAllModals() {
-      ['loginModal', 'avisoModal', 'deverModal', 'quizModal', 'conteudoModal', 'scheduleModal'].forEach(id => {
+      ['loginModal', 'avisoModal', 'deverModal', 'quizModal', 'conteudoModal', 'scheduleModal', 'escolhaMateriaModal'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.style.display = 'none';
       });
