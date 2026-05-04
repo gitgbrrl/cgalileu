@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ficha Literária | A Revolução dos Bichos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Merriweather:ital,wght@0,300;0,700;1,300&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            /* Tema Laranja e Chumbo */
+            --primary: #f97316;
+            /* Orange 500 */
+            --primary-dark: #c2410c;
+            /* Orange 700 */
+            --primary-light: #fff7ed;
+            /* Orange 50 */
+            --secondary: #334155;
+            /* Slate 700 */
+            --secondary-dark: #1e293b;
+            /* Slate 800 */
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #334155;
+            --text-light: #64748b;
+            --success: #10b981;
+            --error: #ef4444;
+            --border: #e2e8f0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.7;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Tipografia Literária para citações */
+        .quote {
+            font-family: 'Merriweather', serif;
+            font-style: italic;
+            color: var(--secondary);
+            border-left: 4px solid var(--primary);
+            padding-left: 1rem;
+            margin: 1rem 0;
+            background: #f1f5f9;
+            padding: 1rem;
+            border-radius: 0 0.5rem 0.5rem 0;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #7c2d12 0%, var(--primary-dark) 50%, var(--primary) 100%);
+            color: white;
+            padding: 4.5rem 1.5rem;
+            text-align: center;
+            border-bottom-left-radius: 2.5rem;
+            border-bottom-right-radius: 2.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin: 0 0 1rem 0;
+            letter-spacing: -0.05em;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 750px;
+            margin: 0 auto 2.5rem auto;
+            opacity: 0.95;
+        }
+
+        .btn-jump {
+            background-color: var(--bg-card);
+            color: var(--primary-dark);
+            padding: 1rem 2.2rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-jump:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 20px -5px rgba(249, 115, 22, 0.3);
+            background-color: #fff;
+        }
+
+        /* Container & Cards */
+        .container {
+            max-width: 950px;
+            margin: -2.5rem auto 4rem auto;
+            padding: 0 1.5rem;
+            position: relative;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+        }
+
+        .tag {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            padding: 0.4rem 1.2rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1.2rem;
+            display: inline-block;
+        }
+
+        h2 {
+            color: var(--primary-dark);
+            font-size: 1.8rem;
+            margin-top: 0;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        h3 {
+            color: var(--text-main);
+            font-size: 1.35rem;
+            margin-top: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h3::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: var(--primary);
+            border-radius: 50%;
+        }
+
+        .char-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .char-box {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            border-left: 4px solid var(--secondary);
+            transition: transform 0.2s;
+        }
+
+        .char-box:hover {
+            transform: scale(1.02);
+        }
+
+        .char-box h4 {
+            color: var(--primary-dark);
+            margin: 0 0 0.5rem 0;
+            font-size: 1.15rem;
+        }
+
+        .char-box .allegory {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            padding: 0.2rem 0.6rem;
+            border-radius: 0.4rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        /* Resumo Toggle */
+        .toggle-container {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .btn-toggle {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 0.85rem 1.8rem;
+            border-radius: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-toggle:hover {
+            background: var(--secondary-dark);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        #resumo-detalhado {
+            display: none;
+        }
+
+        .chapter-box {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .chapter-box:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .chapter-box h4 {
+            color: var(--primary-dark);
+            margin: 0 0 0.5rem 0;
+            font-weight: 700;
+        }
+
+        /* Mandamentos Section */
+        .mandamentos-container {
+            background: #1e293b;
+            color: white;
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            margin-top: 2.5rem;
+            border: 4px solid var(--primary-dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mandamentos-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #475569;
+            padding-bottom: 1.2rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .mandamentos-header h3 {
+            color: white;
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .mandamentos-header h3::before {
+            display: none;
+        }
+
+        .btn-phase {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 999px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 14px rgba(249, 115, 22, 0.4);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .btn-phase:hover {
+            background: #ea580c;
+            transform: scale(1.05);
+        }
+
+        .phase-badge {
+            background: #475569;
+            padding: 0.4rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: #f1f5f9;
+        }
+
+        .mandamentos-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-family: 'Merriweather', serif;
+            font-size: 1.15rem;
+            line-height: 2.2;
+        }
+
+        .mandamentos-list li {
+            margin-bottom: 0.8rem;
+            transition: all 0.5s ease;
+        }
+
+        .strike {
+            text-decoration: line-through;
+            color: #94a3b8;
+        }
+
+        .added {
+            color: #fdba74;
+            font-weight: 700;
+            animation: highlight 1s ease;
+        }
+
+        @keyframes highlight {
+            0% {
+                background-color: rgba(253, 186, 116, 0.3);
+            }
+
+            100% {
+                background-color: transparent;
+            }
+        }
+
+        .final-rule {
+            font-size: 1.8rem;
+            text-align: center;
+            color: #fdba74;
+            font-weight: 800;
+            margin-top: 2rem;
+            padding: 2rem;
+            border: 2px dashed rgba(253, 186, 116, 0.3);
+            border-radius: 1rem;
+        }
+
+        /* Quiz Section */
+        #exercicios-section {
+            margin-top: 5rem;
+        }
+
+        .question-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            margin-bottom: 1.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .q-number {
+            font-size: 0.85rem;
+            font-weight: 900;
+            color: var(--primary);
+            text-transform: uppercase;
+            margin-bottom: 1.2rem;
+            display: block;
+        }
+
+        .q-text {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 1.8rem;
+            line-height: 1.6;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 1.1rem 1.6rem;
+            border: 2px solid var(--border);
+            border-radius: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 1.05rem;
+            background: var(--bg-body);
+        }
+
+        .option-label.selected {
+            border-color: var(--primary);
+            background-color: var(--primary-light);
+        }
+
+        .option-label.correct {
+            border-color: var(--success) !important;
+            background-color: #d1fae5 !important;
+            color: #065f46;
+            font-weight: 700;
+        }
+
+        .option-label.wrong {
+            border-color: var(--error) !important;
+            background-color: #fee2e2 !important;
+            color: #991b1b;
+            opacity: 0.8;
+        }
+
+        .open-textarea {
+            width: 100%;
+            min-height: 140px;
+            padding: 1.2rem;
+            border: 2px solid var(--border);
+            border-radius: 1rem;
+            font-family: inherit;
+            font-size: 1.05rem;
+            resize: vertical;
+            box-sizing: border-box;
+        }
+
+        .open-feedback {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            display: none;
+            font-weight: 600;
+        }
+
+        .open-feedback.coherent {
+            background-color: #d1fae5;
+            color: #065f46;
+            border-left: 4px solid var(--success);
+            display: block;
+        }
+
+        .open-feedback.incoherent {
+            background-color: #fee2e2;
+            color: #991b1b;
+            border-left: 4px solid var(--error);
+            display: block;
+        }
+
+        .rationale-box {
+            margin-top: 1rem;
+            padding: 1rem;
+            background-color: #f1f5f9;
+            border-left: 4px solid var(--primary);
+            border-radius: 0.5rem;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            display: none;
+        }
+
+        .btn-submit {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 1.4rem;
+            font-size: 1.3rem;
+            font-weight: 800;
+            border-radius: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 2.5rem;
+            text-transform: uppercase;
+        }
+
+        #result-container {
+            display: none;
+            text-align: center;
+            background: var(--bg-card);
+            border: 3px solid var(--primary);
+            border-radius: 2rem;
+            padding: 4rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin: 0 auto 2rem auto;
+            border: 6px solid var(--primary);
+        }
+
+        .galileu-back-wrap {
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            z-index: 300;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+
+            .card {
+                padding: 1.8rem;
+            }
+
+            .mandamentos-header {
+                flex-direction: column;
+                gap: 1.2rem;
+                align-items: stretch;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="galileu-back-wrap">
+        <a href="../index.html" class="devlib-back-btn" aria-label="Voltar ao Colégio Galileu" style="
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #f8fafc;
+    padding: 8px 16px;
+    border-radius: 99px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+" onmouseover="this.style.background='rgba(30, 41, 59, 1)'; this.style.transform='translateY(-2px)'; this.style.borderColor='rgba(99, 102, 241, 0.6)';"
+            onmouseout="this.style.background='rgba(15, 23, 42, 0.85)'; this.style.transform='translateY(0)'; this.style.borderColor='rgba(255, 255, 255, 0.2)';">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 18l-6-6 6-6" />
+            </svg>
+            <span>Galileu</span>
+        </a>
+    </div>
+
+    <header class="hero">
+        <h1>Ficha Literária: A Revolução dos Bichos</h1>
+        <p>Explore a complexa alegoria de George Orwell sobre o poder, a corrupção e os perigos do totalitarismo.</p>
+        <button onclick="document.getElementById('exercicios-section').scrollIntoView();" class="btn-jump">
+            Ver o Quiz de Revisão 📝
+        </button>
+    </header>
+
+    <main class="container">
+
+        <!-- DADOS DA OBRA -->
+        <article class="card">
+            <span class="tag">📖 1. Ficha Técnica</span>
+            <h2>Dados da Obra</h2>
+            <p><strong>Título:</strong> A Revolução dos Bichos (<em>Animal Farm</em>)</p>
+            <p><strong>Autor:</strong> George Orwell</p>
+            <p><strong>Editora, Edição e Ano de Publicação:</strong> Publicado originalmente em 1945. No Brasil, a
+                edição mais comum é a da Companhia das Letras (2007).</p>
+        </article>
+
+        <!-- PERSONAGENS -->
+        <article class="card">
+            <span class="tag">🎭 2. Elenco Alegórico</span>
+            <h2>Apresentação dos Personagens</h2>
+            <div class="char-grid">
+                <div class="char-box">
+                    <h4>Napoleão (Porco)</h4>
+                    <p>O protagonista que se torna o ditador. Frio, calculista e estrategista do terror.</p>
+                    <span class="allegory">Alegoria: Josef Stalin</span>
+                </div>
+                <div class="char-box">
+                    <h4>Bola-de-Neve (Porco)</h4>
+                    <p>Intelectual e visionário. Expulso e transformado em bode expiatório do regime.</p>
+                    <span class="allegory">Alegoria: Leon Trotsky</span>
+                </div>
+                <div class="char-box">
+                    <h4>Velho Major (Porco)</h4>
+                    <p>O sábio idealista cujas ideias iniciaram a rebelião antes de sua morte.</p>
+                    <span class="allegory">Alegoria: Karl Marx / Lênin</span>
+                </div>
+                <div class="char-box">
+                    <h4>Garganta (Porco)</h4>
+                    <p>O mestre da propaganda. Capaz de convencer que o "preto é branco" através das palavras.</p>
+                    <span class="allegory">Alegoria: Máquina de Propaganda</span>
+                </div>
+                <div class="char-box">
+                    <h4>Sansão (Cavalo)</h4>
+                    <p>O trabalhador incansável e leal. Seu sacrifício simboliza a exploração do povo.</p>
+                    <span class="allegory">Alegoria: O Proletariado</span>
+                </div>
+                <div class="char-box">
+                    <h4>Sr. Jones (Humano)</h4>
+                    <p>O dono negligente. Sua expulsão marca o início da "Era dos Bichos".</p>
+                    <span class="allegory">Alegoria: Czar Nicolau II</span>
+                </div>
+                <div class="char-box">
+                    <h4>Benjamim (Burro)</h4>
+                    <p>O cínico que tudo vê, mas nada faz. Representa os intelectuais apáticos.</p>
+                    <span class="allegory">Alegoria: Intelectualidade Cética</span>
+                </div>
+            </div>
+        </article>
+
+        <!-- RESUMO -->
+        <article class="card">
+            <span class="tag">📚 4. Enredo</span>
+            <h2>Resumo por Capítulos</h2>
+            <div class="toggle-container">
+                <button class="btn-toggle" id="btn-toggle-resumo" onclick="toggleResumo()">Ver Resumo Detalhado</button>
+            </div>
+
+            <!-- Resumo Breve -->
+            <div id="resumo-breve">
+                <div class="chapter-box">
+                    <h4>Capítulo 1</h4>
+                    <p>O Velho Major reúne os animais à noite para partilhar um sonho de um mundo sem humanos.
+                        Ensina-lhes a canção "Bichos da Inglaterra", plantando a semente da rebelião contra a tirania.
+                    </p>
+                </div>
+                <div class="chapter-box">
+                    <h4>Capítulo 2</h4>
+                    <p>Após a morte do Major, os porcos organizam os seus ideais no "Animalismo". Quando o dono esquece
+                        de os alimentar, a revolução explode espontaneamente, os humanos são expulsos e criam-se os 7
+                        Mandamentos da igualdade.</p>
+                </div>
+                <div class="chapter-box">
+                    <h4>Capítulo 3</h4>
+                    <p>A primeira colheita é um sucesso e todos trabalham felizes. No entanto, nas assembleias, Napoleão
+                        e Bola-de-Neve começam a discordar, e os porcos começam a guardar a melhor comida (leite e
+                        maçãs) apenas para eles.</p>
+                </div>
+                <div class="chapter-box">
+                    <h4>Capítulo 4</h4>
+                    <p>O Sr. Jones e outros humanos tentam recuperar a fazenda pela força militar. Graças à tática
+                        genial de Bola-de-Neve, os animais vencem a sangrenta e épica "Batalha do Estábulo".</p>
+                </div>
+                <div class="chapter-box">
+                    <h4>Capítulo 5</h4>
+                    <p>Bola-de-Neve propõe construir um moinho de vento para gerar energia, mas Napoleão é contra. No
+                        dia da votação, Napoleão usa cães ferozes (criados em segredo) para expulsar Bola-de-Neve da
+                        quinta e tomar o poder à força.</p>
+                </div>
+                <div class="chapter-box">
+                    <h4>Capítulo 6</h4>
+                    <p>O trabalho aumenta drasticamente e as rações diminuem, exceto para os porcos. O moinho desmorona
+                        devido a uma tempestade, mas Napoleão mente e culpa Bola-de-Neve, usando-o como bode expiatório
+                        para tudo de mau que acontece.</p>
+                </div>
+                <div class="chapter-box">
+                    <h4>Capítulo 7</h4>
+                    <p>O inverno traz fome e miséria. Napoleão usa os cães para executar brutalmente vários animais
+                        inocentes que são forçados a "confessar" traição, instaurando o terror. O hino da liberdade é
+                        proibido.</p>
+                </div>
+                <div class="chapter-box">
+                    <h4>Capítulo 8</h4>
+                    <p>Os porcos começam a alterar secretamente as leis escritas na parede para justificar os seus
+                        crimes. A fazenda é atacada por humanos com explosivos, resultando na trágica "Batalha do Moinho
+                        de Vento", onde o moinho é destruído.</p>
+                </div>
+                <div class="chapter-box">
+                    <h4>Capítulo 9</h4>
+                    <p>O cavalo Sansão adoece de tanto trabalhar. Em vez de o tratar, Napoleão vende-o a um matadouro
+                        para comprar whisky. O porco Garganta manipula todos dizendo que ele morreu num hospital chique.
+                    </p>
+                </div>
+                <div class="chapter-box">
+                    <h4>Capítulo 10</h4>
+                    <p>Anos depois, os porcos andam sobre duas patas, usam roupas e carregam chicotes. Os mandamentos
+                        são apagados e sobra apenas um: "Todos os animais são iguais, mas alguns são mais iguais que
+                        outros". Os animais não conseguem mais distinguir os porcos dos humanos.</p>
+                </div>
+            </div>
+
+            <!-- Resumo Detalhado -->
+            <div id="resumo-detalhado">
+                <div class="chapter-box">
+                    <h4>Capítulo 1</h4>
+                    <p>O Sr. Jones vai dormir bêbado, e o Velho Major, um porco respeitado, reúne todos os animais no
+                        celeiro. Ele faz um discurso comovente sobre como a vida deles é miserável e escravizada pelos
+                        humanos, que roubam o fruto do seu trabalho. Ele partilha um sonho onde a Terra pertence apenas
+                        aos animais e ensina-lhes a velha canção "Bichos da Inglaterra". O canto atrai a atenção de
+                        Jones, que dá um tiro para o escuro, encerrando a reunião, mas a semente da rebelião já está
+                        plantada.</p>
+                </div>
+                <div class="chapter-box">
+                    <h4>Capítulo 2</h4>
+                    <p>Três noites depois, o Major morre. Os porcos (especialmente Napoleão, Bola-de-Neve e Garganta)
+                        assumem a liderança e transformam os ensinamentos no sistema filosófico do "Animalismo". A
+                        revolução acontece mais cedo do que o esperado: o Sr. Jones perde dinheiro, bebe demais e os
+                        seus peões esquecem-se de alimentar os animais durante dias. Famintos, os animais arrombam o
+                        depósito de comida. Os humanos tentam puni-los com chicotes, mas os bichos revoltam-se, atacam
+                        em conjunto e expulsam os humanos da granja. Queimam as ferramentas de tortura e escrevem os 7
+                        Mandamentos na parede do celeiro.</p>
+                </div>
+                <div class="chapter-box">
+                    <h4>Capítulo 3</h4>
+                    <p>Os animais assumem o trabalho na fazenda e conseguem a maior e mais rápida colheita de sempre. O
+                        cavalo Sansão destaca-se pela sua força brutal, adotando o lema "Trabalharei mais". Aos
+                        domingos, não há trabalho: eles hasteiam uma bandeira verde (com um chifre e um casco), fazem
+                        assembleias e debatem o futuro. Bola-de-Neve cria aulas de leitura e escrita. No entanto, os
+                        primeiros sinais de corrupção aparecem: os porcos desviam o leite e as maçãs apenas para si.
+                        Garganta justifica isso dizendo que os porcos são os "trabalhadores intelectuais" e precisam
+                        dessa comida para não deixarem o Sr. Jones voltar.</p>
+                </div>
+                <div class="chapter-box">
+                    <h4>Capítulo 4</h4>
+                    <p>A notícia da rebelião espalha-se por todo o país através de pombos, e animais de outras fazendas
+                        começam a cantar "Bichos da Inglaterra". Furioso, o Sr. Jones junta-se a agricultores vizinhos
+                        (Pilkington e Frederick) e invade a granja armado para a retomar. Bola-de-Neve, que tinha
+                        estudado as táticas de guerra de Júlio César, lidera uma defesa brilhante e elaborada em
+                        emboscadas. Os animais vencem de forma esmagadora na chamada "Batalha do Estábulo". Bola-de-Neve
+                        e Sansão são condecorados como heróis.</p>
+                </div>
+                <div class="chapter-box">
+                    <h4>Capítulo 5</h4>
+                    <p>Bola-de-Neve desenha plantas para construir um moinho de vento, prometendo que isso geraria
+                        eletricidade e reduziria o trabalho para apenas três dias por semana. Napoleão é contra desde o
+                        início e chega a urinar nas plantas do projeto. No dia da assembleia para votar a construção,
+                        quando Bola-de-Neve está a ganhar o apoio de todos com o seu discurso, Napoleão dá um grito
+                        agudo. Nove cães ferozes (que ele tinha criado em segredo desde filhotes) invadem o celeiro e
+                        expulsam Bola-de-Neve violentamente da fazenda. Napoleão cancela as reuniões de domingo e assume
+                        o controlo absoluto.</p>
+                </div>
+                <div class="chapter-box">
+                    <h4>Capítulo 6</h4>
+                    <p>Os animais passam a trabalhar como escravos, 60 horas por semana, e a construção do moinho (que
+                        Napoleão agora diz ser ideia sua) é um trabalho de quebrar pedras exaustivo. Napoleão quebra a
+                        regra de não negociar com humanos e contrata um advogado (Sr. Whymper) para fazer comércio com
+                        as fazendas vizinhas. Os porcos mudam-se para a casa grande e começam a dormir nas camas dos
+                        humanos (alterando o mandamento para "não dormirão em camas com lençóis"). Em novembro, uma
+                        forte tempestade destrói o moinho quase pronto. Para não assumir a culpa, Napoleão acusa o
+                        exilado Bola-de-Neve de sabotagem e condena-o à morte.</p>
+                </div>
+                <div class="chapter-box">
+                    <h4>Capítulo 7</h4>
+                    <p>Um inverno rigoroso traz fome profunda, mas Napoleão esconde isso do mundo exterior. Ele exige os
+                        ovos das galinhas para vender; quando elas se revoltam quebrando os próprios ovos, Napoleão
+                        corta-lhes a comida e nove morrem de fome. A paranóia instala-se: Napoleão diz que Bola-de-Neve
+                        está escondido na fazenda. Ele convoca uma reunião terrível onde os cães arrancam as gargantas
+                        de vários porcos e outros animais que são forçados a "confessar" traição. É um massacre.
+                        Assustados e tristes, os sobreviventes tentam cantar "Bichos da Inglaterra" para se consolarem,
+                        mas Napoleão proíbe a canção para sempre.</p>
+                </div>
+                <div class="chapter-box">
+                    <h4>Capítulo 8</h4>
+                    <p>Os animais percebem que o mandamento sobre assassinato foi alterado para "Nenhum animal matará
+                        outro sem motivo". Napoleão é agora um ditador isolado e idolatrado. O moinho é finalmente
+                        reconstruído. O vizinho humano Frederick engana Napoleão, compra madeira com dinheiro falso e
+                        logo a seguir ataca a granja com homens armados. Eles usam dinamite e explodem o moinho inteiro.
+                        Enfurecidos, os animais atacam e expulsam os humanos, mas muitos ficam feridos gravemente
+                        ("Batalha do Moinho de Vento"). Os porcos celebram a "vitória" bebendo whisky que acharam na
+                        casa, e alteram a regra do álcool para "Nenhum animal beberá em excesso".</p>
+                </div>
+                <div class="chapter-box">
+                    <h4>Capítulo 9</h4>
+                    <p>Sansão, o trabalhador mais leal, já está velho e com o casco ferido, mas recusa-se a parar de
+                        trabalhar na reconstrução do moinho. As rações de todos continuam a diminuir, enquanto os porcos
+                        engordam. A granja é declarada uma República e Napoleão é o único candidato e presidente eleito.
+                        Um dia, Sansão colapsa de exaustão. Napoleão diz que chamou um veterinário da cidade, mas o
+                        burro Benjamim lê a lateral da carroça que o vem buscar: é o matadouro de cavalos. Sansão tenta
+                        chutar a porta, mas não tem forças. Mais tarde, Garganta mente, dizendo que era uma carroça
+                        velha comprada pelo hospital e que Sansão morreu em paz. Com o dinheiro da venda do amigo, os
+                        porcos compram mais whisky.</p>
+                </div>
+                <div class="chapter-box">
+                    <h4>Capítulo 10</h4>
+                    <p>Passam-se anos. Apenas alguns animais se lembram do início da rebelião. A granja está maior e
+                        mais rica, mas os animais continuam a viver na miséria e a trabalhar arduamente (o moinho só mói
+                        milho para dar lucro aos porcos). O choque final acontece quando os porcos começam a andar sobre
+                        as duas patas traseiras, a carregar chicotes e a vestir as roupas do Sr. Jones. Os mandamentos
+                        são todos apagados e substituídos por um só: "Todos os animais são iguais, mas alguns são mais
+                        iguais que outros". O livro termina com os porcos a darem um jantar para os fazendeiros humanos
+                        vizinhos. Ao espiarem pela janela, os outros animais olham dos porcos para os homens, e dos
+                        homens para os porcos, percebendo com terror que já é impossível distinguir quem é quem.</p>
+                </div>
+            </div>
+
+            <!-- Parede do Celeiro -->
+            <div class="mandamentos-container">
+                <div class="mandamentos-header">
+                    <h3>A Parede do Celeiro</h3>
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <span class="phase-badge" id="phase-badge">Fase 1: Revolução</span>
+                        <button class="btn-phase" onclick="avancarTempo()">
+                            <span>Mudar Era</span> 🕒
+                        </button>
+                    </div>
+                </div>
+                <ul class="mandamentos-list" id="mandamentos-list"></ul>
+            </div>
+        </article>
+
+        <!-- ANÁLISE -->
+        <article class="card">
+            <span class="tag">💡 5 e 6. Análise Crítica</span>
+            <h2>A Mensagem da Obra</h2>
+            <p>Orwell denuncia como o poder absoluto corrompe. A revolução é sequestrada através da <strong>manipulação
+                    da linguagem</strong> e do <strong>medo</strong>.</p>
+            <p>Apesar de ser uma sátira histórica, o foco literário reside na perda da verdade e na transformação dos
+                porcos em espelhos dos antigos opressores.</p>
+        </article>
+
+        <!-- QUIZ -->
+        <section id="exercicios-section">
+            <div style="text-align: center; margin-bottom: 2.5rem;">
+                <h2 style="border: none; margin-bottom: 0;">Quiz de Revisão 🧠</h2>
+                <p>Teste seus conhecimentos sobre o enredo, as motivações dos personagens e as reviravoltas da trama.
+                </p>
+            </div>
+            <form id="quiz-form">
+                <div id="questions-container"></div>
+                <button type="button" class="btn-submit" onclick="submitQuiz()">Finalizar e Ver Pontuação</button>
+            </form>
+            <div id="result-container">
+                <div class="score-circle" id="score-circle">0%</div>
+                <h3 id="result-message">Mensagem</h3>
+                <p id="result-details"></p>
+                <p id="open-details" style="font-weight: 700; color: var(--primary-dark); margin-top: 1rem;"></p>
+                <button type="button" class="btn-jump" onclick="location.reload()"
+                    style="background: var(--secondary); color: white; margin-top: 2rem;">Recomeçar 🔄</button>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // --- Lógica Toggle Resumo ---
+        let detailed = false;
+        function toggleResumo() {
+            detailed = !detailed;
+            document.getElementById('resumo-breve').style.display = detailed ? 'none' : 'block';
+            document.getElementById('resumo-detalhado').style.display = detailed ? 'block' : 'none';
+            document.getElementById('btn-toggle-resumo').innerText = detailed ? 'Ver Resumo Breve' : 'Ver Resumo Detalhado';
+        }
+
+        // --- Lógica Mandamentos ---
+        const fases = [
+            {
+                badge: "Início: Idealismo",
+                rules: [
+                    "1. Qualquer coisa que ande sobre duas pernas é inimigo.",
+                    "2. Qualquer coisa que ande sobre quatro pernas é amigo.",
+                    "3. Nenhum animal usará roupas.",
+                    "4. Nenhum animal dormirá em cama.",
+                    "5. Nenhum animal beberá álcool.",
+                    "6. Nenhum animal matará outro animal.",
+                    "7. Todos os animais são iguais."
+                ]
+            },
+            {
+                badge: "Meio: O Desvio",
+                rules: [
+                    "1. Duas pernas: Inimigo?",
+                    "2. Quatro pernas: Bom. Duas pernas: Melhor!",
+                    "3. Porcos podem usar roupas.",
+                    "4. Nenhum animal dormirá em cama <span class='added'>com lençóis.</span>",
+                    "5. Nenhum animal beberá álcool <span class='added'>em excesso.</span>",
+                    "6. Nenhum animal matará outro <span class='added'>sem motivo.</span>",
+                    "7. Todos os animais são iguais."
+                ]
+            },
+            {
+                badge: "Fim: Totalitarismo",
+                rules: [
+                    "<div class='final-rule'>TODOS OS ANIMAIS SÃO IGUAIS,<br>MAS ALGUNS SÃO MAIS IGUAIS QUE OUTROS.</div>"
+                ]
+            }
+        ];
+
+        let faseIdx = 0;
+        function renderMandamentos() {
+            const list = document.getElementById('mandamentos-list');
+            const badge = document.getElementById('phase-badge');
+            badge.innerText = fases[faseIdx].badge;
+            list.innerHTML = fases[faseIdx].rules.map(r => `<li>${r}</li>`).join('');
+        }
+        function avancarTempo() {
+            faseIdx = (faseIdx + 1) % fases.length;
+            renderMandamentos();
+        }
+        renderMandamentos();
+
+        // --- QUIZ DATA: 15 QUESTÕES (10 Fechadas, 5 Abertas) ---
+        const questionsData = [
+            { type: 'mcq', q: "O que motivou a revolução imediata dos animais no Capítulo 2?", options: ["Um discurso de Napoleão sobre o moinho.", "O Velho Major liderando o ataque físico.", "O Sr. Jones esquecer de alimentar os animais por dias.", "Uma votação democrática em assembleia."], answer: 2 },
+            { type: 'mcq', q: "Qual era o lema simplificado criado para as ovelhas que não conseguiam decorar os 7 mandamentos?", options: ["Trabalharei mais!", "Napoleão tem sempre razão!", "Quatro pernas bom, duas pernas ruim!", "Bichos da Inglaterra para sempre!"], answer: 2 },
+            { type: 'mcq', q: "Como Bola-de-Neve foi expulso definitivamente da granja?", options: ["Ele fugiu voluntariamente após perder uma votação.", "Napoleão usou os nove cães ferozes que criou em segredo.", "Os humanos o capturaram durante um ataque.", "O burro Benjamim provou que ele era um traidor."], answer: 1 },
+            { type: 'mcq', q: "O que aconteceu com as galinhas quando elas protestaram contra a entrega de seus ovos?", options: ["Napoleão as enviou para o matadouro de Sansão.", "Bola-de-Neve as ajudou a fugir da fazenda.", "Napoleão cortou a comida e nove delas morreram de fome.", "Elas conseguiram convencer os outros animais a parar de trabalhar."], answer: 2 },
+            { type: 'mcq', q: "Quem era o Sr. Whymper na história?", options: ["Um fazendeiro que tentou explodir o moinho.", "O advogado humano que fazia a ponte comercial entre a granja e os homens.", "O novo dono da granja após a morte de Jones.", "O cozinheiro contratado pelos porcos."], answer: 1 },
+            { type: 'mcq', q: "Qual animal percebeu, horrorizado, que a carroça levando Sansão pertencia ao matadouro?", options: ["Garganta", "Clover (Égua)", "Benjamim (Burro)", "Mollie"], answer: 2 },
+            { type: 'mcq', q: "Por que os porcos mudaram o mandamento sobre o álcool para 'em excesso'?", options: ["Para incentivar os animais a produzir cerveja.", "Para justificar a bebedeira de whisky que encontraram na casa grande.", "Para evitar que Sansão bebesse demais.", "Porque Bola-de-Neve odiava álcool."], answer: 1 },
+            { type: 'mcq', q: "No final do livro, para que o moinho reconstruído passou a ser usado?", options: ["Para gerar eletricidade e aquecimento para todos.", "Para moer milho e gerar lucro para os porcos.", "Como memorial para o Velho Major.", "Como dormitório para os cães."], answer: 1 },
+            { type: 'mcq', q: "O que a canção 'Bichos da Inglaterra' representava para os animais?", options: ["O hino da vitória final de Napoleão.", "Um símbolo de esperança, igualdade e liberdade futura.", "A canção preferida dos humanos de Jones.", "Uma música para ninar os filhotes de cães."], answer: 1 },
+            { type: 'mcq', q: "Qual a cena final que encerra a narrativa do livro?", options: ["Os animais retomam a fazenda e expulsam os porcos.", "A fazenda explode em um incêndio criminoso.", "Animais olham porcos e humanos jantando e não conseguem mais distingui-los.", "Bola-de-Neve volta com um exército para salvar Sansão."], answer: 2 },
+            { type: 'open', q: "Explique como a manipulação da linguagem por parte de Garganta impediu que os animais percebessem a perda gradual de seus direitos.", keywords: ["distorção", "mentira", "reescrever", "confuso", "estatística", "garganta", "convincente", "medo"], minMatch: 2, rationale: "Garganta usava retórica e dados falsos para convencer os animais de que sua memória estava errada, fazendo-os acreditar que as condições eram melhores do que na época de Jones." },
+            { type: 'open', q: "Descreva o papel do cavalo Sansão na construção do moinho e analise como o regime de Napoleão 'retribuiu' sua lealdade.", keywords: ["leal", "trabalharei mais", "sacrifício", "matadouro", "traição", "descartável", "whisky"], minMatch: 2, rationale: "Sansão foi a força motriz da granja, trabalhando até a exaustão física. O regime o traiu vendendo-o para o abatedouro de cavalos quando ele não tinha mais utilidade produtiva." },
+            { type: 'open', q: "Por que o burro Benjamim, mesmo sendo inteligente o suficiente para ver a corrupção, decidiu não agir na maior parte do tempo?", keywords: ["cinismo", "pessimismo", "silêncio", "inação", "intelectual", "fome", "sofrimento", "imutável"], minMatch: 2, rationale: "Benjamim acreditava que, independentemente do regime, a vida dos animais seria sempre marcada por fome e sofrimento, adotando uma postura cética e apática diante das mudanças." },
+            { type: 'open', q: "Explique o significado literal e social da frase: 'Todos os animais são iguais, mas alguns são mais iguais que outros'.", keywords: ["paradoxo", "desigualdade", "hierarquia", "hipocrisia", "elite", "porcos", "privilégio"], minMatch: 2, rationale: "Essa frase resume a falência da revolução: o que começou como uma proposta de igualdade absoluta tornou-se um sistema de castas onde os porcos detinham todos os privilégios." },
+            { type: 'open', q: "Discorra sobre a transformação física e social dos porcos descrita no Capítulo 10.", keywords: ["duas patas", "chicote", "roupa", "humano", "idêntico", "opressor", "casa grande"], minMatch: 2, rationale: "No final, os porcos abandonam completamente a identidade animal, adotando todos os vícios e comportamentos dos humanos que antes combatiam, tornando-se os novos opressores." }
+        ];
+
+        const qContainer = document.getElementById('questions-container');
+        questionsData.forEach((q, idx) => {
+            const card = document.createElement('div');
+            card.className = 'question-card';
+            if (q.type === 'mcq') {
+                card.innerHTML = `<span class="q-number">Questão ${idx + 1} (Múltipla Escolha)</span><p class="q-text">${q.q}</p>
+                <div class="options-grid">${q.options.map((o, i) => `<label class="option-label" id="label-${idx}-${i}"><input type="radio" class="option-input" name="q${idx}" value="${i}" onchange="sel(${idx}, ${i})">${o}</label>`).join('')}</div>`;
+            } else {
+                card.innerHTML = `<span class="q-number" style="color: var(--primary-dark)">Questão ${idx + 1} (Discursiva)</span><p class="q-text">${q.q}</p>
+                <textarea class="open-textarea" id="open-${idx}" placeholder="Sua resposta fundamentada..."></textarea><div class="open-feedback" id="feed-${idx}"></div>`;
+            }
+            qContainer.appendChild(card);
+        });
+
+        function sel(q, i) {
+            document.querySelectorAll(`[name="q${q}"]`).forEach(inp => inp.parentElement.classList.remove('selected'));
+            document.getElementById(`label-${q}-${i}`).classList.add('selected');
+        }
+
+        function validateOpen(userText, keywords, minMatch) {
+            if (!userText || userText.trim().length < 5) return false;
+            const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+            const text = norm(userText);
+            let m = 0;
+            keywords.forEach(k => { if (text.includes(norm(k))) m++; });
+            return m >= minMatch;
+        }
+
+        function submitQuiz() {
+            let correct = 0, openC = 0, tMcq = 0, tOpen = 0;
+            questionsData.forEach((q, idx) => {
+                if (q.type === 'mcq') {
+                    tMcq++;
+                    const sel = document.querySelector(`input[name="q${idx}"]:checked`);
+                    const ans = sel ? parseInt(sel.value) : -1;
+                    document.querySelectorAll(`#label-${idx} .option-label`).forEach(l => l.classList.remove('correct', 'wrong'));
+                    if (ans === q.answer) correct++;
+                    else if (ans !== -1) document.getElementById(`label-${idx}-${ans}`).classList.add('wrong');
+                    document.getElementById(`label-${idx}-${q.answer}`).classList.add('correct');
+
+                    let rat = document.getElementById(`rat-${idx}`);
+                    if (!rat) {
+                        rat = document.createElement('div');
+                        rat.id = `rat-${idx}`;
+                        rat.className = 'rationale-box';
+                        document.getElementById(`qcard-${idx}`).appendChild(rat);
+                    }
+                    rat.innerHTML = `<strong>Contexto Literário:</strong> ${q.rationale}`;
+                    rat.style.display = 'block';
+                } else {
+                    tOpen++;
+                    const text = document.getElementById(`open-${idx}`).value;
+                    const feedback = document.getElementById(`feed-${idx}`);
+                    const ok = validateOpen(text, q.keywords, q.minMatch);
+                    feedback.style.display = 'block';
+                    if (ok) { openC++; feedback.className = "open-feedback coherent"; feedback.innerHTML = "✔️ <strong>Resposta Coerente!</strong><br>" + q.rationale; }
+                    else { feedback.className = "open-feedback incoherent"; feedback.innerHTML = "❌ <strong>Análise Incompleta.</strong> Verifique os pontos centrais da obra no gabarito: <br>" + q.rationale; }
+                }
+            });
+            document.getElementById('result-container').style.display = 'block';
+            document.getElementById('score-circle').innerText = Math.round((correct / tMcq) * 100) + "%";
+            document.getElementById('result-details').innerText = `Acertos objetivos: ${correct} de ${tMcq}.`;
+            document.getElementById('open-details').innerText = `Respostas discursivas coerentes: ${openC} de ${tOpen}.`;
+            window.scrollTo({ top: document.getElementById('result-container').offsetTop, behavior: 'smooth' });
+        }
+    </script>
+</body>
+
+</html>
