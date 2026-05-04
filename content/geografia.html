@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resumo de Geografia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Tema Azul e Verde para Geografia (Terra) */
+            --primary: #0284c7;
+            /* Sky Blue 600 */
+            --primary-dark: #0369a1;
+            /* Sky Blue 700 */
+            --primary-light: #e0f2fe;
+            /* Sky Blue 100 */
+            --secondary: #16a34a;
+            /* Green 600 */
+            --secondary-dark: #15803d;
+            /* Green 700 */
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #334155;
+            --text-light: #64748b;
+            --success: #10b981;
+            --error: #ef4444;
+            --border: #e2e8f0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.7;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Hero Section com Fade suave */
+        .hero {
+            background: linear-gradient(135deg, #075985 0%, var(--primary) 50%, #0369a1 100%);
+            color: white;
+            padding: 4rem 1.5rem;
+            text-align: center;
+            border-bottom-left-radius: 2rem;
+            border-bottom-right-radius: 2rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin: 0 0 1rem 0;
+            letter-spacing: -0.05em;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            max-width: 750px;
+            margin: 0 auto 2rem auto;
+            opacity: 0.9;
+        }
+
+        .btn-jump {
+            background-color: var(--bg-card);
+            color: var(--primary-dark);
+            padding: 1rem 2rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-jump:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+            background-color: #f1f5f9;
+        }
+
+        /* Container & Cards */
+        .container {
+            max-width: 950px;
+            margin: -2rem auto 3rem auto;
+            padding: 0 1.5rem;
+            position: relative;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+        }
+
+        .tag {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            padding: 0.4rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        h2 {
+            color: var(--primary-dark);
+            font-size: 1.8rem;
+            margin-top: 0;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        h3 {
+            color: var(--text-main);
+            font-size: 1.35rem;
+            margin-top: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h3::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: var(--secondary);
+            border-radius: 50%;
+        }
+
+        .info-box {
+            background-color: #f8fafc;
+            border: 2px dashed var(--primary);
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            margin: 1.5rem 0;
+            font-size: 1.05rem;
+            color: var(--text-main);
+        }
+
+        .step-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid var(--secondary);
+            padding: 1.5rem;
+            border-radius: 0 0.75rem 0.75rem 0;
+            margin: 1.5rem 0;
+        }
+
+        .step-box h4 {
+            margin-top: 0;
+            color: var(--secondary-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        ul {
+            margin-top: 0.5rem;
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Estilo Tabela/Box para Revoluções */
+        .rev-box {
+            background: var(--bg-body);
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .rev-box h4 {
+            color: var(--primary-dark);
+            margin: 0 0 0.5rem 0;
+            font-size: 1.2rem;
+        }
+
+        .rev-box p {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        /* Exercises Section */
+        #exercicios-section {
+            margin-top: 4rem;
+        }
+
+        .question-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .question-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+        }
+
+        .q-number {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .q-text {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            border: 2px solid var(--border);
+            border-radius: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 1.05rem;
+            background: var(--bg-body);
+        }
+
+        .option-label:hover {
+            border-color: var(--primary);
+            background-color: var(--primary-light);
+        }
+
+        .option-input {
+            margin-right: 1rem;
+            accent-color: var(--primary);
+            width: 1.25rem;
+            height: 1.25rem;
+            cursor: pointer;
+        }
+
+        /* Status Classes for JS */
+        .option-label.selected {
+            border-color: var(--primary);
+            background-color: var(--primary-light);
+        }
+
+        .option-label.correct {
+            border-color: var(--success) !important;
+            background-color: #d1fae5 !important;
+            color: #065f46;
+            font-weight: 700;
+        }
+
+        .option-label.wrong {
+            border-color: var(--error) !important;
+            background-color: #fee2e2 !important;
+            color: #991b1b;
+            opacity: 0.8;
+        }
+
+        .option-label.disabled {
+            pointer-events: none;
+        }
+
+        .rationale-box {
+            margin-top: 1rem;
+            padding: 1rem;
+            background-color: #f1f5f9;
+            border-left: 4px solid var(--primary);
+            border-radius: 0.5rem;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            display: none;
+        }
+
+        .btn-submit {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 1.25rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            border-radius: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(2, 132, 199, 0.3);
+            text-transform: uppercase;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        #result-container {
+            display: none;
+            text-align: center;
+            background: var(--bg-card);
+            border: 2px solid var(--primary);
+            border-radius: 1.5rem;
+            padding: 3rem 2rem;
+            margin-top: 3rem;
+        }
+
+        .score-circle {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: 800;
+            margin: 0 auto 1.5rem auto;
+            border: 4px solid var(--primary);
+        }
+
+        .galileu-back-wrap {
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            z-index: 300;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+
+            .btn-jump {
+                width: 100%;
+                justify-content: center;
+                box-sizing: border-box;
+            }
+
+            .grid-2,
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="galileu-back-wrap">
+        <a href="../index.html" class="devlib-back-btn" aria-label="Voltar ao Colégio Galileu" style="
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #f8fafc;
+    padding: 8px 16px;
+    border-radius: 99px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+" onmouseover="this.style.background='rgba(30, 41, 59, 1)'; this.style.transform='translateY(-2px)'; this.style.borderColor='rgba(99, 102, 241, 0.6)';"
+            onmouseout="this.style.background='rgba(15, 23, 42, 0.85)'; this.style.transform='translateY(0)'; this.style.borderColor='rgba(255, 255, 255, 0.2)';">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 18l-6-6 6-6" />
+            </svg>
+            <span>Galileu</span>
+        </a>
+    </div>
+
+    <header class="hero">
+        <h1>Resumo de Geografia</h1>
+        <p>Globalização, Revoluções Industriais, Migrações, Recursos Naturais e a Geopolítica do Petróleo.</p>
+        <button onclick="document.getElementById('exercicios-section').scrollIntoView();" class="btn-jump">
+            Ir para o Quiz (23 Questões)
+        </button>
+    </header>
+
+    <main class="container">
+
+        <!-- TEORIA 1: Globalização -->
+        <article class="card">
+            <span class="tag">🌐 Integração Mundial</span>
+            <h2>Globalização</h2>
+            <p><strong>Resumo:</strong> É a integração mundial nas áreas da economia, cultura e tecnologia.</p>
+            <p><strong>Como acontece:</strong> Por meio da internet, do comércio internacional e do transporte rápido.
+            </p>
+
+            <h3>Características Principais:</h3>
+            <ul>
+                <li>Fluxo constante de <strong>mercadorias, pessoas e informações</strong>.</li>
+                <li>Presença forte de empresas <strong>multinacionais</strong>.</li>
+                <li>Cultura global compartilhada (filmes, músicas, marcas famosas).</li>
+            </ul>
+
+            <div class="grid-2">
+                <div class="step-box" style="border-left-color: var(--success); background-color: #d1fae5;">
+                    <h4 style="color: #065f46;">Pontos Positivos:</h4>
+                    <p>Fácil acesso à tecnologia de ponta e a produtos variados do mundo todo.</p>
+                </div>
+                <div class="step-box" style="border-left-color: var(--error); background-color: #fee2e2;">
+                    <h4 style="color: #991b1b;">Pontos Negativos:</h4>
+                    <p>Aumento da desigualdade social e perda de elementos da cultura local tradicional.</p>
+                </div>
+            </div>
+
+            <div class="info-box" style="border-color: var(--secondary);">
+                <strong>O QUE MAIS CAI:</strong> A globalização <strong>NÃO</strong> é igual para todos. Trata-se de um
+                processo excludente que beneficia muito mais os países ricos do que os países pobres.
+            </div>
+        </article>
+
+        <!-- TEORIA 2: Revoluções Industriais -->
+        <article class="card">
+            <span class="tag">🏭 Fases da Indústria</span>
+            <h2>Revoluções Industriais</h2>
+
+            <div class="grid-2">
+                <div class="rev-box">
+                    <h4>1ª Revolução Industrial</h4>
+                    <p><strong>Onde:</strong> Inglaterra</p>
+                    <p><strong>Energia:</strong> Carvão</p>
+                    <p><strong>Invenção:</strong> Máquina a vapor</p>
+                    <p><strong>Impacto:</strong> Início do surgimento das fábricas.</p>
+                </div>
+                <div class="rev-box">
+                    <h4>2ª Revolução Industrial</h4>
+                    <p><strong>Energia:</strong> Petróleo e eletricidade</p>
+                    <p><strong>Destaque:</strong> Produção em massa (linha de montagem)</p>
+                    <p><strong>Exemplo:</strong> Indústria de automóveis (Fordismo).</p>
+                </div>
+                <div class="rev-box">
+                    <h4>3ª Revolução Industrial</h4>
+                    <p><strong>Nome:</strong> Técnico-científica</p>
+                    <p><strong>Energia:</strong> Eletrônica, informática</p>
+                    <p><strong>Destaque:</strong> Computadores, internet, telecomunicações.</p>
+                </div>
+                <div class="rev-box">
+                    <h4>4ª Revolução Industrial</h4>
+                    <p><strong>Nome:</strong> Indústria 4.0</p>
+                    <p><strong>Destaque:</strong> Inteligência Artificial (IA), robótica, automação</p>
+                    <p><strong>Impacto:</strong> Menos trabalho manual, mais alta tecnologia.</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- TEORIA 3: Migrações e Cidades -->
+        <article class="card">
+            <span class="tag">🧳 Fluxos Populacionais</span>
+            <h2>Imigrantes e Cidades Globais</h2>
+            <p><strong>Imigração:</strong> É a entrada de pessoas em outro país para estabelecer residência.</p>
+
+            <h3>Rotas comuns e Motivos:</h3>
+            <ul>
+                <li><strong>América Latina &rarr; EUA</strong></li>
+                <li><strong>África e Oriente Médio &rarr; Europa</strong></li>
+            </ul>
+            <p><strong>Motivos principais:</strong> Econômicos (busca por emprego), fugas de guerras civis e crises
+                estruturais profundas.</p>
+
+            <h3>Ligação com Cidades Globais:</h3>
+            <p>As <strong>cidades globais</strong> (como Nova York, Londres, Tóquio) são os grandes centros importantes
+                da economia do mundo.</p>
+            <ul>
+                <li>Elas são centros de comando da economia global, por isso, recebem muitos imigrantes atraídos pelas
+                    oportunidades.</li>
+                <li><strong>Problemas gerados:</strong> Aumento da desigualdade urbana e casos de xenofobia (preconceito
+                    contra estrangeiros).</li>
+            </ul>
+            <div class="info-box">
+                <strong>O QUE CAI:</strong> A prova sempre exige que você ligue a <strong>migração à
+                    globalização</strong>. A facilidade de transporte e a desigualdade global são os motores dessas
+                migrações em massa.
+            </div>
+        </article>
+
+        <!-- TEORIA 4: Recursos Naturais e Petróleo -->
+        <article class="card">
+            <span class="tag">🌱 Geopolítica e Meio Ambiente</span>
+            <h2>Recursos Naturais e Petróleo</h2>
+            <p><strong>Recursos naturais:</strong> São os elementos da natureza usados pelo ser humano para
+                sobrevivência e desenvolvimento.</p>
+
+            <div class="grid-2">
+                <div class="step-box">
+                    <h4>Tipos e Exploração</h4>
+                    <ul style="margin-bottom: 0;">
+                        <li><strong>Renováveis:</strong> água, vento, energia solar.</li>
+                        <li><strong>Não renováveis:</strong> petróleo, carvão mineral.</li>
+                        <li><strong>Exploração:</strong> Pode gerar grande riqueza, mas frequentemente causa
+                            <strong>impactos ambientais</strong> severos (poluição, desmatamento).</li>
+                    </ul>
+                </div>
+                <div class="step-box">
+                    <h4>Proteção Ambiental</h4>
+                    <ul style="margin-bottom: 0;">
+                        <li><strong>Sustentabilidade:</strong> Utilizar recursos hoje de forma consciente, sem acabar
+                            com eles para as futuras gerações.</li>
+                        <li>Necessidade de leis ambientais rigorosas e transição para <strong>energias limpas</strong>.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>🛢️ Foco no Petróleo</h3>
+            <ul>
+                <li><strong>O que é:</strong> Combustível fóssil (não renovável).</li>
+                <li><strong>Uso:</strong> Gasolina, diesel, plásticos, indústria química.</li>
+                <li><strong>Importância:</strong> É a base fundamental da economia mundial moderna.</li>
+                <li><strong>Problemas ambientais:</strong> Causa poluição do ar e derramamentos, sendo um dos maiores
+                    vilões das mudanças climáticas.</li>
+                <li><strong>Geopolítica:</strong> Os países produtores (como os do Oriente Médio) têm enorme poder de
+                    barganha. Isso gera constantes <strong>conflitos internacionais e guerras</strong> por controle do
+                    petróleo.</li>
+            </ul>
+            <div class="info-box" style="border-color: var(--secondary);">
+                <strong>O QUE CAI:</strong> A cobrança em provas foca no paradoxo do petróleo: nossa forte
+                <strong>dependência mundial econômica</strong> contra os graves <strong>impactos ambientais</strong> que
+                ele causa.
+            </div>
+        </article>
+
+        <!-- TEORIA 5: DICAS FINAIS -->
+        <article class="card" style="background-color: var(--primary-dark); color: white; border: none;">
+            <h2 style="color: white; border-bottom-color: rgba(255,255,255,0.2);">⚠️ RESUMÃO FINAL (decora isso!)</h2>
+            <ul style="font-size: 1.1rem; font-weight: 600;">
+                <li><strong>Globalização</strong> = integração mundial (porém, altamente desigual).</li>
+                <li><strong>Revoluções:</strong> 1ª = vapor | 2ª = petróleo + eletricidade | 3ª = tecnologia | 4ª =
+                    IA/automação.</li>
+                <li><strong>Migração</strong> = busca por melhores condições, indo sempre em direção às cidades globais.
+                </li>
+                <li><strong>Recursos naturais</strong> = o constante embate entre uso predatório vs preservação
+                    sustentável.</li>
+                <li><strong>Petróleo</strong> = material essencial + altamente poluente + pivô de conflitos
+                    geopolíticos.</li>
+            </ul>
+
+            <h2 style="color: var(--secondary); margin-top: 2rem; border-bottom: none; font-size: 1.5rem;">🎯 DICAS DE
+                PROVA:</h2>
+            <div style="background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 0.75rem;">
+                <ul style="margin-bottom: 0; font-weight: 600;">
+                    <li>Sempre relacione <strong>globalização + tecnologia + economia</strong>.</li>
+                    <li>Saiba a <strong>ordem exata das revoluções</strong>.</li>
+                    <li>Entenda que a <strong>migração tem causa</strong> estrutural (não é um movimento aleatório).
+                    </li>
+                    <li>Nas questões discursivas, destaque sempre os <strong>impactos ambientais</strong>.</li>
+                    <li>Petróleo nas provas é sinônimo de: <strong>economia + problema ambiental grave</strong>.</li>
+                </ul>
+            </div>
+        </article>
+
+        <!-- ================= EXERCISES SECTION ================= -->
+        <section id="exercicios-section">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <h2 style="border: none; margin-bottom: 0;">Quiz: Geografia 9º Ano</h2>
+                <p>Nível prova (com pegadinhas). Ao responder, confira o gabarito comentado exclusivo abaixo de cada
+                    questão para entender o porquê da resposta correta!</p>
+            </div>
+
+            <form id="quiz-form">
+                <div id="questions-container">
+                    <!-- Injetado via Javascript -->
+                </div>
+                <button type="button" class="btn-submit" id="btn-finalizar" onclick="submitQuiz()">Finalizar Quiz e Ver
+                    Pontuação</button>
+            </form>
+
+            <div id="result-container">
+                <div class="score-circle" id="score-circle">0%</div>
+                <h3 class="result-message" id="result-message">Mensagem</h3>
+                <p id="result-details" style="color: var(--text-light); font-size: 1.1rem; margin-bottom: 2rem;">Você
+                    acertou X de 23 questões.</p>
+                <button type="button" class="btn-jump" onclick="location.reload()"
+                    style="background-color: var(--primary); color: white;">Refazer o Simulado</button>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // --- BASE DE DADOS: 23 QUESTÕES (20 Base + 3 Extras) ---
+        const questionsData = [
+            {
+                q: "1. Sobre globalização, assinale a correta:",
+                options: [
+                    "a) Ocorre de forma igual em todos os países",
+                    "b) Diminui as desigualdades sociais",
+                    "c) Intensifica a circulação de mercadorias e informações",
+                    "d) Acaba com culturas locais"
+                ],
+                answer: 2, // c
+                rationale: "A globalização é o processo de integração mundial que facilita e acelera drasticamente o fluxo de bens, pessoas e dados tecnológicos através de fronteiras."
+            },
+            {
+                q: "2. Uma crítica comum à globalização é:",
+                options: [
+                    "a) Falta de tecnologia",
+                    "b) Aumento das desigualdades",
+                    "c) Diminuição do comércio",
+                    "d) Isolamento entre países"
+                ],
+                answer: 1, // b
+                rationale: "Embora integre o mundo, a globalização não beneficia a todos de forma igual, favorecendo intensamente os países ricos e acentuando a desigualdade."
+            },
+            {
+                q: "3. A 1ª Revolução Industrial teve como principal fonte de energia:",
+                options: [
+                    "a) Petróleo",
+                    "b) Eletricidade",
+                    "c) Carvão",
+                    "d) Energia nuclear"
+                ],
+                answer: 2, // c
+                rationale: "A Primeira Revolução Industrial (que começou na Inglaterra) teve como base energética principal o carvão mineral, utilizado para alimentar as inovações como a máquina a vapor."
+            },
+            {
+                q: "4. A produção em massa (linha de montagem) se destaca em qual fase?",
+                options: [
+                    "a) 1ª Revolução",
+                    "b) 2ª Revolução",
+                    "c) 3ª Revolução",
+                    "d) 4ª Revolução"
+                ],
+                answer: 1, // b
+                rationale: "A Segunda Revolução Industrial introduziu o fordismo (linha de montagem) impulsionado pelo uso do petróleo e da eletricidade, permitindo a produção de bens em grande escala."
+            },
+            {
+                q: "5. A 3ª Revolução Industrial está associada principalmente a:",
+                options: [
+                    "a) Máquina a vapor",
+                    "b) Robôs industriais simples",
+                    "c) Informática e eletrônica",
+                    "d) Agricultura"
+                ],
+                answer: 2, // c
+                rationale: "Conhecida como Revolução Técnico-Científica, a 3ª fase é fortemente marcada pelo avanço dos microcomputadores, internet, biotecnologia e eletrônica geral."
+            },
+            {
+                q: "6. A 4ª Revolução Industrial tem como característica:",
+                options: [
+                    "a) Uso exclusivo de carvão",
+                    "b) Automação e inteligência artificial",
+                    "c) Produção artesanal",
+                    "d) Redução da tecnologia"
+                ],
+                answer: 1, // b
+                rationale: "A Indústria 4.0 foca na conectividade total (Internet das Coisas - IoT), inteligência artificial (IA) e substituição extrema do trabalho manual pela automação avançada."
+            },
+            {
+                q: "7. Sobre migração, assinale a correta:",
+                options: [
+                    "a) Ocorre apenas por motivos turísticos",
+                    "b) Não tem relação com economia",
+                    "c) Está ligada a fatores como trabalho e conflitos",
+                    "d) Acontece só entre países ricos"
+                ],
+                answer: 2, // c
+                rationale: "A grande maioria dos fluxos migratórios contemporâneos ocorre de forma forçada ou econômica, com pessoas fugindo de guerras, crises ou buscando melhores salários."
+            },
+            {
+                q: "8. As cidades globais se caracterizam por:",
+                options: [
+                    "a) Baixa influência econômica",
+                    "b) Isolamento internacional",
+                    "c) Forte conexão com a economia mundial",
+                    "d) Pouca população"
+                ],
+                answer: 2, // c
+                rationale: "Cidades globais (como Nova York, Londres, Tóquio) são centros vitais de comando e poder financeiro, altamente conectados às bolsas de valores e rotas comerciais do globo."
+            },
+            {
+                q: "9. Uma rota migratória comum é:",
+                options: [
+                    "a) Europa → África (em massa)",
+                    "b) América Latina → EUA",
+                    "c) EUA → países pobres (em massa)",
+                    "d) Japão → África (em massa)"
+                ],
+                answer: 1, // b
+                rationale: "Uma das principais rotas migratórias por motivos econômicos do mundo atual parte de países da América Latina (muitas vezes via México) em direção aos Estados Unidos."
+            },
+            {
+                q: "10. Recursos naturais não renováveis são:",
+                options: [
+                    "a) Água e vento",
+                    "b) Energia solar",
+                    "c) Petróleo e carvão",
+                    "d) Florestas"
+                ],
+                answer: 2, // c
+                rationale: "Recursos não renováveis, como os combustíveis fósseis (petróleo, carvão, gás natural), levam milhões de anos para se formar e irão se esgotar com o consumo contínuo."
+            },
+            {
+                q: "11. O uso excessivo de recursos naturais pode causar:",
+                options: [
+                    "a) Sustentabilidade",
+                    "b) Preservação ambiental",
+                    "c) Impactos ambientais",
+                    "d) Crescimento infinito"
+                ],
+                answer: 2, // c
+                rationale: "A exploração descontrolada e predatória da natureza gera graves passivos, como desmatamento em massa, poluição de rios, esgotamento do solo e perda de biodiversidade."
+            },
+            {
+                q: "12. Sustentabilidade significa:",
+                options: [
+                    "a) Explorar ao máximo",
+                    "b) Usar sem pensar no futuro",
+                    "c) Utilizar preservando para futuras gerações",
+                    "d) Parar toda exploração"
+                ],
+                answer: 2, // c
+                rationale: "O conceito central de desenvolvimento sustentável é exatamente suprir as necessidades da geração atual sem comprometer a capacidade das gerações futuras de suprirem as delas."
+            },
+            {
+                q: "13. Sobre o petróleo, assinale a correta:",
+                options: [
+                    "a) É renovável",
+                    "b) Não causa impactos ambientais",
+                    "c) É base da economia mundial",
+                    "d) Não tem importância política"
+                ],
+                answer: 2, // c
+                rationale: "Apesar da crescente busca por fontes limpas, o petróleo e a ampla cadeia de seus derivados ainda são a principal base energética e matriz econômica do mundo moderno."
+            },
+            {
+                q: "14. Um problema do uso do petróleo é:",
+                options: [
+                    "a) Falta de energia",
+                    "b) Poluição e mudanças climáticas",
+                    "c) Redução da indústria",
+                    "d) Falta de produtos"
+                ],
+                answer: 1, // b
+                rationale: "A extração, o refino e, sobretudo, a queima de derivados de petróleo liberam grandes quantidades de CO2 (gás de efeito estufa), agravando criticamente o aquecimento global."
+            },
+            {
+                q: "15. A importância geopolítica do petróleo está ligada a:",
+                options: [
+                    "a) Falta de uso",
+                    "b) Conflitos e poder entre países",
+                    "c) Baixo valor econômico",
+                    "d) Uso apenas doméstico"
+                ],
+                answer: 1, // b
+                rationale: "Por ser vital para o funcionamento de qualquer nação, países ricos em petróleo possuem enorme poder de barganha, o que torna a disputa por esse recurso alvo de constantes tensões internacionais."
+            },
+            {
+                q: "16. A globalização é intensificada principalmente por:",
+                options: [
+                    "a) Isolamento",
+                    "b) Avanços tecnológicos",
+                    "c) Falta de transporte",
+                    "d) Agricultura"
+                ],
+                answer: 1, // b
+                rationale: "A invenção e melhoria de meios de transporte (aviação comercial, navios cargueiros gigantes) e de telecomunicações encurtaram as distâncias no tempo e no espaço, acelerando a globalização."
+            },
+            {
+                q: "17. A relação entre globalização e migração é:",
+                options: [
+                    "a) Não existe",
+                    "b) Migração diminui com globalização",
+                    "c) Globalização facilita fluxos migratórios",
+                    "d) Migração impede globalização"
+                ],
+                answer: 2, // c
+                rationale: "Ao popularizar o acesso à informação sobre qualidade de vida em outros países e baratear parcialmente os custos de transporte, a globalização estimula e facilita os fluxos migratórios."
+            },
+            {
+                q: "18. Qual alternativa apresenta um recurso renovável?",
+                options: [
+                    "a) Petróleo",
+                    "b) Carvão",
+                    "c) Vento",
+                    "d) Gás natural"
+                ],
+                answer: 2, // c
+                rationale: "A força dos ventos (energia eólica) é uma fonte inesgotável em escala de tempo humana, sendo classificada como um recurso limpo e totalmente renovável."
+            },
+            {
+                q: "19. A 2ª Revolução Industrial trouxe:",
+                options: [
+                    "a) Internet",
+                    "b) Máquina a vapor",
+                    "c) Eletricidade e petróleo",
+                    "d) Inteligência artificial"
+                ],
+                answer: 2, // c
+                rationale: "Foi nesse período (virada do séc. XIX para o XX) que motores a combustão interna (petróleo) e a iluminação/maquinário baseados na eletricidade transformaram as cidades e indústrias."
+            },
+            {
+                q: "20. A principal diferença da 4ª Revolução Industrial é:",
+                options: [
+                    "a) Uso de madeira",
+                    "b) Automação avançada e IA",
+                    "c) Trabalho manual predominante",
+                    "d) Fim das máquinas"
+                ],
+                answer: 1, // b
+                rationale: "A 4ª Revolução (Indústria 4.0) não apenas usa máquinas, mas sim 'máquinas inteligentes', capazes de aprender padrões, analisar dados e tomar decisões autônomas nas linhas de produção."
+            },
+            {
+                q: "21. (EXTRA) Sobre a globalização, assinale a alternativa mais correta:",
+                options: [
+                    "a) Elimina totalmente as diferenças culturais entre países",
+                    "b) Ocorre de forma homogênea em todos os territórios",
+                    "c) Intensifica fluxos globais, mas mantém e até amplia desigualdades",
+                    "d) Impede a atuação de empresas multinacionais"
+                ],
+                answer: 2, // c
+                rationale: "A globalização é assimétrica e excludente. Ela conecta o mundo financeiramente, mas marginaliza regiões sem infraestrutura tecnológica, aumentando o abismo entre os países centrais e periféricos."
+            },
+            {
+                q: "22. (EXTRA) Um país altamente inserido na globalização, mas com grande desigualdade social interna, demonstra que:",
+                options: [
+                    "a) A globalização resolve automaticamente problemas sociais",
+                    "b) O desenvolvimento econômico garante igualdade social",
+                    "c) A globalização pode concentrar riqueza e gerar exclusão",
+                    "d) Países globalizados não possuem problemas internos"
+                ],
+                answer: 2, // c
+                rationale: "A simples inserção de um país nas rotas comerciais do mercado global não garante a justa distribuição dessa riqueza. Na maioria das vezes, o lucro concentra-se nas mãos das elites locais e empresas multinacionais."
+            },
+            {
+                q: "23. (EXTRA) Sobre o petróleo no contexto global, assinale a correta:",
+                options: [
+                    "a) Sua importância diminuiu totalmente com a tecnologia atual",
+                    "b) É um recurso renovável com baixo impacto ambiental",
+                    "c) Sua distribuição desigual no planeta influencia relações de poder entre países",
+                    "d) Não possui relação com conflitos internacionais"
+                ],
+                answer: 2, // c
+                rationale: "Como as reservas geológicas de petróleo não estão espalhadas de modo igual (uma enorme fatia fica no Oriente Médio, por exemplo), isso cria dependência econômica severa, o que é utilizado como 'arma' política e força motriz de conflitos globais."
+            }
+        ];
+
+        const container = document.getElementById('questions-container');
+
+        // Renderizar Questões Dinamicamente
+        questionsData.forEach((q, index) => {
+            const card = document.createElement('div');
+            card.className = 'question-card';
+            card.id = `qcard-${index}`;
+
+            let qPrefix = index >= 20 ? `<span class="q-number" style="color: var(--secondary)">Questão Extra ${index + 1} (Pegadinha)</span>` : `<span class="q-number">Questão ${index + 1} de 20</span>`;
+
+            let optionsHtml = q.options.map((opt, i) => `
+                <label class="option-label" id="label-${index}-${i}">
+                    <input type="radio" class="option-input" name="q${index}" value="${i}" onchange="selectOption(${index}, ${i})">
+                    <span>${opt}</span>
+                </label>
+            `).join('');
+
+            card.innerHTML = `
+                ${qPrefix}
+                <div class="q-text">${q.q}</div>
+                <div class="options-grid">${optionsHtml}</div>
+            `;
+            container.appendChild(card);
+        });
+
+        // Função de seleção visual para radio buttons
+        function selectOption(qIndex, optIndex) {
+            // Previne alteração se o botão de finalizar já sumiu (quiz enviado)
+            if (document.getElementById('btn-finalizar').style.display === 'none') return;
+
+            for (let i = 0; i < 4; i++) {
+                const label = document.getElementById(`label-${qIndex}-${i}`);
+                if (label) label.classList.remove('selected');
+            }
+            document.getElementById(`label-${qIndex}-${optIndex}`).classList.add('selected');
+        }
+
+        // Função de Envio do Quiz
+        function submitQuiz() {
+            let score = 0;
+            const total = questionsData.length;
+
+            questionsData.forEach((q, index) => {
+                const card = document.getElementById(`qcard-${index}`);
+                const radios = document.getElementsByName(`q${index}`);
+                let selectedValue = -1;
+
+                for (let i = 0; i < radios.length; i++) {
+                    if (radios[i].checked) { selectedValue = parseInt(radios[i].value); break; }
+                    radios[i].disabled = true; // desabilita edição após envio
+                }
+
+                // Limpa marcações anteriores
+                for (let i = 0; i < 4; i++) {
+                    const lbl = document.getElementById(`label-${index}-${i}`);
+                    if (lbl) lbl.classList.remove('selected', 'correct', 'wrong');
+                }
+
+                // Pinta certas e erradas
+                if (selectedValue !== -1) {
+                    if (selectedValue === q.answer) {
+                        score++;
+                        document.getElementById(`label-${index}-${selectedValue}`).classList.add('correct');
+                        card.style.borderColor = 'var(--success)';
+                    } else {
+                        document.getElementById(`label-${index}-${selectedValue}`).classList.add('wrong');
+                        document.getElementById(`label-${index}-${q.answer}`).classList.add('correct');
+                        card.style.borderColor = 'var(--error)';
+                    }
+                } else {
+                    document.getElementById(`label-${index}-${q.answer}`).classList.add('correct');
+                    card.style.borderColor = 'var(--error)';
+                }
+
+                // Mostrar Gabarito Comentado (Rationale)
+                let rationaleDiv = document.getElementById(`rationale-${index}`);
+                if (!rationaleDiv) {
+                    rationaleDiv = document.createElement('div');
+                    rationaleDiv.id = `rationale-${index}`;
+                    rationaleDiv.className = 'rationale-box';
+                    card.appendChild(rationaleDiv);
+                }
+                rationaleDiv.innerHTML = `<strong>Gabarito Comentado:</strong> ${q.rationale}`;
+                rationaleDiv.style.display = 'block';
+            });
+
+            // Apresentação dos Resultados
+            const percentage = Math.round((score / total) * 100);
+            const resultContainer = document.getElementById('result-container');
+            const scoreCircle = document.getElementById('score-circle');
+            const resultMsg = document.getElementById('result-message');
+            const resultDetails = document.getElementById('result-details');
+
+            scoreCircle.innerText = `${percentage}%`;
+
+            if (percentage >= 85) {
+                resultMsg.innerText = "Excelente! Um verdadeiro cidadão global! 🌍";
+                scoreCircle.style.borderColor = "var(--success)";
+                scoreCircle.style.color = "var(--success)";
+            } else if (percentage >= 60) {
+                resultMsg.innerText = "Muito bom! Preste atenção nos detalhes das revoluções industriais.";
+                scoreCircle.style.borderColor = "var(--secondary)";
+                scoreCircle.style.color = "var(--secondary)";
+            } else {
+                resultMsg.innerText = "Revisão necessária! Leia os gabaritos atentamente para entender seus erros.";
+                scoreCircle.style.borderColor = "var(--error)";
+                scoreCircle.style.color = "var(--error)";
+            }
+
+            resultDetails.innerHTML = `Você acertou <strong>${score}</strong> de ${total} questões.`;
+
+            document.getElementById('btn-finalizar').style.display = 'none';
+            resultContainer.style.display = 'block';
+
+            // Rola a tela suavemente até o resultado final
+            setTimeout(() => {
+                resultContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
+        }
+    </script>
+</body>
+
+</html>
