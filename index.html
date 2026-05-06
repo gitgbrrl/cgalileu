@@ -6,9 +6,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Colégio Galileu</title>
   <link rel="shortcut icon" type="image/png" href="img/galileu.png">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&amp;family=Outfit:wght@400;500;600;700&amp;display=swap"
-    rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style"
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&family=Outfit:wght@400;600&display=swap"
+    onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&family=Outfit:wght@400;600&display=swap">
+  </noscript>
   <style>
     :root {
       --bg: #F0F2F8;
@@ -51,14 +57,23 @@
       padding: 0;
     }
 
+    /* Remove 300ms tap delay on all interactive elements */
+    a,
+    button,
+    [onclick],
+    input,
+    select,
+    textarea,
+    label {
+      touch-action: manipulation;
+    }
+
     body {
       font-family: 'Outfit', sans-serif;
       background: #EDF0FA;
       background-image:
-        radial-gradient(ellipse 100% 80% at 20% -10%, rgba(67, 97, 238, 0.2), transparent 60%),
-        radial-gradient(ellipse 80% 60% at 85% 10%, rgba(59, 130, 246, 0.15), transparent 50%),
-        radial-gradient(ellipse 70% 50% at 50% 110%, rgba(30, 64, 175, 0.08), transparent 50%);
-      background-attachment: fixed;
+        radial-gradient(ellipse 100% 80% at 20% -10%, rgba(67, 97, 238, 0.18), transparent 60%),
+        radial-gradient(ellipse 80% 60% at 85% 10%, rgba(59, 130, 246, 0.12), transparent 50%);
       color: var(--text);
       min-height: 100vh;
       overflow-x: hidden;
@@ -195,8 +210,9 @@
     /* ── VIEWS ── */
     .view {
       display: none;
-      animation: fadeUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: fadeUp 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
       padding-bottom: 90px;
+      contain: layout style;
     }
 
     .view.active {
@@ -537,13 +553,11 @@
     }
 
     .subject-dot {
-      width: 9px;
-      height: 9px;
+      width: 12px;
+      height: 12px;
       border-radius: 50%;
       flex-shrink: 0;
       border: none;
-      box-shadow: 0 0 12px currentColor, 0 0 24px currentColor;
-      filter: brightness(1.6);
     }
 
     .day-tabs {
@@ -580,102 +594,119 @@
       box-shadow: 0 4px 16px var(--primary-glow);
     }
 
-    /* ── PROVA CARDS (TIMELINE) ── */
+    /* ── PROVA CARDS (GRID) ── */
     .view#view-provas .section {
-      padding: 20px 16px 40px;
+      padding: 8px 16px 40px;
       position: relative;
     }
 
-    .prova-timeline-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 35px;
+    .prova-month-group {
+      margin-bottom: 28px;
     }
 
-    .prova-list-col {
-      position: relative;
-      padding-left: 35px;
+    .prova-month-label {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 0.78rem;
+      color: var(--text3);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
       display: flex;
-      flex-direction: column;
-      gap: 20px;
+      align-items: center;
+      gap: 8px;
+      padding-left: 2px;
     }
 
-    .prova-list-col::before {
+    .prova-month-label::after {
       content: '';
-      position: absolute;
-      left: 15px;
-      top: 0;
-      bottom: 0;
-      width: 3px;
-      background: linear-gradient(to bottom, var(--primary) 0%, var(--accent) 50%, var(--green) 100%);
-      border-radius: 4px;
-      opacity: 0.3;
+      flex: 1;
+      height: 1px;
+      background: var(--border-strong);
+      border-radius: 2px;
     }
 
-    .prova-list {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
+    .prova-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 480px) {
+      .prova-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .prova-card {
       background: var(--surface);
-      border-radius: var(--radius);
-      padding: 16px;
-      border: none;
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      border: 1px solid var(--border-strong);
       box-shadow: var(--shadow-card);
       display: flex;
       align-items: center;
       gap: 14px;
       cursor: pointer;
       position: relative;
-      transition: transform var(--transition), box-shadow var(--transition);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
       backdrop-filter: blur(10px);
+      overflow: hidden;
     }
 
-    .prova-card::before {
+    .prova-card::after {
       content: '';
       position: absolute;
-      left: -23px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 14px;
-      height: 14px;
-      background: #fff;
-      border: 3px solid var(--primary);
-      border-radius: 50%;
-      z-index: 5;
-      box-shadow: 0 0 0 4px var(--bg);
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--primary);
+      border-radius: 0 2px 2px 0;
+      opacity: 0.4;
     }
 
-    .prova-card.status-today::before { border-color: var(--orange); }
-    .prova-card.status-tomorrow::before { border-color: #EA580C; }
-    .prova-card.status-passed {
-      background: rgba(148, 163, 184, 0.1);
-      filter: grayscale(0.85);
+    .prova-card.status-today::after {
+      background: #ef4444;
+      opacity: 1;
+    }
+
+    .prova-card.status-tomorrow::after {
+      background: #f97316;
+      opacity: 0.9;
+    }
+
+    .prova-card.status-soon::after {
+      background: var(--accent);
       opacity: 0.7;
-      border-color: rgba(148, 163, 184, 0.2) !important;
     }
 
-    .prova-card.status-passed::before { 
-      border-color: var(--text3); 
-      opacity: 0.5; 
+    .prova-card.status-passed::after {
+      background: var(--text3);
+      opacity: 0.25;
+    }
+
+    .prova-card.status-passed {
+      background: rgba(148, 163, 184, 0.08);
+      filter: grayscale(0.75);
+      opacity: 0.65;
     }
 
     .prova-card:hover {
-      transform: translateX(6px) translateY(-2px);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      border-color: rgba(79, 70, 229, 0.15);
     }
 
     .prova-card.status-today {
-      border: 2px solid #ef4444 !important;
-      box-shadow: 0 0 20px rgba(239, 68, 68, 0.4), var(--shadow-card);
-      background: rgba(239, 68, 68, 0.05);
+      border-color: rgba(239, 68, 68, 0.25) !important;
+      box-shadow: 0 0 20px rgba(239, 68, 68, 0.15), var(--shadow-card);
+      background: rgba(239, 68, 68, 0.04);
     }
 
     .prova-card.status-tomorrow {
-      border: 2px solid #f97316 !important;
-      box-shadow: 0 0 15px rgba(249, 115, 22, 0.3), var(--shadow-card);
+      border-color: rgba(249, 115, 22, 0.2) !important;
+      box-shadow: 0 0 15px rgba(249, 115, 22, 0.12), var(--shadow-card);
       background: rgba(249, 115, 22, 0.03);
     }
 
@@ -685,13 +716,14 @@
       border-radius: var(--radius-xs);
       padding: 8px 10px;
       text-align: center;
-      min-width: 48px;
+      min-width: 50px;
+      flex-shrink: 0;
     }
 
     .prova-day {
       font-family: 'Nunito', sans-serif;
       font-weight: 900;
-      font-size: 1.3rem;
+      font-size: 1.4rem;
       color: var(--primary);
       line-height: 1;
     }
@@ -701,29 +733,38 @@
       font-weight: 700;
       color: var(--text2);
       text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .prova-info {
+      flex: 1;
+      min-width: 0;
     }
 
     .prova-info h3 {
       font-weight: 700;
       font-size: 0.95rem;
       color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .prova-info p {
-      font-size: 0.78rem;
-      color: var(--text2);
-      margin-top: 2px;
+      font-size: 0.75rem;
+      color: var(--text3);
+      margin-top: 3px;
     }
 
     .prova-chip {
-      margin-left: auto;
-      padding: 5px 12px;
+      padding: 4px 10px;
       border-radius: 20px;
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 800;
       flex-shrink: 0;
       letter-spacing: 0.02em;
       text-transform: uppercase;
+      white-space: nowrap;
     }
 
     .chip-soon {
@@ -758,8 +799,15 @@
     }
 
     @keyframes pulse-today {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.6; }
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.6;
+      }
     }
 
     /* ── DETALHE PROVA ── */
@@ -1410,7 +1458,7 @@
       padding: 28px 24px 24px;
       width: 100%;
       max-width: 420px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0,0,0,0.04);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.04);
       animation: slideUp 0.3s cubic-bezier(0.22, 1, 0.36, 1);
       max-height: 90vh;
       overflow-y: auto;
@@ -1841,14 +1889,13 @@
         font-size: 0.9rem;
       }
 
-      .prova-list {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
+      .prova-grid {
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
         gap: 14px;
       }
 
       .prova-card {
-        padding: 18px 20px;
+        padding: 16px 18px;
       }
 
       .prova-day {
@@ -2064,6 +2111,71 @@
         font-size: 1.2rem;
       }
     }
+
+    /* ── MOBILE PERFORMANCE ── */
+    @media (max-width: 899px) {
+
+      .schedule-table,
+      .prova-card,
+      .dever-item,
+      .aviso-item,
+      .content-card,
+      .quiz-q,
+      .main-card,
+      .day-tab,
+      .cal-day,
+      .quiz-option,
+      .back-btn,
+      .toast,
+      .modal-overlay,
+      .home-hero .date-badge {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+
+      .prova-card,
+      .dever-item,
+      .aviso-item,
+      .content-card,
+      .quiz-q {
+        background: #fff !important;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .main-card:hover,
+      .prova-card:hover {
+        transform: none;
+      }
+
+      .main-card {
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    .view.active {
+      transform: translateZ(0);
+    }
   </style>
 </head>
 
@@ -2230,10 +2342,13 @@
       <h2>📚 Escolha a Matéria</h2>
       <p class="modal-sub" style="margin-bottom: 24px;">Qual matéria você deseja estudar?</p>
       <div style="display: flex; gap: 12px; margin-bottom: 12px;">
-        <button class="btn btn-primary" onclick="window.location.href='content/historia.html'" style="background: #FF9F1C; flex: 1;">História</button>
-        <button class="btn btn-primary" onclick="window.location.href='content/redacao.html'" style="background: #9B59B6; flex: 1;">Redação</button>
+        <button class="btn btn-primary" onclick="window.location.href='content/historia.html'"
+          style="background: #FF9F1C; flex: 1;">História</button>
+        <button class="btn btn-primary" onclick="window.location.href='content/redacao.html'"
+          style="background: #9B59B6; flex: 1;">Redação</button>
       </div>
-      <button class="btn btn-secondary" onclick="closeModal('escolhaMateriaModal')" style="width: 100%;">Cancelar</button>
+      <button class="btn btn-secondary" onclick="closeModal('escolhaMateriaModal')"
+        style="width: 100%;">Cancelar</button>
     </div>
   </div>
 
@@ -2288,7 +2403,7 @@
         <div class="card-badge">1 novo</div>
       </div>
       <div class="main-card card-bernoulli card-full" onclick="window.open('https://mb4.bernoulli.com.br/', '_blank')">
-        <div class="card-icon"><img src="img/mb.webp" alt="Bernoulli Logo"></div>
+        <div class="card-icon"><img src="img/mb.webp" alt="Bernoulli Logo" loading="lazy" decoding="async"></div>
         <div class="card-label">Meu Bernoulli</div>
         <div class="card-sub">Acesse o sistema de ensino e conteúdos digitais</div>
         <div class="card-badge">Portal Externo</div>
@@ -2468,10 +2583,7 @@
       </div>
     </div>
     <div class="section">
-      <div class="prova-timeline-grid" id="horarioProvaTimelineGrid">
-        <div class="prova-list-col" id="horarioProvaListCol1"></div>
-        <div class="prova-list-col" id="horarioProvaListCol2"></div>
-      </div>
+      <div id="horarioProvaGridContainer"></div>
     </div>
   </div>
 
@@ -2484,10 +2596,7 @@
       </div>
     </div>
     <div class="section">
-      <div class="prova-timeline-grid" id="provaTimelineGrid">
-        <div class="prova-list-col" id="provaListCol1"></div>
-        <div class="prova-list-col" id="provaListCol2"></div>
-      </div>
+      <div id="provaGridContainer"></div>
     </div>
   </div>
 
@@ -2635,11 +2744,11 @@
   <script>
     // ── DATA ──
     const subColors = {
-      'História': '#3B82F6', 'Português': '#F97316', 'Redação': '#F43F5E',
-      'Matemática': '#0EA5E9', 'Inglês': '#D946EF', 'Geografia': '#EF4444',
-      'Biologia': '#22C55E', 'Literatura': '#8B5CF6', 'Física': '#EAB308',
-      'Proj. Flores': '#10B981', 'Ed. Física': '#84CC16', 'Química': '#EC4899',
-      'Filosofia': '#6366F1', 'Arte': '#FACC15', 'Intervalo': '#94A3B8',
+      'História': '#FF9F1C', 'Português': '#7B2FBE', 'Redação': '#9B59B6',
+      'Matemática': '#4361EE', 'Inglês': '#F72585', 'Geografia': '#E84393',
+      'Biologia': '#06D6A0', 'Literatura': '#8B5CF6', 'Física': '#3B82F6',
+      'Proj. Flores': '#10B981', 'Ed. Física': '#059669', 'Química': '#EF4444',
+      'Filosofia': '#6366F1', 'Arte': '#F59E0B', 'Intervalo': '#A0A0A0',
     };
     const timeSlots = ['07:00', '07:50', '08:40', '09:30', '09:50', '10:40', '11:30'];
 
@@ -2899,7 +3008,7 @@
     const LS_DEVER_EDIT = 'galileu_dever_edit_on';
     // Aumente este número quando publicar uma nova versão do site (novo HTML no host).
     // Assim, quem já visitou o site vai passar a ver os dados do novo arquivo em vez do que estava salvo.
-    const DATA_VERSION = 7;
+    const DATA_VERSION = 11;
 
     function saveToStorage() {
       const data = {
@@ -2943,7 +3052,7 @@
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       document.getElementById('view-' + name).classList.add('active');
       viewStack.push(name);
-      
+
       if (name === 'horario') {
         const d = new Date().getDay();
         const dayIdx = (d >= 1 && d <= 5) ? d - 1 : 0;
@@ -3117,81 +3226,108 @@
       strip.innerHTML = html;
     }
 
-    function renderHorarioProvas() {
-      const col1 = document.getElementById('horarioProvaListCol1');
-      const col2 = document.getElementById('horarioProvaListCol2');
-      if (!col1 || !col2) return;
+    function getProvaTemplate(p) {
+      const st = provaStatus(p);
+      const chipClass = { passed: 'chip-passed', today: 'chip-today', tomorrow: 'chip-tomorrow', soon: 'chip-soon', ok: 'chip-ok' }[st];
+      const chipLabel = { passed: 'Passou', today: 'HOJE!', tomorrow: 'Amanhã', soon: 'Em breve', ok: 'OK' }[st];
+      const dateBg = { passed: 'rgba(148,163,184,0.08)', today: 'rgba(245,158,11,0.08)', tomorrow: 'rgba(234,88,12,0.06)', soon: 'rgba(236,72,153,0.06)', ok: 'rgba(16,185,129,0.06)' }[st];
+      const dateColor = { passed: '#94A3B8', today: '#B45309', tomorrow: '#C2410C', soon: '#EC4899', ok: '#059669' }[st];
 
-      const mid = Math.ceil(provas.length / 2);
-      const leftProvas = provas.slice(0, mid);
-      const rightProvas = provas.slice(mid);
-
-      const renderCol = (list) => list.map(p => {
-        const st = provaStatus(p);
-        const chipClass = { passed: 'chip-passed', today: 'chip-today', tomorrow: 'chip-tomorrow', soon: 'chip-soon', ok: 'chip-ok' }[st];
-        const chipLabel = { passed: 'Passou', today: 'HOJE!', tomorrow: 'Amanhã', soon: 'Em breve', ok: 'OK' }[st];
-        const dateBg = { passed: 'rgba(148,163,184,0.08)', today: 'rgba(245,158,11,0.08)', tomorrow: 'rgba(234,88,12,0.06)', soon: 'rgba(236,72,153,0.06)', ok: 'rgba(16,185,129,0.06)' }[st];
-        const dateColor = { passed: '#94A3B8', today: '#B45309', tomorrow: '#C2410C', soon: '#EC4899', ok: '#059669' }[st];
-        
-        return `
+      return `
     <div class="prova-card status-${st}" onclick="openProva(${p.id})">
       <div class="prova-date-box" style="background:${dateBg}; border-color:transparent">
         <div class="prova-day" style="color:${dateColor}">${p.dia}</div>
-        <div class="prova-month">${p.mes}</div>
+        <div class="prova-month" style="color:${dateColor}">${p.mes}</div>
       </div>
       <div class="prova-info">
         <h3>${p.emoji} ${p.materia}</h3>
-        <p>📅 ${p.dia} de ${p.mes} · ${p.trimestre || p.bimestre || '1º Trimestre'}</p>
+        <p>${p.trimestre || p.bimestre || '1º Trimestre'}</p>
       </div>
       <div class="prova-chip ${chipClass}">${chipLabel}</div>
-    </div>
-  `;
-      }).join('');
+    </div>`;
+    }
 
-      col1.innerHTML = renderCol(leftProvas);
-      col2.innerHTML = renderCol(rightProvas);
+    function renderHorarioProvas() {
+      const container = document.getElementById('horarioProvaGridContainer');
+      if (!container) return;
+
+      const upcoming = provas.filter(p => provaStatus(p) !== 'passed');
+      const passed = provas.filter(p => provaStatus(p) === 'passed');
+
+      let html = '';
+
+      const monthMap = {};
+      upcoming.forEach(p => {
+        if (!monthMap[p.mes]) monthMap[p.mes] = [];
+        monthMap[p.mes].push(p);
+      });
+
+      Object.entries(monthMap).forEach(([mes, list]) => {
+        html += `<div class="prova-month-group">
+          <div class="prova-month-label">${mes}</div>
+          <div class="prova-grid">${list.map(getProvaTemplate).join('')}</div>
+        </div>`;
+      });
+
+      if (passed.length > 0) {
+        html += `<div class="prova-month-group">
+          <div class="prova-month-label" style="opacity:0.5">Já realizadas</div>
+          <div class="prova-grid">${passed.map(getProvaTemplate).join('')}</div>
+        </div>`;
+      }
+
+      if (!html) {
+        html = '<div class="empty"><div class="icon">📝</div><p>Nenhuma prova cadastrada.</p></div>';
+      }
+
+      container.innerHTML = html;
     }
 
     // ── PROVAS LIST ──
     function renderProvaList() {
-      const col1 = document.getElementById('provaListCol1');
-      const col2 = document.getElementById('provaListCol2');
-      if (!col1 || !col2) return;
+      const container = document.getElementById('provaGridContainer');
+      if (!container) return;
 
-      const mid = Math.ceil(provas.length / 2);
-      const leftProvas = provas.slice(0, mid);
-      const rightProvas = provas.slice(mid);
+      // Separate upcoming from passed
+      const upcoming = provas.filter(p => provaStatus(p) !== 'passed');
+      const passed = provas.filter(p => provaStatus(p) === 'passed');
 
-      const renderCol = (list) => list.map(p => {
-        const st = provaStatus(p);
-        const chipClass = { passed: 'chip-passed', today: 'chip-today', tomorrow: 'chip-tomorrow', soon: 'chip-soon', ok: 'chip-ok' }[st];
-        const chipLabel = { passed: 'Passou', today: 'HOJE!', tomorrow: 'Amanhã', soon: 'Em breve', ok: 'OK' }[st];
-        const dateBg = { passed: 'rgba(148,163,184,0.08)', today: 'rgba(245,158,11,0.08)', tomorrow: 'rgba(234,88,12,0.06)', soon: 'rgba(236,72,153,0.06)', ok: 'rgba(16,185,129,0.06)' }[st];
-        const dateColor = { passed: '#94A3B8', today: '#B45309', tomorrow: '#C2410C', soon: '#EC4899', ok: '#059669' }[st];
-        
-        return `
-    <div class="prova-card status-${st}" onclick="openProva(${p.id})">
-      <div class="prova-date-box" style="background:${dateBg}; border-color:transparent">
-        <div class="prova-day" style="color:${dateColor}">${p.dia}</div>
-        <div class="prova-month">${p.mes}</div>
-      </div>
-      <div class="prova-info">
-        <h3>${p.emoji} ${p.materia}</h3>
-        <p>📅 ${p.dia} de ${p.mes} · ${p.trimestre || p.bimestre || '1º Trimestre'}</p>
-      </div>
-      <div class="prova-chip ${chipClass}">${chipLabel}</div>
-    </div>
-  `;
-      }).join('');
+      let html = '';
 
-      col1.innerHTML = renderCol(leftProvas);
-      col2.innerHTML = renderCol(rightProvas);
+      // Group upcoming by month
+      const monthMap = {};
+      upcoming.forEach(p => {
+        const key = p.mes;
+        if (!monthMap[key]) monthMap[key] = [];
+        monthMap[key].push(p);
+      });
+
+      Object.entries(monthMap).forEach(([mes, list]) => {
+        html += `<div class="prova-month-group">
+          <div class="prova-month-label">${mes}</div>
+          <div class="prova-grid">${list.map(getProvaTemplate).join('')}</div>
+        </div>`;
+      });
+
+      // Passed provas as a collapsed group
+      if (passed.length > 0) {
+        html += `<div class="prova-month-group">
+          <div class="prova-month-label" style="opacity:0.5">Já realizadas</div>
+          <div class="prova-grid">${passed.map(getProvaTemplate).join('')}</div>
+        </div>`;
+      }
+
+      if (!html) {
+        html = '<div class="empty"><div class="icon">📝</div><p>Nenhuma prova cadastrada.</p></div>';
+      }
+
+      container.innerHTML = html;
     }
 
     function openProva(id) {
       selectedProva = provas.find(p => p.id === id);
       if (!selectedProva) return;
-      
+
       if (selectedProva.materia === "Redação e História") {
         document.getElementById('escolhaMateriaModal').style.display = 'flex';
         return;
