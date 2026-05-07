@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Química · Resumo de Estudo</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+        :root {
+            --c: #1d4ed8;
+            --cm: #2563eb;
+            --cl: #eff3ff;
+            --cs: rgba(29, 78, 216, 0.09);
+            --gold: #c9933a;
+            --gold-l: #fdf3e3;
+            --red: #dc2626;
+            --red-l: #fef2f2;
+            --bg: #f4f7f5;
+            --bg2: #ffffff;
+            --txt: #0f172a;
+            --txt2: #1e3a8a;
+            --txt3: #64748b;
+            --bdr: rgba(29, 78, 216, 0.10);
+            --r: 16px;
+            --r-sm: 10px;
+            --sh: 0 2px 16px rgba(29, 78, 216, 0.08);
+            --sh-lg: 0 8px 40px rgba(29, 78, 216, 0.14);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at 20% 10%, rgba(29, 78, 216, 0.06) 0%, transparent 50%),
+                radial-gradient(circle at 80% 90%, rgba(29, 78, 216, 0.04) 0%, transparent 50%),
+                var(--bg);
+            font-family: 'DM Sans', sans-serif;
+            color: var(--txt);
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 24px;
+            left: 24px;
+            z-index: 100;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--c);
+            color: white;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+            box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+            transition: all 0.25s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .back-btn:hover {
+            box-shadow: 0 8px 24px rgba(29, 78, 216, 0.35);
+            transform: translateY(-2px);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0f1f4b 0%, #1a3a6b 100%);
+            border-radius: 24px;
+            padding: 48px 32px 40px;
+            margin: 60px auto 40px;
+            max-width: 1000px;
+            text-align: center;
+            color: white;
+            box-shadow: var(--sh-lg);
+        }
+
+        .eyebrow {
+            display: inline-block;
+            background: #c9933a;
+            color: #0f172a;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            padding: 6px 16px;
+            border-radius: 30px;
+            margin-bottom: 20px;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 800;
+            font-size: 3.2rem;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero .subtitle {
+            font-size: 1.2rem;
+            font-weight: 400;
+            opacity: 0.9;
+            margin-bottom: 24px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 32px;
+        }
+
+        .chip {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(4px);
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .quiz-btn {
+            background: white;
+            color: var(--c);
+            font-weight: 700;
+            padding: 14px 32px;
+            border-radius: 40px;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 1.1rem;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.25s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .quiz-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        .card {
+            background: var(--bg2);
+            border-radius: var(--r);
+            padding: 32px 28px;
+            box-shadow: var(--sh);
+            border: 1px solid var(--bdr);
+            position: relative;
+            overflow: hidden;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--c);
+            border-radius: 0 8px 8px 0;
+        }
+
+        .card-tag {
+            font-family: 'DM Mono', monospace;
+            font-weight: 500;
+            font-size: 0.8rem;
+            color: var(--cm);
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .card h2 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 2rem;
+            margin-bottom: 24px;
+            color: var(--txt2);
+        }
+
+        .topic {
+            border-top: 1px solid var(--bdr);
+            padding-top: 28px;
+            margin-top: 8px;
+        }
+
+        .topic:first-of-type {
+            border-top: none;
+            padding-top: 0;
+        }
+
+        .topic-label {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--cm);
+            letter-spacing: 0.6px;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+
+        .topic h3 {
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 600;
+            font-size: 1.3rem;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--txt);
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            background: var(--cm);
+            border-radius: 50%;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        /* biblioteca de componentes */
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+            border-radius: var(--r-sm);
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+        }
+
+        .compare-table th,
+        .compare-table td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--bdr);
+        }
+
+        .compare-table thead th {
+            background: var(--cl);
+            font-weight: 600;
+            color: var(--txt2);
+        }
+
+        .compare-table .col-a {
+            background: #f8faff;
+        }
+
+        .compare-table .col-b {
+            background: #f0f4ff;
+        }
+
+        .funcao-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 8px;
+        }
+
+        .funcao-card {
+            background: #f9fbff;
+            border: 1px solid var(--bdr);
+            border-radius: var(--r-sm);
+            padding: 20px 16px;
+            text-align: center;
+            transition: all 0.25s ease;
+        }
+
+        .funcao-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--sh);
+        }
+
+        .funcao-icon {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .funcao-nome {
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--txt2);
+        }
+
+        .funcao-desc {
+            font-size: 0.85rem;
+            color: var(--txt3);
+            line-height: 1.4;
+        }
+
+        .flow-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .flow-step {
+            position: relative;
+            padding-left: 40px;
+            padding-bottom: 28px;
+        }
+
+        .flow-step::before {
+            content: '';
+            position: absolute;
+            left: 14px;
+            top: 32px;
+            width: 2px;
+            height: calc(100% - 32px);
+            background: var(--bdr);
+        }
+
+        .flow-step:last-child::before {
+            display: none;
+        }
+
+        .flow-num {
+            position: absolute;
+            left: 0;
+            top: 2px;
+            background: var(--c);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            font-family: 'DM Mono', monospace;
+            box-shadow: 0 2px 6px rgba(29, 78, 216, 0.2);
+            z-index: 2;
+        }
+
+        .flow-title {
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: var(--txt);
+        }
+
+        .flow-desc {
+            font-size: 0.9rem;
+            color: var(--txt3);
+        }
+
+        .energy-compare {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .energy-card {
+            background: #f9fbff;
+            border-radius: var(--r-sm);
+            padding: 20px;
+            border: 1px solid var(--bdr);
+        }
+
+        .energy-title {
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--txt);
+        }
+
+        .energy-badge {
+            background: var(--cl);
+            color: var(--c);
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 2px 10px;
+            border-radius: 20px;
+        }
+
+        .energy-desc {
+            font-size: 0.9rem;
+            color: var(--txt3);
+        }
+
+        .identify-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 16px;
+        }
+
+        .identify-card {
+            border-radius: var(--r-sm);
+            padding: 20px;
+            border: 1px solid var(--bdr);
+            background: #fafcff;
+        }
+
+        .identify-label {
+            font-weight: 800;
+            font-size: 1rem;
+            margin-bottom: 12px;
+            color: var(--c);
+        }
+
+        .identify-clue {
+            font-size: 0.85rem;
+            margin-bottom: 6px;
+            color: var(--txt2);
+        }
+
+        .risk-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .risk-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            background: #fff8f8;
+            padding: 12px 16px;
+            border-radius: var(--r-sm);
+            border-left: 4px solid #fca5a5;
+        }
+
+        .risk-icon {
+            font-size: 1.2rem;
+        }
+
+        .risk-name {
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .risk-desc {
+            font-size: 0.85rem;
+            color: var(--txt3);
+        }
+
+        .cholesterol-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .chol-card {
+            padding: 20px;
+            border-radius: var(--r-sm);
+            text-align: center;
+        }
+
+        .chol-card.ldl {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+        }
+
+        .chol-card.hdl {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+        }
+
+        .chol-label {
+            font-weight: 800;
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+        }
+
+        .chol-nick {
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .fat-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .fat-table th,
+        .fat-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--bdr);
+        }
+
+        .fat-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+
+        .fat-badge.bad {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .fat-badge.good {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .base-pairs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+        }
+
+        .base-pair {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #f8faff;
+            padding: 10px 20px;
+            border-radius: 40px;
+            border: 1px solid var(--bdr);
+        }
+
+        .base {
+            font-weight: 800;
+            font-family: 'DM Mono', monospace;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: white;
+        }
+
+        .base.A {
+            background: #1d4ed8;
+        }
+
+        .base.T {
+            background: #b45309;
+        }
+
+        .base.G {
+            background: #15803d;
+        }
+
+        .base.C {
+            background: #7c3aed;
+        }
+
+        .base.U {
+            background: #be123c;
+        }
+
+        .base-arrow {
+            font-weight: 500;
+            color: var(--txt3);
+            font-size: 0.9rem;
+        }
+
+        .food-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .food-chip {
+            background: #eff3ff;
+            color: var(--txt2);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .video-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: #f9fbff;
+            border-radius: var(--r-sm);
+            padding: 20px;
+            border: 1px solid var(--bdr);
+        }
+
+        .video-icon {
+            background: var(--c);
+            color: white;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .video-title {
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .video-sub {
+            font-size: 0.85rem;
+            color: var(--txt3);
+            margin-bottom: 6px;
+        }
+
+        .video-link {
+            color: var(--cm);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .tip-box {
+            background: #fef9e7;
+            border-left: 4px solid #f59e0b;
+            padding: 16px 20px;
+            border-radius: var(--r-sm);
+            font-size: 0.95rem;
+            margin-top: 12px;
+        }
+
+        .card-dicas {
+            background: linear-gradient(135deg, #eef2ff 0%, #dbeafe 100%);
+            border: 1px solid var(--bdr);
+        }
+
+        .card-dicas ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .card-dicas li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        .boa-sorte {
+            text-align: center;
+            font-weight: 600;
+            color: var(--gold);
+            margin-top: 20px;
+            font-size: 1.1rem;
+        }
+
+        /* quiz */
+        .quiz-container {
+            background: var(--bg2);
+            border-radius: var(--r);
+            padding: 32px;
+            box-shadow: var(--sh);
+            border: 1px solid var(--bdr);
+        }
+
+        .quiz-question {
+            margin-bottom: 28px;
+            border-bottom: 1px solid var(--bdr);
+            padding-bottom: 20px;
+        }
+
+        .quiz-question p {
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .quiz-option {
+            background: #f8fafc;
+            border: 1px solid var(--bdr);
+            padding: 10px 16px;
+            border-radius: var(--r-sm);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 400;
+            user-select: none;
+        }
+
+        .quiz-option:hover {
+            background: #eff3ff;
+        }
+
+        .quiz-option.selected {
+            background: #dbeafe;
+            border-color: #3b82f6;
+            font-weight: 500;
+        }
+
+        .quiz-option.correct {
+            background: #dcfce7;
+            border-color: #86efac;
+            color: #15803d;
+        }
+
+        .quiz-option.wrong {
+            background: #fee2e2;
+            border-color: #fca5a5;
+            color: #b91c1c;
+        }
+
+        .open-answer-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .open-answer-input {
+            width: 100%;
+            padding: 12px;
+            border-radius: var(--r-sm);
+            border: 1px solid var(--bdr);
+            font-family: 'DM Sans', sans-serif;
+            resize: vertical;
+        }
+
+        .verify-btn {
+            align-self: flex-start;
+            background: var(--cm);
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-weight: 500;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+
+        .verify-btn:hover {
+            background: var(--c);
+            transform: translateY(-1px);
+        }
+
+        .rationale {
+            background: #f0f4ff;
+            padding: 14px;
+            border-radius: var(--r-sm);
+            margin-top: 12px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .rationale.show {
+            display: block;
+        }
+
+        .submit-btn {
+            background: var(--c);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.25s;
+            margin: 20px 0;
+        }
+
+        .submit-btn:hover {
+            background: var(--cm);
+            transform: translateY(-2px);
+        }
+
+        .result-circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: conic-gradient(var(--c) 0% var(--percent, 0%), #e2e8f0 var(--percent, 0%) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            font-weight: 800;
+            font-size: 1.6rem;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .energy-compare,
+            .cholesterol-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .funcao-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .back-btn {
+                top: 12px;
+                left: 12px;
+                padding: 8px 14px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a href="../index.html" class="back-btn">← Galileu</a>
+
+    <section class="hero">
+        <div class="eyebrow">⚗️ Química · 9º Ano · Revisão</div>
+        <h1>Estrutura Atômica</h1>
+        <p class="subtitle">Dos gregos ao modelo quântico · partículas subatômicas · semelhanças atômicas</p>
+        <div class="chips">
+            <span class="chip">Dalton</span>
+            <span class="chip">Thomson</span>
+            <span class="chip">Rutherford</span>
+            <span class="chip">Bohr</span>
+            <span class="chip">Isótopos</span>
+            <span class="chip">Íons</span>
+        </div>
+        <a href="#quiz" class="quiz-btn">📝 Ir para o Quiz de Revisão</a>
+    </section>
+
+    <main class="container">
+        <!-- Cards de conteúdo omitidos para brevidade, mas são exatamente os mesmos do HTML original fornecido -->
+        <!-- Parte 1 -->
+        <article class="card">
+            <span class="card-tag">Parte 1</span>
+            <h2>As Origens do Pensamento Atômico</h2>
+            <div class="topic">
+                <div class="topic-label">Tópico 01</div>
+                <h3><span class="dot"></span>Ideias gregas sobre a matéria</h3>
+                <div class="energy-compare">
+                    <div class="energy-card">
+                        <div class="energy-title">Demócrito <span class="energy-badge">460-370 a.C.</span></div>
+                        <div class="energy-desc">Matéria composta por partículas indivisíveis, os
+                            <strong>átomos</strong> ("não divisível"). Visão <strong>descontínua</strong>: átomos e
+                            vazio.
+                        </div>
+                    </div>
+                    <div class="energy-card">
+                        <div class="energy-title">Aristóteles <span class="energy-badge">384-322 a.C.</span></div>
+                        <div class="energy-desc">Tudo formado por quatro elementos (terra, água, ar, fogo). Matéria
+                            <strong>contínua</strong>, sem partículas fundamentais.
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-box"><strong>Atenção:</strong> Essas ideias não são modelos científicos, pois não se
+                    baseavam em experimentação, apenas em reflexões filosóficas.</div>
+            </div>
+            <div class="topic">
+                <div class="topic-label">Tópico 02</div>
+                <h3><span class="dot"></span>O que é um modelo científico?</h3>
+                <div class="funcao-grid">
+                    <div class="funcao-card">
+                        <div class="funcao-icon">🔍</div>
+                        <div class="funcao-nome">Representação simplificada</div>
+                        <div class="funcao-desc">Visualiza o complexo, permitindo entender o invisível.</div>
+                    </div>
+                    <div class="funcao-card">
+                        <div class="funcao-icon">💡</div>
+                        <div class="funcao-nome">Explica fenômenos</div>
+                        <div class="funcao-desc">Conecta observações experimentais a uma estrutura lógica.</div>
+                    </div>
+                    <div class="funcao-card">
+                        <div class="funcao-icon">🔄</div>
+                        <div class="funcao-nome">Evolui com evidências</div>
+                        <div class="funcao-desc">Novos experimentos podem derrubar ou refinar o modelo vigente.</div>
+                    </div>
+                </div>
+            </div>
+            <div class="topic">
+                <div class="topic-label">Tópico 03</div>
+                <h3><span class="dot"></span>Modelo de Dalton (1803)</h3>
+                <div class="flow-steps">
+                    <div class="flow-step">
+                        <div class="flow-num">1</div>
+                        <div class="flow-body">
+                            <div class="flow-title">Base experimental</div>
+                            <div class="flow-desc">Leis das reações químicas: Lavoisier (conservação da massa) e Proust
+                                (proporções definidas).</div>
+                        </div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-num">2</div>
+                        <div class="flow-body">
+                            <div class="flow-title">Definição do átomo</div>
+                            <div class="flow-desc">Esfera maciça, indivisível e indestrutível, tipo "bola de bilhar".
+                                Átomos de um mesmo elemento têm massas iguais.</div>
+                        </div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-num">3</div>
+                        <div class="flow-body">
+                            <div class="flow-title">Limitação</div>
+                            <div class="flow-desc">Não explicava fenômenos elétricos (ex.: pente que atrai papel), pois
+                                não considerava cargas nem divisão do átomo.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+        <!-- Parte 2 -->
+        <article class="card">
+            <span class="card-tag">Parte 2</span>
+            <h2>A Descoberta da Eletricidade e do Núcleo</h2>
+            <div class="topic">
+                <div class="topic-label">Tópico 04</div>
+                <h3><span class="dot"></span>Modelo de Thomson (1898)</h3>
+                <div class="flow-steps">
+                    <div class="flow-step">
+                        <div class="flow-num">1</div>
+                        <div class="flow-body">
+                            <div class="flow-title">Experimento</div>
+                            <div class="flow-desc">Tubo de raios catódicos: feixe do cátodo (−) para o ânodo (+),
+                                fazendo girar um catavento → partículas com massa.</div>
+                        </div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-num">2</div>
+                        <div class="flow-body">
+                            <div class="flow-title">Descoberta</div>
+                            <div class="flow-desc">O feixe era atraído por placas positivas e repelido por negativas:
+                                partículas negativas, os <strong>elétrons</strong>.</div>
+                        </div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-num">3</div>
+                        <div class="flow-body">
+                            <div class="flow-title">Modelo do "Cupcake de passas"</div>
+                            <div class="flow-desc">Esfera de carga positiva com elétrons incrustados uniformemente.
+                                Explicava a eletrização por atrito (transferência de elétrons).</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-box"><strong>Analogia do morango:</strong> a polpa vermelha = esfera positiva; as
+                    pequenas sementes na superfície = elétrons incrustados.</div>
+            </div>
+            <div class="topic">
+                <div class="topic-label">Tópico 05</div>
+                <h3><span class="dot"></span>Radioatividade e descobertas precursoras</h3>
+                <div class="flow-steps">
+                    <div class="flow-step">
+                        <div class="flow-num">1</div>
+                        <div class="flow-body">
+                            <div class="flow-title">1895 – Raios X</div>
+                            <div class="flow-desc">Röntgen descobre radiação que atravessa materiais macios.</div>
+                        </div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-num">2</div>
+                        <div class="flow-body">
+                            <div class="flow-title">1896 – Radioatividade</div>
+                            <div class="flow-desc">Becquerel observa que sais de urânio emitem radiação espontaneamente.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-num">3</div>
+                        <div class="flow-body">
+                            <div class="flow-title">1898 – Partículas alfa e beta</div>
+                            <div class="flow-desc">Rutherford classifica: alfa (positivas, pesadas), beta (negativas,
+                                leves).</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="topic">
+                <div class="topic-label">Tópico 06</div>
+                <h3><span class="dot"></span>Modelo de Rutherford (1911)</h3>
+                <div class="flow-steps">
+                    <div class="flow-step">
+                        <div class="flow-num">1</div>
+                        <div class="flow-body">
+                            <div class="flow-title">Experimento da lâmina de ouro</div>
+                            <div class="flow-desc">Bombardeio de fina folha de ouro com partículas alfa.</div>
+                        </div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-num">2</div>
+                        <div class="flow-body">
+                            <div class="flow-title">Resultados</div>
+                            <div class="flow-desc">Maioria atravessou sem desvio; algumas se desviaram; pouquíssimas
+                                ricochetearam.</div>
+                        </div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-num">3</div>
+                        <div class="flow-body">
+                            <div class="flow-title">Conclusões</div>
+                            <div class="flow-desc">Núcleo pequeno, denso e positivo. Elétrons giram ao redor na
+                                eletrosfera. Átomo é majoritariamente espaço vazio.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-box"><strong>Problema:</strong> pela física clássica, elétrons em movimento perderiam
+                    energia e cairiam no núcleo → átomo instável. Faltava explicar a estabilidade.</div>
+            </div>
+        </article>
+        <!-- Parte 3 -->
+        <article class="card">
+            <span class="card-tag">Parte 3</span>
+            <h2>O Átomo Quântico de Bohr</h2>
+            <div class="topic">
+                <div class="topic-label">Tópico 07</div>
+                <h3><span class="dot"></span>Modelo de Bohr (1913)</h3>
+                <div class="compare-table-wrapper" style="overflow-x: auto;">
+                    <table class="compare-table">
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th class="col-a">Rutherford</th>
+                                <th class="col-b">Bohr</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Estrutura</td>
+                                <td class="col-a">Núcleo positivo + elétrons em órbita</td>
+                                <td class="col-b">Núcleo positivo + níveis quantizados de energia</td>
+                            </tr>
+                            <tr>
+                                <td>Estabilidade</td>
+                                <td class="col-a">Não explicada (elétron cairia)</td>
+                                <td class="col-b">Órbitas estacionárias sem emissão de energia</td>
+                            </tr>
+                            <tr>
+                                <td>Emissão de luz</td>
+                                <td class="col-a">Não explicava espectros</td>
+                                <td class="col-b">Explica cores por transições eletrônicas</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="flow-steps" style="margin-top:20px;">
+                    <div class="flow-step">
+                        <div class="flow-num">1</div>
+                        <div class="flow-body">
+                            <div class="flow-title">Níveis quantizados</div>
+                            <div class="flow-desc">Elétrons só ocupam órbitas com energias específicas (estados
+                                estacionários).</div>
+                        </div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-num">2</div>
+                        <div class="flow-body">
+                            <div class="flow-title">Absorção de energia</div>
+                            <div class="flow-desc">Elétron salta para nível mais externo ao receber energia.</div>
+                        </div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-num">3</div>
+                        <div class="flow-body">
+                            <div class="flow-title">Emissão de luz</div>
+                            <div class="flow-desc">Ao retornar, emite luz cuja cor corresponde à diferença de energia
+                                entre os níveis.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="topic">
+                <div class="topic-label">Tópico 08</div>
+                <h3><span class="dot"></span>Cores dos fogos de artifício</h3>
+                <div class="food-chips"><span class="food-chip">🔴 Lítio</span><span class="food-chip">🟡
+                        Sódio</span><span class="food-chip">🟠 Cálcio</span><span class="food-chip">🟢 Bário</span><span
+                        class="food-chip">🔵 Cobre</span><span class="food-chip">🟣 Potássio</span></div>
+                <p style="font-size:0.9rem;color:var(--txt3);margin-top:8px;">Cada elemento emite luz em comprimentos de
+                    onda específicos devido às transições eletrônicas.</p>
+            </div>
+        </article>
+        <!-- Parte 4 -->
+        <article class="card">
+            <span class="card-tag">Parte 4</span>
+            <h2>Partículas Subatômicas e Representação</h2>
+            <div class="topic">
+                <div class="topic-label">Tópico 09</div>
+                <h3><span class="dot"></span>Partículas subatômicas</h3>
+                <div style="overflow-x:auto;">
+                    <table class="compare-table">
+                        <thead>
+                            <tr>
+                                <th>Partícula</th>
+                                <th>Símbolo</th>
+                                <th>Carga</th>
+                                <th>Massa relativa</th>
+                                <th>Localização</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Próton</strong></td>
+                                <td>p</td>
+                                <td>+1</td>
+                                <td>~1 u</td>
+                                <td>Núcleo</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Nêutron</strong></td>
+                                <td>n</td>
+                                <td>0</td>
+                                <td>~1 u</td>
+                                <td>Núcleo</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Elétron</strong></td>
+                                <td>e⁻</td>
+                                <td>-1</td>
+                                <td>~0 u</td>
+                                <td>Eletrosfera</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="tip-box"><strong>Descoberta do nêutron:</strong> Chadwick (1932). Atua como "amortecedor" da
+                    repulsão entre prótons, garantindo estabilidade nuclear.</div>
+            </div>
+            <div class="topic">
+                <div class="topic-label">Tópico 10</div>
+                <h3><span class="dot"></span>Número atômico (Z), massa (A) e representação</h3>
+                <div class="base-pairs">
+                    <div class="base-pair">
+                        <div class="base A">Z</div><span class="base-arrow">= nº de prótons</span>
+                        <div class="base T">A</div><span class="base-arrow">= Z + N</span>
+                    </div>
+                </div>
+                <p style="margin-top:12px;">Representação genérica: <sup>A</sup><sub>Z</sub>X <sup>carga</sup>. Ex.:
+                    sódio neutro: <sup>23</sup><sub>11</sub>Na (11p, 12n, 11e⁻).</p>
+            </div>
+            <div class="topic">
+                <div class="topic-label">Tópico 11</div>
+                <h3><span class="dot"></span>Íons</h3>
+                <div class="energy-compare">
+                    <div class="energy-card">
+                        <div class="energy-title">Cátion <span class="energy-badge">+</span></div>
+                        <div class="energy-desc">Perde elétrons, carga positiva. Ex.:
+                            <sup>40</sup><sub>20</sub>Ca<sup>2+</sup> (20p, 20n, 18e⁻).
+                        </div>
+                    </div>
+                    <div class="energy-card">
+                        <div class="energy-title">Ânion <span class="energy-badge">−</span></div>
+                        <div class="energy-desc">Ganha elétrons, carga negativa. Ex.:
+                            <sup>14</sup><sub>7</sub>N<sup>3-</sup> (7p, 7n, 10e⁻).
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="topic">
+                <div class="topic-label">Tópico 12</div>
+                <h3><span class="dot"></span>Semelhanças atômicas</h3>
+                <div class="funcao-grid">
+                    <div class="funcao-card">
+                        <div class="funcao-icon">🧬</div>
+                        <div class="funcao-nome">Isótopos</div>
+                        <div class="funcao-desc">Mesmo Z, A diferente. Ex.: <sup>23</sup>Na e <sup>24</sup>Na.</div>
+                    </div>
+                    <div class="funcao-card">
+                        <div class="funcao-icon">⚖️</div>
+                        <div class="funcao-nome">Isóbaros</div>
+                        <div class="funcao-desc">Mesmo A, Z diferente. Ex.: <sup>23</sup>Na e <sup>23</sup>Mg.</div>
+                    </div>
+                    <div class="funcao-card">
+                        <div class="funcao-icon">🔄</div>
+                        <div class="funcao-nome">Isótonos</div>
+                        <div class="funcao-desc">Mesmo N (nº de nêutrons). Ex.: <sup>23</sup>Na (N=12) e <sup>24</sup>Mg
+                            (N=12).</div>
+                    </div>
+                    <div class="funcao-card">
+                        <div class="funcao-icon">⚡</div>
+                        <div class="funcao-nome">Isoeletrônicos</div>
+                        <div class="funcao-desc">Mesmo nº de elétrons. Ex.: Al<sup>3+</sup> e Ne (10e⁻).</div>
+                    </div>
+                </div>
+            </div>
+        </article>
+        <!-- Parte 5 -->
+        <article class="card">
+            <span class="card-tag">Parte 5</span>
+            <h2>Cálculo de Partículas Subatômicas</h2>
+            <div class="topic">
+                <div class="topic-label">Tópico 13</div>
+                <h3><span class="dot"></span>Fórmulas e exemplos</h3>
+                <div class="flow-steps">
+                    <div class="flow-step">
+                        <div class="flow-num">1</div>
+                        <div class="flow-body">
+                            <div class="flow-title">Z = p⁺</div>
+                            <div class="flow-desc">Número atômico define o elemento.</div>
+                        </div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-num">2</div>
+                        <div class="flow-body">
+                            <div class="flow-title">A = Z + N</div>
+                            <div class="flow-desc">Massa = prótons + nêutrons.</div>
+                        </div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-num">3</div>
+                        <div class="flow-body">
+                            <div class="flow-title">Átomo neutro: e⁻ = p⁺</div>
+                            <div class="flow-desc">Cátion: e⁻ = p⁺ – carga. Ânion: e⁻ = p⁺ + |carga|.</div>
+                        </div>
+                    </div>
+                </div>
+                <div style="overflow-x:auto;margin-top:16px;">
+                    <table class="compare-table">
+                        <thead>
+                            <tr>
+                                <th>Exemplo</th>
+                                <th>Z</th>
+                                <th>A</th>
+                                <th>p⁺</th>
+                                <th>e⁻</th>
+                                <th>N</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><sup>23</sup><sub>11</sub>Na</td>
+                                <td>11</td>
+                                <td>23</td>
+                                <td>11</td>
+                                <td>11</td>
+                                <td>12</td>
+                            </tr>
+                            <tr>
+                                <td><sup>27</sup><sub>13</sub>Al<sup>3+</sup></td>
+                                <td>13</td>
+                                <td>27</td>
+                                <td>13</td>
+                                <td>10</td>
+                                <td>14</td>
+                            </tr>
+                            <tr>
+                                <td><sup>32</sup><sub>16</sub>S<sup>2-</sup></td>
+                                <td>16</td>
+                                <td>32</td>
+                                <td>16</td>
+                                <td>18</td>
+                                <td>16</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </article>
+        <!-- Dicas finais -->
+        <article class="card card-dicas">
+            <span class="card-tag">Dicas para a prova</span>
+            <h2>🚀 Pontos essenciais</h2>
+            <ul>
+                <li>🔹 <strong>Evolução dos modelos:</strong> saiba a sequência Dalton → Thomson → Rutherford → Bohr e o
+                    que cada um resolveu.</li>
+                <li>🔹 <strong>Partículas subatômicas:</strong> decore cargas, massas e localização. Nêutron =
+                    estabilidade nuclear.</li>
+                <li>🔹 <strong>Semelhanças atômicas:</strong> não confunda isótopos (mesmo Z) com isóbaros (mesmo A).
+                    Pratique com pares.</li>
+                <li>🔹 <strong>Cálculo de íons:</strong> lembre-se que a carga altera apenas os elétrons, nunca os
+                    prótons ou nêutrons.</li>
+            </ul>
+            <div class="boa-sorte">✨ Boa sorte na avaliação! Você está preparado(a).</div>
+        </article>
+
+        <!-- Quiz -->
+        <section id="quiz" class="quiz-container">
+            <h2 style="font-family:'Playfair Display',serif;font-weight:700;font-size:1.8rem;margin-bottom:20px;">📝
+                Quiz de Revisão</h2>
+            <div id="quiz-questions"></div>
+            <button id="submit-quiz" class="submit-btn">Enviar Respostas</button>
+            <div id="quiz-result" style="display:none;text-align:center;">
+                <div class="result-circle" id="result-circle"></div>
+                <p id="result-message" style="font-weight:600;margin-top:12px;"></p>
+                <button onclick="location.reload()" class="submit-btn" style="margin-top:20px;">↺ Refazer o
+                    Quiz</button>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        (function () {
+            const questionsData = [{
+                type: 'mcq',
+                q: "Qual dos filósofos gregos defendia que a matéria era composta por partículas indivisíveis chamadas átomos?",
+                options: ["Aristóteles", "Demócrito", "Platão", "Sócrates"],
+                answer: 1,
+                rationale: "Demócrito criou o conceito de átomo indivisível (460-370 a.C.)."
+            }, {
+                type: 'mcq',
+                q: "O modelo atômico de Dalton descrevia o átomo como:",
+                options: ["Uma esfera positiva com elétrons incrustados",
+                    "Uma esfera maciça, indivisível e indestrutível",
+                    "Um núcleo pequeno circundado por elétrons em órbitas",
+                    "Uma região central neutra com prótons e elétrons"
+                ],
+                answer: 1,
+                rationale: "Dalton via o átomo como esfera maciça e indivisível, tipo 'bola de bilhar'."
+            }, {
+                type: 'mcq',
+                q: "Thomson utilizou em seus experimentos um dispositivo conhecido como:",
+                options: ["Câmara de nuvens", "Espectroscópio de prisma", "Tubo de raios catódicos",
+                    "Contador Geiger"
+                ],
+                answer: 2,
+                rationale: "Foi no tubo de raios catódicos que Thomson observou o desvio do feixe e descobriu o elétron."
+            }, {
+                type: 'mcq',
+                q: "No modelo do “pudim de passas” de Thomson, as passas representam:",
+                options: ["Os prótons", "Os nêutrons", "Os elétrons", "A carga positiva"],
+                answer: 2,
+                rationale: "As passas são os elétrons incrustados na massa positiva do pudim."
+            }, {
+                type: 'mcq',
+                q: "No experimento da lâmina de ouro, a maioria das partículas alfa atravessou sem desviar. Isso indicou que:",
+                options: ["O átomo é maciço", "O núcleo é muito grande", "O átomo é principalmente espaço vazio",
+                    "O ouro repele partículas alfa"
+                ],
+                answer: 2,
+                rationale: "A passagem sem desvio comprova a existência de vasto espaço vazio no átomo."
+            }, {
+                type: 'mcq',
+                q: "De acordo com o modelo de Bohr, quando um elétron absorve energia, ele:",
+                options: ["Cai para um nível de menor energia", "Emite luz visível", "Salta para um nível mais externo",
+                    "Fica parado no mesmo nível"
+                ],
+                answer: 2,
+                rationale: "O elétron salta para um nível de maior energia (excitação)."
+            }, {
+                type: 'mcq',
+                q: "Qual partícula subatômica possui carga positiva e está localizada no núcleo?",
+                options: ["Elétron", "Nêutron", "Próton", "Fóton"],
+                answer: 2,
+                rationale: "Próton tem carga +1 e fica no núcleo."
+            }, {
+                type: 'mcq',
+                q: "O número atômico (Z) de um elemento corresponde ao número de:",
+                options: ["Nêutrons", "Elétrons", "Prótons", "Prótons + nêutrons"],
+                answer: 2,
+                rationale: "Z = número de prótons, identidade do elemento químico."
+            }, {
+                type: 'mcq',
+                q: "Um átomo com 11 prótons, 12 nêutrons e 10 elétrons é:",
+                options: ["Um cátion", "Um ânion", "Um átomo neutro", "Um isótopo"],
+                answer: 0,
+                rationale: "Menos elétrons que prótons: carga +1 → cátion. Representa o Na⁺."
+            }, {
+                type: 'mcq',
+                q: "Os átomos de carbono‑12 e carbono‑14 são classificados como:",
+                options: ["Isóbaros", "Isótonos", "Isótopos", "Isoeletrônicos"],
+                answer: 2,
+                rationale: "Mesmo Z (6) e diferentes A (12 e 14) → isótopos."
+            }, {
+                type: 'mcq',
+                q: "Espécies que possuem o mesmo número de massa (A) mas diferentes números atômicos são chamadas de:",
+                options: ["Isótopos", "Isóbaros", "Isótonos", "Isoeletrônicas"],
+                answer: 1,
+                rationale: "Isóbaros: mesmo A, Z diferentes."
+            }, {
+                type: 'mcq',
+                q: "Qual modelo atômico explica a emissão de luz colorida pelos elementos nos fogos de artifício?",
+                options: ["Dalton", "Thomson", "Rutherford", "Bohr"],
+                answer: 3,
+                rationale: "Bohr explica as cores através das transições eletrônicas entre níveis quantizados."
+            }, {
+                type: 'open',
+                q: "Explique por que o modelo atômico de Dalton não conseguia explicar o fenômeno de um pente que, após passar pelo cabelo, atrai pequenos pedaços de papel. Em seguida, mostre como o modelo de Thomson resolveu essa questão.",
+                keywords: ["elétrons", "elétron", "cargas", "Thomson", "pudim", "passas", "transferência",
+                    "atrito", "eletrização", "negativos", "negativas"
+                ],
+                minMatch: 2,
+                rationale: "Dalton considerava o átomo indivisível e sem cargas internas, não explicando a transferência de elétrons. Thomson introduziu os elétrons como partículas negativas móveis, permitindo entender a eletrização por atrito: o pente ganha ou perde elétrons, gerando atração eletrostática."
+            }, {
+                type: 'open',
+                q: "Compare os modelos de Rutherford e Bohr, destacando a principal inovação introduzida por Bohr e de que forma essa inovação resolve o problema da estabilidade atômica e explica a emissão de luz pelos elementos.",
+                keywords: ["níveis", "quantizados", "estacionários", "energia", "Bohr", "Rutherford", "emissão",
+                    "luz", "espectro", "transições", "órbitas"
+                ],
+                minMatch: 2,
+                rationale: "Rutherford possuía núcleo positivo e elétrons ao redor, mas não explicava a estabilidade (elétron deveria cair). Bohr inovou com órbitas quantizadas estacionárias, onde os elétrons não emitem energia. A emissão de luz ocorre na transição entre níveis, explicando os espectros atômicos e as cores dos fogos."
+            }, {
+                type: 'open',
+                q: "Considere as espécies químicas: ²³₁₁Na, ²⁴₁₂Mg e ²⁴₁₁Na. Classifique os possíveis pares entre elas como isótopos, isóbaros ou isótonos, justificando cada classificação com base no número de prótons, nêutrons e massa.",
+                keywords: ["isótopos", "isóbaros", "isótonos", "Z", "A", "nêutrons", "prótons", "mesmo"],
+                minMatch: 2,
+                rationale: "²³Na e ²⁴Na: isótopos (mesmo Z=11, A diferente). ²³Na e ²⁴Mg: isóbaros (mesmo A=24, Z diferentes 11 e 12) e também isótonos (N=12 em ambos). ²⁴Mg e ²⁴Na: isóbaros (A=24)."
+            }];
+
+            function normalize(str) {
+                return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+            }
+
+            function checkOpenAnswer(qIdx) {
+                const question = questionsData[qIdx];
+                if (question.type !== 'open') return;
+                const textarea = document.querySelector(`textarea[data-q="${qIdx}"]`);
+                const rationaleDiv = document.getElementById(`rationale-${qIdx}`);
+                if (!textarea || !rationaleDiv) return;
+                const userAnswer = normalize(textarea.value);
+                const keywordsFound = question.keywords.filter(kw => userAnswer.includes(normalize(kw)))
+                    .length;
+                const isCorrect = keywordsFound >= question.minMatch;
+
+                if (isCorrect) {
+                    textarea.style.border = '2px solid #86efac';
+                    textarea.dataset.correct = 'true';
+                } else {
+                    textarea.style.border = '2px solid #fca5a5';
+                    textarea.dataset.correct = 'false';
+                }
+                rationaleDiv.classList.add('show');
+                return isCorrect;
+            }
+
+            function buildQuiz() {
+                const container = document.getElementById('quiz-questions');
+                let html = '';
+                questionsData.forEach((q, idx) => {
+                    if (q.type === 'mcq') {
+                        html += `
+                            <div class="quiz-question">
+                                <p><strong>${idx + 1}.</strong> ${q.q}</p>
+                                <div class="quiz-options">
+                                    ${q.options.map((opt, optIdx) => `
+                                        <div class="quiz-option" data-q="${idx}" data-opt="${optIdx}">${opt}</div>
+                                    `).join('')}
+                                </div>
+                                <div class="rationale" id="rationale-${idx}">💡 ${q.rationale}</div>
+                            </div>`;
+                    } else {
+                        html += `
+                            <div class="quiz-question">
+                                <p><strong>${idx + 1}.</strong> ${q.q}</p>
+                                <div class="open-answer-wrapper">
+                                    <textarea class="open-answer-input" data-q="${idx}" rows="3" placeholder="Digite sua resposta..."></textarea>
+                                </div>
+                                <div class="rationale" id="rationale-${idx}">💡 ${q.rationale}</div>
+                            </div>`;
+                    }
+                });
+                container.innerHTML = html;
+
+                // Event delegation para MCQ
+                container.addEventListener('click', function (e) {
+                    const option = e.target.closest('.quiz-option');
+                    if (!option) return;
+                    const qIdx = option.dataset.q;
+                    if (!qIdx) return;
+                    const siblings = container.querySelectorAll(`.quiz-option[data-q="${qIdx}"]`);
+                    siblings.forEach(s => s.classList.remove('selected'));
+                    option.classList.add('selected');
+                });
+            }
+
+            function evaluateQuiz() {
+                let score = 0;
+                const total = questionsData.length;
+
+                questionsData.forEach((q, idx) => {
+                    const rationaleDiv = document.getElementById(`rationale-${idx}`);
+                    if (rationaleDiv) rationaleDiv.classList.add('show');
+
+                    if (q.type === 'mcq') {
+                        const selected = document.querySelector(`.quiz-option[data-q="${idx}"].selected`);
+                        const correctOpt = document.querySelectorAll(`.quiz-option[data-q="${idx}"]`)[q
+                            .answer];
+                        if (selected) {
+                            if (parseInt(selected.dataset.opt) === q.answer) {
+                                selected.classList.add('correct');
+                                score++;
+                            } else {
+                                selected.classList.add('wrong');
+                            }
+                        }
+                        if (correctOpt) correctOpt.classList.add('correct');
+                        document.querySelectorAll(`.quiz-option[data-q="${idx}"]`).forEach(o => o.style
+                            .pointerEvents = 'none');
+                    } else {
+                        // For open questions, we run the check if not already verified
+                        const textarea = document.querySelector(`textarea[data-q="${idx}"]`);
+                        if (textarea) {
+                            // If not yet checked, run check now
+                            if (textarea.dataset.correct === undefined) {
+                                checkOpenAnswer(idx);
+                            }
+                            if (textarea.dataset.correct === 'true') {
+                                score++;
+                            }
+                            textarea.disabled = true;
+                        }
+                    }
+                });
+
+                const percent = Math.round((score / total) * 100);
+                document.getElementById('submit-quiz').style.display = 'none';
+                document.getElementById('quiz-result').style.display = 'block';
+                const circle = document.getElementById('result-circle');
+                circle.style.setProperty('--percent', `${percent}%`);
+                circle.textContent = `${percent}%`;
+                let message = '';
+                if (percent >= 80) message = '🎉 Excelente! Você domina a estrutura atômica!';
+                else if (percent >= 60) message = '👍 Bom trabalho! Revise alguns detalhes dos modelos.';
+                else message = '📚 Continue estudando! Volte aos cards e revise os tópicos principais.';
+                document.getElementById('result-message').textContent = message;
+            }
+
+            document.addEventListener('DOMContentLoaded', function () {
+                buildQuiz();
+                document.getElementById('submit-quiz').addEventListener('click', evaluateQuiz);
+            });
+        })();
+    </script>
+</body>
+
+</html>

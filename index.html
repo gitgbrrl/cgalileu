@@ -1221,6 +1221,124 @@
       margin-top: 10px;
     }
 
+    .dever-extra-btn {
+      margin-top: 8px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--glass);
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all var(--transition);
+    }
+
+    .dever-extra-btn:hover {
+      background: var(--primary-light);
+    }
+
+    .dever-extra-content {
+      display: none;
+      margin-top: 10px;
+      padding: 12px;
+      background: rgba(0, 0, 0, 0.02);
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+    }
+
+    .dever-extra-content.active {
+      display: block;
+    }
+
+    .respostas-text {
+      font-size: 0.82rem;
+      color: var(--text);
+      font-family: 'Outfit', sans-serif;
+      line-height: 1.5;
+    }
+
+    .fotos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .foto-item {
+      width: 100%;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .foto-item:hover {
+      transform: scale(1.05);
+    }
+
+    .respostas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .res-block {
+      background: var(--primary-light);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 8px;
+      text-align: center;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .res-block .res-num {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--text2);
+      display: block;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .res-block .res-val {
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    /* ── IMAGE VIEWER MODAL ── */
+    .image-viewer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(10px);
+      cursor: zoom-out;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .image-viewer-overlay img {
+      max-width: 95%;
+      max-height: 95%;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      cursor: default;
+      animation: zoomIn 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
     /* ── EMPTY STATE ── */
     .empty {
       text-align: center;
@@ -2273,6 +2391,14 @@
         <label>Entrega</label>
         <input class="form-input" type="text" id="deverEntrega" placeholder="Ex: Amanhã, Sexta-feira, 15/03">
       </div>
+      <div class="form-group">
+        <label>Respostas (opcional)</label>
+        <textarea class="form-input" id="deverRespostas" placeholder="Ex: 01) A; 02) B..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Links das Fotos (opcional, separados por vírgula)</label>
+        <input class="form-input" type="text" id="deverFotos" placeholder="Ex: img/1.png, img/2.png">
+      </div>
       <div class="modal-actions">
         <button class="btn btn-secondary" onclick="closeModal('deverModal')">Cancelar</button>
         <button class="btn btn-primary" onclick="saveDever()">Salvar</button>
@@ -2392,7 +2518,7 @@
       </div>
       <div class="main-card card-dever" onclick="showView('dever')">
         <div class="card-icon">📚</div>
-        <div class="card-label">Deveres</div>
+        <div class="card-label">Atividades</div>
         <div class="card-sub">Tarefas e trabalhos</div>
         <div class="card-badge">2 pendentes</div>
       </div>
@@ -2978,6 +3104,7 @@
         "mes": "Mai",
         "dateISO": "2026-05-08",
         "trimestre": "2º Bimestre",
+        "link": "content/quimica.html",
         "conteudo": ["Conteúdo a preencher"],
         "resumo": "Resumo a preencher.",
         "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
@@ -2986,7 +3113,17 @@
     let provas = provasRaw.map(p => ({ ...p, soon: soonForProva(p) }))
       .sort((a, b) => provaToDate(a) - provaToDate(b));
 
-    let deveres = [];
+    let deveres = [
+      {
+        id: 101,
+        materia: 'Química',
+        desc: 'Atividade do capítulo B2',
+        entrega: '10/05',
+        done: false,
+        respostas: '01) B; 02) C; 03) A; 04) D; 05) B',
+        fotos: ['img/1.png', 'img/2.png', 'img/3.png', 'img/4.png', 'img/5.png']
+      }
+    ];
 
     let avisos = [
       {
@@ -3009,7 +3146,7 @@
     const LS_DEVER_EDIT = 'galileu_dever_edit_on';
     // Aumente este número quando publicar uma nova versão do site (novo HTML no host).
     // Assim, quem já visitou o site vai passar a ver os dados do novo arquivo em vez do que estava salvo.
-    const DATA_VERSION = 11;
+    const DATA_VERSION = 13;
 
     function saveToStorage() {
       const data = {
@@ -3509,6 +3646,37 @@
       <div class="dever-text" style="${d.done ? 'opacity:0.5;text-decoration:line-through' : ''}">
         <h4>${escHtml(d.materia)}</h4>
         <p>${escHtml(d.desc)}</p>
+        
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          ${d.respostas ? `<button class="dever-extra-btn" onclick="toggleDeverExtra(${d.id}, 'res')">📝 Respostas</button>` : ''}
+          ${d.fotos ? `<button class="dever-extra-btn" onclick="toggleDeverExtra(${d.id}, 'img')">📸 Ver fotos</button>` : ''}
+        </div>
+
+        ${d.respostas ? `
+          <div class="dever-extra-content" id="dever-extra-res-${d.id}">
+            <div class="respostas-grid">
+              ${d.respostas.split(';').map(item => {
+                const parts = item.trim().split(')');
+                const num = parts.length > 1 ? parts[0].trim() : '?';
+                const val = parts.length > 1 ? parts[1].trim() : item.trim();
+                return `
+                  <div class="res-block">
+                    <span class="res-num">${escHtml(num)}</span>
+                    <span class="res-val">${escHtml(val)}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        ` : ''}
+
+        ${d.fotos ? `
+          <div class="dever-extra-content" id="dever-extra-img-${d.id}">
+            <div class="fotos-grid">
+              ${d.fotos.map(f => `<img src="${f}" class="foto-item" onclick="openImageViewer('${f}')">`).join('')}
+            </div>
+          </div>
+        ` : ''}
       </div>
       <div class="dever-tag">📅 ${escHtml(d.entrega)}</div>
       <div class="dever-actions">
@@ -3526,6 +3694,22 @@
       conc.innerHTML = deveres.filter(d => d.done).map(renderItem).join('') || '';
     }
 
+    function toggleDeverExtra(id, type) {
+      const el = document.getElementById(`dever-extra-${type}-${id}`);
+      if (el) el.classList.toggle('active');
+    }
+
+    function openImageViewer(url) {
+      const overlay = document.getElementById('imageViewer');
+      const img = overlay.querySelector('img');
+      img.src = url;
+      overlay.style.display = 'flex';
+    }
+
+    function closeImageViewer() {
+      document.getElementById('imageViewer').style.display = 'none';
+    }
+
     function toggleDever(id) {
       const d = deveres.find(d => d.id === id);
       if (d) d.done = !d.done;
@@ -3540,6 +3724,8 @@
       document.getElementById('deverMateria').value = d ? d.materia : '';
       document.getElementById('deverDesc').value = d ? d.desc : '';
       document.getElementById('deverEntrega').value = d ? d.entrega : '';
+      document.getElementById('deverRespostas').value = d ? (d.respostas || '') : '';
+      document.getElementById('deverFotos').value = d ? (d.fotos ? d.fotos.join(', ') : '') : '';
       document.getElementById('deverModal').style.display = 'flex';
       setTimeout(() => document.getElementById('deverMateria').focus(), 100);
     }
@@ -3548,18 +3734,27 @@
       const id = parseInt(document.getElementById('deverEditIdx').value);
       const materia = document.getElementById('deverMateria').value.trim();
       const desc = document.getElementById('deverDesc').value.trim();
-      const entrega = document.getElementById('deverEntrega').value.trim();
+      const respostas = document.getElementById('deverRespostas').value.trim();
+      const fotosRaw = document.getElementById('deverFotos').value.trim();
+      const fotos = fotosRaw ? fotosRaw.split(',').map(f => f.trim()) : null;
+
       if (!materia || !desc || !entrega) {
         showToast('Preencha todos os campos!');
         return;
       }
       if (id === -1) {
         const newId = deveres.length ? Math.max(...deveres.map(d => d.id)) + 1 : 0;
-        deveres.push({ id: newId, materia, desc, entrega, done: false });
+        deveres.push({ id: newId, materia, desc, entrega, done: false, respostas, fotos });
         showToast('Dever adicionado!');
       } else {
         const d = deveres.find(x => x.id === id);
-        if (d) { d.materia = materia; d.desc = desc; d.entrega = entrega; }
+        if (d) { 
+          d.materia = materia; 
+          d.desc = desc; 
+          d.entrega = entrega;
+          d.respostas = respostas;
+          d.fotos = fotos;
+        }
         showToast('Dever atualizado!');
       }
       closeModal('deverModal');
@@ -3770,6 +3965,11 @@ let avisos = ${JSON.stringify(avisos, null, 2)};
     renderDeveres();
     renderAvisos();
   </script>
+
+  <!-- ══════════ IMAGE VIEWER ══════════ -->
+  <div class="image-viewer-overlay" id="imageViewer" onclick="closeImageViewer()">
+    <img src="" alt="Questão ampliada" onclick="event.stopPropagation()">
+  </div>
 
 </body>
 
