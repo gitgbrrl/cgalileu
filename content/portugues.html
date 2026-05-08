@@ -1,746 +1,5057 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+
+<html lang="pt-BR" data-header-art="portugues">
 
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Português | Resumo e Quiz</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <title>Português | Resumo e Quiz · Colégio Galileu</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
+
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
-        :root {
-            --primary: #8b5cf6;
-            /* Violet 500 */
-            --primary-dark: #6d28d9;
-            /* Violet 700 */
-            --primary-light: #ede9fe;
-            /* Violet 100 */
-            --secondary: #ec4899;
-            /* Pink 500 */
-            --secondary-dark: #be185d;
-            /* Pink 700 */
-            --bg-body: #f8fafc;
-            --bg-card: #ffffff;
-            --text-main: #334155;
-            --text-light: #64748b;
-            --success: #10b981;
-            --error: #ef4444;
-            --border: #e2e8f0;
-            --modal-bg: rgba(15, 23, 42, 0.75);
+
+/* === Galileu · shell (inline) === */
+
+:root {
+
+    --accent: #4338ca;
+
+    --accent-dark: #3730a3;
+
+    --accent-soft: rgba(79, 70, 229, 0.1);
+
+    --gold: #d97706;
+
+    --gold-soft: rgba(245, 158, 11, 0.15);
+
+    --page: #ebeff7;
+
+    --surface: #ffffff;
+
+    --text: #0f172a;
+
+    --text-body: #334155;
+
+    --muted: #64748b;
+
+    --border: rgba(15, 23, 42, 0.09);
+
+    --success: #059669;
+
+    --success-soft: rgba(5, 150, 105, 0.1);
+
+    --error: #dc2626;
+
+    --error-soft: rgba(220, 38, 38, 0.1);
+
+    --r-lg: 16px;
+
+    --r-md: 12px;
+
+    --r-sm: 8px;
+
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+
+    --shadow-lg: 0 12px 40px rgba(15, 23, 42, 0.08);
+
+    --font-display: 'Nunito', system-ui, sans-serif;
+
+    --font-body: 'Outfit', system-ui, sans-serif;
+
+    --shell-max: min(1280px, calc(100vw - 24px));
+
+    --shell-pad: clamp(0.75rem, 2.5vw, 1.5rem);
+
+    /* Aliases para trechos legados (quiz / estilos inline) */
+
+    --primary: var(--accent);
+
+    --primary-dark: var(--accent-dark);
+
+    --primary-light: var(--accent-soft);
+
+    --secondary: var(--gold);
+
+    --secondary-dark: color-mix(in srgb, var(--gold) 82%, #1c1917);
+
+    --text-main: var(--text-body);
+
+    --text-light: var(--muted);
+
+    --bg-card: var(--surface);
+
+    --bg-body: var(--page);
+
+}
+
+
+
+*,
+
+*::before,
+
+*::after {
+
+    box-sizing: border-box;
+
+}
+
+
+
+html {
+
+    scroll-behavior: smooth;
+
+    scroll-padding-top: 88px;
+
+}
+
+
+
+body {
+
+    margin: 0;
+
+    font-family: var(--font-body);
+
+    font-size: 1.0625rem;
+
+    line-height: 1.7;
+
+    color: var(--text-body);
+
+    background-color: var(--page);
+
+    background-image:
+
+        radial-gradient(circle at 12% 18%, color-mix(in srgb, var(--accent) 9%, transparent) 0%, transparent 42%),
+
+        radial-gradient(circle at 88% 8%, color-mix(in srgb, var(--gold) 9%, transparent) 0%, transparent 38%),
+
+        repeating-linear-gradient(-12deg, transparent, transparent 36px, rgba(15, 23, 42, 0.02) 36px, rgba(15, 23, 42, 0.02) 37px);
+
+    -webkit-font-smoothing: antialiased;
+
+}
+
+
+
+/* â”€â”€ Voltar â”€â”€ */
+
+.back-wrap {
+
+    position: fixed;
+
+    top: 1rem;
+
+    left: max(1rem, env(safe-area-inset-left));
+
+    z-index: 100;
+
+}
+
+
+
+.back-link {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 0.5rem;
+
+    padding: 0.55rem 1rem;
+
+    border-radius: 999px;
+
+    font-size: 0.875rem;
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+    color: var(--text);
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    box-shadow: var(--shadow);
+
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+
+}
+
+
+
+.back-link svg {
+
+    flex-shrink: 0;
+
+}
+
+
+
+.back-link:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+
+    border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+
+}
+
+
+
+/* â”€â”€ CabeÃ§alho da pÃ¡gina â”€â”€ */
+
+.page-header {
+
+    max-width: var(--shell-max);
+
+    margin: 0 auto;
+
+    padding: clamp(4.25rem, 10vw, 5.25rem) var(--shell-pad) 1.5rem;
+
+}
+
+
+
+.page-header-inner {
+
+    background: var(--surface);
+
+    border-radius: var(--r-lg);
+
+    border: 1px solid var(--border);
+
+    box-shadow: var(--shadow-lg);
+
+    overflow: hidden;
+
+    display: grid;
+
+    grid-template-columns: 6px 1fr;
+
+    min-height: 0;
+
+}
+
+
+
+@media (min-width: 960px) {
+
+    .page-header-inner {
+
+        grid-template-columns: 6px minmax(0, 1fr) minmax(200px, 300px);
+
+        align-items: stretch;
+
+    }
+
+}
+
+
+
+.page-header-stripe {
+
+    background: linear-gradient(180deg, var(--accent) 0%, var(--accent-dark) 100%);
+
+}
+
+
+
+.page-header-body {
+
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+
+}
+
+
+
+.eyebrow {
+
+    font-size: 0.75rem;
+
+    font-weight: 700;
+
+    letter-spacing: 0.12em;
+
+    text-transform: uppercase;
+
+    color: var(--muted);
+
+    margin-bottom: 0.5rem;
+
+}
+
+
+
+.page-title {
+
+    font-family: var(--font-display);
+
+    font-weight: 900;
+
+    font-size: clamp(1.75rem, 5vw, 2.35rem);
+
+    line-height: 1.15;
+
+    color: var(--text);
+
+    margin: 0 0 0.75rem;
+
+    letter-spacing: -0.02em;
+
+}
+
+
+
+.page-lede {
+
+    font-size: clamp(1rem, 2.8vw, 1.125rem);
+
+    line-height: 1.65;
+
+    color: var(--text-body);
+
+    max-width: 52ch;
+
+    margin: 0 0 1.25rem;
+
+}
+
+
+
+.hero-stats {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 0.6rem;
+
+    margin-bottom: 1.35rem;
+
+}
+
+
+
+@media (min-width: 520px) {
+
+    .hero-stats {
+
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    }
+
+}
+
+
+
+.hero-stat {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 0.55rem;
+
+    padding: 0.55rem 0.65rem;
+
+    border-radius: var(--r-md);
+
+    background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 12%, white) 0%, #fff 100%);
+
+    border: 1px solid color-mix(in srgb, var(--accent) 12%, var(--border));
+
+}
+
+
+
+.hero-stat__icon {
+
+    width: 36px;
+
+    height: 36px;
+
+    border-radius: var(--r-sm);
+
+    display: grid;
+
+    place-items: center;
+
+    background: var(--accent-soft);
+
+    flex-shrink: 0;
+
+    color: var(--accent-dark);
+
+}
+
+
+
+.hero-stat__icon svg {
+
+    width: 20px;
+
+    height: 20px;
+
+}
+
+
+
+.hero-stat__lbl {
+
+    font-size: 0.65rem;
+
+    font-weight: 800;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.06em;
+
+    color: var(--muted);
+
+    line-height: 1.2;
+
+}
+
+
+
+.hero-stat__val {
+
+    font-family: var(--font-display);
+
+    font-weight: 900;
+
+    font-size: 0.98rem;
+
+    color: var(--text);
+
+    line-height: 1.2;
+
+}
+
+
+
+.page-header-visual {
+
+    display: none;
+
+    position: relative;
+
+    background:
+
+        radial-gradient(circle at 70% 20%, color-mix(in srgb, var(--accent) 14%, transparent) 0%, transparent 55%),
+
+        linear-gradient(160deg, color-mix(in srgb, var(--accent) 10%, white) 0%, #f8fafc 48%, #e2e8f0 100%);
+
+    border-left: 1px solid var(--border);
+
+    padding: clamp(1rem, 3vw, 1.75rem);
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+
+
+@media (min-width: 960px) {
+
+    .page-header-visual {
+
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 0.65rem;
+
+    }
+
+}
+
+
+
+.page-header-visual__svg {
+
+    width: 100%;
+
+    max-width: 220px;
+
+    height: auto;
+
+    color: var(--accent-dark);
+
+    opacity: 0.92;
+
+    filter: drop-shadow(0 8px 20px color-mix(in srgb, var(--accent-dark) 18%, transparent));
+
+}
+
+
+
+.page-header-visual__caption {
+
+    font-size: 0.72rem;
+
+    font-weight: 700;
+
+    text-align: center;
+
+    color: var(--muted);
+
+    line-height: 1.35;
+
+    max-width: min(100%, 14rem);
+
+    margin: 0;
+
+}
+
+
+
+.header-actions {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    gap: 0.75rem 1rem;
+
+}
+
+
+
+.btn-primary {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 0.5rem;
+
+    padding: 0.75rem 1.35rem;
+
+    border-radius: 999px;
+
+    font-family: inherit;
+
+    font-weight: 700;
+
+    font-size: 0.95rem;
+
+    border: none;
+
+    cursor: pointer;
+
+    background: var(--accent);
+
+    color: #fff;
+
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 40%, transparent);
+
+    transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+
+}
+
+
+
+.btn-primary:hover {
+
+    background: var(--accent-dark);
+
+    transform: translateY(-1px);
+
+    box-shadow: 0 6px 20px color-mix(in srgb, var(--accent-dark) 38%, transparent);
+
+}
+
+
+
+.btn-secondary {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    padding: 0.65rem 1rem;
+
+    border-radius: 999px;
+
+    font-weight: 600;
+
+    font-size: 0.875rem;
+
+    color: var(--accent);
+
+    background: var(--accent-soft);
+
+    border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+
+    text-decoration: none;
+
+    transition: background 0.2s ease;
+
+}
+
+
+
+.btn-secondary:hover {
+
+    background: color-mix(in srgb, var(--accent-soft) 60%, white);
+
+}
+
+
+
+/* â”€â”€ Nesta pÃ¡gina (Ã¢ncoras) â”€â”€ */
+
+.toc {
+
+    margin-top: 1rem;
+
+    padding-top: 1rem;
+
+    border-top: 1px solid var(--border);
+
+}
+
+
+
+.toc-label {
+
+    font-size: 0.6875rem;
+
+    font-weight: 800;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.1em;
+
+    color: var(--muted);
+
+    margin-bottom: 0.65rem;
+
+}
+
+
+
+.toc-chips {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 0.5rem;
+
+}
+
+
+
+.toc-chips a {
+
+    font-size: 0.8125rem;
+
+    font-weight: 600;
+
+    padding: 0.35rem 0.75rem;
+
+    border-radius: 999px;
+
+    background: #f8fafc;
+
+    color: var(--text-body);
+
+    border: 1px solid var(--border);
+
+    text-decoration: none;
+
+    transition: border-color 0.2s, color 0.2s;
+
+}
+
+
+
+.toc-chips a:hover {
+
+    border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+
+    color: var(--accent-dark);
+
+}
+
+
+
+/* â”€â”€ ConteÃºdo (largo + opcional lateral) â”€â”€ */
+
+.layout-wide {
+
+    max-width: var(--shell-max);
+
+    margin: 0 auto;
+
+    padding: 0 var(--shell-pad) 4rem;
+
+    display: grid;
+
+    gap: clamp(1.25rem, 3vw, 2rem);
+
+    grid-template-columns: 1fr;
+
+}
+
+
+
+@media (min-width: 1000px) {
+
+    .layout-wide {
+
+        grid-template-columns: minmax(248px, 288px) minmax(0, 1fr);
+
+        align-items: start;
+
+    }
+
+}
+
+
+
+@media (max-width: 999px) {
+
+    .articles-flow {
+
+        order: -1;
+
+    }
+
+}
+
+
+
+.sidebar-visual {
+
+    position: relative;
+
+}
+
+
+
+@media (min-width: 1000px) {
+
+    .sidebar-visual {
+
+        position: sticky;
+
+        top: 82px;
+
+    }
+
+}
+
+
+
+.sidebar-visual__card {
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--r-lg);
+
+    box-shadow: var(--shadow);
+
+    padding: clamp(1rem, 2.5vw, 1.35rem);
+
+}
+
+
+
+.sidebar-visual__title {
+
+    font-family: var(--font-display);
+
+    font-weight: 900;
+
+    font-size: 0.85rem;
+
+    color: var(--text);
+
+    margin: 0 0 1rem;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 0.5rem;
+
+}
+
+
+
+.sidebar-visual__title svg {
+
+    width: 22px;
+
+    height: 22px;
+
+    color: var(--accent);
+
+}
+
+
+
+/* Mini resumo (palavras-chave por tema) */
+
+.mini-resumo {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 0.75rem;
+
+}
+
+
+
+.mini-resumo__grp {
+
+    padding-bottom: 0.65rem;
+
+    border-bottom: 1px solid var(--border);
+
+}
+
+
+
+.mini-resumo__grp:last-of-type {
+
+    padding-bottom: 0;
+
+    border-bottom: none;
+
+}
+
+
+
+.mini-resumo__label {
+
+    display: block;
+
+    font-size: 0.625rem;
+
+    font-weight: 900;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.1em;
+
+    color: var(--muted);
+
+    margin-bottom: 0.45rem;
+
+}
+
+
+
+/* Mini resumo preenchido via JS (data-mini-auto) */
+
+.mini-resumo__title-link {
+
+    display: block;
+
+    text-decoration: none;
+
+}
+
+
+
+.mini-resumo__title-link:hover .mini-resumo__label--topic {
+
+    color: var(--accent);
+
+}
+
+
+
+.mini-resumo__label--topic {
+
+    color: var(--text);
+
+}
+
+
+
+.mini-resumo__snippet {
+
+    font-size: 0.8125rem;
+
+    line-height: 1.55;
+
+    color: var(--text-body);
+
+    margin: 0 0 0.5rem;
+
+}
+
+
+
+.mini-resumo__snippet--muted {
+
+    font-size: 0.78rem;
+
+    color: var(--muted);
+
+}
+
+
+
+.mini-resumo__grp--quiz {
+
+    border-bottom: none !important;
+
+    padding-top: 0.25rem;
+
+}
+
+
+
+.kw-cloud {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 0.35rem;
+
+}
+
+
+
+.kw-chip {
+
+    font-size: 0.6875rem;
+
+    font-weight: 700;
+
+    line-height: 1.25;
+
+    padding: 0.28rem 0.5rem;
+
+    border-radius: 999px;
+
+    background: linear-gradient(180deg, #fff 0%, color-mix(in srgb, var(--accent) 11%, white) 100%);
+
+    border: 1px solid color-mix(in srgb, var(--accent) 14%, var(--border));
+
+    color: var(--text-body);
+
+    text-decoration: none;
+
+    transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+
+}
+
+
+
+span.kw-chip {
+
+    cursor: default;
+
+    color: var(--text-body);
+
+}
+
+
+
+a.kw-chip:hover {
+
+    border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+
+    color: var(--accent-dark);
+
+    background: var(--accent-soft);
+
+}
+
+
+
+/* CabeÃ§alho de cada tÃ³pico + Ã­cone */
+
+.topic-head {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: flex-start;
+
+    gap: 1rem;
+
+    margin-bottom: 1rem;
+
+}
+
+
+
+.topic-icon {
+
+    width: 56px;
+
+    height: 56px;
+
+    border-radius: 16px;
+
+    display: grid;
+
+    place-items: center;
+
+    flex-shrink: 0;
+
+    background: linear-gradient(145deg, var(--accent-soft), white);
+
+    border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+
+    color: var(--accent-dark);
+
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+}
+
+
+
+.topic-icon svg {
+
+    width: 28px;
+
+    height: 28px;
+
+}
+
+
+
+article.topic.topic--gold .topic-icon {
+
+    background: linear-gradient(145deg, var(--gold-soft), #fffbeb);
+
+    border-color: color-mix(in srgb, var(--gold) 22%, transparent);
+
+    color: #9a3412;
+
+}
+
+
+
+.topic-head-meta {
+
+    flex: 1;
+
+    min-width: min(100%, 200px);
+
+}
+
+
+
+.topic-head-meta .topic-tag {
+
+    margin-bottom: 0.4rem;
+
+}
+
+
+
+.topic-head-meta h2 {
+
+    margin-bottom: 0;
+
+    padding-bottom: 0.65rem;
+
+}
+
+
+
+/* VisualizaÃ§Ã£o 3 poderes */
+
+.viz-powers {
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+
+    gap: 0.75rem;
+
+    margin: 1.35rem 0 0.25rem;
+
+}
+
+
+
+.viz-power {
+
+    background: linear-gradient(180deg, #f8fafc 0%, #fff 100%);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--r-md);
+
+    padding: 1rem 0.95rem;
+
+    text-align: center;
+
+    transition: border-color 0.2s, box-shadow 0.2s;
+
+}
+
+
+
+.viz-power:hover {
+
+    border-color: color-mix(in srgb, var(--accent) 22%, var(--border));
+
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+
+}
+
+
+
+.viz-power__ic {
+
+    width: 44px;
+
+    height: 44px;
+
+    margin: 0 auto 0.65rem;
+
+    border-radius: 12px;
+
+    display: grid;
+
+    place-items: center;
+
+    background: var(--accent-soft);
+
+    color: var(--accent-dark);
+
+}
+
+
+
+.viz-power__ic svg {
+
+    width: 24px;
+
+    height: 24px;
+
+}
+
+
+
+.viz-power__name {
+
+    font-family: var(--font-display);
+
+    font-weight: 900;
+
+    font-size: 0.92rem;
+
+    color: var(--text);
+
+    margin: 0 0 0.25rem;
+
+}
+
+
+
+.viz-power__hint {
+
+    font-size: 0.75rem;
+
+    color: var(--muted);
+
+    margin: 0;
+
+    line-height: 1.4;
+
+}
+
+
+
+/* Chips eleitorais */
+
+.viz-chips {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 0.45rem;
+
+    margin: 1rem 0 0;
+
+}
+
+
+
+.viz-chip {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 0.35rem;
+
+    padding: 0.4rem 0.65rem;
+
+    border-radius: 999px;
+
+    font-size: 0.75rem;
+
+    font-weight: 700;
+
+    background: #f1f5f9;
+
+    border: 1px solid var(--border);
+
+    color: var(--text-body);
+
+}
+
+
+
+.viz-chip svg {
+
+    width: 14px;
+
+    height: 14px;
+
+    opacity: 0.75;
+
+}
+
+
+
+/* Fluxo oligÃ¡rquico (decoraÃ§Ã£o leve) */
+
+.viz-flow {
+
+    margin: 1.25rem 0;
+
+    padding: 1rem 1.1rem;
+
+    border-radius: var(--r-md);
+
+    background: repeating-linear-gradient(-45deg, transparent, transparent 8px, color-mix(in srgb, var(--accent) 6%, transparent) 8px, color-mix(in srgb, var(--accent) 6%, transparent) 9px),
+
+        linear-gradient(135deg, #fff 0%, color-mix(in srgb, var(--accent) 8%, white) 100%);
+
+    border: 1px solid color-mix(in srgb, var(--accent) 12%, transparent);
+
+}
+
+
+
+.viz-flow__row {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 0.5rem;
+
+    font-size: 0.78rem;
+
+    font-weight: 800;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.04em;
+
+    color: var(--text);
+
+}
+
+
+
+.viz-flow__box {
+
+    padding: 0.45rem 0.85rem;
+
+    border-radius: 999px;
+
+    background: white;
+
+    border: 1px solid var(--border);
+
+}
+
+
+
+.viz-flow__arrow {
+
+    color: var(--accent);
+
+    font-size: 1rem;
+
+    line-height: 1;
+
+}
+
+
+
+article.topic {
+
+    background: var(--surface);
+
+    border-radius: var(--r-lg);
+
+    border: 1px solid var(--border);
+
+    box-shadow: var(--shadow);
+
+    padding: clamp(1.35rem, 4vw, 2rem);
+
+    margin-bottom: 1.25rem;
+
+    position: relative;
+
+}
+
+
+
+article.topic::before {
+
+    content: '';
+
+    position: absolute;
+
+    left: 0;
+
+    top: clamp(1.35rem, 4vw, 2rem);
+
+    bottom: clamp(1.35rem, 4vw, 2rem);
+
+    width: 4px;
+
+    border-radius: 0 4px 4px 0;
+
+    background: linear-gradient(180deg, var(--accent) 0%, color-mix(in srgb, var(--accent) 70%, black) 100%);
+
+    opacity: 0.9;
+
+}
+
+
+
+article.topic.topic--gold::before {
+
+    background: linear-gradient(180deg, var(--gold) 0%, #9a3412 100%);
+
+}
+
+
+
+.topic-inner {
+
+    padding-left: clamp(1rem, 3vw, 1.35rem);
+
+}
+
+
+
+.topic-tag {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 0.35rem;
+
+    font-size: 0.75rem;
+
+    font-weight: 800;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.06em;
+
+    color: var(--accent-dark);
+
+    background: var(--accent-soft);
+
+    border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+
+    padding: 0.35rem 0.75rem;
+
+    border-radius: 999px;
+
+    margin-bottom: 0.85rem;
+
+}
+
+
+
+article.topic.topic--gold .topic-tag {
+
+    color: #7c2d12;
+
+    background: var(--gold-soft);
+
+    border-color: color-mix(in srgb, var(--gold) 25%, transparent);
+
+}
+
+
+
+.topic-tag--inverse {
+
+    background: var(--gold);
+
+    color: #fff;
+
+    border-color: transparent;
+
+}
+
+
+
+article.topic h2 {
+
+    font-family: var(--font-display);
+
+    font-weight: 900;
+
+    font-size: clamp(1.35rem, 3.5vw, 1.65rem);
+
+    color: var(--text);
+
+    margin: 0 0 1rem;
+
+    line-height: 1.25;
+
+    letter-spacing: -0.02em;
+
+    padding-bottom: 0.75rem;
+
+    border-bottom: 1px solid var(--border);
+
+}
+
+
+
+article.topic.topic--gold h2 {
+
+    border-bottom-color: color-mix(in srgb, var(--gold) 15%, var(--border));
+
+    color: #7c2d12;
+
+}
+
+
+
+article.topic h3 {
+
+    font-family: var(--font-display);
+
+    font-weight: 800;
+
+    font-size: 1.15rem;
+
+    color: var(--text);
+
+    margin: 1.75rem 0 0.65rem;
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 0.5rem;
+
+    line-height: 1.35;
+
+}
+
+
+
+article.topic h3::before {
+
+    content: '';
+
+    flex-shrink: 0;
+
+    width: 6px;
+
+    height: 6px;
+
+    margin-top: 0.45em;
+
+    border-radius: 50%;
+
+    background: var(--gold);
+
+}
+
+
+
+article.topic p {
+
+    margin: 0 0 1rem;
+
+}
+
+
+
+article.topic p:last-child {
+
+    margin-bottom: 0;
+
+}
+
+
+
+article.topic ul {
+
+    margin: 0.25rem 0 1rem;
+
+    padding-left: 1.35rem;
+
+}
+
+
+
+article.topic li {
+
+    margin-bottom: 0.5rem;
+
+}
+
+
+
+article.topic li::marker {
+
+    color: var(--accent);
+
+}
+
+
+
+.callout {
+
+    border-radius: var(--r-md);
+
+    padding: 1.1rem 1.25rem;
+
+    margin: 1.25rem 0;
+
+    font-size: 0.98rem;
+
+    line-height: 1.65;
+
+}
+
+
+
+.callout--note {
+
+    background: #f8fafc;
+
+    border: 1px dashed color-mix(in srgb, var(--accent) 35%, var(--border));
+
+    color: var(--text-body);
+
+}
+
+
+
+.callout--note strong {
+
+    color: var(--text);
+
+}
+
+
+
+.grid-2 {
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+
+    gap: 1rem;
+
+    margin-top: 1.25rem;
+
+}
+
+
+
+.panel {
+
+    background: linear-gradient(145deg, #fffbeb 0%, #fef3c7 100%);
+
+    border: 1px solid color-mix(in srgb, var(--gold) 28%, transparent);
+
+    border-radius: var(--r-md);
+
+    padding: 1.15rem 1.25rem;
+
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+
+}
+
+
+
+.panel h4 {
+
+    font-family: var(--font-display);
+
+    font-weight: 800;
+
+    font-size: 1rem;
+
+    color: #9a3412;
+
+    margin: 0 0 0.5rem;
+
+}
+
+
+
+.panel p {
+
+    margin: 0 0 0.65rem;
+
+    font-size: 0.95rem;
+
+}
+
+
+
+.panel p:last-child {
+
+    margin-bottom: 0;
+
+}
+
+
+
+.link-youtube {
+
+    font-weight: 700;
+
+    color: var(--accent);
+
+    text-decoration: underline;
+
+    text-underline-offset: 3px;
+
+}
+
+
+
+.link-youtube:hover {
+
+    color: var(--accent-dark);
+
+}
+
+
+
+/* â”€â”€ Quiz â”€â”€ */
+
+#exercicios-section {
+
+    margin-top: 2.5rem;
+
+    padding-top: 2rem;
+
+    border-top: 1px solid var(--border);
+
+}
+
+
+
+.quiz-head {
+
+    text-align: center;
+
+    margin-bottom: 1.75rem;
+
+}
+
+
+
+.quiz-head h2 {
+
+    font-family: var(--font-display);
+
+    font-weight: 900;
+
+    font-size: clamp(1.4rem, 4vw, 1.75rem);
+
+    color: var(--text);
+
+    margin: 0 0 0.5rem;
+
+    letter-spacing: -0.02em;
+
+}
+
+
+
+.quiz-head p {
+
+    margin: 0 auto;
+
+    color: var(--muted);
+
+    font-size: 0.98rem;
+
+    max-width: min(720px, 100%);
+
+}
+
+
+
+.question-card {
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--r-md);
+
+    padding: 1.35rem 1.5rem;
+
+    margin-bottom: 1rem;
+
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+}
+
+
+
+.question-card:hover {
+
+    border-color: color-mix(in srgb, var(--accent) 22%, var(--border));
+
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+
+}
+
+
+
+@media (min-width: 1100px) {
+
+    #questions-container {
+
+        display: grid;
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 1rem;
+
+        align-items: start;
+
+    }
+
+
+
+    #questions-container .question-card {
+
+        margin-bottom: 0;
+
+    }
+
+}
+
+
+
+.q-text {
+
+    font-weight: 600;
+
+    font-size: 1.02rem;
+
+    color: var(--text);
+
+    margin-bottom: 1.1rem;
+
+    line-height: 1.45;
+
+}
+
+
+
+.options-grid {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 0.55rem;
+
+}
+
+
+
+.option-label {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 0.75rem;
+
+    padding: 0.85rem 1rem;
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--r-sm);
+
+    cursor: pointer;
+
+    transition: border-color 0.15s ease, background 0.15s ease;
+
+    background: #f8fafc;
+
+    font-size: 0.98rem;
+
+    line-height: 1.45;
+
+}
+
+
+
+.option-label:hover {
+
+    border-color: color-mix(in srgb, var(--accent) 30%, var(--border));
+
+    background: var(--accent-soft);
+
+}
+
+
+
+.option-input {
+
+    margin-top: 0.2em;
+
+    flex-shrink: 0;
+
+    width: 1.15rem;
+
+    height: 1.15rem;
+
+    accent-color: var(--accent);
+
+    cursor: pointer;
+
+}
+
+
+
+.option-label.selected {
+
+    border-color: var(--accent);
+
+    background: var(--accent-soft);
+
+}
+
+
+
+.option-label.correct {
+
+    border-color: var(--success) !important;
+
+    background: var(--success-soft) !important;
+
+    color: #065f46;
+
+    font-weight: 600;
+
+}
+
+
+
+.option-label.wrong {
+
+    border-color: var(--error) !important;
+
+    background: var(--error-soft) !important;
+
+    color: #991b1b;
+
+}
+
+
+
+.option-label.disabled {
+
+    pointer-events: none;
+
+}
+
+
+
+.open-textarea {
+
+    width: 100%;
+
+    min-height: 110px;
+
+    padding: 0.85rem 1rem;
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--r-sm);
+
+    font-family: inherit;
+
+    font-size: 0.95rem;
+
+    resize: vertical;
+
+    transition: border-color 0.2s, box-shadow 0.2s;
+
+}
+
+
+
+.open-textarea:focus {
+
+    outline: none;
+
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+
+    box-shadow: 0 0 0 3px var(--accent-soft);
+
+}
+
+
+
+.open-feedback {
+
+    margin-top: 0.85rem;
+
+    padding: 0.9rem 1rem;
+
+    border-radius: var(--r-sm);
+
+    display: none;
+
+    font-weight: 600;
+
+    font-size: 0.9rem;
+
+    line-height: 1.5;
+
+}
+
+
+
+.open-feedback.coherent {
+
+    background: var(--success-soft);
+
+    color: #065f46;
+
+    border-left: 3px solid var(--success);
+
+    display: block;
+
+}
+
+
+
+.open-feedback.incoherent {
+
+    background: var(--error-soft);
+
+    color: #991b1b;
+
+    border-left: 3px solid var(--error);
+
+    display: block;
+
+}
+
+
+
+.rationale-box {
+
+    margin-top: 0.85rem;
+
+    padding: 0.9rem 1rem;
+
+    background: #f1f5f9;
+
+    border-left: 3px solid var(--accent);
+
+    border-radius: var(--r-sm);
+
+    font-size: 0.9rem;
+
+    color: var(--text-body);
+
+    display: none;
+
+}
+
+
+
+.btn-submit {
+
+    width: 100%;
+
+    margin-top: 1.25rem;
+
+    padding: 1rem 1.25rem;
+
+    border-radius: var(--r-md);
+
+    border: none;
+
+    font-family: var(--font-display);
+
+    font-weight: 800;
+
+    font-size: 1rem;
+
+    letter-spacing: 0.02em;
+
+    background: linear-gradient(180deg, var(--accent) 0%, var(--accent-dark) 100%);
+
+    color: #fff;
+
+    cursor: pointer;
+
+    box-shadow: 0 4px 16px color-mix(in srgb, var(--accent) 38%, transparent);
+
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+
+}
+
+
+
+.btn-submit:hover {
+
+    transform: translateY(-1px);
+
+    box-shadow: 0 6px 22px color-mix(in srgb, var(--accent-dark) 36%, transparent);
+
+}
+
+
+
+#result-container {
+
+    display: none;
+
+    text-align: center;
+
+    margin-top: 2rem;
+
+    padding: clamp(2rem, 5vw, 2.75rem);
+
+    border-radius: var(--r-lg);
+
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+
+    background: linear-gradient(180deg, #fff 0%, var(--accent-soft) 140%);
+
+    box-shadow: var(--shadow-lg);
+
+}
+
+
+
+.score-circle {
+
+    width: 120px;
+
+    height: 120px;
+
+    border-radius: 50%;
+
+    background: var(--surface);
+
+    color: var(--accent-dark);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-family: var(--font-display);
+
+    font-size: 2.35rem;
+
+    font-weight: 900;
+
+    margin: 0 auto 1rem;
+
+    border: 4px solid var(--accent);
+
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 28%, transparent);
+
+}
+
+
+
+.result-message {
+
+    font-family: var(--font-display);
+
+    font-weight: 800;
+
+    font-size: 1.2rem;
+
+    color: var(--text);
+
+    margin: 0 0 0.5rem;
+
+}
+
+
+
+#result-container .btn-jump {
+
+    margin-top: 0.25rem;
+
+}
+
+
+
+.btn-jump {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 0.35rem;
+
+    padding: 0.75rem 1.35rem;
+
+    border-radius: 999px;
+
+    font-weight: 700;
+
+    font-size: 0.95rem;
+
+    text-decoration: none;
+
+    border: none;
+
+    cursor: pointer;
+
+    font-family: inherit;
+
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+
+}
+
+
+
+.btn-jump:not([style*="background"]) {
+
+    background: var(--surface);
+
+    color: var(--accent-dark);
+
+    border: 1px solid var(--border);
+
+    box-shadow: var(--shadow);
+
+}
+
+
+
+@media (max-width: 640px) {
+
+    .toc-chips {
+
+        gap: 0.35rem;
+
+    }
+
+
+
+    .toc-chips a {
+
+        font-size: 0.75rem;
+
+        padding: 0.3rem 0.6rem;
+
+    }
+
+
+
+    .header-actions {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+    }
+
+
+
+    .btn-primary {
+
+        width: 100%;
+
+    }
+
+}
+
+
+
+@media (prefers-reduced-motion: reduce) {
+
+
+
+    html {
+
+        scroll-behavior: auto;
+
+    }
+
+
+
+    .back-link:hover,
+
+    .btn-primary:hover,
+
+    .btn-submit:hover,
+
+    .btn-jump:hover {
+
+        transform: none;
+
+    }
+
+
+
+    #hl-toolbar {
+
+        transition: none;
+
+    }
+
+}
+
+
+
+/* â”€â”€ Grifos do usuÃ¡rio (localStorage) â”€â”€ */
+
+span.hl-user {
+
+    border-radius: 4px;
+
+    padding: 0 0.06em;
+
+    box-decoration-break: clone;
+
+    -webkit-box-decoration-break: clone;
+
+}
+
+
+
+.visually-hidden {
+
+    position: absolute;
+
+    width: 1px;
+
+    height: 1px;
+
+    padding: 0;
+
+    margin: -1px;
+
+    overflow: hidden;
+
+    clip-path: inset(50%);
+
+    white-space: nowrap;
+
+    border: 0;
+
+}
+
+
+
+.hl-toolbar {
+
+    position: fixed;
+
+    z-index: 450;
+
+    display: none;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    gap: 0.45rem;
+
+    padding: 0.5rem 0.65rem;
+
+    max-width: min(calc(100vw - 1.25rem), 420px);
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: 14px;
+
+    box-shadow: 0 10px 40px rgba(15, 23, 42, 0.15);
+
+    font-size: 0.8125rem;
+
+    font-weight: 600;
+
+    color: var(--text-body);
+
+    font-family: var(--font-body);
+
+}
+
+
+
+.hl-toolbar.is-visible {
+
+    display: flex;
+
+}
+
+
+
+.hl-toolbar-label {
+
+    width: 100%;
+
+    flex-basis: 100%;
+
+    font-size: 0.68rem;
+
+    font-weight: 800;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.08em;
+
+    color: var(--muted);
+
+}
+
+
+
+@media (min-width: 520px) {
+
+    .hl-toolbar-label {
+
+        width: auto;
+
+        flex-basis: auto;
+
+    }
+
+}
+
+
+
+.hl-swatches {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 0.35rem;
+
+    align-items: center;
+
+}
+
+
+
+button.hl-swatch {
+
+    width: 30px;
+
+    height: 30px;
+
+    border-radius: 50%;
+
+    border: 2px solid #fff;
+
+    box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.2);
+
+    cursor: pointer;
+
+    padding: 0;
+
+    flex-shrink: 0;
+
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+
+}
+
+
+
+button.hl-swatch:hover {
+
+    transform: scale(1.08);
+
+}
+
+
+
+button.hl-swatch[aria-checked="true"] {
+
+    outline: 2px solid var(--accent);
+
+    outline-offset: 2px;
+
+}
+
+
+
+.hl-color-custom {
+
+    width: 38px;
+
+    height: 30px;
+
+    padding: 0;
+
+    border: 1px solid var(--border);
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    background: transparent;
+
+    flex-shrink: 0;
+
+}
+
+
+
+.hl-color-custom::-webkit-color-swatch-wrapper {
+
+    padding: 2px;
+
+}
+
+
+
+.hl-color-custom::-webkit-color-swatch {
+
+    border-radius: 5px;
+
+    border: none;
+
+}
+
+
+
+.hl-toolbar-actions {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 0.35rem;
+
+    align-items: center;
+
+    margin-left: auto;
+
+}
+
+
+
+.hl-toolbar button.hl-btn {
+
+    font-family: inherit;
+
+    font-size: 0.78rem;
+
+    font-weight: 700;
+
+    padding: 0.4rem 0.65rem;
+
+    border-radius: 8px;
+
+    border: 1px solid var(--border);
+
+    background: #f8fafc;
+
+    color: var(--text);
+
+    cursor: pointer;
+
+}
+
+
+
+button.hl-btn--primary {
+
+    background: var(--accent);
+
+    color: #fff;
+
+    border-color: transparent;
+
+}
+
+
+
+button.hl-btn--danger {
+
+    color: var(--error);
+
+    border-color: color-mix(in srgb, var(--error) 35%, transparent);
+
+    background: var(--error-soft);
+
+}
+
+
+
+button.hl-toolbar-close {
+
+    width: 32px;
+
+    height: 32px;
+
+    padding: 0;
+
+    border: none;
+
+    background: transparent;
+
+    color: var(--muted);
+
+    font-size: 1.25rem;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    border-radius: 8px;
+
+}
+
+
+
+button.hl-toolbar-close:hover {
+
+    background: #f1f5f9;
+
+    color: var(--text);
+
+}
+
+
+
+.btn-hl-reset {
+
+    font-size: 0.8rem !important;
+
+}
+
+
+
+/* --- Legado: caixas e tabelas dos resumos antigos dentro de .topic --- */
+
+article.topic .info-box {
+
+    background-color: #f8fafc;
+
+    border: 1px dashed color-mix(in srgb, var(--accent) 35%, var(--border));
+
+    padding: 1rem 1.15rem;
+
+    border-radius: var(--r-md);
+
+    margin: 1rem 0;
+
+    font-size: 0.98rem;
+
+    line-height: 1.6;
+
+}
+
+
+
+article.topic .tip-box {
+
+    background: color-mix(in srgb, var(--success) 10%, white);
+
+    border-left: 3px solid var(--success);
+
+    padding: 1rem 1.15rem;
+
+    border-radius: 0 var(--r-md) var(--r-md) 0;
+
+    margin: 1rem 0;
+
+    font-size: 0.96rem;
+
+    color: #166534;
+
+}
+
+
+
+article.topic .step-box {
+
+    background: linear-gradient(145deg, #fffbeb 0%, #fef3c7 100%);
+
+    border-left: 3px solid var(--gold);
+
+    padding: 1rem 1.15rem;
+
+    border-radius: 0 var(--r-md) var(--r-md) 0;
+
+    margin: 1rem 0;
+
+}
+
+
+
+article.topic .step-box h4 {
+
+    margin-top: 0;
+
+    font-family: var(--font-display);
+
+    font-weight: 900;
+
+    font-size: 1rem;
+
+    color: #92400e;
+
+}
+
+
+
+article.topic table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    margin: 1.25rem 0;
+
+    border-radius: var(--r-sm);
+
+    overflow: hidden;
+
+    box-shadow: 0 0 0 1px var(--border);
+
+}
+
+
+
+article.topic th,
+
+article.topic td {
+
+    padding: 0.75rem 1rem;
+
+    border-bottom: 1px solid var(--border);
+
+    text-align: left;
+
+}
+
+
+
+article.topic th {
+
+    background: var(--accent-soft);
+
+    color: var(--accent-dark);
+
+    font-family: var(--font-display);
+
+    font-weight: 800;
+
+}
+
+
+
+.q-text blockquote {
+
+    font-weight: 500;
+
+    font-style: italic;
+
+    background: #f1f5f9;
+
+    padding: 0.85rem 1rem;
+
+    border-left: 3px solid var(--border);
+
+    margin: 0.75rem 0;
+
+    font-size: 0.95rem;
+
+}
+
+
+
+/* === Tema da página === */
+
+:root {
+
+            --accent: #0369a1;
+
+            --accent-dark: #0c4a6e;
+
+            --accent-soft: rgba(3, 105, 161, 0.11);
+
+            --gold: #b45309;
+
+            --gold-soft: rgba(180, 83, 9, 0.13);
+
         }
 
-        html {
-            scroll-behavior: smooth;
-        }
+</style>
 
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-body);
-            color: var(--text-main);
-            line-height: 1.7;
-            margin: 0;
-            padding: 0;
-        }
-
-        /* Hero Section */
-        .hero {
-            background: linear-gradient(135deg, var(--primary-dark), var(--secondary));
-            color: white;
-            padding: 4rem 1.5rem;
-            text-align: center;
-            border-bottom-left-radius: 2rem;
-            border-bottom-right-radius: 2rem;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-        }
-
-        .hero h1 {
-            font-size: 2.8rem;
-            font-weight: 800;
-            margin: 0 0 1rem 0;
-            letter-spacing: -0.05em;
-        }
-
-        .hero p {
-            font-size: 1.15rem;
-            max-width: 700px;
-            margin: 0 auto 2rem auto;
-            opacity: 0.9;
-        }
-
-        .btn-jump {
-            background-color: var(--bg-card);
-            color: var(--primary-dark);
-            padding: 1rem 2rem;
-            border-radius: 9999px;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 1.1rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            transition: all 0.3s ease;
-            border: none;
-            cursor: pointer;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-        }
-
-        .btn-jump:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
-        }
-
-        /* Container & Cards */
-        .container {
-            max-width: 950px;
-            margin: -2rem auto 3rem auto;
-            padding: 0 1.5rem;
-            position: relative;
-        }
-
-        .card {
-            background: var(--bg-card);
-            border-radius: 1.5rem;
-            padding: 2.5rem;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
-            margin-bottom: 2rem;
-            border: 1px solid var(--border);
-        }
-
-        .tag {
-            background: var(--primary-light);
-            color: var(--primary-dark);
-            padding: 0.4rem 1rem;
-            border-radius: 9999px;
-            font-size: 0.85rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            margin-bottom: 1rem;
-            display: inline-block;
-        }
-
-        h2 {
-            color: var(--primary-dark);
-            font-size: 1.8rem;
-            margin-top: 0;
-            border-bottom: 2px solid var(--border);
-            padding-bottom: 1rem;
-            margin-bottom: 1.5rem;
-        }
-
-        h3 {
-            color: var(--text-main);
-            font-size: 1.25rem;
-            margin-top: 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        h3::before {
-            content: '';
-            display: inline-block;
-            width: 8px;
-            height: 8px;
-            background-color: var(--secondary);
-            border-radius: 50%;
-        }
-
-        .tip-box {
-            background-color: #fef3c7;
-            border-left: 4px solid #f59e0b;
-            padding: 1.5rem;
-            border-radius: 0 0.75rem 0.75rem 0;
-            margin: 1.5rem 0;
-        }
-
-        .tip-box h4 {
-            margin-top: 0;
-            color: #92400e;
-            margin-bottom: 0.5rem;
-        }
-
-        .example-box {
-            background-color: #f0fdf4;
-            border-left: 4px solid var(--success);
-            padding: 1.5rem;
-            border-radius: 0 0.75rem 0.75rem 0;
-            margin: 1.5rem 0;
-            font-style: italic;
-            color: #166534;
-        }
-
-        /* Exercises Section */
-        #exercicios-section {
-            margin-top: 4rem;
-        }
-
-        .question-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 1rem;
-            padding: 2rem;
-            margin-bottom: 1.5rem;
-            transition: all 0.3s ease;
-        }
-
-        .question-card:hover {
-            border-color: var(--primary);
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
-        }
-
-        .q-number {
-            font-size: 0.85rem;
-            font-weight: 800;
-            color: var(--primary);
-            text-transform: uppercase;
-            margin-bottom: 1rem;
-            display: block;
-        }
-
-        .q-text {
-            font-size: 1.15rem;
-            font-weight: 600;
-            color: var(--text-main);
-            margin-bottom: 1.5rem;
-        }
-
-        .options-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 0.75rem;
-        }
-
-        .option-label {
-            display: flex;
-            align-items: center;
-            padding: 1rem 1.5rem;
-            border: 2px solid var(--border);
-            border-radius: 0.75rem;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            font-size: 1rem;
-            background: var(--bg-card);
-        }
-
-        .option-label:hover {
-            border-color: var(--primary);
-            background-color: #f1f5f9;
-        }
-
-        .option-input {
-            margin-right: 1rem;
-            accent-color: var(--primary);
-            width: 1.25rem;
-            height: 1.25rem;
-            cursor: pointer;
-        }
-
-        .open-textarea {
-            width: 100%;
-            min-height: 120px;
-            padding: 1rem;
-            border: 2px solid var(--border);
-            border-radius: 0.75rem;
-            font-family: inherit;
-            font-size: 1rem;
-            resize: vertical;
-            transition: border-color 0.2s;
-            box-sizing: border-box;
-        }
-
-        .open-textarea:focus {
-            outline: none;
-            border-color: var(--primary);
-        }
-
-        /* Status Classes for JS */
-        .option-label.selected {
-            border-color: var(--primary);
-            background-color: var(--primary-light);
-        }
-
-        .option-label.correct {
-            border-color: var(--success);
-            background-color: #d1fae5;
-            color: #065f46;
-            font-weight: 600;
-        }
-
-        .option-label.wrong {
-            border-color: var(--error);
-            background-color: #fee2e2;
-            color: #991b1b;
-            opacity: 0.8;
-        }
-
-        .open-feedback {
-            margin-top: 1rem;
-            padding: 1rem;
-            border-radius: 0.5rem;
-            display: none;
-            font-weight: 600;
-        }
-
-        .open-feedback.coherent {
-            background-color: #d1fae5;
-            color: #065f46;
-            border-left: 4px solid var(--success);
-            display: block;
-        }
-
-        .open-feedback.incoherent {
-            background-color: #fee2e2;
-            color: #991b1b;
-            border-left: 4px solid var(--error);
-            display: block;
-        }
-
-        .btn-submit {
-            background-color: var(--primary);
-            color: white;
-            border: none;
-            width: 100%;
-            padding: 1.25rem;
-            font-size: 1.25rem;
-            font-weight: 700;
-            border-radius: 1rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            margin-top: 2rem;
-            box-shadow: 0 4px 6px -1px rgba(139, 92, 246, 0.3);
-        }
-
-        .btn-submit:hover {
-            background-color: var(--primary-dark);
-            transform: translateY(-2px);
-        }
-
-        #result-container {
-            display: none;
-            text-align: center;
-            background: var(--bg-card);
-            border: 2px solid var(--primary);
-            border-radius: 1.5rem;
-            padding: 3rem 2rem;
-            margin-top: 3rem;
-        }
-
-        .score-circle {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            background: var(--primary-light);
-            color: var(--primary-dark);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2.5rem;
-            font-weight: 800;
-            margin: 0 auto 1.5rem auto;
-            border: 4px solid var(--primary);
-        }
-
-        .galileu-back-wrap {
-            position: fixed;
-            top: 1rem;
-            left: 1rem;
-            z-index: 300;
-        }
-
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2.2rem;
-            }
-
-            .card {
-                padding: 1.5rem;
-            }
-
-            .btn-jump {
-                width: 100%;
-                justify-content: center;
-                box-sizing: border-box;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="resumo-mobile.css">
 </head>
 
 <body>
 
-    <div class="galileu-back-wrap">
-        <a href="../index.html" class="devlib-back-btn" aria-label="Voltar ao Colégio Galileu" style="
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(15, 23, 42, 0.85);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: #f8fafc;
-    padding: 8px 16px;
-    border-radius: 99px;
-    font-family: system-ui, -apple-system, sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    text-decoration: none;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-" onmouseover="this.style.background='rgba(30, 41, 59, 1)'; this.style.transform='translateY(-2px)'; this.style.borderColor='rgba(99, 102, 241, 0.6)';"
-            onmouseout="this.style.background='rgba(15, 23, 42, 0.85)'; this.style.transform='translateY(0)'; this.style.borderColor='rgba(255, 255, 255, 0.2)';">
+
+
+    <div class="back-wrap">
+
+        <a href="../index.html" class="back-link" aria-label="Voltar ao Colégio Galileu">
+
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+
+                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+
+                aria-hidden="true">
+
                 <path d="M15 18l-6-6 6-6" />
+
             </svg>
+
             <span>Galileu</span>
+
         </a>
+
     </div>
 
-    <header class="hero">
-        <h1>Resumo de Português</h1>
-        <p>Resumo completo sobre Interpretação de Textos Publicitários, Diferenciação Institucional e Sintaxe
+
+
+
+
+    <div id="hl-toolbar" class="hl-toolbar" role="dialog" aria-label="Grifar texto" aria-hidden="true">
+
+        <span class="hl-toolbar-label">Cor do grifo</span>
+
+        <div class="hl-swatches" role="group" aria-label="Cores rápidas">
+
+            <button type="button" class="hl-swatch" data-color="#fff59d" style="background:#fff59d" title="Amarelo"
+
+                aria-label="Amarelo" aria-checked="true"></button>
+
+            <button type="button" class="hl-swatch" data-color="#c8e6c9" style="background:#c8e6c9" title="Verde"
+
+                aria-label="Verde salvia"></button>
+
+            <button type="button" class="hl-swatch" data-color="#bbdefb" style="background:#bbdefb" title="Azul"
+
+                aria-label="Azul claro"></button>
+
+            <button type="button" class="hl-swatch" data-color="#ffcdd2" style="background:#ffcdd2" title="Rosa"
+
+                aria-label="Rosa"></button>
+
+            <button type="button" class="hl-swatch" data-color="#ffe0b2" style="background:#ffe0b2" title="Pêssego"
+
+                aria-label="Pêssego"></button>
+
+            <button type="button" class="hl-swatch" data-color="#e1bee7" style="background:#e1bee7" title="Lilás"
+
+                aria-label="Lilás"></button>
+
+            <label class="visually-hidden" for="hl-color-custom">Cor personalizada</label>
+
+            <input type="color" id="hl-color-custom" class="hl-color-custom" value="#fff59d" title="Personalizada">
+
+        </div>
+
+        <div class="hl-toolbar-actions">
+
+            <button type="button" class="hl-btn hl-btn--primary" id="hl-apply">Grifar seleção</button>
+
+            <button type="button" class="hl-btn hl-btn--danger" id="hl-remove" title="Remover grifo deste trecho">Remover</button>
+
+            <button type="button" class="hl-toolbar-close" id="hl-close" aria-label="Fechar">&times;</button>
+
+        </div>
+
+    </div>
+
+
+
+    <header class="page-header">
+
+        <div class="page-header-inner">
+
+            <div class="page-header-stripe" aria-hidden="true"></div>
+
+            <div class="page-header-body">
+
+                <p class="eyebrow">Colégio Galileu · Português</p>
+
+                <h1 class="page-title">Resumo de Português</h1>
+
+                <p class="page-lede">Resumo completo sobre Interpretação de Textos Publicitários, Diferenciação Institucional e Sintaxe
+
             (Predicativos). Avalie-se com nosso Quiz Inteligente!</p>
-        <button onclick="document.getElementById('exercicios-section').scrollIntoView();" class="btn-jump">
-            Ir para o Quiz de 30 Questões
-        </button>
+
+                <div class="hero-stats" aria-label="Dados rápidos">
+
+                    <div class="hero-stat">
+
+                        <div class="hero-stat__icon" aria-hidden="true">
+
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+
+                        </div>
+
+                        <div><div class="hero-stat__lbl">Organização</div><div class="hero-stat__val">Por seções</div></div>
+
+                    </div>
+
+                    <div class="hero-stat">
+
+                        <div class="hero-stat__icon" aria-hidden="true">
+
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+
+                        </div>
+
+                        <div><div class="hero-stat__lbl">Quiz</div><div class="hero-stat__val">Ao final</div></div>
+
+                    </div>
+
+                    <div class="hero-stat">
+
+                        <div class="hero-stat__icon" aria-hidden="true">
+
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83"/><circle cx="12" cy="12" r="3"/></svg>
+
+                        </div>
+
+                        <div><div class="hero-stat__lbl">Grifos</div><div class="hero-stat__val">Seleção segura</div></div>
+
+                    </div>
+
+                </div>
+
+                <div class="header-actions">
+
+                    <button type="button" class="btn-primary" onclick="document.getElementById('exercicios-section').scrollIntoView();">
+
+                        Ir para o quiz
+
+                    </button>
+
+                    <button type="button" class="btn-secondary btn-hl-reset" id="hl-clear-page" title="Apaga todos os grifos salvos neste resumo">
+
+                        Limpar grifos
+
+                    </button>
+
+                </div>
+
+                <nav class="toc" aria-label="Nesta página">
+
+                    <p class="toc-label">Nesta página</p>
+
+                    <div class="toc-chips">
+
+                        <a href="#textos-publicitarios-e-propaganda">Textos Publicitários e Propaganda</a>
+
+                        <a href="#predicativos-o-que-sao-e-como-identificar">Predicativos (O que são e como identificar)</a>
+
+                        <a href="#economia-circular-e-consumismo">Economia Circular e Consumismo</a>
+
+                        <a href="#exercicios-section">Quiz</a>
+
+                    </div>
+
+                </nav>
+
+            </div>
+
+            <div class="page-header-visual"></div>
+
+        </div>
+
     </header>
 
-    <main class="container">
+
+
+    <main class="layout-wide">
+
+        <aside class="sidebar-visual" data-mini-auto="" aria-labelledby="mini-resumo-title">
+
+            <div class="sidebar-visual__card">
+
+                <p id="mini-resumo-title" class="sidebar-visual__title">
+
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                        <path d="M4 6h16M4 12h16M4 18h10" /></svg>
+
+                    Mini resumo
+
+                </p>
+
+                <div class="mini-resumo">
+
+                    <div class="mini-resumo__grp">
+
+                        <span class="mini-resumo__label">Ir direto ao tópico</span>
+
+                        <div class="kw-cloud">
+
+                            <a href="#textos-publicitarios-e-propaganda" class="kw-chip">Textos Publicitários e Propaganda</a>
+
+                            <a href="#predicativos-o-que-sao-e-como-identificar" class="kw-chip">Predicativos (O que são e como identificar)</a>
+
+                            <a href="#economia-circular-e-consumismo" class="kw-chip">Economia Circular e Consumismo</a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+
+        <div class="articles-flow" id="hl-root">
+
+
+
+
 
         <!-- TEORIA 1: Textos Publicitários -->
-        <article class="card">
-            <span class="tag">Interpretação e Gêneros</span>
-            <h2>Textos Publicitários e Propaganda</h2>
-            <p>O texto publicitário está em todo lugar: redes sociais, ruas, televisão. O principal objetivo desse
+
+                <article class="topic" id="textos-publicitarios-e-propaganda">
+
+            <div class="topic-inner">
+
+                <div class="topic-head">
+
+                    <div class="topic-icon" aria-hidden="true">
+
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+
+                            stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
+
+                    </div>
+
+                    <div class="topic-head-meta">
+
+                        <span class="topic-tag">Interpretação e Gêneros</span>
+
+                        <h2>Textos Publicitários e Propaganda</h2>
+
+                    </div>
+
+                </div>
+
+
+
+<p>O texto publicitário está em todo lugar: redes sociais, ruas, televisão. O principal objetivo desse
+
                 gênero é <strong>convencer, persuadir e influenciar</strong> o comportamento do público, seja para
+
                 comprar algo ou adotar uma atitude.</p>
 
+
+
             <h3>Publicidade vs. Propaganda</h3>
+
             <p>Embora usemos as palavras como sinônimos no dia a dia, para exames e redações elas têm diferenças
+
                 cruciais:</p>
+
             <ul>
+
                 <li><strong>Publicidade:</strong> Tem fins comerciais e lucrativos. O objetivo é vender um produto, um
+
                     serviço ou uma marca. <em>Ex: Comercial de um novo celular.</em></li>
+
                 <li><strong>Propaganda Institucional:</strong> Não vende um produto, mas divulga uma <strong>ideia,
+
                         causa ou ideologia</strong>. Tem objetivo de conscientização social. <em>Ex: Campanha sobre
+
                         ceder o assento no ônibus para pessoas com deficiências não visíveis.</em></li>
+
             </ul>
 
+
+
             <div class="tip-box">
+
                 <h4>Pegadinha Comum:</h4>
+
                 <p>Muitas provas colocam um texto do Ministério da Saúde (ex: vacinação) e perguntam o objetivo.
+
                     Lembre-se: o objetivo ali NÃO é vender um serviço, é <strong>conscientizar</strong> e alterar um
+
                     comportamento (Propaganda Institucional).</p>
+
             </div>
+
+            </div>
+
         </article>
+
+
 
         <!-- TEORIA 2: Predicativos -->
-        <article class="card">
-            <span class="tag">Sintaxe</span>
-            <h2>Predicativos (O que são e como identificar)</h2>
-            <p>O <strong>predicativo</strong> é o termo da oração que funciona como um "adjetivo" estrutural. Ele
+
+                <article class="topic" id="predicativos-o-que-sao-e-como-identificar">
+
+            <div class="topic-inner">
+
+                <div class="topic-head">
+
+                    <div class="topic-icon" aria-hidden="true">
+
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+
+                            stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
+
+                    </div>
+
+                    <div class="topic-head-meta">
+
+                        <span class="topic-tag">Sintaxe</span>
+
+                        <h2>Predicativos (O que são e como identificar)</h2>
+
+                    </div>
+
+                </div>
+
+
+
+<p>O <strong>predicativo</strong> é o termo da oração que funciona como um "adjetivo" estrutural. Ele
+
                 atribui uma <strong>qualidade, estado ou característica</strong> a um outro termo da frase (que pode ser
+
                 o sujeito ou o objeto).</p>
 
+
+
             <h3>1. Predicativo do Sujeito (PS)</h3>
+
             <p>Atribui uma característica ao <strong>Sujeito</strong> da oração. Quase sempre vem acompanhado de um
+
                 <strong>verbo de ligação</strong> (ser, estar, permanecer, ficar, tornar-se, andar, parecer, virar,
+
                 continuar).</p>
+
             <div class="example-box">
+
                 "A propaganda institucional é <strong>necessária</strong>."<br>
+
                 <em>Sujeito:</em> A propaganda institucional.<br>
+
                 <em>Verbo de ligação:</em> é (verbo ser).<br>
+
                 <em>Predicativo do Sujeito:</em> <strong>necessária</strong> (característica do sujeito).
+
             </div>
+
+
 
             <h3>2. Predicativo do Objeto (PO)</h3>
+
             <p>Atribui uma característica ao <strong>Objeto</strong> (Direto ou Indireto) da oração. Quem dá essa
+
                 característica geralmente é o sujeito que pratica a ação de "achar", "julgar", "considerar", "deixar",
+
                 "tornar".</p>
+
             <div class="example-box">
+
                 "Os consumidores consideraram o novo celular <strong>caro</strong>."<br>
+
                 <em>Sujeito:</em> Os consumidores.<br>
+
                 <em>Verbo Transitivo:</em> consideraram.<br>
+
                 <em>Objeto Direto:</em> o novo celular.<br>
+
                 <em>Predicativo do Objeto:</em> <strong>caro</strong> (é uma característica do objeto 'celular', e não
+
                 dos consumidores).
+
             </div>
+
+
 
             <div class="tip-box">
+
                 <h4>Dica de Ouro: Como não errar!</h4>
+
                 <p>Se você estiver em dúvida se a palavra é um <em>Adjunto Adnominal</em> ou um <em>Predicativo do
+
                         Objeto</em>, tente substituir o objeto por um pronome (o, a, os, as). O predicativo fica de fora
+
                     da substituição!</p>
+
                 <p><em>Ex: "O juiz julgou o réu culpado." -> "O juiz julgou-o <strong>culpado</strong>." (Culpado
+
                         sobrou, então é Predicativo do Objeto).</em></p>
+
             </div>
+
+            </div>
+
         </article>
+
+
 
         <!-- TEORIA 3: Economia Circular -->
-        <article class="card">
-            <span class="tag">Temas Transversais</span>
-            <h2>Economia Circular e Consumismo</h2>
-            <p>Textos sobre consumismo são frequentes em provas de linguagens. O conceito de <strong>Economia
+
+                <article class="topic" id="economia-circular-e-consumismo">
+
+            <div class="topic-inner">
+
+                <div class="topic-head">
+
+                    <div class="topic-icon" aria-hidden="true">
+
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+
+                            stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
+
+                    </div>
+
+                    <div class="topic-head-meta">
+
+                        <span class="topic-tag">Temas Transversais</span>
+
+                        <h2>Economia Circular e Consumismo</h2>
+
+                    </div>
+
+                </div>
+
+
+
+<p>Textos sobre consumismo são frequentes em provas de linguagens. O conceito de <strong>Economia
+
                     Linear</strong> é aquele em que extraímos, produzimos, consumimos e jogamos fora (fim-de-vida).</p>
+
             <p>A <strong>Economia Circular</strong> opõe-se a isso. É um conceito focado na <strong>redução,
+
                     reutilização, recuperação e reciclagem</strong> de materiais. O objetivo é dissociar o crescimento
+
                 econômico do consumo irresponsável de recursos, mantendo os produtos em ciclo de uso constante.</p>
+
+            </div>
+
         </article>
 
+
+
         <!-- EXERCISES SECTION -->
+
         <section id="exercicios-section">
-            <div style="text-align: center; margin-bottom: 2rem;">
+
+            <div class="quiz-head"><h2>Quiz de revisão</h2><p>Finalize para ver o gabarito.</p></div>
+
+            <div style="display:none;text-align:center">
+
                 <h2 style="border: none; margin-bottom: 0;">Quiz (30 Questões)</h2>
+
                 <p>As questões 1 a 25 são de múltipla escolha (cuidado com as pegadinhas!). As questões 26 a 30 são
+
                     discursivas, e nossa IA integrada irá ler sua resposta para avaliar a coerência.</p>
+
             </div>
+
+
 
             <form id="quiz-form">
+
                 <div id="questions-container">
+
                     <!-- Injetado via Javascript -->
+
                 </div>
+
                 <button type="button" class="btn-submit" onclick="submitQuiz()">Finalizar Exame e Ver Nota</button>
+
             </form>
 
+
+
             <div id="result-container">
+
                 <div class="score-circle" id="score-circle">0%</div>
+
                 <h3 class="result-message" id="result-message">Mensagem</h3>
+
                 <p id="result-details">Você acertou X de 25 questões objetivas.</p>
+
                 <p id="open-details" style="font-weight: 600; color: var(--primary-dark);"></p>
+
                 <button type="button" class="btn-jump" style="margin-top: 1.5rem;" onclick="location.reload()">Tentar
+
                     Novamente</button>
+
             </div>
+
         </section>
+
+
+
+    
+
+        </div>
 
     </main>
 
+
+
     <script>
+
+/**
+
+ * Ilustração do cabeçalho (lado direito), no estilo História: folha + selo temático + legenda.
+
+ * Ative com <html data-header-art="biologia"> … (ver chaves em ARTS).
+
+ * História e páginas sem o atributo não são alteradas.
+
+ */
+
+(function () {
+
+    'use strict';
+
+
+
+    function paper() {
+
+        return (
+
+            '<rect x="32" y="22" width="76" height="96" rx="8" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2.25"/>' +
+
+            '<path d="M48 42h36M48 52h48M48 62h42M48 72h38M48 82h44" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" opacity="0.32"/>' +
+
+            '<circle cx="70" cy="108" r="18" fill="#ffffff" stroke="currentColor" stroke-width="2"/>' +
+
+            '<path d="M118 54l14-8 8 26-36 44-42-42 36-42 20 22z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>'
+
+        );
+
+    }
+
+
+
+    var ARTS = {
+
+        biologia: {
+
+            caption: 'Biomoléculas: proteínas, DNA/RNA, energia no corpo.',
+
+            glyph:
+
+                '<path d="M62 104q4-5 8-3t8-3 8 3M62 112q4 5 8 3t8 3 8-3" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/>' +
+
+                '<path d="M64 100v16M76 100v16" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.7"/>',
+
+        },
+
+        quimica: {
+
+            caption: 'Estrutura atômica: modelos, partículas e semelhanças.',
+
+            glyph:
+
+                '<path d="M66 99h8v2h-8zM70 96v3" stroke="currentColor" stroke-width="1.8" fill="none"/>' +
+
+                '<path d="M65 101c0 0-2 6-2 11h14c0-5-2-11-2-11" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round"/>' +
+
+                '<path d="M65 112h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+
+        },
+
+        ingles: {
+
+            caption: 'Língua inglesa: vocabulário, estruturas e leitura.',
+
+            glyph:
+
+                '<path d="M64 102h12v10H64zM64 105h12" stroke="currentColor" stroke-width="1.75" fill="none"/>' +
+
+                '<path d="M68 100v-2h4v2" stroke="currentColor" stroke-width="1.5" fill="none"/>',
+
+        },
+
+        literatura: {
+
+            caption: 'Leitura literária: obras, contexto e interpretação.',
+
+            glyph:
+
+                '<path d="M64 100c0-1 3-2 6-2s6 1 6 2v12c-3-1-4-1-6-1s-3 0-6 1V100z" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.08"/>' +
+
+                '<path d="M76 100c0-1-3-2-6-2s-6 1-6 2v12c3-1 4-1 6-1s3 0 6 1V100z" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.08"/>',
+
+        },
+
+        geografia: {
+
+            caption: 'Espaço geográfico: território, sociedade e escalas.',
+
+            glyph:
+
+                '<circle cx="70" cy="108" r="9" stroke="currentColor" stroke-width="1.7" fill="none"/>' +
+
+                '<path d="M61 108h18M70 99v18" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.75"/>' +
+
+                '<circle cx="70" cy="108" r="2.5" fill="currentColor"/>',
+
+        },
+
+        redacao: {
+
+            caption: 'Produção de texto: tese, argumentos e revisão.',
+
+            glyph:
+
+                '<path d="M63 101h14v11H63zM65 118h10" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/>' +
+
+                '<path d="M63 104h14M63 107h10M63 110h12" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" opacity="0.45"/>',
+
+        },
+
+        fisica: {
+
+            caption: 'Física: grandezas, leis e fenômenos essenciais.',
+
+            glyph:
+
+                '<path d="M62 112c2-8 6-14 8-14s6 6 8 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>' +
+
+                '<path d="M66 100l8 6M74 100l-8 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>',
+
+        },
+
+        filosofia: {
+
+            caption: 'Filosofia: conhecimento, verdade e modos de julgar.',
+
+            glyph:
+
+                '<path d="M65 100h10v12H65zM68 97v3M72 97v3" stroke="currentColor" stroke-width="1.65" fill="none"/>' +
+
+                '<path d="M68 104h4M70 102v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>',
+
+        },
+
+        portugues: {
+
+            caption: 'Língua portuguesa: norma, leitura e escrita.',
+
+            glyph:
+
+                '<path d="M63 100c3-2 7-2 10 0v12c-3-1.5-7-1.5-10 0V100z" stroke="currentColor" stroke-width="1.7" fill="currentColor" fill-opacity="0.07"/>' +
+
+                '<path d="M66 104h7M66 107h5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" opacity="0.5"/>',
+
+        },
+
+        matematica: {
+
+            caption: 'Álgebra: produtos notáveis, fatoração e exercícios.',
+
+            glyph:
+
+                '<path d="M62 114L70 102l8 12" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>' +
+
+                '<path d="M63 106h14M63 110h14" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" opacity="0.45"/>',
+
+        },
+
+    };
+
+
+
+    function render(key) {
+
+        var art = ARTS[key];
+
+        if (!art) return;
+
+        var mount = document.querySelector('.page-header-visual');
+
+        if (!mount) return;
+
+
+
+        var svgInner = paper() + art.glyph;
+
+        mount.innerHTML =
+
+            '<svg class="page-header-visual__svg" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+
+            svgInner +
+
+            '</svg>' +
+
+            '<p class="page-header-visual__caption">' +
+
+            art.caption.replace(/</g, '&lt;').replace(/>/g, '&gt;') +
+
+            '</p>';
+
+        mount.setAttribute('aria-hidden', 'true');
+
+    }
+
+
+
+    var key = document.documentElement.getAttribute('data-header-art');
+
+    if (!key || !ARTS[key]) return;
+
+
+
+    if (document.readyState === 'loading') {
+
+        document.addEventListener('DOMContentLoaded', function () {
+
+            render(key);
+
+        });
+
+    } else {
+
+        render(key);
+
+    }
+
+})();
+
+
+
+/**
+
+ * Preenche a coluna Mini resumo a partir dos article.topic dentro de #hl-root.
+
+ * Páginas com conteúdo manual (ex.: História) não devem usar data-mini-auto.
+
+ */
+
+(function () {
+
+    'use strict';
+
+
+
+    function truncateSmart(s, max) {
+
+        s = (s || '').replace(/\s+/g, ' ').trim();
+
+        if (s.length <= max) return s;
+
+        var chunk = s.slice(0, max);
+
+        var endP = Math.max(chunk.lastIndexOf('.'), chunk.lastIndexOf('!'), chunk.lastIndexOf('?'));
+
+        if (endP > max * 0.42) return chunk.slice(0, endP + 1).trim();
+
+        var endC = chunk.lastIndexOf(',');
+
+        if (endC > max * 0.48) return chunk.slice(0, endC + 1).trim() + '…';
+
+        return chunk.trim() + '…';
+
+    }
+
+
+
+    function topicTitle(art) {
+
+        var h = art.querySelector('.topic-head-meta h2');
+
+        if (h) return h.textContent.replace(/\s+/g, ' ').trim();
+
+        h = art.querySelector('.topic-inner > h2, h2');
+
+        return h ? h.textContent.replace(/\s+/g, ' ').trim() : 'Tópico';
+
+    }
+
+
+
+    function firstParagraphText(topicInner) {
+
+        var paras = topicInner.querySelectorAll('p');
+
+        var i;
+
+        for (i = 0; i < paras.length; i++) {
+
+            var p = paras[i];
+
+            if (p.closest('.topic-head')) continue;
+
+            var t = p.textContent.replace(/\s+/g, ' ').trim();
+
+            if (t.length >= 32) return t;
+
+        }
+
+        var li = topicInner.querySelector('li');
+
+        if (li) {
+
+            var lt = li.textContent.replace(/\s+/g, ' ').trim();
+
+            if (lt.length >= 32) return lt;
+
+        }
+
+        var alt = topicInner.querySelector(
+
+            '.energy-desc, .flow-desc, .funcao-desc, .topic .energy-desc'
+
+        );
+
+        if (alt) {
+
+            var at = alt.textContent.replace(/\s+/g, ' ').trim();
+
+            if (at.length >= 32) return at;
+
+        }
+
+        var step = topicInner.querySelector('.step-box');
+
+        if (step) {
+
+            var st = step.textContent.replace(/\s+/g, ' ').trim();
+
+            if (st.length >= 32) return st;
+
+        }
+
+        var note = topicInner.querySelector('.callout, .panel');
+
+        if (note) {
+
+            var nt = note.textContent.replace(/\s+/g, ' ').trim();
+
+            if (nt.length >= 20) return nt;
+
+        }
+
+        return '';
+
+    }
+
+
+
+    function collectKeywords(topicInner, limit) {
+
+        var out = [];
+
+        var seen = {};
+
+        topicInner.querySelectorAll('strong').forEach(function (el) {
+
+            var w = el.textContent.replace(/\s+/g, ' ').trim();
+
+            if (w.length < 3 || w.length > 52) return;
+
+            var k = w.toLowerCase();
+
+            if (seen[k]) return;
+
+            seen[k] = true;
+
+            out.push(w);
+
+        });
+
+        return out.slice(0, limit || 8);
+
+    }
+
+
+
+    function populate() {
+
+        var aside = document.querySelector('aside.sidebar-visual[data-mini-auto]');
+
+        var holder = aside && aside.querySelector('.mini-resumo');
+
+        var root = document.getElementById('hl-root');
+
+        if (!aside || !holder || !root) return;
+
+
+
+        var articles = root.querySelectorAll('article.topic');
+
+        if (!articles.length) return;
+
+
+
+        holder.innerHTML = '';
+
+
+
+        articles.forEach(function (art) {
+
+            var tid = art.id;
+
+            var inner = art.querySelector('.topic-inner');
+
+            if (!inner) return;
+
+
+
+            var title = topicTitle(art);
+
+            var raw = firstParagraphText(inner);
+
+            var snippet = truncateSmart(raw, 238);
+
+            var kws = collectKeywords(inner, 8);
+
+
+
+            var grp = document.createElement('div');
+
+            grp.className = 'mini-resumo__grp';
+
+
+
+            var ta = document.createElement('a');
+
+            ta.href = tid ? '#' + tid : '#';
+
+            ta.className = 'mini-resumo__title-link';
+
+            var lbl = document.createElement('span');
+
+            lbl.className = 'mini-resumo__label mini-resumo__label--topic';
+
+            lbl.textContent = title;
+
+            ta.appendChild(lbl);
+
+            grp.appendChild(ta);
+
+
+
+            if (snippet) {
+
+                var sp = document.createElement('p');
+
+                sp.className = 'mini-resumo__snippet';
+
+                sp.textContent = snippet;
+
+                grp.appendChild(sp);
+
+            }
+
+
+
+            if (kws.length) {
+
+                var cloud = document.createElement('div');
+
+                cloud.className = 'kw-cloud';
+
+                kws.forEach(function (w) {
+
+                    var chip = document.createElement('span');
+
+                    chip.className = 'kw-chip';
+
+                    chip.textContent = w;
+
+                    cloud.appendChild(chip);
+
+                });
+
+                grp.appendChild(cloud);
+
+            }
+
+
+
+            holder.appendChild(grp);
+
+        });
+
+
+
+        var quiz = document.getElementById('exercicios-section');
+
+        if (quiz) {
+
+            var foot = document.createElement('div');
+
+            foot.className = 'mini-resumo__grp mini-resumo__grp--quiz';
+
+            var ql = document.createElement('a');
+
+            ql.href = '#exercicios-section';
+
+            ql.className = 'mini-resumo__title-link';
+
+            var qlb = document.createElement('span');
+
+            qlb.className = 'mini-resumo__label mini-resumo__label--topic';
+
+            qlb.textContent = 'Quiz de revisão';
+
+            ql.appendChild(qlb);
+
+            foot.appendChild(ql);
+
+            var hint = document.createElement('p');
+
+            hint.className = 'mini-resumo__snippet mini-resumo__snippet--muted';
+
+            hint.textContent =
+
+                'Ao final da página — use para consolidar conceitos antes da prova.';
+
+            foot.appendChild(hint);
+
+            holder.appendChild(foot);
+
+        }
+
+    }
+
+
+
+    if (document.readyState === 'loading') {
+
+        document.addEventListener('DOMContentLoaded', populate);
+
+    } else {
+
+        populate();
+
+    }
+
+})();
+
+
+
+/**
+
+ * Grifos persistidos por página (localStorage). Requer #hl-toolbar, #hl-root, #exercicios-section opcional.
+
+ */
+
+(function () {
+
+    'use strict';
+
+
+
+    var PAGE_MATCH = location.pathname.match(/\/([^/]+)\.html?$/i);
+
+    var PAGE_KEY = (PAGE_MATCH ? PAGE_MATCH[1] : 'pagina').toLowerCase();
+
+    var LS_KEY = 'galileu_resumo_highlights_v1_' + PAGE_KEY;
+
+
+
+    function hlRoot() {
+
+        return document.getElementById('hl-root');
+
+    }
+
+
+
+    function assignParagraphIds() {
+
+        var root = hlRoot();
+
+        if (!root) return;
+
+        var sel = [
+
+            'article.topic p',
+
+            'article.topic li',
+
+            'article.topic h2',
+
+            'article.topic h3',
+
+            'article.topic h4',
+
+            'article.topic .callout.callout--note',
+
+            'article.topic .panel p',
+
+            'article.topic .info-box',
+
+            'article.topic .tip-box',
+
+            'article.topic .step-box'
+
+        ].join(', ');
+
+        var i = 0;
+
+        root.querySelectorAll(sel).forEach(function (el) {
+
+            el.setAttribute('data-pid', 'h-' + (i++));
+
+        });
+
+    }
+
+
+
+    function rgbToHex(rgb) {
+
+        if (!rgb || typeof rgb !== 'string') return '#fff59d';
+
+        rgb = rgb.trim();
+
+        if (rgb.charAt(0) === '#') {
+
+            if (rgb.length === 9) return rgb.slice(0, 7);
+
+            return rgb;
+
+        }
+
+        var m = rgb.match(/rgba?\s*\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)/i);
+
+        if (!m) return '#fff59d';
+
+        var hex = function (x) {
+
+            return Math.round(Number(x)).toString(16).padStart(2, '0');
+
+        };
+
+        return '#' + hex(m[1]) + hex(m[2]) + hex(m[3]);
+
+    }
+
+
+
+    function offsetOfSpanInBlock(block, targetSpan) {
+
+        var offset = 0;
+
+        var startPos = null;
+
+        var endPos = 0;
+
+        var walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT, null);
+
+        var n;
+
+        while ((n = walker.nextNode())) {
+
+            var len = n.length;
+
+            if (targetSpan.contains(n)) {
+
+                if (startPos === null) startPos = offset;
+
+                endPos = offset + len;
+
+            }
+
+            offset += len;
+
+        }
+
+        return { start: startPos !== null ? startPos : 0, end: endPos };
+
+    }
+
+
+
+    function collectHighlights() {
+
+        var root = hlRoot();
+
+        var items = [];
+
+        if (!root) return { v: 1, items: items };
+
+        root.querySelectorAll('[data-pid]').forEach(function (block) {
+
+            block.querySelectorAll('span.hl-user').forEach(function (span) {
+
+                var o = offsetOfSpanInBlock(block, span);
+
+                var c = span.style.backgroundColor;
+
+                items.push({
+
+                    pid: block.getAttribute('data-pid'),
+
+                    start: o.start,
+
+                    end: o.end,
+
+                    color: rgbToHex(c || '#fff59d')
+
+                });
+
+            });
+
+        });
+
+        return { v: 1, items: items };
+
+    }
+
+
+
+    function saveHighlights() {
+
+        try {
+
+            localStorage.setItem(LS_KEY, JSON.stringify(collectHighlights()));
+
+        } catch (e) { /* quota */ }
+
+    }
+
+
+
+    function unwrapAllHighlights() {
+
+        var root = hlRoot();
+
+        if (!root) return;
+
+        root.querySelectorAll('span.hl-user').forEach(function (span) {
+
+            var p = span.parentNode;
+
+            if (!p) return;
+
+            while (span.firstChild) p.insertBefore(span.firstChild, span);
+
+            p.removeChild(span);
+
+        });
+
+    }
+
+
+
+    function wrapFlatRange(block, absStart, absEnd, color) {
+
+        if (absStart >= absEnd) return;
+
+        var maxLen = block.textContent.length;
+
+        if (absEnd > maxLen) absEnd = maxLen;
+
+
+
+        var pos = 0;
+
+        var startNode = null;
+
+        var startOff = 0;
+
+        var endNode = null;
+
+        var endOff = 0;
+
+        var walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT, null);
+
+        var tn;
+
+        while ((tn = walker.nextNode())) {
+
+            if (tn.parentElement && tn.parentElement.closest('span.hl-user')) {
+
+                pos += tn.length;
+
+                continue;
+
+            }
+
+            var len = tn.length;
+
+            var nextPos = pos + len;
+
+            if (!startNode && absStart < nextPos) {
+
+                startNode = tn;
+
+                startOff = absStart - pos;
+
+            }
+
+            if (startNode && absEnd <= nextPos) {
+
+                endNode = tn;
+
+                endOff = absEnd - pos;
+
+                break;
+
+            }
+
+            pos = nextPos;
+
+        }
+
+        if (!startNode || !endNode) return;
+
+
+
+        var range = document.createRange();
+
+        try {
+
+            range.setStart(startNode, startOff);
+
+            range.setEnd(endNode, endOff);
+
+            var span = document.createElement('span');
+
+            span.className = 'hl-user';
+
+            span.style.backgroundColor = color;
+
+            span.style.borderRadius = '4px';
+
+            span.style.padding = '0 0.06em';
+
+            range.surroundContents(span);
+
+        } catch (err) {
+
+            try {
+
+                var range2 = document.createRange();
+
+                range2.setStart(startNode, startOff);
+
+                range2.setEnd(endNode, endOff);
+
+                var frag = range2.extractContents();
+
+                var span2 = document.createElement('span');
+
+                span2.className = 'hl-user';
+
+                span2.style.backgroundColor = color;
+
+                span2.style.borderRadius = '4px';
+
+                span2.style.padding = '0 0.06em';
+
+                span2.appendChild(frag);
+
+                range2.insertNode(span2);
+
+            } catch (e2) { /* ignore */ }
+
+        }
+
+    }
+
+
+
+    function loadHighlights() {
+
+        var raw;
+
+        try {
+
+            raw = localStorage.getItem(LS_KEY);
+
+        } catch (e) {
+
+            return;
+
+        }
+
+        if (!raw) return;
+
+        var data;
+
+        try {
+
+            data = JSON.parse(raw);
+
+        } catch (ex) {
+
+            return;
+
+        }
+
+        if (!data || data.v !== 1 || !Array.isArray(data.items)) return;
+
+
+
+        unwrapAllHighlights();
+
+        var root = hlRoot();
+
+        if (!root) return;
+
+        var byPid = {};
+
+        data.items.forEach(function (it) {
+
+            if (!it.pid || typeof it.start !== 'number' || typeof it.end !== 'number') return;
+
+            if (!byPid[it.pid]) byPid[it.pid] = [];
+
+            byPid[it.pid].push(it);
+
+        });
+
+        Object.keys(byPid).forEach(function (pid) {
+
+            var cssSel = '[data-pid="' + pid.replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"]';
+
+            var block = root.querySelector(cssSel);
+
+            if (!block) return;
+
+            byPid[pid].sort(function (a, b) {
+
+                return b.start - a.start;
+
+            });
+
+            byPid[pid].forEach(function (it) {
+
+                wrapFlatRange(block, it.start, it.end, it.color || '#fff59d');
+
+            });
+
+        });
+
+    }
+
+
+
+    function initHlUi() {
+
+        var bar = document.getElementById('hl-toolbar');
+
+        var hlClose = document.getElementById('hl-close');
+
+        var hlCustom = document.getElementById('hl-color-custom');
+
+        var hlApply = document.getElementById('hl-apply');
+
+        var hlRemove = document.getElementById('hl-remove');
+
+        var hlClearPageBtn = document.getElementById('hl-clear-page');
+
+        if (!bar || !hlRoot()) return;
+
+
+
+        var selectedHlColor = '#fff59d';
+
+        var selectionTimer;
+
+
+
+        function selectionInHlRoot(sel) {
+
+            var root = hlRoot();
+
+            if (!root || !sel || !sel.rangeCount) return false;
+
+            var range = sel.getRangeAt(0);
+
+            var n = range.commonAncestorContainer;
+
+            if (n.nodeType === Node.TEXT_NODE) n = n.parentElement;
+
+            var quiz = document.getElementById('exercicios-section');
+
+            if (quiz && quiz.contains(n)) return false;
+
+            return root.contains(n);
+
+        }
+
+
+
+        function getHighlightBlock(sel) {
+
+            if (!sel.rangeCount) return null;
+
+            var range = sel.getRangeAt(0);
+
+            var start = range.startContainer;
+
+            if (start.nodeType === Node.TEXT_NODE) start = start.parentElement;
+
+            return start ? start.closest('[data-pid]') : null;
+
+        }
+
+
+
+        function hideToolbar() {
+
+            bar.classList.remove('is-visible');
+
+            bar.setAttribute('aria-hidden', 'true');
+
+        }
+
+
+
+        function showToolbar(sel) {
+
+            if (!sel.rangeCount) return;
+
+            var range = sel.getRangeAt(0);
+
+            bar.classList.add('is-visible');
+
+            bar.setAttribute('aria-hidden', 'false');
+
+
+
+            requestAnimationFrame(function () {
+
+                var rect = range.getBoundingClientRect();
+
+                var pad = 8;
+
+                if (window.innerWidth < 600 || rect.top < 120) {
+
+                    bar.style.left = pad + 'px';
+
+                    bar.style.right = pad + 'px';
+
+                    bar.style.top = 'auto';
+
+                    bar.style.bottom = 'calc(' + pad + 'px + env(safe-area-inset-bottom, 0px))';
+
+                } else {
+
+                    bar.style.right = 'auto';
+
+                    bar.style.bottom = 'auto';
+
+                    var leftPx = rect.left + rect.width / 2 - bar.offsetWidth / 2;
+
+                    var topPx = rect.top - bar.offsetHeight - pad;
+
+                    if (topPx < pad) topPx = rect.bottom + pad;
+
+                    leftPx = Math.max(pad, Math.min(leftPx, window.innerWidth - bar.offsetWidth - pad));
+
+                    bar.style.left = leftPx + 'px';
+
+                    bar.style.top = topPx + 'px';
+
+                }
+
+            });
+
+        }
+
+
+
+        document.addEventListener('selectionchange', function () {
+
+            clearTimeout(selectionTimer);
+
+            selectionTimer = setTimeout(function () {
+
+                var sel = window.getSelection();
+
+                if (!sel || sel.isCollapsed) {
+
+                    hideToolbar();
+
+                    return;
+
+                }
+
+                if (!selectionInHlRoot(sel)) {
+
+                    hideToolbar();
+
+                    return;
+
+                }
+
+                var range = sel.getRangeAt(0);
+
+                var blk = getHighlightBlock(sel);
+
+                if (!blk || !range.startContainer || !range.endContainer) {
+
+                    hideToolbar();
+
+                    return;
+
+                }
+
+                if (!blk.contains(range.startContainer) || !blk.contains(range.endContainer)) {
+
+                    hideToolbar();
+
+                    return;
+
+                }
+
+                if (!range.toString().replace(/\s/g, '').length) {
+
+                    hideToolbar();
+
+                    return;
+
+                }
+
+                showToolbar(sel);
+
+            }, 280);
+
+        });
+
+
+
+        if (hlClose) {
+
+            hlClose.addEventListener('click', function () {
+
+                hideToolbar();
+
+                var s = window.getSelection();
+
+                if (s) s.removeAllRanges();
+
+            });
+
+        }
+
+
+
+        document.querySelectorAll('button.hl-swatch').forEach(function (btn) {
+
+            btn.addEventListener('click', function () {
+
+                selectedHlColor = btn.getAttribute('data-color') || '#fff59d';
+
+                document.querySelectorAll('button.hl-swatch').forEach(function (b) {
+
+                    b.setAttribute('aria-checked', b === btn ? 'true' : 'false');
+
+                });
+
+                var cp = document.getElementById('hl-color-custom');
+
+                if (cp) cp.value = rgbToHex(selectedHlColor).slice(0, 7);
+
+            });
+
+        });
+
+
+
+        if (hlCustom) {
+
+            hlCustom.addEventListener('input', function (ev) {
+
+                selectedHlColor = ev.target.value;
+
+                document.querySelectorAll('button.hl-swatch').forEach(function (b) {
+
+                    b.setAttribute('aria-checked', 'false');
+
+                });
+
+            });
+
+        }
+
+
+
+        if (hlApply) {
+
+            hlApply.addEventListener('click', function () {
+
+                var sel = window.getSelection();
+
+                if (!sel || !sel.rangeCount) return;
+
+                var range = sel.getRangeAt(0);
+
+                if (range.collapsed) return;
+
+                var blk = getHighlightBlock(sel);
+
+                var rootEl = hlRoot();
+
+                if (!blk || !rootEl || !rootEl.contains(blk)) return;
+
+                if (!blk.contains(range.startContainer) || !blk.contains(range.endContainer)) {
+
+                    alert(
+
+                        'Selecione o texto apenas dentro do mesmo bloco (um parágrafo ou um item por vez).'
+
+                    );
+
+                    return;
+
+                }
+
+                var span = document.createElement('span');
+
+                span.className = 'hl-user';
+
+                span.style.backgroundColor = selectedHlColor;
+
+                span.style.borderRadius = '4px';
+
+                span.style.padding = '0 0.06em';
+
+                try {
+
+                    range.surroundContents(span);
+
+                    sel.removeAllRanges();
+
+                    saveHighlights();
+
+                    hideToolbar();
+
+                } catch (err) {
+
+                    alert('Este trecho cruza marcações ou blocos diferentes. Experimente menos texto.');
+
+                }
+
+            });
+
+        }
+
+
+
+        if (hlRemove) {
+
+            hlRemove.addEventListener('click', function () {
+
+                var sel = window.getSelection();
+
+                var n = sel && sel.anchorNode;
+
+                if (!n) return;
+
+                if (n.nodeType === Node.TEXT_NODE) n = n.parentElement;
+
+                var hl = n && n.closest('span.hl-user');
+
+                var rootEl = hlRoot();
+
+                if (!hl || !rootEl || !rootEl.contains(hl)) {
+
+                    hideToolbar();
+
+                    return;
+
+                }
+
+                var p = hl.parentNode;
+
+                while (hl.firstChild) p.insertBefore(hl.firstChild, hl);
+
+                p.removeChild(hl);
+
+                saveHighlights();
+
+                hideToolbar();
+
+                if (sel) sel.removeAllRanges();
+
+            });
+
+        }
+
+
+
+        function clearAllHighlights() {
+
+            if (!confirm('Remover todos os grifos salvos nesta página?')) return;
+
+            unwrapAllHighlights();
+
+            try {
+
+                localStorage.removeItem(LS_KEY);
+
+            } catch (e2) {}
+
+            hideToolbar();
+
+        }
+
+
+
+        if (hlClearPageBtn) {
+
+            hlClearPageBtn.addEventListener('click', clearAllHighlights);
+
+        }
+
+
+
+        assignParagraphIds();
+
+        loadHighlights();
+
+    }
+
+
+
+    if (document.readyState === 'loading') {
+
+        document.addEventListener('DOMContentLoaded', initHlUi);
+
+    } else {
+
+        initHlUi();
+
+    }
+
+})();
+
+    </script>
+
+
+
+<script>
+
         // --- DATA GENERATION (30 Questões: 25 Fechadas, 5 Abertas) ---
+
         const questionsData = [
+
             // --- BLOCO 1: Publicidade e Propaganda (1-10) ---
+
             { type: 'closed', q: "Qual a diferença fundamental entre Publicidade e Propaganda, de acordo com o sentido estrito do marketing cobrado em provas?", options: ["A publicidade vende produtos visando lucro; a propaganda difunde ideias, ideologias ou causas sem fim comercial primário.", "Não há diferença, ambas são estratégias focadas exclusivamente na venda de serviços e bens de consumo.", "A propaganda utiliza apenas imagens e a publicidade utiliza textos verbais persuasivos.", "A publicidade é feita pelo governo, enquanto a propaganda é feita por empresas privadas."], answer: 0 },
+
             { type: 'closed', q: "Um cartaz diz: 'Dê a preferência. Exercite a empatia. Nem toda deficiência é visível.' Este texto classifica-se predominantemente como:", options: ["Publicidade comercial, pois busca vender um assento melhor no ônibus.", "Propaganda institucional, pois visa conscientizar o público e alterar um comportamento social.", "Informativo técnico, pois apenas relata estatísticas sobre deficiências.", "Artigo de opinião focado na economia das empresas de transporte."], answer: 1 },
+
             { type: 'closed', q: "A função de linguagem predominante nos textos publicitários, que foca no receptor utilizando verbos no imperativo ('Compre', 'Participe'), é a:", options: ["Função Emotiva.", "Função Metalinguística.", "Função Apelativa (ou Conativa).", "Função Fática."], answer: 2 },
+
             { type: 'closed', q: "Ao criar um anúncio para um novo celular, a empresa afirma: 'O único que entende você!'. Qual estratégia argumentativa está sendo usada para atrair o consumidor?", options: ["Apelo à racionalidade financeira e cálculo de juros.", "Uso de linguagem estritamente denotativa e objetiva.", "Persuasão baseada no apelo emocional e exclusividade.", "Citação de dados científicos de engenharia de software."], answer: 2 },
+
             { type: 'closed', q: "A Economia Linear se caracteriza por:", options: ["Reaproveitamento de todos os recursos após o uso.", "Extrair, produzir, consumir e descartar, gerando o conceito de 'fim de vida' do produto.", "Evitar o consumismo exagerado mantendo fluxos circulares.", "Estimular as pessoas a pararem de consumir qualquer produto industrializado."], answer: 1 },
+
             { type: 'closed', q: "O conceito de 'Economia Circular' baseia-se fortemente em quais ações?", options: ["Produção em massa, descarte imediato, queima de lixo e exportação.", "Redução, reutilização, recuperação e reciclagem de materiais.", "Inexorabilidade do crescimento econômico através de exploração mineral linear.", "Abandono total da tecnologia em prol de um consumo puramente artesanal."], answer: 1 },
+
             { type: 'closed', q: "Ao ler uma campanha sobre 'Não beba antes de dirigir', estamos diante de uma:", options: ["Estratégia de marketing voltada a aumentar as vendas de refrigerantes.", "Propaganda de utilidade pública ou institucional.", "Peça de publicidade comercial das fábricas de automóveis.", "Campanha de economia circular e reciclagem de garrafas."], answer: 1 },
+
             { type: 'closed', q: "Um texto publicitário geralmente mistura linguagem verbal (palavras) e linguagem não verbal (imagens). A essa característica chamamos de:", options: ["Texto monomodal.", "Texto estritamente literário.", "Texto híbrido ou multimodal.", "Texto científico e imparcial."], answer: 2 },
+
             { type: 'closed', q: "Assinale a alternativa que traz uma PEGADINHA sobre publicidade:", options: ["O texto publicitário sempre tenta convencer o leitor de algo.", "Todo texto que apresenta imagens e cores vibrantes tem por finalidade única e exclusiva vender um produto físico.", "Um texto publicitário pode utilizar humor e ironia para atrair o leitor.", "Campanhas de vacinação não visam lucro direto para quem as anuncia."], answer: 1 },
+
             { type: 'closed', q: "No trecho 'Economia circular é vista como um elemento chave para promover a dissociação entre o crescimento econômico e o aumento no consumo de recursos', a palavra 'dissociação' significa:", options: ["União obrigatória.", "Separação ou rompimento da ligação.", "Multiplicação descontrolada.", "Aprovação unânime."], answer: 1 },
 
+
+
             // --- BLOCO 2: Predicativos e Sintaxe (11-20) ---
+
             { type: 'closed', q: "Na frase 'O consumidor anda preocupado com os preços', o termo 'preocupado' exerce a função sintática de:", options: ["Objeto Indireto.", "Adjunto Adverbial de modo.", "Predicativo do Objeto.", "Predicativo do Sujeito."], answer: 3 },
+
             { type: 'closed', q: "Aponte a frase que contém um Predicativo do Objeto:", options: ["O juiz considerou a propaganda abusiva.", "A propaganda abusiva foi retirada do ar.", "Os clientes permaneceram calados durante o evento.", "A modelo da campanha publicitária é belíssima."], answer: 0 },
+
             { type: 'closed', q: "Na oração 'A economia parecia estagnada', a palavra 'estagnada' é predicativo do sujeito. Qual é o verbo de ligação?", options: ["A", "economia", "parecia", "estagnada (é o próprio verbo)"], answer: 2 },
+
             { type: 'closed', q: "Qual a diferença sintática entre 'O cliente nervoso reclamou' e 'O cliente reclamou nervoso'?", options: ["Ambos são Adjuntos Adnominais.", "Na primeira, 'nervoso' é Adjunto Adnominal; na segunda, é Predicativo do Sujeito.", "Na primeira, é Predicativo do Objeto; na segunda é Objeto Direto.", "Não há diferença sintática, apenas mudança na ordem das palavras sem alterar a função."], answer: 1 },
+
             { type: 'closed', q: "Na frase 'O diretor deixou a equipe maravilhada com a nova campanha', quem é o núcleo do Objeto Direto e qual é o seu Predicativo, respectivamente?", options: ["diretor / maravilhada", "equipe / maravilhada", "campanha / deixou", "equipe / nova"], answer: 1 },
+
             { type: 'closed', q: "Assinale a alternativa que NÃO apresenta um verbo de ligação típico:", options: ["Ficar.", "Permanecer.", "Comprar.", "Parecer."], answer: 2 },
+
             { type: 'closed', q: "Em 'As embalagens recicláveis tornaram-se essenciais', o termo 'essenciais' é:", options: ["Objeto Direto.", "Predicativo do Sujeito.", "Predicativo do Objeto.", "Adjunto Adverbial."], answer: 1 },
+
             { type: 'closed', q: "PEGADINHA: Na frase 'Eles acharam o celular perdido', a palavra 'perdido' é Adjunto Adnominal. Mas em 'Eles acharam o celular caro', a palavra 'caro' é:", options: ["Adjunto Adnominal também.", "Predicativo do Objeto, pois indica uma avaliação/opinião momentânea dada ao objeto.", "Predicativo do Sujeito.", "Objeto Direto preposicionado."], answer: 1 },
+
             { type: 'closed', q: "Qual oração possui, ao mesmo tempo, Objeto Direto e Predicativo do Objeto?", options: ["O homem é mortal e frágil.", "A mulher comprou um carro muito rápido ontem.", "O tribunal declarou o réu inocente.", "As ruas ficaram alagadas após a chuva."], answer: 2 },
+
             { type: 'closed', q: "Na expressão 'O mundo está ordenado', a palavra 'ordenado' concorda em gênero e número com o sujeito 'O mundo'. Essa é uma característica fundamental do:", options: ["Adjunto Adverbial.", "Verbo Intransitivo.", "Predicativo do Sujeito.", "Complemento Nominal."], answer: 2 },
 
+
+
             // --- BLOCO 3: Revisão Geral (21-25) ---
+
             { type: 'closed', q: "Leia: 'A água envolve a terra, (...) o sol produz as mudanças da geração...'. Essa linguagem descritiva e impessoal, sem buscar vender nada, aproxima-se mais de qual tipo de texto?", options: ["Publicitário persuasivo.", "Expositivo / Científico.", "Romance literário.", "Propaganda ideológica."], answer: 1 },
+
             { type: 'closed', q: "Se a palavra 'Inexorável' significa algo contra o qual nada pode ser feito, uma 'mudança inexorável' é uma mudança:", options: ["Evitável.", "Temporária.", "Inevitável.", "Desnecessária."], answer: 2 },
+
             { type: 'closed', q: "O consumismo, frequentemente apontado como um dos males da pós-modernidade, difere do consumo básico porque:", options: ["O consumismo refere-se à compra apenas de itens de necessidade básica (comida, água).", "O consumo é sempre ilegal, enquanto o consumismo é regulamentado.", "O consumismo envolve compras compulsivas e desnecessárias estimuladas pelo desejo e status, além da necessidade.", "Não há diferença, são sinônimos perfeitos na linguística."], answer: 2 },
+
             { type: 'closed', q: "Na oração 'A leitura forma cidadãos críticos', se quisermos transformar 'críticos' em Predicativo do Objeto, qual construção abaixo estaria correta?", options: ["Cidadãos críticos leem muito.", "A leitura julga os cidadãos críticos.", "A leitura torna os cidadãos críticos.", "A crítica é formada por cidadãos que leem."], answer: 2 },
+
             { type: 'closed', q: "Se um texto publicitário falha em sua persuasão e não atinge o público-alvo, diz-se que houve uma falha primariamente na:", options: ["Função Metalinguística, pois as cores não combinaram.", "Função Apelativa (ou Conativa), pois não conseguiu convencer o receptor.", "Função Fática, pois o canal de TV estava com defeito físico.", "Predicação do sujeito, pois o verbo de ligação estava oculto."], answer: 1 },
 
+
+
             // --- BLOCO 4: Questões Abertas Discursivas (26-30) ---
+
             {
+
                 type: 'open',
+
                 q: "Discursiva 1: Com suas palavras, explique qual é a principal diferença entre a PUBLICIDADE e a PROPAGANDA INSTITUCIONAL.",
+
                 keywords: ['vender', 'produto', 'serviço', 'lucro', 'comercial', 'ideia', 'ideologia', 'conscientização', 'institucional', 'causa', 'comportamento'],
+
                 minMatch: 2,
+
                 correctFeedback: "Coerente! Você compreendeu que a publicidade foca em vender produtos/serviços (fins comerciais), enquanto a propaganda promove ideias, conscientização ou mudanças de comportamento.",
+
                 wrongFeedback: "Incoerente ou incompleto. Lembre-se de mencionar que a Publicidade visa a venda (produtos/lucro) e a Propaganda foca em conscientização ou ideias institucionais."
+
             },
+
             {
+
                 type: 'open',
+
                 q: "Discursiva 2: Defina o que é o 'Predicativo do Sujeito' e cite quais tipos de verbos geralmente o acompanham.",
+
                 keywords: ['característica', 'qualidade', 'estado', 'atributo', 'sujeito', 'ligação', 'ser', 'estar', 'parecer', 'ficar'],
+
                 minMatch: 2,
+
                 correctFeedback: "Muito bom! O predicativo do sujeito é o termo que dá uma qualidade ou estado ao sujeito, e é ligado a ele por um verbo de ligação (ser, estar, etc).",
+
                 wrongFeedback: "Reveja o conceito. O Predicativo do Sujeito atribui uma qualidade ou estado ao sujeito e normalmente vem após um verbo de ligação."
+
             },
+
             {
+
                 type: 'open',
+
                 q: "Discursiva 3: Segundo o material, o que é a Economia Circular e quais são suas principais ações?",
+
                 keywords: ['redução', 'reduzir', 'reutilização', 'reutilizar', 'recuperação', 'recuperar', 'reciclagem', 'reciclar', 'ciclo', 'descarte'],
+
                 minMatch: 2,
+
                 correctFeedback: "Correto! A economia circular baseia-se em manter os recursos em uso o maior tempo possível (reduzir, reutilizar, reciclar, recuperar).",
+
                 wrongFeedback: "Sua resposta precisa conter os pilares da economia circular: reduzir, reutilizar, recuperar ou reciclar."
+
             },
+
             {
+
                 type: 'open',
+
                 q: "Discursiva 4: Como você pode diferenciar sintaticamente um Predicativo do Sujeito de um Predicativo do Objeto em uma oração?",
+
                 keywords: ['sujeito', 'objeto', 'característica', 'qualidade', 'ação', 'verbo', 'transitivo', 'substituir', 'pronome'],
+
                 minMatch: 2,
+
                 correctFeedback: "Exato! O predicativo do sujeito dá característica ao emissor da ação (sujeito), já o predicativo do objeto dá característica ao termo que sofre a ação (objeto direto/indireto).",
+
                 wrongFeedback: "Incompleto. A diferença principal é quem recebe a característica: se for o termo principal (sujeito) é PS, se for o complemento do verbo (objeto) é PO."
+
             },
+
             {
+
                 type: 'open',
+
                 q: "Discursiva 5: Qual é a função de linguagem predominante nos textos publicitários e por que ela é usada?",
+
                 keywords: ['apelativa', 'conativa', 'convencer', 'persuadir', 'receptor', 'imperativo', 'influenciar', 'ordem'],
+
                 minMatch: 2,
+
                 correctFeedback: "Perfeito! A função predominante é a Apelativa (ou Conativa), e é usada justamente porque o objetivo do texto é persuadir e convencer o receptor a fazer algo.",
+
                 wrongFeedback: "Lembre-se das funções da linguagem: a função voltada a convencer o leitor/receptor e que usa verbos no imperativo é a função Apelativa (ou Conativa)."
+
             }
+
         ];
+
+
 
         const container = document.getElementById('questions-container');
 
+
+
         // Renderizar Questões
+
         questionsData.forEach((q, index) => {
+
             const card = document.createElement('div');
+
             card.className = 'question-card';
+
             card.id = `qcard-${index}`;
 
+
+
             if (q.type === 'closed') {
+
                 let optionsHtml = q.options.map((opt, i) => `
+
                     <label class="option-label" id="label-${index}-${i}">
+
                         <input type="radio" class="option-input" name="q${index}" value="${i}" onchange="selectOption(${index}, ${i})">
+
                         <span>${opt}</span>
+
                     </label>
+
                 `).join('');
 
+
+
                 card.innerHTML = `
+
                     <span class="q-number">Questão ${index + 1} (Objetiva)</span>
+
                     <div class="q-text">${q.q}</div>
+
                     <div class="options-grid">${optionsHtml}</div>
+
                 `;
+
             } else {
+
                 card.innerHTML = `
+
                     <span class="q-number" style="color: var(--secondary)">Questão ${index + 1} (Discursiva)</span>
+
                     <div class="q-text">${q.q}</div>
+
                     <textarea class="open-textarea" id="open-input-${index}" placeholder="Digite sua resposta aqui..."></textarea>
+
                     <div class="open-feedback" id="open-feedback-${index}"></div>
+
                 `;
+
             }
+
             container.appendChild(card);
+
         });
 
+
+
         // Função de seleção visual para radio buttons
+
         function selectOption(qIndex, optIndex) {
+
             for (let i = 0; i < 4; i++) {
+
                 const label = document.getElementById(`label-${qIndex}-${i}`);
+
                 if (label) label.classList.remove('selected');
+
             }
+
             document.getElementById(`label-${qIndex}-${optIndex}`).classList.add('selected');
+
         }
+
+
 
         // Corrigir Respostas Abertas usando algoritmo de Palavras-Chave
+
         function validateOpenAnswer(userText, keywords, minMatch) {
+
             if (!userText || userText.trim().length < 5) return false;
 
+
+
             // Remove pontuações e acentos para facilitar
+
             const normalize = str => str.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
             const normalizedText = normalize(userText);
 
+
+
             let matches = 0;
+
             keywords.forEach(kw => {
+
                 if (normalizedText.includes(normalize(kw))) matches++;
+
             });
+
+
 
             return matches >= minMatch;
+
         }
 
+
+
         function submitQuiz() {
+
             let closedScore = 0;
+
             let openScore = 0;
+
             const totalClosed = 25;
+
             const totalOpen = 5;
 
+
+
             questionsData.forEach((q, index) => {
+
                 const card = document.getElementById(`qcard-${index}`);
 
+
+
                 if (q.type === 'closed') {
+
                     const radios = document.getElementsByName(`q${index}`);
+
                     let selectedValue = -1;
 
+
+
                     for (let i = 0; i < radios.length; i++) {
+
                         if (radios[i].checked) { selectedValue = parseInt(radios[i].value); break; }
+
                     }
+
+
 
                     // Reset classes
+
                     for (let i = 0; i < 4; i++) {
+
                         const lbl = document.getElementById(`label-${index}-${i}`);
+
                         if (lbl) lbl.classList.remove('selected', 'correct', 'wrong');
+
                     }
+
+
 
                     if (selectedValue !== -1) {
+
                         if (selectedValue === q.answer) {
+
                             closedScore++;
+
                             document.getElementById(`label-${index}-${selectedValue}`).classList.add('correct');
+
                             card.style.borderColor = 'var(--success)';
+
                         } else {
+
                             document.getElementById(`label-${index}-${selectedValue}`).classList.add('wrong');
+
                             document.getElementById(`label-${index}-${q.answer}`).classList.add('correct');
+
                             card.style.borderColor = 'var(--error)';
+
                         }
+
                     } else {
+
                         document.getElementById(`label-${index}-${q.answer}`).classList.add('correct');
+
                         card.style.borderColor = 'var(--error)';
+
                     }
+
                 } else {
+
                     // Open Question Validation
+
                     const userInput = document.getElementById(`open-input-${index}`).value;
+
                     const feedbackDiv = document.getElementById(`open-feedback-${index}`);
+
                     const isCoherent = validateOpenAnswer(userInput, q.keywords, q.minMatch);
 
+
+
                     feedbackDiv.classList.remove('coherent', 'incoherent');
+
                     if (isCoherent) {
+
                         openScore++;
+
                         feedbackDiv.innerHTML = "✔️ " + q.correctFeedback;
+
                         feedbackDiv.classList.add('coherent');
+
                         card.style.borderColor = 'var(--success)';
+
                     } else {
+
                         feedbackDiv.innerHTML = "❌ " + q.wrongFeedback;
+
                         feedbackDiv.classList.add('incoherent');
+
                         card.style.borderColor = 'var(--error)';
+
                     }
+
                 }
+
             });
 
+
+
             // Show Results
+
             const percentage = Math.round((closedScore / totalClosed) * 100);
+
             const resultContainer = document.getElementById('result-container');
+
             const scoreCircle = document.getElementById('score-circle');
+
             const resultMsg = document.getElementById('result-message');
+
             const resultDetails = document.getElementById('result-details');
+
             const openDetails = document.getElementById('open-details');
+
+
 
             scoreCircle.innerText = `${percentage}%`;
 
+
+
             if (percentage >= 80) {
+
                 resultMsg.innerText = "Excelente! Seu nível em gramática e interpretação é alto!";
+
                 scoreCircle.style.borderColor = "var(--success)";
+
                 scoreCircle.style.color = "var(--success)";
+
             } else if (percentage >= 60) {
+
                 resultMsg.innerText = "Muito bom! Mas cuidado com as pegadinhas nos predicativos.";
+
                 scoreCircle.style.borderColor = "var(--secondary)";
+
                 scoreCircle.style.color = "var(--secondary)";
+
             } else {
+
                 resultMsg.innerText = "Revisão necessária! Leia o resumo no topo com atenção e tente de novo.";
+
                 scoreCircle.style.borderColor = "var(--error)";
+
                 scoreCircle.style.color = "var(--error)";
+
             }
 
+
+
             resultDetails.innerHTML = `Você acertou <strong>${closedScore}</strong> de ${totalClosed} questões fechadas.`;
+
             openDetails.innerHTML = `Nossa IA avaliou que suas respostas discursivas tiveram coerência em <strong>${openScore} de ${totalOpen}</strong> questões.`;
 
+
+
             document.querySelector('.btn-submit').style.display = 'none';
+
             resultContainer.style.display = 'block';
 
+
+
             setTimeout(() => {
+
                 resultContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
             }, 100);
+
         }
+
     </script>
+
+
+
 </body>
 
 </html>
+

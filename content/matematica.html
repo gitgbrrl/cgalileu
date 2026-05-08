@@ -1,1002 +1,6223 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+
+<html lang="pt-BR" data-header-art="matematica">
 
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Matemática | Resumo e Exercícios</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <title>Matemática | Resumo e Exercícios · Colégio Galileu</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
+
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
-        :root {
-            --primary: #0ea5e9;
-            --primary-dark: #0284c7;
-            --primary-light: #e0f2fe;
-            --secondary: #f59e0b;
-            --secondary-dark: #d97706;
-            --bg-body: #f8fafc;
-            --bg-card: #ffffff;
-            --text-main: #334155;
-            --text-light: #64748b;
-            --success: #10b981;
-            --border: #e2e8f0;
-            --modal-bg: rgba(15, 23, 42, 0.75);
-        }
 
-        html {
-            scroll-behavior: smooth;
-        }
+/* === Galileu · shell (inline) === */
 
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-body);
-            color: var(--text-main);
-            line-height: 1.7;
-            margin: 0;
-            padding: 0;
-        }
+:root {
 
-        /* Hero Section */
-        .hero {
-            background: linear-gradient(135deg, var(--primary-dark), #3b82f6);
-            color: white;
-            padding: 4rem 1.5rem;
-            text-align: center;
-            border-bottom-left-radius: 2rem;
-            border-bottom-right-radius: 2rem;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-        }
+    --accent: #4338ca;
 
-        .hero h1 {
-            font-size: 2.8rem;
-            font-weight: 800;
-            margin: 0 0 1rem 0;
-            letter-spacing: -0.05em;
-        }
+    --accent-dark: #3730a3;
 
-        .hero p {
-            font-size: 1.15rem;
-            max-width: 700px;
-            margin: 0 auto 2rem auto;
-            opacity: 0.9;
-        }
+    --accent-soft: rgba(79, 70, 229, 0.1);
 
-        .btn-jump {
-            background-color: var(--secondary);
-            color: white;
-            padding: 1rem 2rem;
-            border-radius: 9999px;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 1.1rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            transition: all 0.3s ease;
-            border: none;
-            cursor: pointer;
-            box-shadow: 0 4px 6px -1px rgba(245, 158, 11, 0.4);
-        }
+    --gold: #d97706;
 
-        .btn-jump:hover {
-            background-color: var(--secondary-dark);
-            transform: translateY(-3px);
-            box-shadow: 0 10px 15px -3px rgba(245, 158, 11, 0.5);
-        }
+    --gold-soft: rgba(245, 158, 11, 0.15);
 
-        /* Container & Cards */
-        .container {
-            max-width: 950px;
-            margin: -2rem auto 3rem auto;
-            padding: 0 1.5rem;
-            position: relative;
-        }
+    --page: #ebeff7;
 
-        .card {
-            background: var(--bg-card);
-            border-radius: 1.5rem;
-            padding: 2.5rem;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
-            margin-bottom: 2rem;
-            border: 1px solid var(--border);
-        }
+    --surface: #ffffff;
 
-        .tag {
-            background: var(--primary-light);
-            color: var(--primary-dark);
-            padding: 0.4rem 1rem;
-            border-radius: 9999px;
-            font-size: 0.85rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            margin-bottom: 1rem;
-            display: inline-block;
-        }
+    --text: #0f172a;
 
-        h2 {
-            color: var(--primary-dark);
-            font-size: 1.8rem;
-            margin-top: 0;
-            border-bottom: 2px solid var(--border);
-            padding-bottom: 1rem;
-            margin-bottom: 1.5rem;
-        }
+    --text-body: #334155;
 
-        h3 {
-            color: var(--text-main);
-            font-size: 1.25rem;
-            margin-top: 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
+    --muted: #64748b;
 
-        h3::before {
-            content: '';
-            display: inline-block;
-            width: 8px;
-            height: 8px;
-            background-color: var(--secondary);
-            border-radius: 50%;
-        }
+    --border: rgba(15, 23, 42, 0.09);
 
-        .formula-box {
+    --success: #059669;
+
+    --success-soft: rgba(5, 150, 105, 0.1);
+
+    --error: #dc2626;
+
+    --error-soft: rgba(220, 38, 38, 0.1);
+
+    --r-lg: 16px;
+
+    --r-md: 12px;
+
+    --r-sm: 8px;
+
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+
+    --shadow-lg: 0 12px 40px rgba(15, 23, 42, 0.08);
+
+    --font-display: 'Nunito', system-ui, sans-serif;
+
+    --font-body: 'Outfit', system-ui, sans-serif;
+
+    --shell-max: min(1280px, calc(100vw - 24px));
+
+    --shell-pad: clamp(0.75rem, 2.5vw, 1.5rem);
+
+    /* Aliases para trechos legados (quiz / estilos inline) */
+
+    --primary: var(--accent);
+
+    --primary-dark: var(--accent-dark);
+
+    --primary-light: var(--accent-soft);
+
+    --secondary: var(--gold);
+
+    --secondary-dark: color-mix(in srgb, var(--gold) 82%, #1c1917);
+
+    --text-main: var(--text-body);
+
+    --text-light: var(--muted);
+
+    --bg-card: var(--surface);
+
+    --bg-body: var(--page);
+
+}
+
+
+
+*,
+
+*::before,
+
+*::after {
+
+    box-sizing: border-box;
+
+}
+
+
+
+html {
+
+    scroll-behavior: smooth;
+
+    scroll-padding-top: 88px;
+
+}
+
+
+
+body {
+
+    margin: 0;
+
+    font-family: var(--font-body);
+
+    font-size: 1.0625rem;
+
+    line-height: 1.7;
+
+    color: var(--text-body);
+
+    background-color: var(--page);
+
+    background-image:
+
+        radial-gradient(circle at 12% 18%, color-mix(in srgb, var(--accent) 9%, transparent) 0%, transparent 42%),
+
+        radial-gradient(circle at 88% 8%, color-mix(in srgb, var(--gold) 9%, transparent) 0%, transparent 38%),
+
+        repeating-linear-gradient(-12deg, transparent, transparent 36px, rgba(15, 23, 42, 0.02) 36px, rgba(15, 23, 42, 0.02) 37px);
+
+    -webkit-font-smoothing: antialiased;
+
+}
+
+
+
+/* â”€â”€ Voltar â”€â”€ */
+
+.back-wrap {
+
+    position: fixed;
+
+    top: 1rem;
+
+    left: max(1rem, env(safe-area-inset-left));
+
+    z-index: 100;
+
+}
+
+
+
+.back-link {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 0.5rem;
+
+    padding: 0.55rem 1rem;
+
+    border-radius: 999px;
+
+    font-size: 0.875rem;
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+    color: var(--text);
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    box-shadow: var(--shadow);
+
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+
+}
+
+
+
+.back-link svg {
+
+    flex-shrink: 0;
+
+}
+
+
+
+.back-link:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+
+    border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+
+}
+
+
+
+/* â”€â”€ CabeÃ§alho da pÃ¡gina â”€â”€ */
+
+.page-header {
+
+    max-width: var(--shell-max);
+
+    margin: 0 auto;
+
+    padding: clamp(4.25rem, 10vw, 5.25rem) var(--shell-pad) 1.5rem;
+
+}
+
+
+
+.page-header-inner {
+
+    background: var(--surface);
+
+    border-radius: var(--r-lg);
+
+    border: 1px solid var(--border);
+
+    box-shadow: var(--shadow-lg);
+
+    overflow: hidden;
+
+    display: grid;
+
+    grid-template-columns: 6px 1fr;
+
+    min-height: 0;
+
+}
+
+
+
+@media (min-width: 960px) {
+
+    .page-header-inner {
+
+        grid-template-columns: 6px minmax(0, 1fr) minmax(200px, 300px);
+
+        align-items: stretch;
+
+    }
+
+}
+
+
+
+.page-header-stripe {
+
+    background: linear-gradient(180deg, var(--accent) 0%, var(--accent-dark) 100%);
+
+}
+
+
+
+.page-header-body {
+
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+
+}
+
+
+
+.eyebrow {
+
+    font-size: 0.75rem;
+
+    font-weight: 700;
+
+    letter-spacing: 0.12em;
+
+    text-transform: uppercase;
+
+    color: var(--muted);
+
+    margin-bottom: 0.5rem;
+
+}
+
+
+
+.page-title {
+
+    font-family: var(--font-display);
+
+    font-weight: 900;
+
+    font-size: clamp(1.75rem, 5vw, 2.35rem);
+
+    line-height: 1.15;
+
+    color: var(--text);
+
+    margin: 0 0 0.75rem;
+
+    letter-spacing: -0.02em;
+
+}
+
+
+
+.page-lede {
+
+    font-size: clamp(1rem, 2.8vw, 1.125rem);
+
+    line-height: 1.65;
+
+    color: var(--text-body);
+
+    max-width: 52ch;
+
+    margin: 0 0 1.25rem;
+
+}
+
+
+
+.hero-stats {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 0.6rem;
+
+    margin-bottom: 1.35rem;
+
+}
+
+
+
+@media (min-width: 520px) {
+
+    .hero-stats {
+
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    }
+
+}
+
+
+
+.hero-stat {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 0.55rem;
+
+    padding: 0.55rem 0.65rem;
+
+    border-radius: var(--r-md);
+
+    background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 12%, white) 0%, #fff 100%);
+
+    border: 1px solid color-mix(in srgb, var(--accent) 12%, var(--border));
+
+}
+
+
+
+.hero-stat__icon {
+
+    width: 36px;
+
+    height: 36px;
+
+    border-radius: var(--r-sm);
+
+    display: grid;
+
+    place-items: center;
+
+    background: var(--accent-soft);
+
+    flex-shrink: 0;
+
+    color: var(--accent-dark);
+
+}
+
+
+
+.hero-stat__icon svg {
+
+    width: 20px;
+
+    height: 20px;
+
+}
+
+
+
+.hero-stat__lbl {
+
+    font-size: 0.65rem;
+
+    font-weight: 800;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.06em;
+
+    color: var(--muted);
+
+    line-height: 1.2;
+
+}
+
+
+
+.hero-stat__val {
+
+    font-family: var(--font-display);
+
+    font-weight: 900;
+
+    font-size: 0.98rem;
+
+    color: var(--text);
+
+    line-height: 1.2;
+
+}
+
+
+
+.page-header-visual {
+
+    display: none;
+
+    position: relative;
+
+    background:
+
+        radial-gradient(circle at 70% 20%, color-mix(in srgb, var(--accent) 14%, transparent) 0%, transparent 55%),
+
+        linear-gradient(160deg, color-mix(in srgb, var(--accent) 10%, white) 0%, #f8fafc 48%, #e2e8f0 100%);
+
+    border-left: 1px solid var(--border);
+
+    padding: clamp(1rem, 3vw, 1.75rem);
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+
+
+@media (min-width: 960px) {
+
+    .page-header-visual {
+
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 0.65rem;
+
+    }
+
+}
+
+
+
+.page-header-visual__svg {
+
+    width: 100%;
+
+    max-width: 220px;
+
+    height: auto;
+
+    color: var(--accent-dark);
+
+    opacity: 0.92;
+
+    filter: drop-shadow(0 8px 20px color-mix(in srgb, var(--accent-dark) 18%, transparent));
+
+}
+
+
+
+.page-header-visual__caption {
+
+    font-size: 0.72rem;
+
+    font-weight: 700;
+
+    text-align: center;
+
+    color: var(--muted);
+
+    line-height: 1.35;
+
+    max-width: min(100%, 14rem);
+
+    margin: 0;
+
+}
+
+
+
+.header-actions {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    gap: 0.75rem 1rem;
+
+}
+
+
+
+.btn-primary {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 0.5rem;
+
+    padding: 0.75rem 1.35rem;
+
+    border-radius: 999px;
+
+    font-family: inherit;
+
+    font-weight: 700;
+
+    font-size: 0.95rem;
+
+    border: none;
+
+    cursor: pointer;
+
+    background: var(--accent);
+
+    color: #fff;
+
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 40%, transparent);
+
+    transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+
+}
+
+
+
+.btn-primary:hover {
+
+    background: var(--accent-dark);
+
+    transform: translateY(-1px);
+
+    box-shadow: 0 6px 20px color-mix(in srgb, var(--accent-dark) 38%, transparent);
+
+}
+
+
+
+.btn-secondary {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    padding: 0.65rem 1rem;
+
+    border-radius: 999px;
+
+    font-weight: 600;
+
+    font-size: 0.875rem;
+
+    color: var(--accent);
+
+    background: var(--accent-soft);
+
+    border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+
+    text-decoration: none;
+
+    transition: background 0.2s ease;
+
+}
+
+
+
+.btn-secondary:hover {
+
+    background: color-mix(in srgb, var(--accent-soft) 60%, white);
+
+}
+
+
+
+/* â”€â”€ Nesta pÃ¡gina (Ã¢ncoras) â”€â”€ */
+
+.toc {
+
+    margin-top: 1rem;
+
+    padding-top: 1rem;
+
+    border-top: 1px solid var(--border);
+
+}
+
+
+
+.toc-label {
+
+    font-size: 0.6875rem;
+
+    font-weight: 800;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.1em;
+
+    color: var(--muted);
+
+    margin-bottom: 0.65rem;
+
+}
+
+
+
+.toc-chips {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 0.5rem;
+
+}
+
+
+
+.toc-chips a {
+
+    font-size: 0.8125rem;
+
+    font-weight: 600;
+
+    padding: 0.35rem 0.75rem;
+
+    border-radius: 999px;
+
+    background: #f8fafc;
+
+    color: var(--text-body);
+
+    border: 1px solid var(--border);
+
+    text-decoration: none;
+
+    transition: border-color 0.2s, color 0.2s;
+
+}
+
+
+
+.toc-chips a:hover {
+
+    border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+
+    color: var(--accent-dark);
+
+}
+
+
+
+/* â”€â”€ ConteÃºdo (largo + opcional lateral) â”€â”€ */
+
+.layout-wide {
+
+    max-width: var(--shell-max);
+
+    margin: 0 auto;
+
+    padding: 0 var(--shell-pad) 4rem;
+
+    display: grid;
+
+    gap: clamp(1.25rem, 3vw, 2rem);
+
+    grid-template-columns: 1fr;
+
+}
+
+
+
+@media (min-width: 1000px) {
+
+    .layout-wide {
+
+        grid-template-columns: minmax(248px, 288px) minmax(0, 1fr);
+
+        align-items: start;
+
+    }
+
+}
+
+
+
+@media (max-width: 999px) {
+
+    .articles-flow {
+
+        order: -1;
+
+    }
+
+}
+
+
+
+.sidebar-visual {
+
+    position: relative;
+
+}
+
+
+
+@media (min-width: 1000px) {
+
+    .sidebar-visual {
+
+        position: sticky;
+
+        top: 82px;
+
+    }
+
+}
+
+
+
+.sidebar-visual__card {
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--r-lg);
+
+    box-shadow: var(--shadow);
+
+    padding: clamp(1rem, 2.5vw, 1.35rem);
+
+}
+
+
+
+.sidebar-visual__title {
+
+    font-family: var(--font-display);
+
+    font-weight: 900;
+
+    font-size: 0.85rem;
+
+    color: var(--text);
+
+    margin: 0 0 1rem;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 0.5rem;
+
+}
+
+
+
+.sidebar-visual__title svg {
+
+    width: 22px;
+
+    height: 22px;
+
+    color: var(--accent);
+
+}
+
+
+
+/* Mini resumo (palavras-chave por tema) */
+
+.mini-resumo {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 0.75rem;
+
+}
+
+
+
+.mini-resumo__grp {
+
+    padding-bottom: 0.65rem;
+
+    border-bottom: 1px solid var(--border);
+
+}
+
+
+
+.mini-resumo__grp:last-of-type {
+
+    padding-bottom: 0;
+
+    border-bottom: none;
+
+}
+
+
+
+.mini-resumo__label {
+
+    display: block;
+
+    font-size: 0.625rem;
+
+    font-weight: 900;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.1em;
+
+    color: var(--muted);
+
+    margin-bottom: 0.45rem;
+
+}
+
+
+
+/* Mini resumo preenchido via JS (data-mini-auto) */
+
+.mini-resumo__title-link {
+
+    display: block;
+
+    text-decoration: none;
+
+}
+
+
+
+.mini-resumo__title-link:hover .mini-resumo__label--topic {
+
+    color: var(--accent);
+
+}
+
+
+
+.mini-resumo__label--topic {
+
+    color: var(--text);
+
+}
+
+
+
+.mini-resumo__snippet {
+
+    font-size: 0.8125rem;
+
+    line-height: 1.55;
+
+    color: var(--text-body);
+
+    margin: 0 0 0.5rem;
+
+}
+
+
+
+.mini-resumo__snippet--muted {
+
+    font-size: 0.78rem;
+
+    color: var(--muted);
+
+}
+
+
+
+.mini-resumo__grp--quiz {
+
+    border-bottom: none !important;
+
+    padding-top: 0.25rem;
+
+}
+
+
+
+.kw-cloud {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 0.35rem;
+
+}
+
+
+
+.kw-chip {
+
+    font-size: 0.6875rem;
+
+    font-weight: 700;
+
+    line-height: 1.25;
+
+    padding: 0.28rem 0.5rem;
+
+    border-radius: 999px;
+
+    background: linear-gradient(180deg, #fff 0%, color-mix(in srgb, var(--accent) 11%, white) 100%);
+
+    border: 1px solid color-mix(in srgb, var(--accent) 14%, var(--border));
+
+    color: var(--text-body);
+
+    text-decoration: none;
+
+    transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+
+}
+
+
+
+span.kw-chip {
+
+    cursor: default;
+
+    color: var(--text-body);
+
+}
+
+
+
+a.kw-chip:hover {
+
+    border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+
+    color: var(--accent-dark);
+
+    background: var(--accent-soft);
+
+}
+
+
+
+/* CabeÃ§alho de cada tÃ³pico + Ã­cone */
+
+.topic-head {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: flex-start;
+
+    gap: 1rem;
+
+    margin-bottom: 1rem;
+
+}
+
+
+
+.topic-icon {
+
+    width: 56px;
+
+    height: 56px;
+
+    border-radius: 16px;
+
+    display: grid;
+
+    place-items: center;
+
+    flex-shrink: 0;
+
+    background: linear-gradient(145deg, var(--accent-soft), white);
+
+    border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+
+    color: var(--accent-dark);
+
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+}
+
+
+
+.topic-icon svg {
+
+    width: 28px;
+
+    height: 28px;
+
+}
+
+
+
+article.topic.topic--gold .topic-icon {
+
+    background: linear-gradient(145deg, var(--gold-soft), #fffbeb);
+
+    border-color: color-mix(in srgb, var(--gold) 22%, transparent);
+
+    color: #9a3412;
+
+}
+
+
+
+.topic-head-meta {
+
+    flex: 1;
+
+    min-width: min(100%, 200px);
+
+}
+
+
+
+.topic-head-meta .topic-tag {
+
+    margin-bottom: 0.4rem;
+
+}
+
+
+
+.topic-head-meta h2 {
+
+    margin-bottom: 0;
+
+    padding-bottom: 0.65rem;
+
+}
+
+
+
+/* VisualizaÃ§Ã£o 3 poderes */
+
+.viz-powers {
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+
+    gap: 0.75rem;
+
+    margin: 1.35rem 0 0.25rem;
+
+}
+
+
+
+.viz-power {
+
+    background: linear-gradient(180deg, #f8fafc 0%, #fff 100%);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--r-md);
+
+    padding: 1rem 0.95rem;
+
+    text-align: center;
+
+    transition: border-color 0.2s, box-shadow 0.2s;
+
+}
+
+
+
+.viz-power:hover {
+
+    border-color: color-mix(in srgb, var(--accent) 22%, var(--border));
+
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+
+}
+
+
+
+.viz-power__ic {
+
+    width: 44px;
+
+    height: 44px;
+
+    margin: 0 auto 0.65rem;
+
+    border-radius: 12px;
+
+    display: grid;
+
+    place-items: center;
+
+    background: var(--accent-soft);
+
+    color: var(--accent-dark);
+
+}
+
+
+
+.viz-power__ic svg {
+
+    width: 24px;
+
+    height: 24px;
+
+}
+
+
+
+.viz-power__name {
+
+    font-family: var(--font-display);
+
+    font-weight: 900;
+
+    font-size: 0.92rem;
+
+    color: var(--text);
+
+    margin: 0 0 0.25rem;
+
+}
+
+
+
+.viz-power__hint {
+
+    font-size: 0.75rem;
+
+    color: var(--muted);
+
+    margin: 0;
+
+    line-height: 1.4;
+
+}
+
+
+
+/* Chips eleitorais */
+
+.viz-chips {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 0.45rem;
+
+    margin: 1rem 0 0;
+
+}
+
+
+
+.viz-chip {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 0.35rem;
+
+    padding: 0.4rem 0.65rem;
+
+    border-radius: 999px;
+
+    font-size: 0.75rem;
+
+    font-weight: 700;
+
+    background: #f1f5f9;
+
+    border: 1px solid var(--border);
+
+    color: var(--text-body);
+
+}
+
+
+
+.viz-chip svg {
+
+    width: 14px;
+
+    height: 14px;
+
+    opacity: 0.75;
+
+}
+
+
+
+/* Fluxo oligÃ¡rquico (decoraÃ§Ã£o leve) */
+
+.viz-flow {
+
+    margin: 1.25rem 0;
+
+    padding: 1rem 1.1rem;
+
+    border-radius: var(--r-md);
+
+    background: repeating-linear-gradient(-45deg, transparent, transparent 8px, color-mix(in srgb, var(--accent) 6%, transparent) 8px, color-mix(in srgb, var(--accent) 6%, transparent) 9px),
+
+        linear-gradient(135deg, #fff 0%, color-mix(in srgb, var(--accent) 8%, white) 100%);
+
+    border: 1px solid color-mix(in srgb, var(--accent) 12%, transparent);
+
+}
+
+
+
+.viz-flow__row {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 0.5rem;
+
+    font-size: 0.78rem;
+
+    font-weight: 800;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.04em;
+
+    color: var(--text);
+
+}
+
+
+
+.viz-flow__box {
+
+    padding: 0.45rem 0.85rem;
+
+    border-radius: 999px;
+
+    background: white;
+
+    border: 1px solid var(--border);
+
+}
+
+
+
+.viz-flow__arrow {
+
+    color: var(--accent);
+
+    font-size: 1rem;
+
+    line-height: 1;
+
+}
+
+
+
+article.topic {
+
+    background: var(--surface);
+
+    border-radius: var(--r-lg);
+
+    border: 1px solid var(--border);
+
+    box-shadow: var(--shadow);
+
+    padding: clamp(1.35rem, 4vw, 2rem);
+
+    margin-bottom: 1.25rem;
+
+    position: relative;
+
+}
+
+
+
+article.topic::before {
+
+    content: '';
+
+    position: absolute;
+
+    left: 0;
+
+    top: clamp(1.35rem, 4vw, 2rem);
+
+    bottom: clamp(1.35rem, 4vw, 2rem);
+
+    width: 4px;
+
+    border-radius: 0 4px 4px 0;
+
+    background: linear-gradient(180deg, var(--accent) 0%, color-mix(in srgb, var(--accent) 70%, black) 100%);
+
+    opacity: 0.9;
+
+}
+
+
+
+article.topic.topic--gold::before {
+
+    background: linear-gradient(180deg, var(--gold) 0%, #9a3412 100%);
+
+}
+
+
+
+.topic-inner {
+
+    padding-left: clamp(1rem, 3vw, 1.35rem);
+
+}
+
+
+
+.topic-tag {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 0.35rem;
+
+    font-size: 0.75rem;
+
+    font-weight: 800;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.06em;
+
+    color: var(--accent-dark);
+
+    background: var(--accent-soft);
+
+    border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+
+    padding: 0.35rem 0.75rem;
+
+    border-radius: 999px;
+
+    margin-bottom: 0.85rem;
+
+}
+
+
+
+article.topic.topic--gold .topic-tag {
+
+    color: #7c2d12;
+
+    background: var(--gold-soft);
+
+    border-color: color-mix(in srgb, var(--gold) 25%, transparent);
+
+}
+
+
+
+.topic-tag--inverse {
+
+    background: var(--gold);
+
+    color: #fff;
+
+    border-color: transparent;
+
+}
+
+
+
+article.topic h2 {
+
+    font-family: var(--font-display);
+
+    font-weight: 900;
+
+    font-size: clamp(1.35rem, 3.5vw, 1.65rem);
+
+    color: var(--text);
+
+    margin: 0 0 1rem;
+
+    line-height: 1.25;
+
+    letter-spacing: -0.02em;
+
+    padding-bottom: 0.75rem;
+
+    border-bottom: 1px solid var(--border);
+
+}
+
+
+
+article.topic.topic--gold h2 {
+
+    border-bottom-color: color-mix(in srgb, var(--gold) 15%, var(--border));
+
+    color: #7c2d12;
+
+}
+
+
+
+article.topic h3 {
+
+    font-family: var(--font-display);
+
+    font-weight: 800;
+
+    font-size: 1.15rem;
+
+    color: var(--text);
+
+    margin: 1.75rem 0 0.65rem;
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 0.5rem;
+
+    line-height: 1.35;
+
+}
+
+
+
+article.topic h3::before {
+
+    content: '';
+
+    flex-shrink: 0;
+
+    width: 6px;
+
+    height: 6px;
+
+    margin-top: 0.45em;
+
+    border-radius: 50%;
+
+    background: var(--gold);
+
+}
+
+
+
+article.topic p {
+
+    margin: 0 0 1rem;
+
+}
+
+
+
+article.topic p:last-child {
+
+    margin-bottom: 0;
+
+}
+
+
+
+article.topic ul {
+
+    margin: 0.25rem 0 1rem;
+
+    padding-left: 1.35rem;
+
+}
+
+
+
+article.topic li {
+
+    margin-bottom: 0.5rem;
+
+}
+
+
+
+article.topic li::marker {
+
+    color: var(--accent);
+
+}
+
+
+
+.callout {
+
+    border-radius: var(--r-md);
+
+    padding: 1.1rem 1.25rem;
+
+    margin: 1.25rem 0;
+
+    font-size: 0.98rem;
+
+    line-height: 1.65;
+
+}
+
+
+
+.callout--note {
+
+    background: #f8fafc;
+
+    border: 1px dashed color-mix(in srgb, var(--accent) 35%, var(--border));
+
+    color: var(--text-body);
+
+}
+
+
+
+.callout--note strong {
+
+    color: var(--text);
+
+}
+
+
+
+.grid-2 {
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+
+    gap: 1rem;
+
+    margin-top: 1.25rem;
+
+}
+
+
+
+.panel {
+
+    background: linear-gradient(145deg, #fffbeb 0%, #fef3c7 100%);
+
+    border: 1px solid color-mix(in srgb, var(--gold) 28%, transparent);
+
+    border-radius: var(--r-md);
+
+    padding: 1.15rem 1.25rem;
+
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+
+}
+
+
+
+.panel h4 {
+
+    font-family: var(--font-display);
+
+    font-weight: 800;
+
+    font-size: 1rem;
+
+    color: #9a3412;
+
+    margin: 0 0 0.5rem;
+
+}
+
+
+
+.panel p {
+
+    margin: 0 0 0.65rem;
+
+    font-size: 0.95rem;
+
+}
+
+
+
+.panel p:last-child {
+
+    margin-bottom: 0;
+
+}
+
+
+
+.link-youtube {
+
+    font-weight: 700;
+
+    color: var(--accent);
+
+    text-decoration: underline;
+
+    text-underline-offset: 3px;
+
+}
+
+
+
+.link-youtube:hover {
+
+    color: var(--accent-dark);
+
+}
+
+
+
+/* â”€â”€ Quiz â”€â”€ */
+
+#exercicios-section {
+
+    margin-top: 2.5rem;
+
+    padding-top: 2rem;
+
+    border-top: 1px solid var(--border);
+
+}
+
+
+
+.quiz-head {
+
+    text-align: center;
+
+    margin-bottom: 1.75rem;
+
+}
+
+
+
+.quiz-head h2 {
+
+    font-family: var(--font-display);
+
+    font-weight: 900;
+
+    font-size: clamp(1.4rem, 4vw, 1.75rem);
+
+    color: var(--text);
+
+    margin: 0 0 0.5rem;
+
+    letter-spacing: -0.02em;
+
+}
+
+
+
+.quiz-head p {
+
+    margin: 0 auto;
+
+    color: var(--muted);
+
+    font-size: 0.98rem;
+
+    max-width: min(720px, 100%);
+
+}
+
+
+
+.question-card {
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--r-md);
+
+    padding: 1.35rem 1.5rem;
+
+    margin-bottom: 1rem;
+
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+}
+
+
+
+.question-card:hover {
+
+    border-color: color-mix(in srgb, var(--accent) 22%, var(--border));
+
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+
+}
+
+
+
+@media (min-width: 1100px) {
+
+    #questions-container {
+
+        display: grid;
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 1rem;
+
+        align-items: start;
+
+    }
+
+
+
+    #questions-container .question-card {
+
+        margin-bottom: 0;
+
+    }
+
+}
+
+
+
+.q-text {
+
+    font-weight: 600;
+
+    font-size: 1.02rem;
+
+    color: var(--text);
+
+    margin-bottom: 1.1rem;
+
+    line-height: 1.45;
+
+}
+
+
+
+.options-grid {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 0.55rem;
+
+}
+
+
+
+.option-label {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 0.75rem;
+
+    padding: 0.85rem 1rem;
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--r-sm);
+
+    cursor: pointer;
+
+    transition: border-color 0.15s ease, background 0.15s ease;
+
+    background: #f8fafc;
+
+    font-size: 0.98rem;
+
+    line-height: 1.45;
+
+}
+
+
+
+.option-label:hover {
+
+    border-color: color-mix(in srgb, var(--accent) 30%, var(--border));
+
+    background: var(--accent-soft);
+
+}
+
+
+
+.option-input {
+
+    margin-top: 0.2em;
+
+    flex-shrink: 0;
+
+    width: 1.15rem;
+
+    height: 1.15rem;
+
+    accent-color: var(--accent);
+
+    cursor: pointer;
+
+}
+
+
+
+.option-label.selected {
+
+    border-color: var(--accent);
+
+    background: var(--accent-soft);
+
+}
+
+
+
+.option-label.correct {
+
+    border-color: var(--success) !important;
+
+    background: var(--success-soft) !important;
+
+    color: #065f46;
+
+    font-weight: 600;
+
+}
+
+
+
+.option-label.wrong {
+
+    border-color: var(--error) !important;
+
+    background: var(--error-soft) !important;
+
+    color: #991b1b;
+
+}
+
+
+
+.option-label.disabled {
+
+    pointer-events: none;
+
+}
+
+
+
+.open-textarea {
+
+    width: 100%;
+
+    min-height: 110px;
+
+    padding: 0.85rem 1rem;
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--r-sm);
+
+    font-family: inherit;
+
+    font-size: 0.95rem;
+
+    resize: vertical;
+
+    transition: border-color 0.2s, box-shadow 0.2s;
+
+}
+
+
+
+.open-textarea:focus {
+
+    outline: none;
+
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+
+    box-shadow: 0 0 0 3px var(--accent-soft);
+
+}
+
+
+
+.open-feedback {
+
+    margin-top: 0.85rem;
+
+    padding: 0.9rem 1rem;
+
+    border-radius: var(--r-sm);
+
+    display: none;
+
+    font-weight: 600;
+
+    font-size: 0.9rem;
+
+    line-height: 1.5;
+
+}
+
+
+
+.open-feedback.coherent {
+
+    background: var(--success-soft);
+
+    color: #065f46;
+
+    border-left: 3px solid var(--success);
+
+    display: block;
+
+}
+
+
+
+.open-feedback.incoherent {
+
+    background: var(--error-soft);
+
+    color: #991b1b;
+
+    border-left: 3px solid var(--error);
+
+    display: block;
+
+}
+
+
+
+.rationale-box {
+
+    margin-top: 0.85rem;
+
+    padding: 0.9rem 1rem;
+
+    background: #f1f5f9;
+
+    border-left: 3px solid var(--accent);
+
+    border-radius: var(--r-sm);
+
+    font-size: 0.9rem;
+
+    color: var(--text-body);
+
+    display: none;
+
+}
+
+
+
+.btn-submit {
+
+    width: 100%;
+
+    margin-top: 1.25rem;
+
+    padding: 1rem 1.25rem;
+
+    border-radius: var(--r-md);
+
+    border: none;
+
+    font-family: var(--font-display);
+
+    font-weight: 800;
+
+    font-size: 1rem;
+
+    letter-spacing: 0.02em;
+
+    background: linear-gradient(180deg, var(--accent) 0%, var(--accent-dark) 100%);
+
+    color: #fff;
+
+    cursor: pointer;
+
+    box-shadow: 0 4px 16px color-mix(in srgb, var(--accent) 38%, transparent);
+
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+
+}
+
+
+
+.btn-submit:hover {
+
+    transform: translateY(-1px);
+
+    box-shadow: 0 6px 22px color-mix(in srgb, var(--accent-dark) 36%, transparent);
+
+}
+
+
+
+#result-container {
+
+    display: none;
+
+    text-align: center;
+
+    margin-top: 2rem;
+
+    padding: clamp(2rem, 5vw, 2.75rem);
+
+    border-radius: var(--r-lg);
+
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+
+    background: linear-gradient(180deg, #fff 0%, var(--accent-soft) 140%);
+
+    box-shadow: var(--shadow-lg);
+
+}
+
+
+
+.score-circle {
+
+    width: 120px;
+
+    height: 120px;
+
+    border-radius: 50%;
+
+    background: var(--surface);
+
+    color: var(--accent-dark);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-family: var(--font-display);
+
+    font-size: 2.35rem;
+
+    font-weight: 900;
+
+    margin: 0 auto 1rem;
+
+    border: 4px solid var(--accent);
+
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 28%, transparent);
+
+}
+
+
+
+.result-message {
+
+    font-family: var(--font-display);
+
+    font-weight: 800;
+
+    font-size: 1.2rem;
+
+    color: var(--text);
+
+    margin: 0 0 0.5rem;
+
+}
+
+
+
+#result-container .btn-jump {
+
+    margin-top: 0.25rem;
+
+}
+
+
+
+.btn-jump {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 0.35rem;
+
+    padding: 0.75rem 1.35rem;
+
+    border-radius: 999px;
+
+    font-weight: 700;
+
+    font-size: 0.95rem;
+
+    text-decoration: none;
+
+    border: none;
+
+    cursor: pointer;
+
+    font-family: inherit;
+
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+
+}
+
+
+
+.btn-jump:not([style*="background"]) {
+
+    background: var(--surface);
+
+    color: var(--accent-dark);
+
+    border: 1px solid var(--border);
+
+    box-shadow: var(--shadow);
+
+}
+
+
+
+@media (max-width: 640px) {
+
+    .toc-chips {
+
+        gap: 0.35rem;
+
+    }
+
+
+
+    .toc-chips a {
+
+        font-size: 0.75rem;
+
+        padding: 0.3rem 0.6rem;
+
+    }
+
+
+
+    .header-actions {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+    }
+
+
+
+    .btn-primary {
+
+        width: 100%;
+
+    }
+
+}
+
+
+
+@media (prefers-reduced-motion: reduce) {
+
+
+
+    html {
+
+        scroll-behavior: auto;
+
+    }
+
+
+
+    .back-link:hover,
+
+    .btn-primary:hover,
+
+    .btn-submit:hover,
+
+    .btn-jump:hover {
+
+        transform: none;
+
+    }
+
+
+
+    #hl-toolbar {
+
+        transition: none;
+
+    }
+
+}
+
+
+
+/* â”€â”€ Grifos do usuÃ¡rio (localStorage) â”€â”€ */
+
+span.hl-user {
+
+    border-radius: 4px;
+
+    padding: 0 0.06em;
+
+    box-decoration-break: clone;
+
+    -webkit-box-decoration-break: clone;
+
+}
+
+
+
+.visually-hidden {
+
+    position: absolute;
+
+    width: 1px;
+
+    height: 1px;
+
+    padding: 0;
+
+    margin: -1px;
+
+    overflow: hidden;
+
+    clip-path: inset(50%);
+
+    white-space: nowrap;
+
+    border: 0;
+
+}
+
+
+
+.hl-toolbar {
+
+    position: fixed;
+
+    z-index: 450;
+
+    display: none;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    gap: 0.45rem;
+
+    padding: 0.5rem 0.65rem;
+
+    max-width: min(calc(100vw - 1.25rem), 420px);
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: 14px;
+
+    box-shadow: 0 10px 40px rgba(15, 23, 42, 0.15);
+
+    font-size: 0.8125rem;
+
+    font-weight: 600;
+
+    color: var(--text-body);
+
+    font-family: var(--font-body);
+
+}
+
+
+
+.hl-toolbar.is-visible {
+
+    display: flex;
+
+}
+
+
+
+.hl-toolbar-label {
+
+    width: 100%;
+
+    flex-basis: 100%;
+
+    font-size: 0.68rem;
+
+    font-weight: 800;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.08em;
+
+    color: var(--muted);
+
+}
+
+
+
+@media (min-width: 520px) {
+
+    .hl-toolbar-label {
+
+        width: auto;
+
+        flex-basis: auto;
+
+    }
+
+}
+
+
+
+.hl-swatches {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 0.35rem;
+
+    align-items: center;
+
+}
+
+
+
+button.hl-swatch {
+
+    width: 30px;
+
+    height: 30px;
+
+    border-radius: 50%;
+
+    border: 2px solid #fff;
+
+    box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.2);
+
+    cursor: pointer;
+
+    padding: 0;
+
+    flex-shrink: 0;
+
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+
+}
+
+
+
+button.hl-swatch:hover {
+
+    transform: scale(1.08);
+
+}
+
+
+
+button.hl-swatch[aria-checked="true"] {
+
+    outline: 2px solid var(--accent);
+
+    outline-offset: 2px;
+
+}
+
+
+
+.hl-color-custom {
+
+    width: 38px;
+
+    height: 30px;
+
+    padding: 0;
+
+    border: 1px solid var(--border);
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    background: transparent;
+
+    flex-shrink: 0;
+
+}
+
+
+
+.hl-color-custom::-webkit-color-swatch-wrapper {
+
+    padding: 2px;
+
+}
+
+
+
+.hl-color-custom::-webkit-color-swatch {
+
+    border-radius: 5px;
+
+    border: none;
+
+}
+
+
+
+.hl-toolbar-actions {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 0.35rem;
+
+    align-items: center;
+
+    margin-left: auto;
+
+}
+
+
+
+.hl-toolbar button.hl-btn {
+
+    font-family: inherit;
+
+    font-size: 0.78rem;
+
+    font-weight: 700;
+
+    padding: 0.4rem 0.65rem;
+
+    border-radius: 8px;
+
+    border: 1px solid var(--border);
+
+    background: #f8fafc;
+
+    color: var(--text);
+
+    cursor: pointer;
+
+}
+
+
+
+button.hl-btn--primary {
+
+    background: var(--accent);
+
+    color: #fff;
+
+    border-color: transparent;
+
+}
+
+
+
+button.hl-btn--danger {
+
+    color: var(--error);
+
+    border-color: color-mix(in srgb, var(--error) 35%, transparent);
+
+    background: var(--error-soft);
+
+}
+
+
+
+button.hl-toolbar-close {
+
+    width: 32px;
+
+    height: 32px;
+
+    padding: 0;
+
+    border: none;
+
+    background: transparent;
+
+    color: var(--muted);
+
+    font-size: 1.25rem;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    border-radius: 8px;
+
+}
+
+
+
+button.hl-toolbar-close:hover {
+
+    background: #f1f5f9;
+
+    color: var(--text);
+
+}
+
+
+
+.btn-hl-reset {
+
+    font-size: 0.8rem !important;
+
+}
+
+
+
+/* --- Legado: caixas e tabelas dos resumos antigos dentro de .topic --- */
+
+article.topic .info-box {
+
+    background-color: #f8fafc;
+
+    border: 1px dashed color-mix(in srgb, var(--accent) 35%, var(--border));
+
+    padding: 1rem 1.15rem;
+
+    border-radius: var(--r-md);
+
+    margin: 1rem 0;
+
+    font-size: 0.98rem;
+
+    line-height: 1.6;
+
+}
+
+
+
+article.topic .tip-box {
+
+    background: color-mix(in srgb, var(--success) 10%, white);
+
+    border-left: 3px solid var(--success);
+
+    padding: 1rem 1.15rem;
+
+    border-radius: 0 var(--r-md) var(--r-md) 0;
+
+    margin: 1rem 0;
+
+    font-size: 0.96rem;
+
+    color: #166534;
+
+}
+
+
+
+article.topic .step-box {
+
+    background: linear-gradient(145deg, #fffbeb 0%, #fef3c7 100%);
+
+    border-left: 3px solid var(--gold);
+
+    padding: 1rem 1.15rem;
+
+    border-radius: 0 var(--r-md) var(--r-md) 0;
+
+    margin: 1rem 0;
+
+}
+
+
+
+article.topic .step-box h4 {
+
+    margin-top: 0;
+
+    font-family: var(--font-display);
+
+    font-weight: 900;
+
+    font-size: 1rem;
+
+    color: #92400e;
+
+}
+
+
+
+article.topic table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    margin: 1.25rem 0;
+
+    border-radius: var(--r-sm);
+
+    overflow: hidden;
+
+    box-shadow: 0 0 0 1px var(--border);
+
+}
+
+
+
+article.topic th,
+
+article.topic td {
+
+    padding: 0.75rem 1rem;
+
+    border-bottom: 1px solid var(--border);
+
+    text-align: left;
+
+}
+
+
+
+article.topic th {
+
+    background: var(--accent-soft);
+
+    color: var(--accent-dark);
+
+    font-family: var(--font-display);
+
+    font-weight: 800;
+
+}
+
+
+
+.q-text blockquote {
+
+    font-weight: 500;
+
+    font-style: italic;
+
+    background: #f1f5f9;
+
+    padding: 0.85rem 1rem;
+
+    border-left: 3px solid var(--border);
+
+    margin: 0.75rem 0;
+
+    font-size: 0.95rem;
+
+}
+
+
+
+/* === Matemática · banco + modal (inline) === */
+
+/* Matematica: formulas + banco de exercicios + modal (tokens do shell) */
+
+.formula-box {
+
             background-color: #f8fafc;
-            border: 2px dashed var(--primary);
+
+            border: 2px dashed var(--accent);
+
             padding: 1.25rem;
+
             border-radius: 0.75rem;
+
             margin: 1.5rem 0;
+
             text-align: center;
+
             font-size: 1.5rem;
+
             font-weight: 700;
-            color: var(--primary-dark);
+
+            color: var(--accent-dark);
+
             letter-spacing: 1px;
+
             overflow-x: auto;
+
         }
+
+
 
         .step-box {
+
             background-color: #fef3c7;
-            border-left: 4px solid var(--secondary);
+
+            border-left: 4px solid var(--gold);
+
             padding: 1.5rem;
+
             border-radius: 0 0.75rem 0.75rem 0;
+
             margin: 1.5rem 0;
+
         }
+
+
 
         .step-box h4 {
+
             margin-top: 0;
+
             color: #92400e;
+
             margin-bottom: 0.5rem;
+
         }
+
+
 
         /* Exercises Section */
+
         #exercicios-section {
+
             margin-top: 4rem;
+
         }
+
+
 
         .filters-container {
+
             width: 100%;
+
             overflow-x: auto;
+
             padding-bottom: 1rem;
+
             margin-bottom: 2rem;
+
             scrollbar-width: thin;
+
         }
+
+
 
         .filters {
+
             display: flex;
+
             gap: 0.5rem;
+
             min-width: max-content;
+
         }
+
+
 
         .filter-btn {
-            background: var(--bg-card);
+
+            background: var(--surface);
+
             border: 2px solid var(--border);
-            color: var(--text-light);
+
+            color: var(--muted);
+
             padding: 0.6rem 1.2rem;
+
             border-radius: 9999px;
+
             font-weight: 600;
+
             cursor: pointer;
+
             transition: all 0.2s ease;
+
             font-size: 0.95rem;
+
             white-space: nowrap;
+
         }
+
+
 
         .filter-btn:hover {
-            border-color: var(--primary-light);
-            background: var(--primary-light);
-            color: var(--primary-dark);
+
+            border-color: var(--accent-soft);
+
+            background: var(--accent-soft);
+
+            color: var(--accent-dark);
+
         }
+
+
 
         .filter-btn.active {
-            background: var(--primary);
-            border-color: var(--primary);
+
+            background: var(--accent);
+
+            border-color: var(--accent);
+
             color: white;
+
             box-shadow: 0 4px 6px -1px rgba(14, 165, 233, 0.4);
+
         }
+
+
 
         .exercises-grid {
+
             display: grid;
+
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+
             gap: 1.5rem;
+
         }
+
+
 
         .exercise-card {
-            background: var(--bg-card);
+
+            background: var(--surface);
+
             border: 1px solid var(--border);
+
             border-radius: 1rem;
+
             padding: 1.5rem;
+
             display: flex;
+
             flex-direction: column;
+
             justify-content: space-between;
+
             transition: all 0.3s ease;
+
         }
+
+
 
         .exercise-card:hover {
-            border-color: var(--primary);
+
+            border-color: var(--accent);
+
             box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+
             transform: translateY(-3px);
+
         }
+
+
 
         .ex-tag {
+
             font-size: 0.75rem;
+
             background: #f1f5f9;
-            color: var(--text-light);
+
+            color: var(--muted);
+
             padding: 0.2rem 0.6rem;
+
             border-radius: 4px;
+
             font-weight: 700;
+
             float: right;
+
         }
+
+
 
         .ex-number {
+
             font-size: 0.85rem;
+
             font-weight: 800;
-            color: var(--primary);
+
+            color: var(--accent);
+
             text-transform: uppercase;
+
         }
+
+
 
         .ex-equation {
+
             font-size: 1.5rem;
+
             font-weight: 700;
-            color: var(--text-main);
+
+            color: var(--text-body);
+
             margin: 1.5rem 0;
+
             text-align: center;
+
         }
+
+
 
         .btn-solve {
-            background-color: var(--primary-light);
-            color: var(--primary-dark);
+
+            background-color: var(--accent-soft);
+
+            color: var(--accent-dark);
+
             border: none;
+
             width: 100%;
+
             padding: 0.75rem;
+
             font-size: 0.95rem;
+
             font-weight: 700;
+
             border-radius: 0.5rem;
+
             cursor: pointer;
+
             transition: all 0.2s ease;
+
             display: flex;
+
             align-items: center;
+
             justify-content: center;
+
             gap: 0.5rem;
+
         }
+
+
 
         .btn-solve:hover {
-            background-color: var(--primary);
+
+            background-color: var(--accent);
+
             color: white;
+
         }
+
+
 
         /* Modal / Janela Flutuante */
+
         .modal-backdrop {
+
             position: fixed;
+
             top: 0;
+
             left: 0;
+
             width: 100%;
+
             height: 100%;
-            background: var(--modal-bg);
+
+            background: rgba(15, 23, 42, 0.75);
+
             backdrop-filter: blur(5px);
+
             display: flex;
+
             align-items: center;
+
             justify-content: center;
+
             z-index: 9999;
+
             opacity: 0;
+
             visibility: hidden;
+
             transition: all 0.3s ease;
+
         }
+
+
 
         .modal-backdrop.show {
+
             opacity: 1;
+
             visibility: visible;
+
         }
+
+
 
         .modal-content {
-            background: var(--bg-card);
+
+            background: var(--surface);
+
             width: 90%;
+
             max-width: 550px;
+
             border-radius: 1.5rem;
+
             padding: 2.5rem;
+
             position: relative;
+
             transform: scale(0.9);
+
             transition: all 0.3s ease;
+
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3);
+
             max-height: 90vh;
+
             overflow-y: auto;
+
         }
+
+
 
         .modal-backdrop.show .modal-content {
+
             transform: scale(1);
+
         }
+
+
 
         .close-btn {
+
             position: absolute;
+
             top: 1.2rem;
+
             right: 1.5rem;
+
             background: #f1f5f9;
+
             border: none;
+
             border-radius: 50%;
+
             width: 35px;
+
             height: 35px;
+
             font-size: 1.2rem;
+
             font-weight: bold;
-            color: var(--text-main);
+
+            color: var(--text-body);
+
             cursor: pointer;
+
             display: flex;
+
             align-items: center;
+
             justify-content: center;
+
             transition: background 0.2s;
+
         }
+
+
 
         .close-btn:hover {
+
             background: #e2e8f0;
+
             color: var(--error);
+
         }
+
+
 
         .modal-header {
+
             border-bottom: 2px solid var(--border);
+
             padding-bottom: 1rem;
+
             margin-bottom: 1.5rem;
+
         }
+
+
 
         .modal-title {
-            color: var(--primary-dark);
+
+            color: var(--accent-dark);
+
             font-size: 1.25rem;
+
             font-weight: 800;
+
             margin: 0;
+
         }
+
+
 
         .modal-question {
+
             font-size: 1.7rem;
+
             font-weight: 800;
+
             text-align: center;
+
             margin: 1rem 0;
-            color: var(--text-main);
+
+            color: var(--text-body);
+
         }
+
+
 
         .modal-steps {
+
             background: #f8fafc;
+
             padding: 1.5rem;
+
             border-radius: 0.75rem;
+
             margin-bottom: 1.5rem;
+
             line-height: 1.8;
-            border-left: 4px solid var(--primary);
+
+            border-left: 4px solid var(--accent);
+
             font-size: 1rem;
+
         }
+
+
 
         .modal-result {
+
             text-align: center;
+
             background: var(--success);
+
             color: white;
+
             padding: 1.2rem;
+
             border-radius: 0.75rem;
+
             font-size: 1.5rem;
+
             font-weight: 800;
+
             box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.4);
+
         }
 
-        .galileu-back-wrap {
-            position: fixed;
-            top: 1rem;
-            left: 1rem;
-            z-index: 300;
-        }
+
 
         @media (max-width: 768px) {
+
             .hero h1 {
+
                 font-size: 2.2rem;
+
             }
+
+
 
             .card {
+
                 padding: 1.5rem;
+
             }
+
+
 
             .modal-content {
+
                 padding: 1.5rem;
+
             }
+
+
 
             .exercises-grid {
+
                 grid-template-columns: 1fr;
+
             }
 
+
+
             .formula-box {
+
                 font-size: 1.2rem;
+
             }
+
         }
-    </style>
+
+
+
+/* === Tema da página === */
+
+:root {
+
+            --accent: #c2410c;
+
+            --accent-dark: #9a3412;
+
+            --accent-soft: rgba(194, 65, 12, 0.11);
+
+            --gold: #ca8a04;
+
+            --gold-soft: rgba(234, 179, 8, 0.14);
+
+        }
+
+</style>
+
+    <link rel="stylesheet" href="resumo-mobile.css">
 </head>
 
 <body>
 
-    <div class="galileu-back-wrap">
-        <a href="../index.html" class="devlib-back-btn" aria-label="Voltar ao Colégio Galileu" style="
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(15, 23, 42, 0.85);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: #f8fafc;
-    padding: 8px 16px;
-    border-radius: 99px;
-    font-family: system-ui, -apple-system, sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    text-decoration: none;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-" onmouseover="this.style.background='rgba(30, 41, 59, 1)'; this.style.transform='translateY(-2px)'; this.style.borderColor='rgba(99, 102, 241, 0.6)';"
-            onmouseout="this.style.background='rgba(15, 23, 42, 0.85)'; this.style.transform='translateY(0)'; this.style.borderColor='rgba(255, 255, 255, 0.2)';">
+
+
+    <div class="back-wrap">
+
+        <a href="../index.html" class="back-link" aria-label="Voltar ao Colégio Galileu">
+
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+
+                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+
+                aria-hidden="true">
+
                 <path d="M15 18l-6-6 6-6" />
+
             </svg>
+
             <span>Galileu</span>
+
         </a>
+
     </div>
 
-    <header class="hero">
-        <h1>Produtos Notáveis e Fatoração</h1>
-        <p>Aprenda a dominar Álgebra Básica. Confira a teoria completa com os 12 tópicos essenciais e treine com nossa
+
+
+
+
+    <div id="hl-toolbar" class="hl-toolbar" role="dialog" aria-label="Grifar texto" aria-hidden="true">
+
+        <span class="hl-toolbar-label">Cor do grifo</span>
+
+        <div class="hl-swatches" role="group" aria-label="Cores rápidas">
+
+            <button type="button" class="hl-swatch" data-color="#fff59d" style="background:#fff59d" title="Amarelo"
+
+                aria-label="Amarelo" aria-checked="true"></button>
+
+            <button type="button" class="hl-swatch" data-color="#c8e6c9" style="background:#c8e6c9" title="Verde"
+
+                aria-label="Verde salvia"></button>
+
+            <button type="button" class="hl-swatch" data-color="#bbdefb" style="background:#bbdefb" title="Azul"
+
+                aria-label="Azul claro"></button>
+
+            <button type="button" class="hl-swatch" data-color="#ffcdd2" style="background:#ffcdd2" title="Rosa"
+
+                aria-label="Rosa"></button>
+
+            <button type="button" class="hl-swatch" data-color="#ffe0b2" style="background:#ffe0b2" title="Pêssego"
+
+                aria-label="Pêssego"></button>
+
+            <button type="button" class="hl-swatch" data-color="#e1bee7" style="background:#e1bee7" title="Lilás"
+
+                aria-label="Lilás"></button>
+
+            <label class="visually-hidden" for="hl-color-custom">Cor personalizada</label>
+
+            <input type="color" id="hl-color-custom" class="hl-color-custom" value="#fff59d" title="Personalizada">
+
+        </div>
+
+        <div class="hl-toolbar-actions">
+
+            <button type="button" class="hl-btn hl-btn--primary" id="hl-apply">Grifar seleção</button>
+
+            <button type="button" class="hl-btn hl-btn--danger" id="hl-remove" title="Remover grifo deste trecho">Remover</button>
+
+            <button type="button" class="hl-toolbar-close" id="hl-close" aria-label="Fechar">&times;</button>
+
+        </div>
+
+    </div>
+
+
+
+    <header class="page-header">
+
+        <div class="page-header-inner">
+
+            <div class="page-header-stripe" aria-hidden="true"></div>
+
+            <div class="page-header-body">
+
+                <p class="eyebrow">Colégio Galileu · Matemática</p>
+
+                <h1 class="page-title">Produtos Notáveis e Fatoração</h1>
+
+                <p class="page-lede">Aprenda a dominar Álgebra Básica. Confira a teoria completa com os 12 tópicos essenciais e treine com nossa
+
             lista de 240 exercícios gerados passo a passo.</p>
-        <button onclick="document.getElementById('exercicios-section').scrollIntoView();" class="btn-jump">
-            Ir para os Exercícios
-            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3">
-                </path>
-            </svg>
-        </button>
+
+                <div class="hero-stats" aria-label="Dados rápidos">
+
+                    <div class="hero-stat">
+
+                        <div class="hero-stat__icon" aria-hidden="true">
+
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+
+                        </div>
+
+                        <div><div class="hero-stat__lbl">Organização</div><div class="hero-stat__val">Por seções</div></div>
+
+                    </div>
+
+                    <div class="hero-stat">
+
+                        <div class="hero-stat__icon" aria-hidden="true">
+
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+
+                        </div>
+
+                        <div><div class="hero-stat__lbl">Quiz</div><div class="hero-stat__val">Ao final</div></div>
+
+                    </div>
+
+                    <div class="hero-stat">
+
+                        <div class="hero-stat__icon" aria-hidden="true">
+
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83"/><circle cx="12" cy="12" r="3"/></svg>
+
+                        </div>
+
+                        <div><div class="hero-stat__lbl">Grifos</div><div class="hero-stat__val">Seleção segura</div></div>
+
+                    </div>
+
+                </div>
+
+                <div class="header-actions">
+
+                    <button type="button" class="btn-primary" onclick="document.getElementById('exercicios-section').scrollIntoView();">
+
+                        Ir para o quiz
+
+                    </button>
+
+                    <button type="button" class="btn-secondary btn-hl-reset" id="hl-clear-page" title="Apaga todos os grifos salvos neste resumo">
+
+                        Limpar grifos
+
+                    </button>
+
+                </div>
+
+                <nav class="toc" aria-label="Nesta página">
+
+                    <p class="toc-label">Nesta página</p>
+
+                    <div class="toc-chips">
+
+                        <a href="#quadrado-da-soma-de-dois-termos">Quadrado da Soma de Dois Termos</a>
+
+                        <a href="#quadrado-da-diferenca-de-dois-termos">Quadrado da Diferença de Dois Termos</a>
+
+                        <a href="#produto-da-soma-pela-diferenca">Produto da Soma pela Diferença</a>
+
+                        <a href="#cubo-da-soma-de-dois-termos">Cubo da Soma de Dois Termos</a>
+
+                        <a href="#cubo-da-diferenca-de-dois-termos">Cubo da Diferença de Dois Termos</a>
+
+                        <a href="#produto-de-stevin">Produto de Stevin</a>
+
+                        <a href="#racionalizacao-de-denominadores-3-casos">Racionalização de Denominadores (3 Casos)</a>
+
+                        <a href="#fatoracao-evidencia-e-agrupamento">Fatoração: Evidência e Agrupamento</a>
+
+                        <a href="#fatoracao-trinomio-quadrado-perfeito-tqp">Fatoração: Trinômio Quadrado Perfeito (TQP)</a>
+
+                        <a href="#fatoracao-diferenca-de-dois-quadrados">Fatoração: Diferença de Dois Quadrados</a>
+
+                        <a href="#fatoracao-cubo-perfeito">Fatoração: Cubo Perfeito</a>
+
+                        <a href="#fatoracao-de-stevin-soma-e-produto">Fatoração de Stevin (Soma e Produto)</a>
+
+                        <a href="#exercicios-section">Quiz</a>
+
+                    </div>
+
+                </nav>
+
+            </div>
+
+            <div class="page-header-visual"></div>
+
+        </div>
+
     </header>
 
-    <main class="container">
+
+
+    <main class="layout-wide">
+
+        <aside class="sidebar-visual" data-mini-auto="" aria-labelledby="mini-resumo-title">
+
+            <div class="sidebar-visual__card">
+
+                <p id="mini-resumo-title" class="sidebar-visual__title">
+
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                        <path d="M4 6h16M4 12h16M4 18h10" /></svg>
+
+                    Mini resumo
+
+                </p>
+
+                <div class="mini-resumo">
+
+                    <div class="mini-resumo__grp">
+
+                        <span class="mini-resumo__label">Ir direto ao tópico</span>
+
+                        <div class="kw-cloud">
+
+                            <a href="#quadrado-da-soma-de-dois-termos" class="kw-chip">Quadrado da Soma de Dois Termos</a>
+
+                            <a href="#quadrado-da-diferenca-de-dois-termos" class="kw-chip">Quadrado da Diferença de Dois Termos</a>
+
+                            <a href="#produto-da-soma-pela-diferenca" class="kw-chip">Produto da Soma pela Diferença</a>
+
+                            <a href="#cubo-da-soma-de-dois-termos" class="kw-chip">Cubo da Soma de Dois Termos</a>
+
+                            <a href="#cubo-da-diferenca-de-dois-termos" class="kw-chip">Cubo da Diferença de Dois Termos</a>
+
+                            <a href="#produto-de-stevin" class="kw-chip">Produto de Stevin</a>
+
+                            <a href="#racionalizacao-de-denominadores-3-casos" class="kw-chip">Racionalização de Denominadores (3 Casos)</a>
+
+                            <a href="#fatoracao-evidencia-e-agrupamento" class="kw-chip">Fatoração: Evidência e Agrupamento</a>
+
+                            <a href="#fatoracao-trinomio-quadrado-perfeito-tqp" class="kw-chip">Fatoração: Trinômio Quadrado Perfeito (TQP)</a>
+
+                            <a href="#fatoracao-diferenca-de-dois-quadrados" class="kw-chip">Fatoração: Diferença de Dois Quadrados</a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+
+        <div class="articles-flow" id="hl-root">
+
+
+
+
 
         <!-- TEORIA - TÓPICO 1 -->
-        <article class="card">
-            <span class="tag">Tópico 1</span>
-            <h2>Quadrado da Soma de Dois Termos</h2>
-            <p>Ocorre quando temos a soma de dois números ou letras elevada ao quadrado. A regra prática nos diz que não
+
+                <article class="topic" id="quadrado-da-soma-de-dois-termos">
+
+            <div class="topic-inner">
+
+                <div class="topic-head">
+
+                    <div class="topic-icon" aria-hidden="true">
+
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+
+                            stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
+
+                    </div>
+
+                    <div class="topic-head-meta">
+
+                        <span class="topic-tag">Tópico 1</span>
+
+                        <h2>Quadrado da Soma de Dois Termos</h2>
+
+                    </div>
+
+                </div>
+
+
+
+<p>Ocorre quando temos a soma de dois números ou letras elevada ao quadrado. A regra prática nos diz que não
+
                 precisamos aplicar a distributiva se lembrarmos do padrão.</p>
+
             <div class="formula-box">(a + b)² = a² + 2ab + b²</div>
+
             <h3>Regra Prática</h3>
+
             <p>O quadrado do 1º termo <strong>MAIS</strong> duas vezes o 1º pelo 2º <strong>MAIS</strong> o quadrado do
+
                 2º termo.</p>
+
             <div class="step-box">
+
                 <h4>Exemplo: (x + 3)²</h4>
+
                 <p>1º termo: <strong>x</strong> | 2º termo: <strong>3</strong><br>
+
                     Resultado: (x)² + 2.(x).(3) + (3)² = <strong>x² + 6x + 9</strong></p>
+
             </div>
+
+            </div>
+
         </article>
+
+
 
         <!-- TEORIA - TÓPICO 2 -->
-        <article class="card">
-            <span class="tag">Tópico 2</span>
-            <h2>Quadrado da Diferença de Dois Termos</h2>
-            <p>Segue a mesma lógica da soma, porém, como os termos estão subtraindo, o sinal do termo do meio na
+
+                <article class="topic" id="quadrado-da-diferenca-de-dois-termos">
+
+            <div class="topic-inner">
+
+                <div class="topic-head">
+
+                    <div class="topic-icon" aria-hidden="true">
+
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+
+                            stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
+
+                    </div>
+
+                    <div class="topic-head-meta">
+
+                        <span class="topic-tag">Tópico 2</span>
+
+                        <h2>Quadrado da Diferença de Dois Termos</h2>
+
+                    </div>
+
+                </div>
+
+
+
+<p>Segue a mesma lógica da soma, porém, como os termos estão subtraindo, o sinal do termo do meio na
+
                 resposta final será negativo.</p>
+
             <div class="formula-box">(a - b)² = a² - 2ab + b²</div>
+
             <h3>Regra Prática</h3>
+
             <p>O quadrado do 1º termo <strong>MENOS</strong> duas vezes o 1º pelo 2º <strong>MAIS</strong> o quadrado do
+
                 2º termo.</p>
+
             <div class="step-box">
+
                 <h4>Exemplo: (y - 5)²</h4>
+
                 <p>1º termo: <strong>y</strong> | 2º termo: <strong>5</strong><br>
+
                     Resultado: (y)² - 2.(y).(5) + (5)² = <strong>y² - 10y + 25</strong></p>
+
             </div>
+
+            </div>
+
         </article>
+
+
 
         <!-- TEORIA - TÓPICO 3 -->
-        <article class="card">
-            <span class="tag">Tópico 3</span>
-            <h2>Produto da Soma pela Diferença</h2>
-            <p>Quando multiplicamos a soma de dois termos pela diferença desses mesmos dois termos, os termos do meio se
+
+                <article class="topic" id="produto-da-soma-pela-diferenca">
+
+            <div class="topic-inner">
+
+                <div class="topic-head">
+
+                    <div class="topic-icon" aria-hidden="true">
+
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+
+                            stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
+
+                    </div>
+
+                    <div class="topic-head-meta">
+
+                        <span class="topic-tag">Tópico 3</span>
+
+                        <h2>Produto da Soma pela Diferença</h2>
+
+                    </div>
+
+                </div>
+
+
+
+<p>Quando multiplicamos a soma de dois termos pela diferença desses mesmos dois termos, os termos do meio se
+
                 anulam.</p>
+
             <div class="formula-box">(a + b)(a - b) = a² - b²</div>
+
             <h3>Regra Prática</h3>
+
             <p>Basta calcular o quadrado do primeiro termo <strong>MENOS</strong> o quadrado do segundo termo.</p>
+
             <div class="step-box">
+
                 <h4>Exemplo: (x + 7)(x - 7)</h4>
+
                 <p>Quadrado do 1º: x² | Quadrado do 2º: 7² = 49<br>
+
                     Resultado: <strong>x² - 49</strong></p>
+
             </div>
+
+            </div>
+
         </article>
+
+
 
         <!-- TEORIA - TÓPICO 4 -->
-        <article class="card">
-            <span class="tag">Tópico 4</span>
-            <h2>Cubo da Soma de Dois Termos</h2>
-            <p>Elevamos a soma de dois termos à terceira potência. O padrão gera quatro termos no resultado.</p>
+
+                <article class="topic" id="cubo-da-soma-de-dois-termos">
+
+            <div class="topic-inner">
+
+                <div class="topic-head">
+
+                    <div class="topic-icon" aria-hidden="true">
+
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+
+                            stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
+
+                    </div>
+
+                    <div class="topic-head-meta">
+
+                        <span class="topic-tag">Tópico 4</span>
+
+                        <h2>Cubo da Soma de Dois Termos</h2>
+
+                    </div>
+
+                </div>
+
+
+
+<p>Elevamos a soma de dois termos à terceira potência. O padrão gera quatro termos no resultado.</p>
+
             <div class="formula-box">(a + b)³ = a³ + 3a²b + 3ab² + b³</div>
+
             <h3>Regra Prática</h3>
+
             <p>O cubo do 1º + 3 vezes o quadrado do 1º pelo 2º + 3 vezes o 1º pelo quadrado do 2º + cubo do 2º.</p>
+
             <div class="step-box">
+
                 <h4>Exemplo: (x + 2)³</h4>
+
                 <p>x³ + 3.(x²).(2) + 3.(x).(2²) + 2³ <br> = <strong>x³ + 6x² + 12x + 8</strong></p>
+
             </div>
+
+            </div>
+
         </article>
+
+
 
         <!-- TEORIA - TÓPICO 5 -->
-        <article class="card">
-            <span class="tag">Tópico 5</span>
-            <h2>Cubo da Diferença de Dois Termos</h2>
-            <p>Similar ao cubo da soma, mas os sinais dos termos resultantes se alternam (+, -, +, -).</p>
+
+                <article class="topic" id="cubo-da-diferenca-de-dois-termos">
+
+            <div class="topic-inner">
+
+                <div class="topic-head">
+
+                    <div class="topic-icon" aria-hidden="true">
+
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+
+                            stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
+
+                    </div>
+
+                    <div class="topic-head-meta">
+
+                        <span class="topic-tag">Tópico 5</span>
+
+                        <h2>Cubo da Diferença de Dois Termos</h2>
+
+                    </div>
+
+                </div>
+
+
+
+<p>Similar ao cubo da soma, mas os sinais dos termos resultantes se alternam (+, -, +, -).</p>
+
             <div class="formula-box">(a - b)³ = a³ - 3a²b + 3ab² - b³</div>
+
             <div class="step-box">
+
                 <h4>Exemplo: (x - 2)³</h4>
+
                 <p>x³ - 3.(x²).(2) + 3.(x).(2²) - 2³ <br> = <strong>x³ - 6x² + 12x - 8</strong></p>
+
             </div>
+
+            </div>
+
         </article>
+
+
 
         <!-- TEORIA - TÓPICO 6 -->
-        <article class="card">
-            <span class="tag">Tópico 6</span>
-            <h2>Produto de Stevin</h2>
-            <p>Multiplicação do tipo (x + a)(x + b), onde há um termo comum (x) e dois termos diferentes constantes.</p>
+
+                <article class="topic" id="produto-de-stevin">
+
+            <div class="topic-inner">
+
+                <div class="topic-head">
+
+                    <div class="topic-icon" aria-hidden="true">
+
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+
+                            stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
+
+                    </div>
+
+                    <div class="topic-head-meta">
+
+                        <span class="topic-tag">Tópico 6</span>
+
+                        <h2>Produto de Stevin</h2>
+
+                    </div>
+
+                </div>
+
+
+
+<p>Multiplicação do tipo (x + a)(x + b), onde há um termo comum (x) e dois termos diferentes constantes.</p>
+
             <div class="formula-box">(x + a)(x + b) = x² + (a + b)x + ab</div>
+
             <h3>Regra Prática</h3>
+
             <p>Quadrado do termo comum + (Soma dos diferentes).x + (Produto dos diferentes).</p>
+
             <div class="step-box">
+
                 <h4>Exemplo: (x + 3)(x + 4)</h4>
+
                 <p>Soma: 3+4=7 | Produto: 3.4=12<br>
+
                     Resultado: <strong>x² + 7x + 12</strong></p>
+
             </div>
+
+            </div>
+
         </article>
+
+
 
         <!-- TEORIA - TÓPICO 7 -->
-        <article class="card">
-            <span class="tag">Tópico 7</span>
-            <h2>Racionalização de Denominadores (3 Casos)</h2>
-            <p>Racionalizar é eliminar a raiz (o radical) do denominador de uma fração, multiplicando numerador e
+
+                <article class="topic" id="racionalizacao-de-denominadores-3-casos">
+
+            <div class="topic-inner">
+
+                <div class="topic-head">
+
+                    <div class="topic-icon" aria-hidden="true">
+
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+
+                            stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
+
+                    </div>
+
+                    <div class="topic-head-meta">
+
+                        <span class="topic-tag">Tópico 7</span>
+
+                        <h2>Racionalização de Denominadores (3 Casos)</h2>
+
+                    </div>
+
+                </div>
+
+
+
+<p>Racionalizar é eliminar a raiz (o radical) do denominador de uma fração, multiplicando numerador e
+
                 denominador por um "fator racionalizante".</p>
 
+
+
             <h3>Caso 1: Raiz Quadrada Simples</h3>
+
             <p>Fator é a própria raiz. <br>Ex: <code>3 / √2</code> → Multiplica por <code>√2 / √2</code> = <strong>3√2 /
+
                     2</strong></p>
 
+
+
             <h3>Caso 2: Raiz de Índice Maior (ex: Cúbica)</h3>
+
             <p>Para <code>1 / ∛x</code>, o fator é <code>∛x²</code> para completar o cubo. <br>Ex: <code>5 / ∛2</code> →
+
                 Multiplica por <code>∛2² / ∛2²</code> = <strong>5∛4 / 2</strong></p>
 
+
+
             <h3>Caso 3: Soma ou Diferença com Raiz</h3>
+
             <p>Multiplica-se pelo "Conjugado" (inverte o sinal do meio), usando a regra do Produto da Soma pela
+
                 Diferença. <br>Ex: <code>1 / (√3 + 1)</code> → Fator é <code>(√3 - 1)</code>. O denominador vira
+
                 <code>(√3)² - 1² = 3 - 1 = 2</code>. Resultado: <strong>(√3 - 1) / 2</strong></p>
+
+            </div>
+
         </article>
+
+
 
         <!-- TEORIA - TÓPICO 8 -->
-        <article class="card">
-            <span class="tag">Tópico 8</span>
-            <h2>Fatoração: Evidência e Agrupamento</h2>
-            <p>A fatoração transforma somas em multiplicações (caminho inverso do produto notável).</p>
+
+                <article class="topic" id="fatoracao-evidencia-e-agrupamento">
+
+            <div class="topic-inner">
+
+                <div class="topic-head">
+
+                    <div class="topic-icon" aria-hidden="true">
+
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+
+                            stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
+
+                    </div>
+
+                    <div class="topic-head-meta">
+
+                        <span class="topic-tag">Tópico 8</span>
+
+                        <h2>Fatoração: Evidência e Agrupamento</h2>
+
+                    </div>
+
+                </div>
+
+
+
+<p>A fatoração transforma somas em multiplicações (caminho inverso do produto notável).</p>
+
             <h3>Evidência</h3>
+
             <p>Encontra-se o fator comum a todos os termos e "coloca-se em evidência" (fora do parênteses).<br>
+
             <div class="formula-box">ax + ay = a(x + y)</div>
+
             </p>
+
+
 
             <h3>Agrupamento</h3>
+
             <p>Quando não há fator comum para todos, agrupamos os termos de dois em dois.<br>
+
             <div class="formula-box">ax + ay + bx + by = a(x+y) + b(x+y) = (x+y)(a+b)</div>
+
             </p>
+
+            </div>
+
         </article>
+
+
 
         <!-- TEORIA - TÓPICO 9 -->
-        <article class="card">
-            <span class="tag">Tópico 9</span>
-            <h2>Fatoração: Trinômio Quadrado Perfeito (TQP)</h2>
-            <p>Processo inverso do Quadrado da Soma/Diferença. Se as raízes dos extremos, multiplicadas por 2,
+
+                <article class="topic" id="fatoracao-trinomio-quadrado-perfeito-tqp">
+
+            <div class="topic-inner">
+
+                <div class="topic-head">
+
+                    <div class="topic-icon" aria-hidden="true">
+
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+
+                            stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
+
+                    </div>
+
+                    <div class="topic-head-meta">
+
+                        <span class="topic-tag">Tópico 9</span>
+
+                        <h2>Fatoração: Trinômio Quadrado Perfeito (TQP)</h2>
+
+                    </div>
+
+                </div>
+
+
+
+<p>Processo inverso do Quadrado da Soma/Diferença. Se as raízes dos extremos, multiplicadas por 2,
+
                 resultarem no termo do meio, é um TQP.</p>
+
             <div class="formula-box">x² ± 2xy + y² = (x ± y)²</div>
+
             <div class="step-box">
+
                 <h4>Exemplo: x² + 10x + 25</h4>
+
                 <p>Raiz de x² = x | Raiz de 25 = 5. O meio é 2.(x).(5) = 10x? Sim.<br>
+
                     Resultado: <strong>(x + 5)²</strong></p>
+
             </div>
+
+            </div>
+
         </article>
+
+
 
         <!-- TEORIA - TÓPICO 10 -->
-        <article class="card">
-            <span class="tag">Tópico 10</span>
-            <h2>Fatoração: Diferença de Dois Quadrados</h2>
-            <p>Quando temos a subtração de dois termos elevados ao quadrado, fatoramos abrindo em dois parênteses (um
+
+                <article class="topic" id="fatoracao-diferenca-de-dois-quadrados">
+
+            <div class="topic-inner">
+
+                <div class="topic-head">
+
+                    <div class="topic-icon" aria-hidden="true">
+
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+
+                            stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
+
+                    </div>
+
+                    <div class="topic-head-meta">
+
+                        <span class="topic-tag">Tópico 10</span>
+
+                        <h2>Fatoração: Diferença de Dois Quadrados</h2>
+
+                    </div>
+
+                </div>
+
+
+
+<p>Quando temos a subtração de dois termos elevados ao quadrado, fatoramos abrindo em dois parênteses (um
+
                 com +, outro com -).</p>
+
             <div class="formula-box">a² - b² = (a + b)(a - b)</div>
+
             <div class="step-box">
+
                 <h4>Exemplo: x² - 81</h4>
+
                 <p>Raízes: x e 9.<br>
+
                     Resultado: <strong>(x + 9)(x - 9)</strong></p>
+
             </div>
+
+            </div>
+
         </article>
+
+
 
         <!-- TEORIA - TÓPICO 11 -->
-        <article class="card">
-            <span class="tag">Tópico 11</span>
-            <h2>Fatoração: Cubo Perfeito</h2>
-            <p>Verificamos se o polinômio com 4 termos é resultado do Cubo da Soma ou Diferença, extraindo a raiz cúbica
+
+                <article class="topic" id="fatoracao-cubo-perfeito">
+
+            <div class="topic-inner">
+
+                <div class="topic-head">
+
+                    <div class="topic-icon" aria-hidden="true">
+
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+
+                            stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
+
+                    </div>
+
+                    <div class="topic-head-meta">
+
+                        <span class="topic-tag">Tópico 11</span>
+
+                        <h2>Fatoração: Cubo Perfeito</h2>
+
+                    </div>
+
+                </div>
+
+
+
+<p>Verificamos se o polinômio com 4 termos é resultado do Cubo da Soma ou Diferença, extraindo a raiz cúbica
+
                 dos extremos.</p>
+
             <div class="formula-box">a³ ± 3a²b + 3ab² ± b³ = (a ± b)³</div>
+
             <div class="step-box">
+
                 <h4>Exemplo: x³ + 6x² + 12x + 8</h4>
+
                 <p>Raiz cúbica de x³ = x | Raiz cúbica de 8 = 2.<br>
+
                     Como todos os sinais são positivos, o resultado é: <strong>(x + 2)³</strong></p>
+
             </div>
+
+            </div>
+
         </article>
+
+
 
         <!-- TEORIA - TÓPICO 12 -->
-        <article class="card">
-            <span class="tag">Tópico 12</span>
-            <h2>Fatoração de Stevin (Soma e Produto)</h2>
-            <p>Usado para fatorar trinômios do 2º grau <code>x² + Sx + P</code> que não são quadrados perfeitos.
+
+                <article class="topic" id="fatoracao-de-stevin-soma-e-produto">
+
+            <div class="topic-inner">
+
+                <div class="topic-head">
+
+                    <div class="topic-icon" aria-hidden="true">
+
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+
+                            stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
+
+                    </div>
+
+                    <div class="topic-head-meta">
+
+                        <span class="topic-tag">Tópico 12</span>
+
+                        <h2>Fatoração de Stevin (Soma e Produto)</h2>
+
+                    </div>
+
+                </div>
+
+
+
+<p>Usado para fatorar trinômios do 2º grau <code>x² + Sx + P</code> que não são quadrados perfeitos.
+
                 Procuramos dois números cuja <strong>Soma seja o coeficiente central</strong> e o <strong>Produto seja o
+
                     termo independente</strong>.</p>
+
             <div class="formula-box">x² + Sx + P = (x + a)(x + b)</div>
+
             <div class="step-box">
+
                 <h4>Exemplo: x² + 5x + 6</h4>
+
                 <p>Produto = 6 | Soma = 5. Quais números multiplicados dão 6 e somados dão 5? O 2 e o 3.<br>
+
                     Resultado: <strong>(x + 2)(x + 3)</strong></p>
+
             </div>
+
+            </div>
+
         </article>
 
+
+
         <!-- EXERCISES SECTION -->
+
         <section id="exercicios-section">
-            <div style="text-align: center; margin-bottom: 2rem;">
+
+            <div class="quiz-head"><h2>Quiz de revisão</h2><p>Finalize para ver o gabarito.</p></div>
+
+            <div style="display:none;text-align:center">
+
                 <h2 style="border: none; margin-bottom: 0;">Central de Exercícios (240 Questões)</h2>
+
                 <p>Selecione o tópico abaixo. São 20 exercícios detalhados para cada um dos 12 tópicos!</p>
+
             </div>
+
+
 
             <div class="filters-container">
+
                 <div class="filters" id="filter-buttons">
+
                     <button class="filter-btn active" onclick="filterExercises('all', this)">Todos</button>
+
                     <button class="filter-btn" onclick="filterExercises('t1', this)">1. Quadrado da Soma</button>
+
                     <button class="filter-btn" onclick="filterExercises('t2', this)">2. Quadrado da Dif</button>
+
                     <button class="filter-btn" onclick="filterExercises('t3', this)">3. Prod Soma x Dif</button>
+
                     <button class="filter-btn" onclick="filterExercises('t4', this)">4. Cubo da Soma</button>
+
                     <button class="filter-btn" onclick="filterExercises('t5', this)">5. Cubo da Dif</button>
+
                     <button class="filter-btn" onclick="filterExercises('t6', this)">6. Prod de Stevin</button>
+
                     <button class="filter-btn" onclick="filterExercises('t7', this)">7. Racionalização</button>
+
                     <button class="filter-btn" onclick="filterExercises('t8', this)">8. Evidência/Agrup</button>
+
                     <button class="filter-btn" onclick="filterExercises('t9', this)">9. TQP</button>
+
                     <button class="filter-btn" onclick="filterExercises('t10', this)">10. Dif Quadrados</button>
+
                     <button class="filter-btn" onclick="filterExercises('t11', this)">11. Cubo Perfeito</button>
+
                     <button class="filter-btn" onclick="filterExercises('t12', this)">12. Fatoração Stevin</button>
+
                 </div>
+
             </div>
 
+
+
             <div class="exercises-grid" id="exercises-container">
+
                 <!-- Injetado via Javascript -->
+
             </div>
+
         </section>
+
+
+
+    
+
+        </div>
 
     </main>
 
-    <!-- Modal Passo a Passo -->
+
+
     <div class="modal-backdrop" id="solution-modal">
+
         <div class="modal-content">
+
             <button class="close-btn" onclick="closeModal()">×</button>
+
             <div class="modal-header">
+
                 <h3 class="modal-title" id="modal-title">Questão</h3>
+
             </div>
+
             <div class="modal-question" id="modal-question">Equação</div>
-            <div style="font-weight: 700; color: var(--text-light); margin-bottom: 0.5rem;">Passo a Passo:</div>
-            <div class="modal-steps" id="modal-steps">Passos...</div>
-            <div style="font-weight: 700; color: var(--text-light); margin-bottom: 0.5rem; text-align:center;">Resultado
-                Final:</div>
-            <div class="modal-result" id="modal-result">Res</div>
+
+            <div style="font-weight: 700; color: var(--muted); margin-bottom: 0.5rem;">Passo a passo</div>
+
+            <div class="modal-steps" id="modal-steps">Passos…</div>
+
+            <div style="font-weight: 700; color: var(--muted); margin-bottom: 0.5rem; text-align:center;">Resultado final</div>
+
+            <div class="modal-result" id="modal-result">—</div>
+
         </div>
+
     </div>
 
+
+
     <script>
-        // --- DATA GENERATION (240 Exercícios - 20 por Tópico) ---
+
+/**
+
+ * Ilustração do cabeçalho (lado direito), no estilo História: folha + selo temático + legenda.
+
+ * Ative com <html data-header-art="biologia"> … (ver chaves em ARTS).
+
+ * História e páginas sem o atributo não são alteradas.
+
+ */
+
+(function () {
+
+    'use strict';
+
+
+
+    function paper() {
+
+        return (
+
+            '<rect x="32" y="22" width="76" height="96" rx="8" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2.25"/>' +
+
+            '<path d="M48 42h36M48 52h48M48 62h42M48 72h38M48 82h44" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" opacity="0.32"/>' +
+
+            '<circle cx="70" cy="108" r="18" fill="#ffffff" stroke="currentColor" stroke-width="2"/>' +
+
+            '<path d="M118 54l14-8 8 26-36 44-42-42 36-42 20 22z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>'
+
+        );
+
+    }
+
+
+
+    var ARTS = {
+
+        biologia: {
+
+            caption: 'Biomoléculas: proteínas, DNA/RNA, energia no corpo.',
+
+            glyph:
+
+                '<path d="M62 104q4-5 8-3t8-3 8 3M62 112q4 5 8 3t8 3 8-3" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/>' +
+
+                '<path d="M64 100v16M76 100v16" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.7"/>',
+
+        },
+
+        quimica: {
+
+            caption: 'Estrutura atômica: modelos, partículas e semelhanças.',
+
+            glyph:
+
+                '<path d="M66 99h8v2h-8zM70 96v3" stroke="currentColor" stroke-width="1.8" fill="none"/>' +
+
+                '<path d="M65 101c0 0-2 6-2 11h14c0-5-2-11-2-11" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round"/>' +
+
+                '<path d="M65 112h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+
+        },
+
+        ingles: {
+
+            caption: 'Língua inglesa: vocabulário, estruturas e leitura.',
+
+            glyph:
+
+                '<path d="M64 102h12v10H64zM64 105h12" stroke="currentColor" stroke-width="1.75" fill="none"/>' +
+
+                '<path d="M68 100v-2h4v2" stroke="currentColor" stroke-width="1.5" fill="none"/>',
+
+        },
+
+        literatura: {
+
+            caption: 'Leitura literária: obras, contexto e interpretação.',
+
+            glyph:
+
+                '<path d="M64 100c0-1 3-2 6-2s6 1 6 2v12c-3-1-4-1-6-1s-3 0-6 1V100z" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.08"/>' +
+
+                '<path d="M76 100c0-1-3-2-6-2s-6 1-6 2v12c3-1 4-1 6-1s3 0 6 1V100z" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.08"/>',
+
+        },
+
+        geografia: {
+
+            caption: 'Espaço geográfico: território, sociedade e escalas.',
+
+            glyph:
+
+                '<circle cx="70" cy="108" r="9" stroke="currentColor" stroke-width="1.7" fill="none"/>' +
+
+                '<path d="M61 108h18M70 99v18" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.75"/>' +
+
+                '<circle cx="70" cy="108" r="2.5" fill="currentColor"/>',
+
+        },
+
+        redacao: {
+
+            caption: 'Produção de texto: tese, argumentos e revisão.',
+
+            glyph:
+
+                '<path d="M63 101h14v11H63zM65 118h10" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/>' +
+
+                '<path d="M63 104h14M63 107h10M63 110h12" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" opacity="0.45"/>',
+
+        },
+
+        fisica: {
+
+            caption: 'Física: grandezas, leis e fenômenos essenciais.',
+
+            glyph:
+
+                '<path d="M62 112c2-8 6-14 8-14s6 6 8 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>' +
+
+                '<path d="M66 100l8 6M74 100l-8 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>',
+
+        },
+
+        filosofia: {
+
+            caption: 'Filosofia: conhecimento, verdade e modos de julgar.',
+
+            glyph:
+
+                '<path d="M65 100h10v12H65zM68 97v3M72 97v3" stroke="currentColor" stroke-width="1.65" fill="none"/>' +
+
+                '<path d="M68 104h4M70 102v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>',
+
+        },
+
+        portugues: {
+
+            caption: 'Língua portuguesa: norma, leitura e escrita.',
+
+            glyph:
+
+                '<path d="M63 100c3-2 7-2 10 0v12c-3-1.5-7-1.5-10 0V100z" stroke="currentColor" stroke-width="1.7" fill="currentColor" fill-opacity="0.07"/>' +
+
+                '<path d="M66 104h7M66 107h5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" opacity="0.5"/>',
+
+        },
+
+        matematica: {
+
+            caption: 'Álgebra: produtos notáveis, fatoração e exercícios.',
+
+            glyph:
+
+                '<path d="M62 114L70 102l8 12" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>' +
+
+                '<path d="M63 106h14M63 110h14" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" opacity="0.45"/>',
+
+        },
+
+    };
+
+
+
+    function render(key) {
+
+        var art = ARTS[key];
+
+        if (!art) return;
+
+        var mount = document.querySelector('.page-header-visual');
+
+        if (!mount) return;
+
+
+
+        var svgInner = paper() + art.glyph;
+
+        mount.innerHTML =
+
+            '<svg class="page-header-visual__svg" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+
+            svgInner +
+
+            '</svg>' +
+
+            '<p class="page-header-visual__caption">' +
+
+            art.caption.replace(/</g, '&lt;').replace(/>/g, '&gt;') +
+
+            '</p>';
+
+        mount.setAttribute('aria-hidden', 'true');
+
+    }
+
+
+
+    var key = document.documentElement.getAttribute('data-header-art');
+
+    if (!key || !ARTS[key]) return;
+
+
+
+    if (document.readyState === 'loading') {
+
+        document.addEventListener('DOMContentLoaded', function () {
+
+            render(key);
+
+        });
+
+    } else {
+
+        render(key);
+
+    }
+
+})();
+
+
+
+/**
+
+ * Preenche a coluna Mini resumo a partir dos article.topic dentro de #hl-root.
+
+ * Páginas com conteúdo manual (ex.: História) não devem usar data-mini-auto.
+
+ */
+
+(function () {
+
+    'use strict';
+
+
+
+    function truncateSmart(s, max) {
+
+        s = (s || '').replace(/\s+/g, ' ').trim();
+
+        if (s.length <= max) return s;
+
+        var chunk = s.slice(0, max);
+
+        var endP = Math.max(chunk.lastIndexOf('.'), chunk.lastIndexOf('!'), chunk.lastIndexOf('?'));
+
+        if (endP > max * 0.42) return chunk.slice(0, endP + 1).trim();
+
+        var endC = chunk.lastIndexOf(',');
+
+        if (endC > max * 0.48) return chunk.slice(0, endC + 1).trim() + '…';
+
+        return chunk.trim() + '…';
+
+    }
+
+
+
+    function topicTitle(art) {
+
+        var h = art.querySelector('.topic-head-meta h2');
+
+        if (h) return h.textContent.replace(/\s+/g, ' ').trim();
+
+        h = art.querySelector('.topic-inner > h2, h2');
+
+        return h ? h.textContent.replace(/\s+/g, ' ').trim() : 'Tópico';
+
+    }
+
+
+
+    function firstParagraphText(topicInner) {
+
+        var paras = topicInner.querySelectorAll('p');
+
+        var i;
+
+        for (i = 0; i < paras.length; i++) {
+
+            var p = paras[i];
+
+            if (p.closest('.topic-head')) continue;
+
+            var t = p.textContent.replace(/\s+/g, ' ').trim();
+
+            if (t.length >= 32) return t;
+
+        }
+
+        var li = topicInner.querySelector('li');
+
+        if (li) {
+
+            var lt = li.textContent.replace(/\s+/g, ' ').trim();
+
+            if (lt.length >= 32) return lt;
+
+        }
+
+        var alt = topicInner.querySelector(
+
+            '.energy-desc, .flow-desc, .funcao-desc, .topic .energy-desc'
+
+        );
+
+        if (alt) {
+
+            var at = alt.textContent.replace(/\s+/g, ' ').trim();
+
+            if (at.length >= 32) return at;
+
+        }
+
+        var step = topicInner.querySelector('.step-box');
+
+        if (step) {
+
+            var st = step.textContent.replace(/\s+/g, ' ').trim();
+
+            if (st.length >= 32) return st;
+
+        }
+
+        var note = topicInner.querySelector('.callout, .panel');
+
+        if (note) {
+
+            var nt = note.textContent.replace(/\s+/g, ' ').trim();
+
+            if (nt.length >= 20) return nt;
+
+        }
+
+        return '';
+
+    }
+
+
+
+    function collectKeywords(topicInner, limit) {
+
+        var out = [];
+
+        var seen = {};
+
+        topicInner.querySelectorAll('strong').forEach(function (el) {
+
+            var w = el.textContent.replace(/\s+/g, ' ').trim();
+
+            if (w.length < 3 || w.length > 52) return;
+
+            var k = w.toLowerCase();
+
+            if (seen[k]) return;
+
+            seen[k] = true;
+
+            out.push(w);
+
+        });
+
+        return out.slice(0, limit || 8);
+
+    }
+
+
+
+    function populate() {
+
+        var aside = document.querySelector('aside.sidebar-visual[data-mini-auto]');
+
+        var holder = aside && aside.querySelector('.mini-resumo');
+
+        var root = document.getElementById('hl-root');
+
+        if (!aside || !holder || !root) return;
+
+
+
+        var articles = root.querySelectorAll('article.topic');
+
+        if (!articles.length) return;
+
+
+
+        holder.innerHTML = '';
+
+
+
+        articles.forEach(function (art) {
+
+            var tid = art.id;
+
+            var inner = art.querySelector('.topic-inner');
+
+            if (!inner) return;
+
+
+
+            var title = topicTitle(art);
+
+            var raw = firstParagraphText(inner);
+
+            var snippet = truncateSmart(raw, 238);
+
+            var kws = collectKeywords(inner, 8);
+
+
+
+            var grp = document.createElement('div');
+
+            grp.className = 'mini-resumo__grp';
+
+
+
+            var ta = document.createElement('a');
+
+            ta.href = tid ? '#' + tid : '#';
+
+            ta.className = 'mini-resumo__title-link';
+
+            var lbl = document.createElement('span');
+
+            lbl.className = 'mini-resumo__label mini-resumo__label--topic';
+
+            lbl.textContent = title;
+
+            ta.appendChild(lbl);
+
+            grp.appendChild(ta);
+
+
+
+            if (snippet) {
+
+                var sp = document.createElement('p');
+
+                sp.className = 'mini-resumo__snippet';
+
+                sp.textContent = snippet;
+
+                grp.appendChild(sp);
+
+            }
+
+
+
+            if (kws.length) {
+
+                var cloud = document.createElement('div');
+
+                cloud.className = 'kw-cloud';
+
+                kws.forEach(function (w) {
+
+                    var chip = document.createElement('span');
+
+                    chip.className = 'kw-chip';
+
+                    chip.textContent = w;
+
+                    cloud.appendChild(chip);
+
+                });
+
+                grp.appendChild(cloud);
+
+            }
+
+
+
+            holder.appendChild(grp);
+
+        });
+
+
+
+        var quiz = document.getElementById('exercicios-section');
+
+        if (quiz) {
+
+            var foot = document.createElement('div');
+
+            foot.className = 'mini-resumo__grp mini-resumo__grp--quiz';
+
+            var ql = document.createElement('a');
+
+            ql.href = '#exercicios-section';
+
+            ql.className = 'mini-resumo__title-link';
+
+            var qlb = document.createElement('span');
+
+            qlb.className = 'mini-resumo__label mini-resumo__label--topic';
+
+            qlb.textContent = 'Quiz de revisão';
+
+            ql.appendChild(qlb);
+
+            foot.appendChild(ql);
+
+            var hint = document.createElement('p');
+
+            hint.className = 'mini-resumo__snippet mini-resumo__snippet--muted';
+
+            hint.textContent =
+
+                'Ao final da página — use para consolidar conceitos antes da prova.';
+
+            foot.appendChild(hint);
+
+            holder.appendChild(foot);
+
+        }
+
+    }
+
+
+
+    if (document.readyState === 'loading') {
+
+        document.addEventListener('DOMContentLoaded', populate);
+
+    } else {
+
+        populate();
+
+    }
+
+})();
+
+
+
+/**
+
+ * Grifos persistidos por página (localStorage). Requer #hl-toolbar, #hl-root, #exercicios-section opcional.
+
+ */
+
+(function () {
+
+    'use strict';
+
+
+
+    var PAGE_MATCH = location.pathname.match(/\/([^/]+)\.html?$/i);
+
+    var PAGE_KEY = (PAGE_MATCH ? PAGE_MATCH[1] : 'pagina').toLowerCase();
+
+    var LS_KEY = 'galileu_resumo_highlights_v1_' + PAGE_KEY;
+
+
+
+    function hlRoot() {
+
+        return document.getElementById('hl-root');
+
+    }
+
+
+
+    function assignParagraphIds() {
+
+        var root = hlRoot();
+
+        if (!root) return;
+
+        var sel = [
+
+            'article.topic p',
+
+            'article.topic li',
+
+            'article.topic h2',
+
+            'article.topic h3',
+
+            'article.topic h4',
+
+            'article.topic .callout.callout--note',
+
+            'article.topic .panel p',
+
+            'article.topic .info-box',
+
+            'article.topic .tip-box',
+
+            'article.topic .step-box'
+
+        ].join(', ');
+
+        var i = 0;
+
+        root.querySelectorAll(sel).forEach(function (el) {
+
+            el.setAttribute('data-pid', 'h-' + (i++));
+
+        });
+
+    }
+
+
+
+    function rgbToHex(rgb) {
+
+        if (!rgb || typeof rgb !== 'string') return '#fff59d';
+
+        rgb = rgb.trim();
+
+        if (rgb.charAt(0) === '#') {
+
+            if (rgb.length === 9) return rgb.slice(0, 7);
+
+            return rgb;
+
+        }
+
+        var m = rgb.match(/rgba?\s*\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)/i);
+
+        if (!m) return '#fff59d';
+
+        var hex = function (x) {
+
+            return Math.round(Number(x)).toString(16).padStart(2, '0');
+
+        };
+
+        return '#' + hex(m[1]) + hex(m[2]) + hex(m[3]);
+
+    }
+
+
+
+    function offsetOfSpanInBlock(block, targetSpan) {
+
+        var offset = 0;
+
+        var startPos = null;
+
+        var endPos = 0;
+
+        var walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT, null);
+
+        var n;
+
+        while ((n = walker.nextNode())) {
+
+            var len = n.length;
+
+            if (targetSpan.contains(n)) {
+
+                if (startPos === null) startPos = offset;
+
+                endPos = offset + len;
+
+            }
+
+            offset += len;
+
+        }
+
+        return { start: startPos !== null ? startPos : 0, end: endPos };
+
+    }
+
+
+
+    function collectHighlights() {
+
+        var root = hlRoot();
+
+        var items = [];
+
+        if (!root) return { v: 1, items: items };
+
+        root.querySelectorAll('[data-pid]').forEach(function (block) {
+
+            block.querySelectorAll('span.hl-user').forEach(function (span) {
+
+                var o = offsetOfSpanInBlock(block, span);
+
+                var c = span.style.backgroundColor;
+
+                items.push({
+
+                    pid: block.getAttribute('data-pid'),
+
+                    start: o.start,
+
+                    end: o.end,
+
+                    color: rgbToHex(c || '#fff59d')
+
+                });
+
+            });
+
+        });
+
+        return { v: 1, items: items };
+
+    }
+
+
+
+    function saveHighlights() {
+
+        try {
+
+            localStorage.setItem(LS_KEY, JSON.stringify(collectHighlights()));
+
+        } catch (e) { /* quota */ }
+
+    }
+
+
+
+    function unwrapAllHighlights() {
+
+        var root = hlRoot();
+
+        if (!root) return;
+
+        root.querySelectorAll('span.hl-user').forEach(function (span) {
+
+            var p = span.parentNode;
+
+            if (!p) return;
+
+            while (span.firstChild) p.insertBefore(span.firstChild, span);
+
+            p.removeChild(span);
+
+        });
+
+    }
+
+
+
+    function wrapFlatRange(block, absStart, absEnd, color) {
+
+        if (absStart >= absEnd) return;
+
+        var maxLen = block.textContent.length;
+
+        if (absEnd > maxLen) absEnd = maxLen;
+
+
+
+        var pos = 0;
+
+        var startNode = null;
+
+        var startOff = 0;
+
+        var endNode = null;
+
+        var endOff = 0;
+
+        var walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT, null);
+
+        var tn;
+
+        while ((tn = walker.nextNode())) {
+
+            if (tn.parentElement && tn.parentElement.closest('span.hl-user')) {
+
+                pos += tn.length;
+
+                continue;
+
+            }
+
+            var len = tn.length;
+
+            var nextPos = pos + len;
+
+            if (!startNode && absStart < nextPos) {
+
+                startNode = tn;
+
+                startOff = absStart - pos;
+
+            }
+
+            if (startNode && absEnd <= nextPos) {
+
+                endNode = tn;
+
+                endOff = absEnd - pos;
+
+                break;
+
+            }
+
+            pos = nextPos;
+
+        }
+
+        if (!startNode || !endNode) return;
+
+
+
+        var range = document.createRange();
+
+        try {
+
+            range.setStart(startNode, startOff);
+
+            range.setEnd(endNode, endOff);
+
+            var span = document.createElement('span');
+
+            span.className = 'hl-user';
+
+            span.style.backgroundColor = color;
+
+            span.style.borderRadius = '4px';
+
+            span.style.padding = '0 0.06em';
+
+            range.surroundContents(span);
+
+        } catch (err) {
+
+            try {
+
+                var range2 = document.createRange();
+
+                range2.setStart(startNode, startOff);
+
+                range2.setEnd(endNode, endOff);
+
+                var frag = range2.extractContents();
+
+                var span2 = document.createElement('span');
+
+                span2.className = 'hl-user';
+
+                span2.style.backgroundColor = color;
+
+                span2.style.borderRadius = '4px';
+
+                span2.style.padding = '0 0.06em';
+
+                span2.appendChild(frag);
+
+                range2.insertNode(span2);
+
+            } catch (e2) { /* ignore */ }
+
+        }
+
+    }
+
+
+
+    function loadHighlights() {
+
+        var raw;
+
+        try {
+
+            raw = localStorage.getItem(LS_KEY);
+
+        } catch (e) {
+
+            return;
+
+        }
+
+        if (!raw) return;
+
+        var data;
+
+        try {
+
+            data = JSON.parse(raw);
+
+        } catch (ex) {
+
+            return;
+
+        }
+
+        if (!data || data.v !== 1 || !Array.isArray(data.items)) return;
+
+
+
+        unwrapAllHighlights();
+
+        var root = hlRoot();
+
+        if (!root) return;
+
+        var byPid = {};
+
+        data.items.forEach(function (it) {
+
+            if (!it.pid || typeof it.start !== 'number' || typeof it.end !== 'number') return;
+
+            if (!byPid[it.pid]) byPid[it.pid] = [];
+
+            byPid[it.pid].push(it);
+
+        });
+
+        Object.keys(byPid).forEach(function (pid) {
+
+            var cssSel = '[data-pid="' + pid.replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"]';
+
+            var block = root.querySelector(cssSel);
+
+            if (!block) return;
+
+            byPid[pid].sort(function (a, b) {
+
+                return b.start - a.start;
+
+            });
+
+            byPid[pid].forEach(function (it) {
+
+                wrapFlatRange(block, it.start, it.end, it.color || '#fff59d');
+
+            });
+
+        });
+
+    }
+
+
+
+    function initHlUi() {
+
+        var bar = document.getElementById('hl-toolbar');
+
+        var hlClose = document.getElementById('hl-close');
+
+        var hlCustom = document.getElementById('hl-color-custom');
+
+        var hlApply = document.getElementById('hl-apply');
+
+        var hlRemove = document.getElementById('hl-remove');
+
+        var hlClearPageBtn = document.getElementById('hl-clear-page');
+
+        if (!bar || !hlRoot()) return;
+
+
+
+        var selectedHlColor = '#fff59d';
+
+        var selectionTimer;
+
+
+
+        function selectionInHlRoot(sel) {
+
+            var root = hlRoot();
+
+            if (!root || !sel || !sel.rangeCount) return false;
+
+            var range = sel.getRangeAt(0);
+
+            var n = range.commonAncestorContainer;
+
+            if (n.nodeType === Node.TEXT_NODE) n = n.parentElement;
+
+            var quiz = document.getElementById('exercicios-section');
+
+            if (quiz && quiz.contains(n)) return false;
+
+            return root.contains(n);
+
+        }
+
+
+
+        function getHighlightBlock(sel) {
+
+            if (!sel.rangeCount) return null;
+
+            var range = sel.getRangeAt(0);
+
+            var start = range.startContainer;
+
+            if (start.nodeType === Node.TEXT_NODE) start = start.parentElement;
+
+            return start ? start.closest('[data-pid]') : null;
+
+        }
+
+
+
+        function hideToolbar() {
+
+            bar.classList.remove('is-visible');
+
+            bar.setAttribute('aria-hidden', 'true');
+
+        }
+
+
+
+        function showToolbar(sel) {
+
+            if (!sel.rangeCount) return;
+
+            var range = sel.getRangeAt(0);
+
+            bar.classList.add('is-visible');
+
+            bar.setAttribute('aria-hidden', 'false');
+
+
+
+            requestAnimationFrame(function () {
+
+                var rect = range.getBoundingClientRect();
+
+                var pad = 8;
+
+                if (window.innerWidth < 600 || rect.top < 120) {
+
+                    bar.style.left = pad + 'px';
+
+                    bar.style.right = pad + 'px';
+
+                    bar.style.top = 'auto';
+
+                    bar.style.bottom = 'calc(' + pad + 'px + env(safe-area-inset-bottom, 0px))';
+
+                } else {
+
+                    bar.style.right = 'auto';
+
+                    bar.style.bottom = 'auto';
+
+                    var leftPx = rect.left + rect.width / 2 - bar.offsetWidth / 2;
+
+                    var topPx = rect.top - bar.offsetHeight - pad;
+
+                    if (topPx < pad) topPx = rect.bottom + pad;
+
+                    leftPx = Math.max(pad, Math.min(leftPx, window.innerWidth - bar.offsetWidth - pad));
+
+                    bar.style.left = leftPx + 'px';
+
+                    bar.style.top = topPx + 'px';
+
+                }
+
+            });
+
+        }
+
+
+
+        document.addEventListener('selectionchange', function () {
+
+            clearTimeout(selectionTimer);
+
+            selectionTimer = setTimeout(function () {
+
+                var sel = window.getSelection();
+
+                if (!sel || sel.isCollapsed) {
+
+                    hideToolbar();
+
+                    return;
+
+                }
+
+                if (!selectionInHlRoot(sel)) {
+
+                    hideToolbar();
+
+                    return;
+
+                }
+
+                var range = sel.getRangeAt(0);
+
+                var blk = getHighlightBlock(sel);
+
+                if (!blk || !range.startContainer || !range.endContainer) {
+
+                    hideToolbar();
+
+                    return;
+
+                }
+
+                if (!blk.contains(range.startContainer) || !blk.contains(range.endContainer)) {
+
+                    hideToolbar();
+
+                    return;
+
+                }
+
+                if (!range.toString().replace(/\s/g, '').length) {
+
+                    hideToolbar();
+
+                    return;
+
+                }
+
+                showToolbar(sel);
+
+            }, 280);
+
+        });
+
+
+
+        if (hlClose) {
+
+            hlClose.addEventListener('click', function () {
+
+                hideToolbar();
+
+                var s = window.getSelection();
+
+                if (s) s.removeAllRanges();
+
+            });
+
+        }
+
+
+
+        document.querySelectorAll('button.hl-swatch').forEach(function (btn) {
+
+            btn.addEventListener('click', function () {
+
+                selectedHlColor = btn.getAttribute('data-color') || '#fff59d';
+
+                document.querySelectorAll('button.hl-swatch').forEach(function (b) {
+
+                    b.setAttribute('aria-checked', b === btn ? 'true' : 'false');
+
+                });
+
+                var cp = document.getElementById('hl-color-custom');
+
+                if (cp) cp.value = rgbToHex(selectedHlColor).slice(0, 7);
+
+            });
+
+        });
+
+
+
+        if (hlCustom) {
+
+            hlCustom.addEventListener('input', function (ev) {
+
+                selectedHlColor = ev.target.value;
+
+                document.querySelectorAll('button.hl-swatch').forEach(function (b) {
+
+                    b.setAttribute('aria-checked', 'false');
+
+                });
+
+            });
+
+        }
+
+
+
+        if (hlApply) {
+
+            hlApply.addEventListener('click', function () {
+
+                var sel = window.getSelection();
+
+                if (!sel || !sel.rangeCount) return;
+
+                var range = sel.getRangeAt(0);
+
+                if (range.collapsed) return;
+
+                var blk = getHighlightBlock(sel);
+
+                var rootEl = hlRoot();
+
+                if (!blk || !rootEl || !rootEl.contains(blk)) return;
+
+                if (!blk.contains(range.startContainer) || !blk.contains(range.endContainer)) {
+
+                    alert(
+
+                        'Selecione o texto apenas dentro do mesmo bloco (um parágrafo ou um item por vez).'
+
+                    );
+
+                    return;
+
+                }
+
+                var span = document.createElement('span');
+
+                span.className = 'hl-user';
+
+                span.style.backgroundColor = selectedHlColor;
+
+                span.style.borderRadius = '4px';
+
+                span.style.padding = '0 0.06em';
+
+                try {
+
+                    range.surroundContents(span);
+
+                    sel.removeAllRanges();
+
+                    saveHighlights();
+
+                    hideToolbar();
+
+                } catch (err) {
+
+                    alert('Este trecho cruza marcações ou blocos diferentes. Experimente menos texto.');
+
+                }
+
+            });
+
+        }
+
+
+
+        if (hlRemove) {
+
+            hlRemove.addEventListener('click', function () {
+
+                var sel = window.getSelection();
+
+                var n = sel && sel.anchorNode;
+
+                if (!n) return;
+
+                if (n.nodeType === Node.TEXT_NODE) n = n.parentElement;
+
+                var hl = n && n.closest('span.hl-user');
+
+                var rootEl = hlRoot();
+
+                if (!hl || !rootEl || !rootEl.contains(hl)) {
+
+                    hideToolbar();
+
+                    return;
+
+                }
+
+                var p = hl.parentNode;
+
+                while (hl.firstChild) p.insertBefore(hl.firstChild, hl);
+
+                p.removeChild(hl);
+
+                saveHighlights();
+
+                hideToolbar();
+
+                if (sel) sel.removeAllRanges();
+
+            });
+
+        }
+
+
+
+        function clearAllHighlights() {
+
+            if (!confirm('Remover todos os grifos salvos nesta página?')) return;
+
+            unwrapAllHighlights();
+
+            try {
+
+                localStorage.removeItem(LS_KEY);
+
+            } catch (e2) {}
+
+            hideToolbar();
+
+        }
+
+
+
+        if (hlClearPageBtn) {
+
+            hlClearPageBtn.addEventListener('click', clearAllHighlights);
+
+        }
+
+
+
+        assignParagraphIds();
+
+        loadHighlights();
+
+    }
+
+
+
+    if (document.readyState === 'loading') {
+
+        document.addEventListener('DOMContentLoaded', initHlUi);
+
+    } else {
+
+        initHlUi();
+
+    }
+
+})();
+
+    </script>
+
+
+
+    <script>
+
+// --- DATA GENERATION (240 Exercícios - 20 por Tópico) ---
+
         const exercisesData = [];
+
         let idCounter = 1;
 
+
+
         // T1: Quadrado da Soma (a+b)²
+
         for (let i = 1; i <= 20; i++) {
+
             let a = (i % 3 === 0) ? 2 : 1;
+
             let b = (i % 7) + 1;
+
             let aStr = a === 1 ? "" : a;
+
             let q = `(${aStr}x + ${b})²`;
 
+
+
             let t1 = a === 1 ? "x²" : `${a * a}x²`;
+
             let meio = 2 * a * b;
+
             let t2 = `+ ${meio}x`;
+
             let t3 = `+ ${b * b}`;
 
+
+
             let steps = `1. Quadrado do 1º: (${aStr}x)² = ${t1}<br>
+
                          2. Duas vezes o 1º pelo 2º: 2.(${aStr}x).(${b}) = ${meio}x<br>
+
                          3. Quadrado do 2º: (${b})² = ${b * b}`;
+
             exercisesData.push({ id: idCounter++, type: 't1', tag: 'Quadrado da Soma', q, steps, answer: `${t1} ${t2} ${t3}` });
+
         }
+
+
 
         // T2: Quadrado da Diferença (a-b)²
+
         for (let i = 1; i <= 20; i++) {
+
             let a = (i % 4 === 0) ? 3 : 1;
+
             let b = (i % 6) + 1;
+
             let aStr = a === 1 ? "" : a;
+
             let q = `(${aStr}x - ${b})²`;
 
+
+
             let t1 = a === 1 ? "x²" : `${a * a}x²`;
+
             let meio = 2 * a * b;
+
             let t2 = `- ${meio}x`;
+
             let t3 = `+ ${b * b}`;
 
+
+
             let steps = `1. Quadrado do 1º: (${aStr}x)² = ${t1}<br>
+
                          2. Menos duas vezes o 1º pelo 2º: -2.(${aStr}x).(${b}) = -${meio}x<br>
+
                          3. Quadrado do 2º: (-${b})² = +${b * b}`;
+
             exercisesData.push({ id: idCounter++, type: 't2', tag: 'Quadrado da Dif', q, steps, answer: `${t1} ${t2} ${t3}` });
+
         }
+
+
 
         // T3: Prod Soma x Diferença (a+b)(a-b)
+
         for (let i = 1; i <= 20; i++) {
+
             let a = (i % 5 === 0) ? 2 : 1;
+
             let b = i; // de 1 a 20
+
             let aStr = a === 1 ? "" : a;
+
             let q = `(${aStr}x + ${b})(${aStr}x - ${b})`;
 
+
+
             let t1 = a === 1 ? "x²" : `${a * a}x²`;
+
             let t2 = `- ${b * b}`;
 
+
+
             let steps = `1. Quadrado do 1º termo: (${aStr}x)² = ${t1}<br>
+
                          2. Menos o Quadrado do 2º termo: -(${b})² = ${t2}`;
+
             exercisesData.push({ id: idCounter++, type: 't3', tag: 'Soma x Dif', q, steps, answer: `${t1} ${t2}` });
+
         }
+
+
 
         // T4: Cubo da Soma (a+b)³
+
         for (let i = 1; i <= 20; i++) {
+
             let b = (i % 5) + 1; // 1 a 5
+
             let q = `(x + ${b})³`;
 
+
+
             let t1 = `x³`;
+
             let t2 = `+ ${3 * b}x²`;
+
             let t3 = `+ ${3 * b * b}x`;
+
             let t4 = `+ ${b * b * b}`;
 
+
+
             let steps = `Fórmula: a³ + 3a²b + 3ab² + b³<br>
+
                          1. Cubo do 1º: (x)³ = x³<br>
+
                          2. +3.(x²).(${b}) = ${3 * b}x²<br>
+
                          3. +3.(x).(${b})² = ${3 * b * b}x<br>
+
                          4. Cubo do 2º: (${b})³ = ${b * b * b}`;
+
             exercisesData.push({ id: idCounter++, type: 't4', tag: 'Cubo da Soma', q, steps, answer: `${t1} ${t2} ${t3} ${t4}` });
+
         }
+
+
 
         // T5: Cubo da Diferença (a-b)³
+
         for (let i = 1; i <= 20; i++) {
+
             let b = (i % 5) + 1; // 1 a 5
+
             let q = `(x - ${b})³`;
 
+
+
             let t1 = `x³`;
+
             let t2 = `- ${3 * b}x²`;
+
             let t3 = `+ ${3 * b * b}x`;
+
             let t4 = `- ${b * b * b}`;
 
+
+
             let steps = `Fórmula: a³ - 3a²b + 3ab² - b³<br>
+
                          1. Cubo do 1º: (x)³ = x³<br>
+
                          2. -3.(x²).(${b}) = -${3 * b}x²<br>
+
                          3. +3.(x).(${b})² = +${3 * b * b}x<br>
+
                          4. Menos o Cubo do 2º: -(${b})³ = -${b * b * b}`;
+
             exercisesData.push({ id: idCounter++, type: 't5', tag: 'Cubo da Dif', q, steps, answer: `${t1} ${t2} ${t3} ${t4}` });
+
         }
+
+
 
         // T6: Produto de Stevin (x+a)(x+b)
+
         let stevinPairs = [[1, 2], [1, 3], [2, 3], [3, 4], [4, 5], [1, 5], [2, 4], [2, 5], [1, 6], [2, 6], [3, 5], [4, 6], [1, 7], [2, 7], [3, 6], [1, 8], [2, 8], [3, 7], [4, 7], [5, 6]];
+
         for (let i = 0; i < 20; i++) {
+
             let a = stevinPairs[i][0];
+
             let b = stevinPairs[i][1];
+
             let q = `(x + ${a})(x + ${b})`;
 
+
+
             let soma = a + b;
+
             let prod = a * b;
 
+
+
             let steps = `Fórmula: x² + (Soma)x + (Produto)<br>
+
                          1. Soma das constantes: ${a} + ${b} = ${soma}<br>
+
                          2. Produto das constantes: ${a} . ${b} = ${prod}`;
+
             exercisesData.push({ id: idCounter++, type: 't6', tag: 'Stevin (Prod)', q, steps, answer: `x² + ${soma}x + ${prod}` });
+
         }
+
+
 
         // T7: Racionalização (Misturado os 3 Casos - total 20)
+
         for (let i = 1; i <= 20; i++) {
+
             let q, steps, answer;
+
             let c = (i % 3) + 2; // Num de cima
+
             if (i <= 7) { // Caso 1: raiz quadrada
+
                 let a = (i % 5) + 2;
+
                 q = `${c} / √${a}`;
+
                 steps = `Caso 1: Multiplicar numerador e denominador pelo próprio radical (√${a}).<br>
+
                          Num: ${c} . √${a} = ${c}√${a}<br>
+
                          Denom: √${a} . √${a} = ${a}`;
+
                 answer = `(${c}√${a}) / ${a}`;
+
             } else if (i <= 13) { // Caso 2: Raiz cúbica
+
                 let a = (i % 4) + 2;
+
                 q = `${c} / ∛${a}`;
+
                 steps = `Caso 2: Multiplicar pelo fator completador, que é ∛${a}² (ou seja, ∛${a * a}).<br>
+
                          Num: ${c} . ∛${a * a} = ${c}∛${a * a}<br>
+
                          Denom: ∛${a} . ∛${a * a} = ∛${a * a * a} = ${a}`;
+
                 answer = `(${c}∛${a * a}) / ${a}`;
+
             } else { // Caso 3: Soma no denom
+
                 let a = (i % 4) + 3; // ex 3
+
                 let b = (i % 2) + 1; // ex 1 (numero sem raiz ou raiz)
+
                 q = `${c} / (√${a} + ${b})`;
+
                 steps = `Caso 3: Multiplicar numerador e denominador pelo conjugado (√${a} - ${b}).<br>
+
                          Num: ${c}.(√${a} - ${b})<br>
+
                          Denom: (√${a} + ${b})(√${a} - ${b}) = (√${a})² - (${b})² = ${a} - ${b * b} = ${a - b * b}`;
 
+
+
                 let denRes = a - b * b;
+
                 if (denRes === 1) answer = `${c}(√${a} - ${b})`;
+
                 else answer = `${c}(√${a} - ${b}) / ${denRes}`;
+
             }
+
             exercisesData.push({ id: idCounter++, type: 't7', tag: 'Racionalização', q, steps, answer });
+
         }
+
+
 
         // T8: Fatoração (Evidência 10x, Agrupamento 10x)
+
         for (let i = 1; i <= 20; i++) {
+
             let q, steps, answer;
+
             if (i <= 10) {
+
                 let k = i + 1;
+
                 q = `${k}x² + ${k * 2}x`;
+
                 steps = `Evidência: O que tem em comum nos dois termos?<br>
+
                          Temos o fator número "${k}" e a letra "x".<br>
+
                          Colocando ${k}x em evidência e dividindo os termos por ele:<br>
+
                          (${k}x²) / ${k}x = x<br>
+
                          (${k * 2}x) / ${k}x = 2`;
+
                 answer = `${k}x(x + 2)`;
+
             } else {
+
                 let a = i - 9;
+
                 q = `ax + ${a}a + bx + ${a}b`;
+
                 steps = `Agrupamento:<br>
+
                          1. Agrupar de dois em dois: (ax + ${a}a) + (bx + ${a}b)<br>
+
                          2. Evidência no 1º grupo: a(x + ${a})<br>
+
                          3. Evidência no 2º grupo: b(x + ${a})<br>
+
                          4. Temos: a(x + ${a}) + b(x + ${a}). O termo comum é (x + ${a}).<br>
+
                          Coloca-se a expressão inteira em evidência.`;
+
                 answer = `(x + ${a})(a + b)`;
+
             }
+
             exercisesData.push({ id: idCounter++, type: 't8', tag: 'Evid. & Agrup.', q, steps, answer });
+
         }
+
+
 
         // T9: TQP (x² ± 2xy + y²)
+
         for (let i = 1; i <= 20; i++) {
+
             let k = i;
+
             let isPlus = (i % 2 === 0);
+
             let sinal = isPlus ? '+' : '-';
+
             let q = `x² ${sinal} ${2 * k}x + ${k * k}`;
 
+
+
             let steps = `1. Raiz quadrada do 1º termo (x²) = x<br>
+
                          2. Raiz quadrada do 3º termo (${k * k}) = ${k}<br>
+
                          3. O termo do meio é 2.(x).(${k}) = ${2 * k}x? Sim.<br>
+
                          4. Copia o sinal do meio: "${sinal}"`;
+
             let answer = `(x ${sinal} ${k})²`;
+
             exercisesData.push({ id: idCounter++, type: 't9', tag: 'Trinômio QP', q, steps, answer });
+
         }
+
+
 
         // T10: Dif Quadrados (a² - b²)
+
         for (let i = 1; i <= 20; i++) {
+
             let k = i + 1; // 2 a 21
+
             let q = `x² - ${k * k}`;
+
             let steps = `Diferença de quadrados perfeitos:<br>
+
                          1. Raiz quadrada de x² = x<br>
+
                          2. Raiz quadrada de ${k * k} = ${k}<br>
+
                          3. Aplica a regra: (Raiz1 + Raiz2)(Raiz1 - Raiz2)`;
+
             exercisesData.push({ id: idCounter++, type: 't10', tag: 'Dif Quadrados', q, steps, answer: `(x + ${k})(x - ${k})` });
+
         }
+
+
 
         // T11: Cubo Perfeito
+
         for (let i = 1; i <= 20; i++) {
+
             let k = (i % 5) + 1;
+
             let isPlus = (i % 2 !== 0);
+
             let s1 = isPlus ? '+' : '-';
+
             let s2 = '+';
+
             let s3 = isPlus ? '+' : '-';
 
+
+
             let q = `x³ ${s1} ${3 * k}x² ${s2} ${3 * k * k}x ${s3} ${k * k * k}`;
+
             let steps = `Verificar raízes cúbicas das pontas:<br>
+
                          1. Raiz cúbica de x³ = x<br>
+
                          2. Raiz cúbica de ${isPlus ? '' : '-'}${k * k * k} = ${isPlus ? '' : '-'}${k}<br>
+
                          3. Confirmando os sinais, é um cubo perfeito exato da forma (a ${s1} b)³.`;
+
             exercisesData.push({ id: idCounter++, type: 't11', tag: 'Cubo Perfeito', q, steps, answer: `(x ${s1} ${k})³` });
+
         }
 
+
+
         // T12: Fatoração Stevin (Soma e Produto Inverso)
+
         let fatRoots = [[1, 3], [2, 3], [2, 4], [2, 5], [3, 4], [3, 5], [4, 5], [3, 7], [-1, 2], [-2, 3], [-3, 4], [2, -1], [3, -1], [3, -2], [2, -3], [4, -2], [2, -4], [5, -2], [-2, -5], [-3, -3]];
+
         for (let i = 0; i < 20; i++) {
+
             let r1 = fatRoots[i][0];
+
             let r2 = fatRoots[i][1];
+
             let soma = r1 + r2;
+
             let prod = r1 * r2;
 
+
+
             let sumStr = soma === 1 ? "+ x" : soma === -1 ? "- x" : soma > 0 ? `+ ${soma}x` : `- ${Math.abs(soma)}x`;
+
             if (soma === 0) sumStr = "";
+
             let prodStr = prod > 0 ? `+ ${prod}` : `- ${Math.abs(prod)}`;
+
+
 
             let q = `x² ${sumStr} ${prodStr}`;
 
+
+
             let steps = `1. Identificamos: Soma (S) = ${soma} | Produto (P) = ${prod}<br>
+
                          2. Procuramos dois números cuja multiplicação dê ${prod} e soma dê ${soma}.<br>
+
                          3. Testando: (${r1}) + (${r2}) = ${soma} e (${r1}) . (${r2}) = ${prod}. Os números são ${r1} e ${r2}.<br>
+
                          4. Montamos a forma fatorada (x + a)(x + b).`;
 
+
+
             let ans1 = r1 > 0 ? `+ ${r1}` : `- ${Math.abs(r1)}`;
+
             let ans2 = r2 > 0 ? `+ ${r2}` : `- ${Math.abs(r2)}`;
+
             let answer = `(x ${ans1})(x ${ans2})`;
 
+
+
             exercisesData.push({ id: idCounter++, type: 't12', tag: 'Fat Stevin', q, steps, answer });
+
         }
+
+
 
         // --- RENDER & LOGIC UI ---
+
         const container = document.getElementById('exercises-container');
+
         const modal = document.getElementById('solution-modal');
 
+
+
         function renderExercises(filterType) {
+
             container.innerHTML = '';
+
             let filtered = filterType === 'all' ? exercisesData : exercisesData.filter(ex => ex.type === filterType);
 
+
+
             filtered.forEach((ex) => {
+
                 const card = document.createElement('div');
+
                 card.className = 'exercise-card';
+
                 card.innerHTML = `
+
                     <div>
+
                         <div style="margin-bottom:0.5rem">
+
                             <span class="ex-number">Q${ex.id}</span>
+
                             <span class="ex-tag">${ex.tag}</span>
+
                         </div>
+
                         <div class="ex-equation">${ex.q}</div>
+
                     </div>
+
                     <button class="btn-solve" onclick="openModal(${ex.id})">
+
                         <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+
                         Ver Passo a Passo
+
                     </button>
+
                 `;
+
                 container.appendChild(card);
+
             });
+
         }
+
+
 
         // Handle Filter Buttons UI
+
         function filterExercises(type, btnElement) {
+
             document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+
             btnElement.classList.add('active');
+
             renderExercises(type);
+
         }
+
+
 
         // Modal Logic
+
         function openModal(id) {
+
             const ex = exercisesData.find(e => e.id === id);
+
             if (!ex) return;
 
+
+
             document.getElementById('modal-title').innerText = `Questão ${ex.id} (${ex.tag})`;
+
             document.getElementById('modal-question').innerText = ex.q;
+
             document.getElementById('modal-steps').innerHTML = ex.steps;
+
             document.getElementById('modal-result').innerText = ex.answer;
 
+
+
             modal.classList.add('show');
+
             document.body.style.overflow = 'hidden';
+
         }
+
+
 
         function closeModal() {
+
             modal.classList.remove('show');
+
             document.body.style.overflow = 'auto';
+
         }
 
+
+
         modal.addEventListener('click', function (e) {
+
             if (e.target === modal) closeModal();
+
         });
 
+
+
         // Initialize with all exercises
+
         renderExercises('all');
+
     </script>
+
+
+
 </body>
 
 </html>
+

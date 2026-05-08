@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Colégio Galileu</title>
   <link rel="shortcut icon" type="image/png" href="img/galileu.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1279,106 +1279,388 @@
       display: flex !important;
     }
 
-    /* ── AVISOS ── */
-    .aviso-item {
-      background: var(--surface);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 10px;
-      border: 1px solid var(--border-strong);
-      box-shadow: var(--shadow-card);
-      border-left: 4px solid var(--orange);
-      transition: all var(--transition);
-      backdrop-filter: blur(10px);
+    /* ── AVISOS (mural) ── */
+    .avisos-view {
+      background: linear-gradient(180deg, rgba(79, 70, 229, 0.04) 0%, transparent 280px);
     }
 
-    .aviso-item:hover {
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
-      border-color: rgba(0, 0, 0, 0.1);
+    .avisos-mural {
+      padding: 22px 16px 20px;
+      border-bottom: 1px solid var(--border-strong);
+      background:
+        radial-gradient(ellipse 120% 100% at 0% -20%, rgba(79, 70, 229, 0.11), transparent 55%),
+        radial-gradient(ellipse 90% 80% at 100% 0%, rgba(245, 158, 11, 0.1), transparent 50%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.7) 0%, rgba(248, 250, 252, 0.4) 100%);
     }
 
-    .aviso-item.geral {
-      background: var(--surface);
-      border-left-color: var(--orange);
+    .avisos-mural-inner {
+      max-width: 1100px;
+      margin: 0 auto;
     }
 
-    .aviso-item.geral:hover {
-      box-shadow: 0 8px 30px rgba(245, 158, 11, 0.08);
-    }
-
-    .aviso-item.urgente {
-      background: rgba(236, 72, 153, 0.02);
-      border-left-color: var(--accent);
-    }
-
-    .aviso-item.urgente:hover {
-      box-shadow: 0 8px 30px rgba(236, 72, 153, 0.08);
-    }
-
-    .aviso-item.info {
-      background: var(--surface);
-      border-left-color: var(--primary);
-    }
-
-    .aviso-item.info:hover {
-      box-shadow: 0 8px 30px rgba(79, 70, 229, 0.08);
-    }
-
-    .aviso-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
+    .avisos-mural-kicker {
+      display: inline-flex;
+      align-items: center;
       gap: 8px;
-      margin-bottom: 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      background: rgba(79, 70, 229, 0.1);
+      border: 1px solid rgba(79, 70, 229, 0.18);
+      border-radius: 999px;
+      padding: 6px 14px;
+      margin-bottom: 12px;
     }
 
-    .aviso-top h4 {
-      font-weight: 700;
-      font-size: 0.9rem;
-      flex: 1;
+    .avisos-mural-title-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    .avisos-mural-ico {
+      flex-shrink: 0;
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 1.65rem;
+      background: linear-gradient(145deg, #fff 0%, rgba(238, 242, 255, 0.9) 100%);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 10px 28px rgba(79, 70, 229, 0.12);
+    }
+
+    .avisos-mural-title {
+      margin: 0;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: clamp(1.55rem, 4.5vw, 2rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
       color: var(--text);
     }
 
-    .aviso-date {
-      font-size: 0.7rem;
-      color: var(--text3);
-      flex-shrink: 0;
+    .avisos-mural-lead {
+      margin: 0;
+      margin-left: 68px;
+      max-width: 36em;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--text2);
     }
 
-    .aviso-item p {
-      font-size: 0.82rem;
+    @media(max-width: 520px) {
+      .avisos-mural-lead {
+        margin-left: 0;
+        margin-top: 6px;
+      }
+
+      .avisos-mural-title-wrap {
+        flex-wrap: wrap;
+      }
+    }
+
+    .avisos-mural-tipos {
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .avisos-mural-tipos li {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.75);
       color: var(--text2);
-      line-height: 1.5;
+    }
+
+    .avisos-mural-tipos .tipo-ico {
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .avisos-mural-tipos .tip-urgente {
+      border-left: 4px solid var(--accent);
+    }
+
+    .avisos-mural-tipos .tip-geral {
+      border-left: 4px solid var(--orange);
+    }
+
+    .avisos-mural-tipos .tip-info {
+      border-left: 4px solid var(--primary);
+    }
+
+    .avisos-section {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .avisos-board-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 4px;
+    }
+
+    .avisos-board-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .avisos-board-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      background: var(--glass);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    .avisos-board-h {
+      display: block;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    #avisosCountBadge {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text3);
+    }
+
+    #avisoList {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      width: 100%;
+      margin-top: 16px;
+    }
+
+    #avisoList > .empty {
+      margin-top: 0;
+      width: 100%;
+    }
+
+    #avisoList > .empty.avisos-empty {
+      padding: 36px 20px;
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.5);
+      max-width: 100%;
+    }
+
+    #avisoList > .empty.avisos-empty .avisos-empty-ico {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+    }
+
+    #avisoList > .empty.avisos-empty p {
+      max-width: 22em;
+    }
+
+    .aviso-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 16px 16px 16px 14px;
+      margin-bottom: 0;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+      border-left: none;
+      position: relative;
+      overflow: hidden;
+      transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+    }
+
+    .aviso-item::before {
+      content: '';
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 5px;
+      background: var(--orange);
+      border-radius: 5px 0 0 5px;
+    }
+
+    .aviso-item:hover {
+      border-color: rgba(79, 70, 229, 0.15);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      transform: translateY(-1px);
+    }
+
+    .aviso-item.geral::before {
+      background: var(--orange);
+    }
+
+    .aviso-item.urgente::before {
+      background: var(--accent);
+    }
+
+    .aviso-item.info::before {
+      background: var(--primary);
+    }
+
+    .aviso-item.geral:hover {
+      box-shadow: 0 12px 32px rgba(245, 158, 11, 0.12);
+    }
+
+    .aviso-item.urgente {
+      background: linear-gradient(180deg, rgba(236, 72, 153, 0.04), var(--surface) 72%);
+    }
+
+    .aviso-item.urgente:hover {
+      box-shadow: 0 12px 32px rgba(236, 72, 153, 0.14);
+    }
+
+    .aviso-item.info:hover {
+      box-shadow: 0 12px 32px rgba(79, 70, 229, 0.12);
+    }
+
+    .aviso-item__icon-shell {
+      flex-shrink: 0;
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: rgba(248, 250, 252, 1);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.06);
+    }
+
+    .aviso-item.urgente .aviso-item__icon-shell {
+      background: rgba(236, 72, 153, 0.08);
+      border-color: rgba(236, 72, 153, 0.2);
+    }
+
+    .aviso-item.geral .aviso-item__icon-shell {
+      background: rgba(245, 158, 11, 0.1);
+      border-color: rgba(245, 158, 11, 0.22);
+    }
+
+    .aviso-item.info .aviso-item__icon-shell {
+      background: rgba(79, 70, 229, 0.08);
+      border-color: rgba(79, 70, 229, 0.18);
+    }
+
+    .aviso-item__glyph {
+      font-size: 1.45rem;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .aviso-item__main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .aviso-item__meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .aviso-date {
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--text3);
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .aviso-date .aviso-cal-ico {
+      opacity: 0.85;
     }
 
     .aviso-chip-type {
-      display: inline-block;
-      margin-bottom: 6px;
-      padding: 2px 8px;
-      border-radius: 20px;
-      font-size: 0.66rem;
-      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .aviso-title {
+      margin: 0;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 1.02rem;
+      line-height: 1.3;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .aviso-body {
+      font-size: 0.865rem;
+      color: var(--text2);
+      line-height: 1.58;
+      white-space: pre-wrap;
+      word-break: break-word;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.02);
+      border: 1px solid rgba(15, 23, 42, 0.04);
     }
 
     .chip-urgente {
-      background: rgba(236, 72, 153, 0.08);
-      color: var(--accent);
+      background: rgba(236, 72, 153, 0.14);
+      color: #BE185D;
     }
 
     .chip-geral {
-      background: rgba(245, 158, 11, 0.08);
+      background: rgba(245, 158, 11, 0.16);
       color: #B45309;
     }
 
     .chip-info {
-      background: var(--primary-light);
+      background: rgba(79, 70, 229, 0.12);
       color: var(--primary);
     }
 
     .aviso-actions {
       display: none;
-      gap: 4px;
-      margin-top: 10px;
+      gap: 8px;
+      margin-top: 4px;
+      flex-wrap: wrap;
+    }
+
+    body.admin-mode .avisos-board-head .icon-btn-add.admin-only {
+      flex-shrink: 0;
     }
 
     .dever-extra-btn {
@@ -1421,22 +1703,110 @@
       line-height: 1.5;
     }
 
-    .fotos-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .foto-item {
+    /* ── Fotos da atividade (carrossel) ── */
+    .fotos-carousel {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 10px;
       width: 100%;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: transform 0.2s;
+      margin-top: 12px;
+      outline: none;
     }
 
-    .foto-item:hover {
-      transform: scale(1.05);
+    .fotos-carousel:focus-visible {
+      outline: 3px solid rgba(79, 70, 229, 0.35);
+      outline-offset: 4px;
+      border-radius: 12px;
+    }
+
+    .fotos-carousel-stage {
+      flex: 1;
+      min-width: 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 140px;
+      padding: 12px;
+      background: rgba(15, 23, 42, 0.04);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+    }
+
+    .fotos-carousel-img {
+      display: block;
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      max-height: min(72vh, 640px);
+      object-fit: contain;
+      margin: 0 auto;
+      border-radius: 10px;
+      cursor: zoom-in;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    .fotos-carousel-img:hover {
+      transform: scale(1.02);
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.16);
+    }
+
+    .fotos-carousel-counter {
+      display: none;
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.95);
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      z-index: 2;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+    }
+
+    .fotos-carousel-btn {
+      flex-shrink: 0;
+      width: clamp(44px, 12vw, 54px);
+      height: clamp(44px, 12vw, 54px);
+      padding: 0;
+      border: none;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary) 0%, #6366f1 100%);
+      color: #fff;
+      font-size: clamp(1.15rem, 4vw, 1.5rem);
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(79, 70, 229, 0.3);
+      transition: transform 0.2s ease, opacity 0.2s ease, filter 0.2s ease;
+    }
+
+    .fotos-carousel-btn:hover:not(:disabled):not(.is-disabled) {
+      transform: scale(1.06);
+      filter: brightness(1.06);
+    }
+
+    .fotos-carousel-btn:active:not(:disabled):not(.is-disabled) {
+      transform: scale(0.95);
+    }
+
+    .fotos-carousel-btn:disabled,
+    .fotos-carousel-btn.is-disabled {
+      opacity: 0.34;
+      cursor: default;
+      pointer-events: none;
+      box-shadow: none;
+      background: linear-gradient(135deg, #94a3b8 0%, #64748b 100%);
     }
 
     .respostas-grid {
@@ -2296,22 +2666,38 @@
 
       #avisoList {
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 14px;
+        align-items: start;
+      }
+
+      #avisoList > .empty {
+        grid-column: 1 / -1;
       }
 
       .aviso-item {
         margin-bottom: 0;
-        padding: 20px 22px;
+        padding: 20px 22px 22px;
+        gap: 18px;
       }
 
-      .aviso-top h4 {
-        font-size: 0.95rem;
+      .aviso-item__icon-shell {
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
       }
 
-      .aviso-item p {
-        font-size: 0.88rem;
-        line-height: 1.6;
+      .aviso-item__glyph {
+        font-size: 1.6rem;
+      }
+
+      .aviso-title {
+        font-size: 1.05rem;
+      }
+
+      .aviso-body {
+        font-size: 0.895rem;
+        line-height: 1.62;
       }
 
       .cal-day {
@@ -2447,12 +2833,59 @@
       }
 
       .main-card:hover,
-      .prova-card:hover {
+      .prova-card:hover,
+      .aviso-item:hover {
         transform: none;
       }
 
       .main-card {
         box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+      }
+
+      /* Detalhe da prova: não estourar a largura do telemóvel */
+      .view {
+        max-width: 100%;
+        overflow-x: clip;
+      }
+
+      #view-prova-detail .detail-header {
+        padding-left: max(16px, env(safe-area-inset-left, 0px));
+        padding-right: max(16px, env(safe-area-inset-right, 0px));
+        box-sizing: border-box;
+      }
+
+      #view-prova-detail .action-tabs {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding-left: max(12px, env(safe-area-inset-left, 0px));
+        padding-right: max(12px, env(safe-area-inset-right, 0px));
+      }
+
+      #view-prova-detail .action-tab {
+        flex: 1 1 calc(33.333% - 10px);
+        min-width: 0;
+      }
+
+      #view-prova-detail .tab-content {
+        padding-left: max(16px, env(safe-area-inset-left, 0px));
+        padding-right: max(16px, env(safe-area-inset-right, 0px));
+      }
+
+      #view-prova-detail .quiz-q-header p,
+      #view-prova-detail .quiz-option,
+      #view-prova-detail .conteudo-item span,
+      #view-prova-detail .content-card li,
+      #view-prova-detail .content-card p {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+
+      #quizContainer {
+        display: block;
+      }
+
+      #view-prova-detail .content-card {
+        max-width: 100%;
       }
     }
 
@@ -2867,7 +3300,7 @@
     <div class="page-header">
       <div class="page-header-text">
         <div class="page-title">📝 Provas</div>
-        <div class="page-sub">Com página própria, você é levado ao site; as demais abrem o estudo aqui</div>
+        <div class="page-sub">Clique nas provas para ver o resumo das matérias!</div>
       </div>
     </div>
     <div class="section">
@@ -2950,7 +3383,7 @@
     <div class="page-header">
       <div class="page-header-text">
         <div class="page-title">📚 Atividades</div>
-        <div class="page-sub">Marque ao concluir · Progresso salvo neste aparelho</div>
+        <div class="page-sub">Deveres e trabalhos · Clique para ver detalhes</div>
       </div>
     </div>
     <div class="section">
@@ -2963,44 +3396,70 @@
   </div>
 
   <!-- ══════════ AVISOS ══════════ -->
-  <div class="view" id="view-avisos">
-    <div class="page-header">
-      <div class="page-header-text">
-        <div class="page-title">🔔 Avisos</div>
-        <div class="page-sub">Comunicados da escola</div>
+  <div class="view avisos-view" id="view-avisos">
+    <section class="avisos-mural" aria-labelledby="avisos-mural-heading">
+      <div class="avisos-mural-inner">
+        <div class="avisos-mural-title-wrap">
+          <div class="avisos-mural-ico" aria-hidden="true">📣</div>
+          <div>
+            <h2 id="avisos-mural-heading" class="avisos-mural-title">Central de avisos</h2>
+            <p class="avisos-mural-lead">Consulta rápida de avisos da escola.</p>
+          </div>
+        </div>
+        <ul class="avisos-mural-tipos" aria-label="Significado dos tipos de aviso">
+          <li class="tip-urgente"><span class="tipo-ico" aria-hidden="true">🚨</span>Atenção imediata</li>
+          <li class="tip-geral"><span class="tipo-ico" aria-hidden="true">📢</span>Comunicado geral ou da turma</li>
+          <li class="tip-info"><span class="tipo-ico" aria-hidden="true">📘</span>Informativo ou lembrete</li>
+        </ul>
       </div>
-    </div>
-    <div class="section">
-      <button class="icon-btn-add admin-only" onclick="openAvisoModal(-1)" style="margin-bottom:12px">+ Adicionar
-        Aviso</button>
+    </section>
+
+    <div class="section avisos-section">
+      <div class="avisos-board-head">
+        <div class="avisos-board-title">
+          <span class="avisos-board-ico" aria-hidden="true">📋</span>
+          <div>
+            <span class="avisos-board-h">Publicações no mural</span>
+            <span id="avisosCountBadge">—</span>
+          </div>
+        </div>
+        <button class="icon-btn-add admin-only" onclick="openAvisoModal(-1)"><span aria-hidden="true">➕</span>&nbsp;&nbsp;Novo aviso</button>
+      </div>
       <div id="avisoList">
         <div class="aviso-item info">
-          <div class="aviso-top">
-            <h4>NR 2026</h4>
-            <span class="aviso-date">19/08</span>
-          </div>
-          <span class="aviso-chip-type chip-info">ℹ️ Info</span>
-          <p>O nono ano vai ir ao NR em agosto desse ano</p>
-          <div class="aviso-actions">
-            <button class="icon-btn icon-btn-edit" onclick="openAvisoModal(0)">✏️ Editar</button>
-            <button class="icon-btn icon-btn-del" onclick="deleteAviso(0)">✕ Excluir</button>
+          <div class="aviso-item__icon-shell"><span class="aviso-item__glyph" aria-hidden="true">📘</span></div>
+          <div class="aviso-item__main">
+            <div class="aviso-item__meta">
+              <span class="aviso-chip-type chip-info">ℹ️ Info</span>
+              <span class="aviso-date"><span class="aviso-cal-ico" aria-hidden="true">📅</span><span>19/08</span></span>
+            </div>
+            <h4 class="aviso-title">NR 2026</h4>
+            <div class="aviso-body">O nono ano vai ir ao NR em agosto desse ano</div>
+            <div class="aviso-actions">
+              <button class="icon-btn icon-btn-edit" onclick="openAvisoModal(0)">✏️ Editar</button>
+              <button class="icon-btn icon-btn-del" onclick="deleteAviso(0)">✕ Excluir</button>
+            </div>
           </div>
         </div>
 
         <div class="aviso-item info">
-          <div class="aviso-top">
-            <h4>Livros do ano para ler</h4>
-            <span class="aviso-date">Imprevisto</span>
-          </div>
-          <span class="aviso-chip-type chip-info">ℹ️ Info</span>
-          <p>Livros de literatura para as provas:
-            - A revolução dos bichos
-            - O diário de Anne Frank
-            - Quarto de despejo: O Diário de uma favelada
-            - Vidas Secas</p>
-          <div class="aviso-actions">
-            <button class="icon-btn icon-btn-edit" onclick="openAvisoModal(1)">✏️ Editar</button>
-            <button class="icon-btn icon-btn-del" onclick="deleteAviso(1)">✕ Excluir</button>
+          <div class="aviso-item__icon-shell"><span class="aviso-item__glyph" aria-hidden="true">📘</span></div>
+          <div class="aviso-item__main">
+            <div class="aviso-item__meta">
+              <span class="aviso-chip-type chip-info">ℹ️ Info</span>
+              <span class="aviso-date"><span class="aviso-cal-ico" aria-hidden="true">📅</span><span>Imprevisto</span></span>
+            </div>
+            <h4 class="aviso-title">Livros do ano para ler</h4>
+            <div class="aviso-body">Livros de literatura para as provas:
+
+- A revolução dos bichos
+- O diário de Anne Frank
+- Quarto de despejo: O Diário de uma favelada
+- Vidas Secas</div>
+            <div class="aviso-actions">
+              <button class="icon-btn icon-btn-edit" onclick="openAvisoModal(1)">✏️ Editar</button>
+              <button class="icon-btn icon-btn-del" onclick="deleteAviso(1)">✕ Excluir</button>
+            </div>
           </div>
         </div>
       </div>
@@ -3884,15 +4343,22 @@
           </div>
         ` : ''}
 
-        ${d.fotos ? `
+        ${Array.isArray(d.fotos) && d.fotos.length ? `
           <div class="dever-detail-section">
             <h5>📸 Fotos da Atividade</h5>
-            <div class="fotos-grid">
-              ${d.fotos.map(f => `<img src="${f}" class="foto-item" onclick="openImageViewer('${f}')">`).join('')}
+            <div class="fotos-carousel" role="region" aria-roledescription="carrossel" aria-label="Fotos da atividade" tabindex="0">
+              <button type="button" class="fotos-carousel-btn fotos-carousel-prev" aria-label="Foto anterior">❮</button>
+              <div class="fotos-carousel-stage">
+                <span class="fotos-carousel-counter"></span>
+                <img alt="" class="fotos-carousel-img" decoding="async" loading="eager">
+              </div>
+              <button type="button" class="fotos-carousel-btn fotos-carousel-next" aria-label="Próxima foto">❯</button>
             </div>
           </div>
         ` : ''}
       `;
+
+      initDeverPhotosCarousel(container.querySelector('.fotos-carousel'), Array.isArray(d.fotos) ? d.fotos : []);
 
       document.getElementById('deverDetailModal').style.display = 'flex';
     }
@@ -3902,6 +4368,66 @@
       if (d) d.done = !d.done;
       saveToStorage();
       renderDeveres();
+    }
+
+    function initDeverPhotosCarousel(root, urls) {
+      if (!root || !urls || !urls.length) return;
+      const imgEl = root.querySelector('.fotos-carousel-img');
+      const prev = root.querySelector('.fotos-carousel-prev');
+      const next = root.querySelector('.fotos-carousel-next');
+      const counter = root.querySelector('.fotos-carousel-counter');
+      if (!imgEl || !prev || !next) return;
+
+      let i = 0;
+      const multi = urls.length > 1;
+
+      function render() {
+        imgEl.src = urls[i];
+        imgEl.alt = `Foto ${i + 1} de ${urls.length} da atividade`;
+        if (counter) {
+          counter.textContent = `${i + 1} / ${urls.length}`;
+          counter.style.display = multi ? 'inline-block' : 'none';
+        }
+        prev.disabled = !multi;
+        next.disabled = !multi;
+        prev.classList.toggle('is-disabled', !multi);
+        next.classList.toggle('is-disabled', !multi);
+      }
+
+      prev.addEventListener('click', e => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (!multi) return;
+        i = (i - 1 + urls.length) % urls.length;
+        render();
+      });
+      next.addEventListener('click', e => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (!multi) return;
+        i = (i + 1) % urls.length;
+        render();
+      });
+
+      imgEl.addEventListener('click', e => {
+        e.stopPropagation();
+        openImageViewer(urls[i]);
+      });
+
+      root.addEventListener('keydown', e => {
+        if (!multi) return;
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          i = (i - 1 + urls.length) % urls.length;
+          render();
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          i = (i + 1) % urls.length;
+          render();
+        }
+      });
+
+      render();
     }
 
     function openImageViewer(url) {
@@ -3919,21 +4445,34 @@
     // ── AVISOS ──
     function renderAvisos() {
       const list = document.getElementById('avisoList');
+      const badge = document.getElementById('avisosCountBadge');
       const tipos = { urgente: '⚠️ Urgente', geral: '📢 Geral', info: 'ℹ️ Info' };
-      list.innerHTML = avisos.map((a, i) => `
-    <div class="aviso-item ${a.tipo}">
-      <div class="aviso-top">
-        <h4>${escHtml(a.titulo)}</h4>
-        <span class="aviso-date">${escHtml(a.data)}</span>
+      const tipoGlyphs = { urgente: '🚨', geral: '📣', info: '📘' };
+      list.innerHTML = avisos.map((a, i) => {
+        const tipoKey = (a.tipo === 'urgente' || a.tipo === 'info' || a.tipo === 'geral') ? a.tipo : 'geral';
+        return `
+    <div class="aviso-item ${tipoKey}">
+      <div class="aviso-item__icon-shell"><span class="aviso-item__glyph" aria-hidden="true">${tipoGlyphs[tipoKey] || '📌'}</span></div>
+      <div class="aviso-item__main">
+      <div class="aviso-item__meta">
+        <span class="aviso-chip-type chip-${tipoKey}">${tipos[a.tipo] || escHtml(String(a.tipo))}</span>
+        <span class="aviso-date"><span class="aviso-cal-ico" aria-hidden="true">📅</span><span>${escHtml(a.data)}</span></span>
       </div>
-      <span class="aviso-chip-type chip-${a.tipo}">${tipos[a.tipo] || a.tipo}</span>
-      <p>${escHtml(a.texto)}</p>
+      <h4 class="aviso-title">${escHtml(a.titulo)}</h4>
+      <div class="aviso-body">${escHtml(a.texto)}</div>
       <div class="aviso-actions">
         <button class="icon-btn icon-btn-edit" onclick="openAvisoModal(${i})">✏️ Editar</button>
         <button class="icon-btn icon-btn-del" onclick="deleteAviso(${i})">✕ Excluir</button>
       </div>
+      </div>
     </div>
-  `).join('') || '<div class="empty"><div class="icon">📭</div><p>Nenhum aviso no momento.</p></div>';
+  `;
+      }).join('') || '<div class="empty avisos-empty"><div class="avisos-empty-ico" aria-hidden="true">📭</div><p><strong>Nenhum comunicado no mural.</strong><br>Avisos aparecem assim que forem adicionados.</p></div>';
+      if (badge) {
+        const n = avisos.length;
+        badge.textContent = n === 0 ? 'Nenhum comunicado publicado por agora'
+          : n === 1 ? '1 comunicado neste mural' : `${n} comunicados neste mural`;
+      }
     }
 
     function openAvisoModal(idx) {
@@ -4084,7 +4623,11 @@ let avisos = ${JSON.stringify(avisos, null, 2)};
 
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        closeImageViewer();
+        const viewer = document.getElementById('imageViewer');
+        if (viewer && getComputedStyle(viewer).display !== 'none') {
+          closeImageViewer();
+          return;
+        }
         closeAllModals();
       }
     });
