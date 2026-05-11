@@ -1053,11 +1053,11 @@
     }
 
     .dever-item-subject {
-      font-size: 2.2rem;
+      font-size: 1.8rem;
       font-weight: 900;
       text-transform: uppercase;
-      letter-spacing: -1.5px;
-      line-height: 0.9;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
       z-index: 2;
       word-break: break-word;
       padding: 0 10px;
@@ -1199,6 +1199,70 @@
       line-height: 1.6;
       color: var(--text2);
       border: 1px solid var(--border-strong);
+    }
+
+    /* Expandable content */
+    .expandable-container {
+      position: relative;
+      background: var(--surface);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+    }
+
+    .expandable-content {
+      max-height: 350px;
+      padding: 16px;
+      font-size: 0.92rem;
+      line-height: 1.7;
+      color: var(--text2);
+      overflow: hidden;
+      position: relative;
+      transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+    }
+
+    .expandable-content.expanded {
+      max-height: 8000px;
+      mask-image: none;
+      -webkit-mask-image: none;
+      padding-bottom: 30px;
+    }
+
+    .expandable-content img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      margin-top: 15px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      display: block;
+    }
+
+    .expand-btn {
+      width: 100%;
+      padding: 14px;
+      background: var(--surface-strong);
+      border: none;
+      border-top: 1px solid var(--border-strong);
+      color: #10B981;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .expand-btn:hover {
+      background: var(--border);
+    }
+
+    .expand-btn.active {
+      color: #ef4444;
     }
 
     .dever-item-admin-actions {
@@ -1460,12 +1524,12 @@
       margin-top: 16px;
     }
 
-    #avisoList > .empty {
+    #avisoList>.empty {
       margin-top: 0;
       width: 100%;
     }
 
-    #avisoList > .empty.avisos-empty {
+    #avisoList>.empty.avisos-empty {
       padding: 36px 20px;
       border: 2px dashed var(--border-strong);
       border-radius: var(--radius);
@@ -1473,12 +1537,12 @@
       max-width: 100%;
     }
 
-    #avisoList > .empty.avisos-empty .avisos-empty-ico {
+    #avisoList>.empty.avisos-empty .avisos-empty-ico {
       font-size: 2.5rem;
       margin-bottom: 12px;
     }
 
-    #avisoList > .empty.avisos-empty p {
+    #avisoList>.empty.avisos-empty p {
       max-width: 22em;
     }
 
@@ -1860,8 +1924,33 @@
       max-height: 95%;
       border-radius: 12px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-      cursor: default;
+      cursor: zoom-in;
+      transition: transform 0.3s cubic-bezier(0.2, 0, 0.2, 1);
       animation: zoomIn 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .image-viewer-overlay img.zoomed {
+      transform: scale(2);
+      cursor: zoom-out;
+    }
+
+    .image-viewer-hint {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.6);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      pointer-events: none;
+      opacity: 0.8;
+      transition: opacity 0.3s;
+    }
+
+    .image-viewer-overlay:has(img.zoomed) .image-viewer-hint {
+      opacity: 0;
     }
 
     @keyframes zoomIn {
@@ -2671,7 +2760,7 @@
         align-items: start;
       }
 
-      #avisoList > .empty {
+      #avisoList>.empty {
         grid-column: 1 / -1;
       }
 
@@ -3423,7 +3512,8 @@
             <span id="avisosCountBadge">—</span>
           </div>
         </div>
-        <button class="icon-btn-add admin-only" onclick="openAvisoModal(-1)"><span aria-hidden="true">➕</span>&nbsp;&nbsp;Novo aviso</button>
+        <button class="icon-btn-add admin-only" onclick="openAvisoModal(-1)"><span
+            aria-hidden="true">➕</span>&nbsp;&nbsp;Novo aviso</button>
       </div>
       <div id="avisoList">
         <div class="aviso-item info">
@@ -3447,15 +3537,16 @@
           <div class="aviso-item__main">
             <div class="aviso-item__meta">
               <span class="aviso-chip-type chip-info">ℹ️ Info</span>
-              <span class="aviso-date"><span class="aviso-cal-ico" aria-hidden="true">📅</span><span>Imprevisto</span></span>
+              <span class="aviso-date"><span class="aviso-cal-ico"
+                  aria-hidden="true">📅</span><span>Imprevisto</span></span>
             </div>
             <h4 class="aviso-title">Livros do ano para ler</h4>
             <div class="aviso-body">Livros de literatura para as provas:
 
-- A revolução dos bichos
-- O diário de Anne Frank
-- Quarto de despejo: O Diário de uma favelada
-- Vidas Secas</div>
+              - A revolução dos bichos
+              - O diário de Anne Frank
+              - Quarto de despejo: O Diário de uma favelada
+              - Vidas Secas</div>
             <div class="aviso-actions">
               <button class="icon-btn icon-btn-edit" onclick="openAvisoModal(1)">✏️ Editar</button>
               <button class="icon-btn icon-btn-del" onclick="deleteAviso(1)">✕ Excluir</button>
@@ -3475,7 +3566,7 @@
     // ── DATA ──
     const subColors = {
       'História': '#FF9F1C', 'Português': '#7B2FBE', 'Redação': '#9B59B6',
-      'Matemática': '#4361EE', 'Inglês': '#F72585', 'Geografia': '#E84393',
+      'Matemática': '#10B981', 'Inglês': '#F72585', 'Geografia': '#E84393',
       'Biologia': '#06D6A0', 'Literatura': '#8B5CF6', 'Física': '#3B82F6',
       'Proj. Flores': '#10B981', 'Ed. Física': '#059669', 'Química': '#EF4444',
       'Filosofia': '#6366F1', 'Arte': '#F59E0B', 'Intervalo': '#A0A0A0',
@@ -3719,13 +3810,13 @@
 
     let deveres = [
       {
-        id: 101,
-        materia: 'Química',
-        desc: 'Atividade do capítulo B2',
-        entrega: '10/05',
+        id: 102,
+        materia: 'Matemática',
+        desc: 'Exercícios: Teorema de Tales e Semelhança de Triângulos',
+        entrega: '15/05',
         done: false,
-        respostas: '01) B; 02) C; 03) A; 04) D; 05) B',
-        fotos: ['img/1.png', 'img/2.png', 'img/3.png', 'img/4.png', 'img/5.png']
+        respostas: `![Gabarito](img/gabarito.png)`,
+        fotos: ['img/1.png', 'img/2.png', 'img/3.png', 'img/4.png', 'img/5.png', 'img/6.png', 'img/7.png', 'img/8.png']
       }
     ];
 
@@ -4327,19 +4418,27 @@
                 ⚠️ A ordem das perguntas pode mudar, por isso é importante ver as fotos!
               </p>
             ` : ''}
-            <div class="respostas-grid">
-              ${d.respostas.split(';').map(item => {
-        const parts = item.trim().split(')');
-        const num = parts.length > 1 ? parts[0].trim() : '?';
-        const val = parts.length > 1 ? parts[1].trim() : item.trim();
-        return `
+            ${(d.materia === 'Matemática' || d.respostas.includes('![')) ? `
+              <div class="expandable-content" style="max-height: none; mask-image: none; -webkit-mask-image: none;">
+                ${d.respostas.includes('![') ?
+              d.respostas.replace(/!\[.*?\]\((.*?)\)/g, '<img src="$1" alt="Gabarito" onclick="openImageViewer(\'$1\')" style="cursor: zoom-in;">') :
+              d.respostas.split(';').map(item => `<div>${item}</div>`).join('')}
+              </div>
+            ` : `
+              <div class="respostas-grid">
+                ${d.respostas.split(';').map(item => {
+                const parts = item.trim().split(')');
+                const num = parts.length > 1 ? parts[0].trim() : '?';
+                const val = parts.length > 1 ? parts[1].trim() : item.trim();
+                return `
                   <div class="res-block">
                     <span class="res-num">${escHtml(num)}</span>
                     <span class="res-val">${escHtml(val)}</span>
                   </div>
                 `;
-      }).join('')}
-            </div>
+              }).join('')}
+              </div>
+            `}
           </div>
         ` : ''}
 
@@ -4434,12 +4533,22 @@
       const overlay = document.getElementById('imageViewer');
       const img = overlay.querySelector('img');
       img.src = url;
+      img.classList.remove('zoomed');
       overlay.style.display = 'flex';
     }
 
     function closeImageViewer() {
-      document.getElementById('imageViewer').style.display = 'none';
+      const overlay = document.getElementById('imageViewer');
+      overlay.querySelector('img').classList.remove('zoomed');
+      overlay.style.display = 'none';
     }
+
+    function toggleZoom(e) {
+      e.stopPropagation();
+      const img = document.querySelector('#imageViewer img');
+      img.classList.toggle('zoomed');
+    }
+
 
 
     // ── AVISOS ──
@@ -4636,7 +4745,8 @@ let avisos = ${JSON.stringify(avisos, null, 2)};
   <!-- ══════════ IMAGE VIEWER ══════════ -->
   <div class="image-viewer-overlay" id="imageViewer" onclick="closeImageViewer()">
     <button class="image-viewer-close" onclick="closeImageViewer()" title="Fechar (Esc)">✕</button>
-    <img src="" alt="Questão ampliada" onclick="event.stopPropagation()">
+    <img src="" alt="Questão ampliada" onclick="toggleZoom(event)">
+    <div class="image-viewer-hint">Clique na imagem para dar zoom</div>
   </div>
 
 </body>
