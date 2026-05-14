@@ -15,6 +15,10 @@
     <link rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&family=Outfit:wght@400;600&display=swap">
   </noscript>
+
+  <!-- Carrega a configuração local (Chaves de API) protegida no gitignore -->
+  <script src="config.js"></script>
+
   <style>
     :root {
       --bg: #F0F2F8;
@@ -2349,6 +2353,90 @@
       color: var(--text);
     }
 
+    .btn-calculadora {
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      color: #fff;
+      border: none;
+      padding: 16px 32px;
+      border-radius: 16px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      font-family: 'Nunito', sans-serif;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+      width: 100%;
+      max-width: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn-calculadora:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 28px rgba(16, 185, 129, 0.4);
+    }
+
+    /* ── MODERN INPUTS FOR CALCULATOR ── */
+    .calc-input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .calc-input-group label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text2);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .calc-input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .calc-input-wrapper .input-icon {
+      position: absolute;
+      left: 14px;
+      color: #94A3B8;
+      font-size: 1rem;
+    }
+
+    .calc-input {
+      width: 100%;
+      background: #F8FAFC;
+      border: 2px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 12px 14px 12px 38px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      transition: all 0.2s ease;
+      outline: none;
+      box-sizing: border-box;
+    }
+
+    .calc-input.no-icon {
+      padding-left: 16px;
+    }
+
+    .calc-input:focus {
+      background: #fff;
+      border-color: #3B82F6;
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+    }
+
+    .calc-input::placeholder {
+      color: #CBD5E1;
+      font-weight: 500;
+    }
+
     .login-error {
       font-size: 0.8rem;
       color: var(--accent);
@@ -2403,35 +2491,363 @@
       resize: vertical;
     }
 
-    /* ── EXPORT BUTTON ── */
-    .export-fab {
+    /* ── GALILEU AI ── */
+    .ai-fab {
       position: fixed;
-      bottom: 22px;
-      right: 18px;
-      z-index: 200;
-      background: linear-gradient(135deg, var(--primary), var(--purple));
+      bottom: 20px;
+      right: 20px;
+      z-index: 201;
+      background: linear-gradient(135deg, #0891B2 0%, #1D4ED8 100%);
       color: #fff;
-      border: none;
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
       border-radius: 50px;
-      padding: 13px 22px;
+      padding: 12px 22px;
       font-family: 'Nunito', sans-serif;
-      font-weight: 800;
-      font-size: 0.88rem;
+      font-weight: 900;
+      font-size: 0.95rem;
       cursor: pointer;
-      box-shadow: 0 6px 24px var(--primary-glow);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: ai-pulse 2s infinite;
+    }
+
+    @keyframes ai-pulse {
+      0% {
+        box-shadow: 0 10px 25px rgba(6, 182, 212, 0.3);
+      }
+
+      50% {
+        box-shadow: 0 10px 35px rgba(6, 182, 212, 0.6);
+      }
+
+      100% {
+        box-shadow: 0 10px 25px rgba(6, 182, 212, 0.3);
+      }
+    }
+
+    .ai-fab:hover {
+      transform: scale(1.08) translateY(-5px);
+      box-shadow: 0 15px 40px rgba(6, 182, 212, 0.5);
+    }
+
+    .ai-chat-window {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 400px;
+      height: 600px;
+      background: var(--bg);
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+      z-index: 1000;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      animation: ai-slide-in 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes ai-slide-in {
+      from {
+        transform: translateY(50px) scale(0.9);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+    }
+
+    .ai-chat-header {
+      background: linear-gradient(135deg, #06B6D4 0%, #3B82F6 100%);
+      padding: 16px 20px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ai-chat-header h3 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      margin: 0;
+      font-size: 1.1rem;
       display: flex;
       align-items: center;
       gap: 8px;
-      transition: transform var(--transition), box-shadow var(--transition);
     }
 
-    .export-fab:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 32px rgba(79, 70, 229, 0.3);
+    .ai-header-btns {
+      display: flex;
+      gap: 10px;
     }
 
-    .export-fab:active {
-      transform: scale(0.96);
+    .ai-header-btn {
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      transition: background 0.2s;
+    }
+
+    .ai-header-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .ai-chat-tabs {
+      display: flex;
+      gap: 8px;
+      padding: 10px 16px;
+      background: #F8FAFC;
+      border-bottom: 1px solid var(--border-strong);
+      overflow-x: auto;
+      scroll-behavior: smooth;
+    }
+
+    .ai-chat-tabs::-webkit-scrollbar {
+      height: 4px;
+    }
+
+    .ai-chat-tabs::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 4px;
+    }
+
+    .ai-chat-tab {
+      padding: 6px 12px;
+      background: #E2E8F0;
+      color: var(--text2);
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+      border: 1px solid transparent;
+    }
+
+    .ai-chat-tab:hover {
+      background: #CBD5E1;
+    }
+
+    .ai-chat-tab.active {
+      background: #EFF6FF;
+      color: #3B82F6;
+      border: 1px solid #BFDBFE;
+    }
+
+    .ai-chat-tab-close {
+      background: none;
+      border: none;
+      color: inherit;
+      opacity: 0.5;
+      font-size: 14px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      padding: 0 4px;
+      margin-left: 2px;
+      border-radius: 50%;
+    }
+
+    .ai-chat-tab-close:hover {
+      opacity: 1;
+      background: rgba(0, 0, 0, 0.1);
+    }
+
+    .ai-chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      background: #F8FAFC;
+    }
+
+    .ai-msg {
+      max-width: 85%;
+      padding: 12px 16px;
+      border-radius: 18px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      position: relative;
+      word-break: break-word;
+    }
+
+    .ai-msg.user {
+      align-self: flex-end;
+      background: #3B82F6;
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .ai-msg.bot {
+      align-self: flex-start;
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-bottom-left-radius: 4px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .ai-chat-input-area {
+      padding: 16px;
+      background: #fff;
+      border-top: 1px solid var(--border-strong);
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .ai-chat-input {
+      flex: 1;
+      background: #F1F5F9;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .ai-chat-input:focus {
+      border-color: #3B82F6;
+      background: #fff;
+    }
+
+    .ai-send-btn {
+      background: #3B82F6;
+      color: #fff;
+      border: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: transform 0.2s;
+    }
+
+    .ai-send-btn:hover {
+      transform: scale(1.05);
+      background: #2563EB;
+    }
+
+    .ai-typing {
+      font-size: 0.8rem;
+      color: var(--text3);
+      margin-left: 20px;
+      margin-bottom: 10px;
+      display: none;
+    }
+
+    /* Fix layout for embedded views */
+    #aiChatMain, #aiSettingsPanel {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      min-height: 0;
+      box-sizing: border-box;
+      background: var(--bg);
+    }
+
+    .ai-chat-header {
+      width: 100%;
+      box-sizing: border-box;
+      flex-shrink: 0;
+    }
+    
+    .ai-chat-tabs {
+      width: 100%;
+      box-sizing: border-box;
+      flex-shrink: 0;
+    }
+
+    .ai-chat-input-area {
+      width: 100%;
+      box-sizing: border-box;
+      flex-shrink: 0;
+    }
+
+
+
+
+    .ai-welcome {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 30px 20px;
+      gap: 15px;
+    }
+
+    .ai-welcome-icon {
+      font-size: 40px;
+      animation: ai-float 3s ease-in-out infinite;
+    }
+
+    @keyframes ai-float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    .ai-welcome h4 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 1.2rem;
+      color: var(--text);
+    }
+
+    .ai-welcome p {
+      font-size: 0.85rem;
+      color: var(--text2);
+      line-height: 1.5;
+    }
+
+    .ai-setup-options {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .ai-chat-window {
+        width: 100%;
+        height: 100%;
+        bottom: 0;
+        right: 0;
+        border-radius: 0;
+      }
+
+      .ai-fab {
+        bottom: 110px;
+      }
     }
 
     /* ── TOAST ── */
@@ -2991,6 +3407,233 @@
     .view.active {
       transform: translateZ(0);
     }
+    /* ── SIDEBAR E DICIONÁRIO ── */
+    /* Desktop: side-tab toggle button */
+    .sidebar-toggle-btn {
+      position: fixed;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-left: none;
+      padding: 16px 12px;
+      border-radius: 0 16px 16px 0;
+      box-shadow: 4px 0 16px rgba(0,0,0,0.08);
+      font-size: 1.5rem;
+      cursor: pointer;
+      z-index: 900;
+      transition: all 0.2s;
+    }
+    .sidebar-toggle-btn:hover { background: var(--bg-surface-hover); padding-left: 16px; }
+
+    /* Mobile: pill FAB at bottom-left */
+    .sidebar-mobile-fab {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 201;
+      background: linear-gradient(135deg, #6D28D9 0%, #9333EA 100%);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 12px 20px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(109, 40, 217, 0.35);
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .sidebar-mobile-fab:hover { transform: scale(1.06) translateY(-3px); }
+
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 380px;
+      min-width: 320px;
+      max-width: 80vw;
+      background: var(--bg);
+      box-shadow: 4px 0 24px rgba(0,0,0,0.15);
+      z-index: 1000;
+      transform: translateX(-100%);
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+    }
+    .sidebar.open { transform: translateX(0); }
+
+    .sidebar-resizer {
+      position: absolute;
+      right: -4px;
+      top: 0;
+      bottom: 0;
+      width: 8px;
+      cursor: col-resize;
+      background: transparent;
+      z-index: 10;
+      transition: background 0.2s;
+    }
+    .sidebar-resizer:hover, .sidebar-resizer.active {
+      background: var(--primary);
+    }
+
+    .sidebar-header {
+      padding: 24px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-surface);
+    }
+    .sidebar-header h3 { margin: 0; font-size: 1.2rem; }
+    .sidebar-close {
+      background: rgba(239,68,68,0.12);
+      border: 1.5px solid rgba(239,68,68,0.3);
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #ef4444;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+    .sidebar-close:hover { background: #ef4444; color: #fff; }
+    
+    .sidebar-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px;
+      position: relative;
+    }
+
+    .sidebar-view { display: none; animation: fadeIn 0.3s ease; }
+    .sidebar-view.active { display: block; }
+
+    .sidebar-back-btn {
+      background: none; border: none; color: var(--text3); font-weight: 700; font-family: 'Outfit'; font-size:0.9rem;
+      cursor: pointer; display: flex; align-items: center; margin-bottom: 24px; padding: 0; transition: color 0.2s;
+    }
+    .sidebar-back-btn:hover { color: var(--text); }
+
+    .util-card {
+      display: flex; align-items: center; gap: 16px; padding: 20px; border-radius: 16px; margin-bottom: 16px; cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s; border: 1px solid var(--border-light);
+    }
+    .util-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
+    .util-card.calc-card { background: linear-gradient(135deg, rgba(16,185,129,0.08), rgba(5,150,105,0.02)); border-color: rgba(16,185,129,0.2); }
+    .util-card.dict-card { background: linear-gradient(135deg, rgba(168,85,247,0.08), rgba(147,51,234,0.02)); border-color: rgba(168,85,247,0.2); }
+    
+    .util-icon { font-size: 2.2rem; }
+    .util-info h4 { margin: 0 0 4px; font-size: 1.05rem; color: var(--text); }
+    .util-info p { margin: 0; font-size: 0.85rem; color: var(--text3); }
+
+    .sidebar-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 999; display: none;
+      backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+    }
+    .sidebar-overlay.active { display: block; }
+
+    @media (max-width: 899px) {
+      .sidebar { width: 100% !important; max-width: none; min-width: unset; }
+      .sidebar-resizer { display: none; }
+      .sidebar-content { padding: 16px; }
+      .sidebar-header { padding: 16px 20px; }
+      /* On mobile: hide side-tab, show FAB */
+      .sidebar-toggle-btn { display: none; }
+      .sidebar-mobile-fab { display: flex; }
+      /* Galileu AI FAB stays at bottom-right, same level as Utilitários FAB */
+      .ai-fab { bottom: 20px; right: 20px; }
+      /* Chat window fills full screen on mobile */
+      .ai-chat-window {
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: 0;
+        border: none;
+      }
+    }
+
+
+    /* Dicionário interno */
+    .dict-search-form {
+      display: flex;
+      flex-direction: row;
+      align-items: stretch;
+      gap: 0;
+      margin-bottom: 8px;
+      width: 100%;
+      min-width: 0;
+    }
+    .dict-search-form .calc-input-wrapper {
+      flex: 1;
+      min-width: 0;
+      position: relative;
+    }
+    .dict-search-form #dictInput {
+      width: 100%;
+      box-sizing: border-box;
+      border-radius: 12px 0 0 12px;
+      border-right: none;
+      padding-right: 12px;
+    }
+    .dict-search-btn {
+      flex-shrink: 0;
+      width: 48px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 0 12px 12px 0;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .dict-search-btn:hover { background: #4338CA; }
+    .dict-validation-msg { color: #dc2626; font-size: 0.8rem; margin-top: 8px; display: none; margin-bottom: 16px; }
+    .dict-loading { text-align: center; color: var(--text-muted); padding: 20px; }
+    .dict-error-msg { text-align: center; color: #dc2626; padding: 20px; }
+    
+    .dict-word-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; border-bottom: 1px solid var(--border-light); padding-bottom: 16px; }
+    .dict-word-title { font-size: 2rem; font-weight: 700; margin: 0 0 4px; color: var(--text); line-height:1.2; }
+    .dict-phonetic { color: var(--accent); font-size: 1rem; margin:0; }
+
+    .dict-source-wrap { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border-light); }
+    .dict-source-link { color: var(--text3); font-size: 0.85rem; text-decoration: none; }
+    .dict-source-link:hover { color: var(--primary); text-decoration: underline; }
+
+    /* Wiktionary Content */
+    .wiktionary-content { font-family: 'Outfit', sans-serif; line-height: 1.6; font-size:0.95rem; overflow-x: hidden; word-break: break-word; }
+    .wiktionary-content h2 { font-size: 1.05rem; font-weight: 700; margin: 1.5rem 0 0.5rem; padding-left: 10px; border-left: 3px solid var(--accent); }
+    .wiktionary-content h3 { font-size: 0.95rem; font-weight: 600; margin: 1rem 0 0.4rem; color: var(--text); }
+    .wiktionary-content p { margin: 0.5rem 0; }
+    .wiktionary-content ul, .wiktionary-content ol { margin: 0.5rem 0 1rem; padding-left: 1.5rem; }
+    .wiktionary-content li { margin-bottom: 0.3rem; }
+    .wiktionary-content a { color: var(--accent); text-decoration: none; }
+    .wiktionary-content a:hover { text-decoration: underline; }
+    .wiktionary-content .toc { display: none; }
+    .wiktionary-content .wikitable-wrapper, .wiktionary-content .NavFrame { overflow-x: auto; display: block; }
+    .wiktionary-content table { border-collapse: collapse; margin: 12px 0; width: 100%; font-size:0.8rem; table-layout: fixed; }
+    .wiktionary-content th, .wiktionary-content td { border: 1px solid var(--border-light); padding: 5px 6px; text-align: left; word-break: break-word; }
+    .wiktionary-content .thumb { display: none; }
+    .wiktionary-content .mw-editsection { display: none; }
+    .wiktionary-content dl { margin: 0.5rem 0; padding-left: 1rem; }
+    .wiktionary-content dt { font-weight: 700; }
+    .wiktionary-content dd { margin-left: 1rem; }
   </style>
 </head>
 
@@ -4626,55 +5269,8 @@
       showToast('Aviso excluído.');
     }
 
-    // ── EXPORT PAGE ──
-    function exportPage() {
-      closeAllModals();
-
-      let html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-
-      // 1. Substituir dados pelos dados atuais em memória
-      const newData = `/* ===DATA_START=== */
-let rawSchedule = ${JSON.stringify(rawSchedule, null, 2)};
-let schedule = rawSchedule.map(buildDay);
-
-const provasRaw = ${JSON.stringify(provas.map(({ soon: _s, ...p }) => p), null, 2)};
-let provas = provasRaw.map(p=>({...p, soon:soonForProva(p)}));
-
-let deveres = ${JSON.stringify(deveres, null, 2)};
-
-let avisos = ${JSON.stringify(avisos, null, 2)};
-/* ===DATA_END=== */`;
-
-      html = html.replace(/\/\* ===DATA_START=== \*\/([\s\S]*?)\/\* ===DATA_END=== \*\//, newData);
-
-      // 2. Garantir que só a view home esteja ativa (independente de onde o usuário estava)
-      html = html.replace(/class="view"/g, 'class="view"');
-      html = html.replace(/class="view" id="view-home"/, 'class="view" id="view-home"');
-
-      // 3. Desabilitar carregamento do localStorage na página exportada
-      //    (usa sempre os dados embutidos no arquivo)
-      html = html.replace('/* localStorage desabilitado na versão exportada */', '/* localStorage desabilitado na versão exportada */');
-
-      // 4. Remover estado admin (não exportar sessão logada)
-      html = html.replace(/<body class="admin-mode">/, '<body>');
-      html = html.replace(/<body /, '<body ');
-
-      // 5. Fechar todos os modais
-      html = html.replace(/(<div class="modal-overlay"[^>]+style=")display:[^"]*(")/g, '$1display:none$2');
-
-      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'colegio-galileu.html';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(a.href);
-      showToast('Página exportada com sucesso!');
-    }
-
     function closeAllModals() {
-      ['loginModal', 'avisoModal', 'deverModal', 'deverDetailModal', 'quizModal', 'conteudoModal', 'scheduleModal', 'escolhaMateriaModal'].forEach(id => {
+      ['loginModal', 'avisoModal', 'deverModal', 'deverDetailModal', 'quizModal', 'conteudoModal', 'scheduleModal', 'escolhaMateriaModal', 'calculadoraModal', 'addNotaModal'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.style.display = 'none';
       });
@@ -4740,6 +5336,665 @@ let avisos = ${JSON.stringify(avisos, null, 2)};
         closeAllModals();
       }
     });
+
+    // ── GALILEU AI LOGIC ──
+    const AI_CONFIG_KEY = 'galileu_ai_config';
+    const AI_CHATS_KEY = 'galileu_ai_chats';
+    const OPENROUTER_KEY = window.CONFIG?.OPENROUTER_KEY || '';
+
+    let aiConfig = JSON.parse(localStorage.getItem(AI_CONFIG_KEY)) || { setupDone: false, style: 'detailed', model: 'google/gemma-4-26b-a4b-it', customApiKey: '', customPrompt: '' };
+    let aiChats = JSON.parse(localStorage.getItem(AI_CHATS_KEY)) || [];
+    let currentChatId = aiChats.length > 0 ? aiChats[0].id : null;
+
+    // Default label for the AI
+    document.addEventListener('DOMContentLoaded', () => {
+      const badge = document.getElementById('aiModelBadge');
+      if (badge) {
+        badge.textContent = 'TESTE';
+      }
+    });
+
+    function saveAIChats() {
+      localStorage.setItem(AI_CHATS_KEY, JSON.stringify(aiChats));
+      renderAIChatTabs();
+    }
+
+    function renderAIChatTabs() {
+      const container = document.getElementById('aiChatTabs');
+      if (!container) return;
+      container.innerHTML = '';
+
+      aiChats.forEach(chat => {
+        const tab = document.createElement('div');
+        tab.className = 'ai-chat-tab' + (chat.id === currentChatId ? ' active' : '');
+
+        const titleSpan = document.createElement('span');
+        titleSpan.textContent = chat.title || 'Nova Conversa';
+        titleSpan.onclick = () => switchAIChat(chat.id);
+
+        const closeBtn = document.createElement('button');
+        closeBtn.className = 'ai-chat-tab-close';
+        closeBtn.innerHTML = '✕';
+        closeBtn.title = 'Apagar chat';
+        closeBtn.onclick = (e) => {
+          e.stopPropagation();
+          deleteAIChat(chat.id);
+        };
+
+        tab.appendChild(titleSpan);
+        tab.appendChild(closeBtn);
+        container.appendChild(tab);
+      });
+    }
+
+    function switchAIChat(id) {
+      currentChatId = id;
+      renderAIChatTabs();
+      renderCurrentChatMessages();
+    }
+
+    function deleteAIChat(id) {
+      if (!confirm("Tem certeza que deseja apagar este chat?")) return;
+      aiChats = aiChats.filter(c => c.id !== id);
+      if (aiChats.length === 0) {
+        newAIChat();
+      } else {
+        if (currentChatId === id) {
+          currentChatId = aiChats[0].id;
+        }
+        saveAIChats();
+        renderCurrentChatMessages();
+      }
+    }
+
+    function renderCurrentChatMessages() {
+      const container = document.getElementById('aiChatMessages');
+      container.innerHTML = '';
+
+      const chat = aiChats.find(c => c.id === currentChatId);
+      if (!chat || !chat.messages || chat.messages.length === 0) {
+        if (!aiConfig.setupDone) {
+          showAIWelcome();
+        } else {
+          container.innerHTML = '<div class="ai-msg bot">Olá! Eu sou o assistente do Galileu. Como posso te ajudar com os estudos hoje?</div>';
+        }
+        return;
+      }
+
+      chat.messages.forEach(msg => {
+        const div = document.createElement('div');
+        div.className = `ai-msg ${msg.role === 'user' ? 'user' : 'bot'}`;
+        if (msg.role === 'bot') {
+          div.innerHTML = marked.parse(msg.content);
+        } else {
+          div.textContent = msg.content;
+        }
+        container.appendChild(div);
+      });
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function openAIChat() {
+      document.getElementById('aiChatWindow').style.display = 'flex';
+      if (aiChats.length === 0) {
+        newAIChat();
+      } else {
+        renderAIChatTabs();
+        renderCurrentChatMessages();
+      }
+
+      if (aiConfig.setupDone) {
+        document.getElementById('aiChatInput').focus();
+      }
+    }
+
+    function closeAIChat() {
+      document.getElementById('aiChatWindow').style.display = 'none';
+    }
+
+    function newAIChat() {
+      const newId = Date.now();
+      aiChats.unshift({
+        id: newId,
+        title: 'Nova Conversa',
+        messages: []
+      });
+      currentChatId = newId;
+      saveAIChats();
+      renderCurrentChatMessages();
+
+      if (aiConfig.setupDone) {
+        document.getElementById('aiChatInput').focus();
+      }
+    }
+
+    function showAIWelcome() {
+      const container = document.getElementById('aiChatMessages');
+      container.innerHTML = `
+        <div class="ai-welcome">
+          <div class="ai-welcome-icon">✨</div>
+          <h4>Bem-vindo ao Galileu AI!</h4>
+          <p>Como você prefere que eu responda aos seus estudos?</p>
+          <div class="ai-setup-options">
+            <button class="btn btn-primary" onclick="startAIWithStyle('concise')" style="flex:1">Conciso</button>
+            <button class="btn btn-primary" onclick="startAIWithStyle('detailed')" style="flex:1">Detalhado</button>
+          </div>
+          <p style="font-size: 0.7rem; opacity: 0.7;">Você pode mudar isso depois nas configurações ⚙️</p>
+        </div>
+      `;
+    }
+
+    function startAIWithStyle(style) {
+      aiConfig.style = style;
+      aiConfig.setupDone = true;
+      localStorage.setItem(AI_CONFIG_KEY, JSON.stringify(aiConfig));
+      renderCurrentChatMessages();
+      document.getElementById('aiChatInput').focus();
+    }
+
+    function openAISettings() {
+      // Show settings panel inside the chat window
+      document.getElementById('aiChatMain').style.display = 'none';
+      document.getElementById('aiBtnNew').style.visibility = 'hidden';
+      const panel = document.getElementById('aiSettingsPanel');
+      panel.style.display = 'flex';
+      updateAIStyleButtons();
+      // Populate fields
+      const promptInput = document.getElementById('aiCustomPrompt');
+      if (promptInput) promptInput.value = aiConfig.customPrompt || '';
+      const sel = document.getElementById('aiModelSelect');
+      if (sel) sel.value = aiConfig.model || 'google/gemma-4-26b-a4b-it';
+      const keyInput = document.getElementById('aiCustomApiKey');
+      if (keyInput) keyInput.value = aiConfig.customApiKey || '';
+      
+      // Reset advanced lock UI on open
+      document.getElementById('aiAdvancedPasswordRow').style.display = 'none';
+      document.getElementById('aiAdvancedPwdError').style.display = 'none';
+      document.getElementById('aiAdvancedToggleBtn').style.display = 'flex';
+      
+      if (!advancedUnlocked) {
+        document.getElementById('aiAdvancedContent').style.display = 'none';
+        document.getElementById('aiAdvancedLockIcon').textContent = '🔒';
+        document.getElementById('aiAdvancedPwd').value = '';
+      } else {
+        document.getElementById('aiAdvancedContent').style.display = 'block';
+        document.getElementById('aiAdvancedLockIcon').textContent = '🔓';
+        document.getElementById('aiAdvancedToggleBtn').style.display = 'none';
+      }
+    }
+
+    function showAdvancedPasswordInput() {
+      if (advancedUnlocked) return;
+      document.getElementById('aiAdvancedPasswordRow').style.display = 'flex';
+      document.getElementById('aiAdvancedToggleBtn').style.display = 'none';
+      setTimeout(() => document.getElementById('aiAdvancedPwd').focus(), 100);
+    }
+
+    function closeAISettings() {
+      document.getElementById('aiSettingsPanel').style.display = 'none';
+      document.getElementById('aiChatMain').style.display = 'flex';
+      document.getElementById('aiBtnNew').style.visibility = 'visible';
+    }
+
+    let advancedUnlocked = false;
+
+    function tryUnlockAdvanced() {
+      const pwd = document.getElementById('aiAdvancedPwd').value;
+      if (pwd === 'openrouter') {
+        advancedUnlocked = true;
+        document.getElementById('aiAdvancedContent').style.display = 'block';
+        document.getElementById('aiAdvancedLockIcon').textContent = '🔓';
+        document.getElementById('aiAdvancedPasswordRow').style.display = 'none';
+        document.getElementById('aiAdvancedToggleBtn').style.display = 'none';
+        document.getElementById('aiAdvancedPwdError').style.display = 'none';
+        // Restore saved values
+        const sel = document.getElementById('aiModelSelect');
+        if (sel) sel.value = aiConfig.model || 'google/gemma-4-26b-a4b-it';
+        const keyInput = document.getElementById('aiCustomApiKey');
+        if (keyInput) keyInput.value = aiConfig.customApiKey || '';
+      } else {
+        document.getElementById('aiAdvancedPwdError').style.display = 'block';
+      }
+    }
+
+    function saveAIAdvancedSettings() {
+      const promptInput = document.getElementById('aiCustomPrompt');
+      if (promptInput) aiConfig.customPrompt = promptInput.value.trim();
+      
+      if (advancedUnlocked) {
+        const sel = document.getElementById('aiModelSelect');
+        const keyInput = document.getElementById('aiCustomApiKey');
+        if (sel) aiConfig.model = sel.value;
+        if (keyInput) aiConfig.customApiKey = keyInput.value.trim();
+      }
+      
+      localStorage.setItem(AI_CONFIG_KEY, JSON.stringify(aiConfig));
+      closeAISettings();
+      showToast('Configurações salvas!');
+    }
+
+    function setAIStyle(style) {
+      aiConfig.style = style;
+      aiConfig.setupDone = true;
+      localStorage.setItem(AI_CONFIG_KEY, JSON.stringify(aiConfig));
+      updateAIStyleButtons();
+      showToast(`Modo ${style === 'concise' ? 'Conciso' : 'Detalhado'} ativado!`);
+    }
+
+    function updateAIStyleButtons() {
+      const isConcise = aiConfig.style === 'concise';
+      document.getElementById('btnAiConcise').className = isConcise ? 'btn btn-primary' : 'btn btn-secondary';
+      document.getElementById('btnAiDetailed').className = !isConcise ? 'btn btn-primary' : 'btn btn-secondary';
+    }
+
+    async function sendAIMessage() {
+      const input = document.getElementById('aiChatInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      addAIMessage(text, 'user');
+      input.value = '';
+
+      const typing = document.getElementById('aiTyping');
+      typing.style.display = 'block';
+
+      const messagesContainer = document.getElementById('aiChatMessages');
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+      const selectedModel = aiConfig.model || 'google/gemma-4-26b-a4b-it';
+      const hasOwnKey = !!(aiConfig.customApiKey && aiConfig.customApiKey.length > 10);
+
+      // Build system prompt
+      let systemPrompt;
+      if (hasOwnKey) {
+        // Liberal mode: only the custom prompt (if any), otherwise minimal
+        systemPrompt = aiConfig.customPrompt ||
+          "Você é um assistente inteligente e prestativo. Responda em português.";
+      } else {
+        const basePrompt = "Você é o Galileu AI, tutor do Colégio Galileu. Escopo: Apenas matérias escolares e a plataforma do Colégio. Recuse outros temas brevemente. Diretriz de Resposta: Seja ultra-conciso. Máximo de 3 frases ou uma lista curta. Use linguagem simples para alunos. Restrição: Proibido introduções (ex: 'Claro!', 'Entendi') ou saudações. Vá direto ao ponto. Visual: Use no máximo 1 emoji por resposta, sempre ao final. Não use negrito desnecessário.";
+        const modeExtra = aiConfig.style === 'concise'
+          ? " MODO ATUAL: Responda de forma extremamente concisa e direta ao ponto."
+          : " MODO ATUAL: Responda de forma detalhada e didática (mas ainda respeitando o limite razoável de texto).";
+        const customExtra = aiConfig.customPrompt ? ` INSTRUÇÕES EXTRAS: ${aiConfig.customPrompt}` : '';
+        systemPrompt = basePrompt + modeExtra + customExtra;
+      }
+
+      // Pick the right API key: custom > nemotron-specific > gemma (default)
+      const NEMOTRON_KEY = window.CONFIG?.NEMOTRON_KEY || '';
+      let activeKey;
+      if (hasOwnKey) {
+        activeKey = aiConfig.customApiKey;
+      } else if (selectedModel.includes('nemotron')) {
+        activeKey = NEMOTRON_KEY || OPENROUTER_KEY;
+      } else {
+        activeKey = OPENROUTER_KEY;
+      }
+
+      const chat = aiChats.find(c => c.id === currentChatId);
+      const history = chat && chat.messages ? chat.messages : [];
+
+      try {
+        let response;
+        const payload = {
+          "model": selectedModel,
+          "messages": [
+            { "role": "system", "content": systemPrompt },
+            ...history
+          ]
+        };
+
+        if (activeKey) {
+
+          // Desenvolvimento Local
+          response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+            method: "POST",
+            headers: {
+              "Authorization": `Bearer ${activeKey}`,
+              "Content-Type": "application/json",
+              "HTTP-Referer": window.location.origin || "https://colegiogalileu.local",
+              "X-Title": "Colégio Galileu Portal"
+            },
+            body: JSON.stringify(payload)
+          });
+        } else {
+          // Produção (Vercel API)
+          response = await fetch("/api/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+        }
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          console.error('OpenRouter Error:', data);
+          throw new Error(data.error?.message || 'Erro na API');
+        }
+
+        const reply = data.choices[0].message.content;
+        addAIMessage(reply, 'bot');
+      } catch (error) {
+        console.error("Erro completo:", error);
+        addAIMessage("Ops! Tive um problema ao me conectar. Detalhe: " + error.message, 'bot');
+      } finally {
+        typing.style.display = 'none';
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+      }
+    }
+
+    function addAIMessage(text, side) {
+      const container = document.getElementById('aiChatMessages');
+      const div = document.createElement('div');
+      div.className = `ai-msg ${side}`;
+
+      if (side === 'bot') {
+        // Usa fallback try-catch caso o marked dê problema ou não tenha carregado a tempo
+        try { div.innerHTML = marked.parse(text); } catch (e) { div.textContent = text; }
+      } else {
+        div.textContent = text;
+      }
+
+      container.appendChild(div);
+      container.scrollTop = container.scrollHeight;
+
+      // Salva no histórico da aba atual
+      const chat = aiChats.find(c => c.id === currentChatId);
+      if (chat) {
+        if (!chat.messages) chat.messages = [];
+        chat.messages.push({ role: side === 'bot' ? 'assistant' : 'user', content: text });
+
+        // Define título da aba com base na primeira mensagem do usuário
+        if (side === 'user' && chat.messages.length === 1) {
+          const words = text.split(' ').slice(0, 3).join(' ');
+          chat.title = words.length > 20 ? words.substring(0, 20) + '...' : words;
+          renderAIChatTabs();
+        }
+
+        saveAIChats();
+      }
+    }
+
+    // ── CALCULADORA E NOTAS SALVAS ──
+    const NOTAS_SALVAS_KEY = 'galileu_notas_salvas';
+    let notasSalvas = JSON.parse(localStorage.getItem(NOTAS_SALVAS_KEY)) || [];
+
+    function switchCalculadoraTab(tab) {
+      document.getElementById('calcTabCalculadora').style.display = tab === 'calculadora' ? 'block' : 'none';
+      document.getElementById('calcTabSalvas').style.display = tab === 'salvas' ? 'block' : 'none';
+
+      const btns = document.querySelectorAll('#sidebar-calc .action-tab');
+      if(btns.length >= 2) {
+        btns[0].classList.toggle('active', tab === 'calculadora');
+        btns[1].classList.toggle('active', tab === 'salvas');
+      }
+    }
+
+    function calculateMedia() {
+      const p1Str = document.getElementById('calcP1').value;
+      const p2Str = document.getElementById('calcP2').value;
+      const sStr = document.getElementById('calcSomativa').value;
+
+      const p1 = parseFloat(p1Str);
+      const p2 = parseFloat(p2Str);
+      const s = parseFloat(sStr);
+
+      const resEl = document.getElementById('calcResult');
+      const feedEl = document.getElementById('calcFeedback');
+
+      let vals = 0;
+      let sum = 0;
+      let missingName = "";
+
+      if (!isNaN(p1)) { vals++; sum += p1; } else { missingName = "Prova 1 (P1)"; }
+      if (!isNaN(p2)) { vals++; sum += p2; } else { missingName = "Prova 2 (P2)"; }
+      if (!isNaN(s)) { vals++; sum += s; } else { missingName = "Avaliação Somativa"; }
+
+      if (vals === 3) {
+        const media = sum / 3;
+        resEl.textContent = media.toFixed(1);
+        if (media >= 6) {
+          resEl.style.color = '#10B981';
+          feedEl.textContent = 'Parabéns! Você alcançou a média.';
+        } else {
+          resEl.style.color = '#EF4444';
+          feedEl.textContent = 'Você ficou abaixo da média (6.0).';
+        }
+      } else if (vals === 2) {
+        const needed = 18 - sum;
+        resEl.style.color = '#3B82F6';
+        if (needed <= 0) {
+          resEl.textContent = 'Aprovado!';
+          feedEl.textContent = `Você já atingiu os pontos necessários! Pode tirar 0 na ${missingName}.`;
+        } else if (needed > 10) {
+          resEl.textContent = needed.toFixed(1);
+          resEl.style.color = '#EF4444';
+          feedEl.textContent = `Matematicamente impossível passar (você precisa de mais de 10 na ${missingName}).`;
+        } else {
+          resEl.textContent = needed.toFixed(1);
+          feedEl.textContent = `Você precisa tirar exatamente esta nota na ${missingName} para fechar o trimestre com média 6.0.`;
+        }
+      } else {
+        resEl.textContent = '--';
+        resEl.style.color = '#3B82F6';
+        feedEl.textContent = 'Digite pelo menos 2 notas para a calculadora prever quanto você precisa na avaliação que está faltando.';
+      }
+    }
+
+    function renderNotasSalvas() {
+      const container = document.getElementById('savedNotasContainer');
+      container.innerHTML = '';
+      if (notasSalvas.length === 0) {
+        container.innerHTML = '<p style="text-align:center; color:var(--text3); font-size: 0.9rem; margin-top:20px;">Nenhuma matéria salva ainda.</p>';
+        return;
+      }
+
+      notasSalvas.forEach((n, idx) => {
+        const sum = (n.p1 || 0) + (n.p2 || 0) + (n.s || 0);
+        const media = (sum / 3).toFixed(1);
+        const color = media >= 6 ? '#10B981' : '#EF4444';
+
+        container.innerHTML += `
+          <div style="background:#F8FAFC; border:1px solid var(--border-strong); border-radius:12px; padding:14px; position:relative;">
+            <button onclick="deleteNota(${idx})" style="position:absolute; right:12px; top:12px; background:none; border:none; color:#ef4444; cursor:pointer;">🗑️</button>
+            <h4 style="margin:0 0 8px 0; font-size:1.05rem;">${n.nome}</h4>
+            <div style="display:flex; justify-content:space-between; font-size:0.85rem; color:var(--text2); margin-bottom:8px;">
+              <span>P1: <b>${n.p1 || '-'}</b></span>
+              <span>P2: <b>${n.p2 || '-'}</b></span>
+              <span>Som: <b>${n.s || '-'}</b></span>
+            </div>
+            <div style="font-weight:bold; color:${color}; font-size:1.1rem; text-align:right;">Média: ${media}</div>
+          </div>
+        `;
+      });
+    }
+
+    function saveNovaNota() {
+      const nome = document.getElementById('addNotaNome').value.trim();
+      const p1 = parseFloat(document.getElementById('addNotaP1').value);
+      const p2 = parseFloat(document.getElementById('addNotaP2').value);
+      const s = parseFloat(document.getElementById('addNotaS').value);
+
+      if (!nome) {
+        showToast('Digite o nome da matéria!');
+        return;
+      }
+
+      notasSalvas.push({ nome, p1: isNaN(p1) ? 0 : p1, p2: isNaN(p2) ? 0 : p2, s: isNaN(s) ? 0 : s });
+      localStorage.setItem(NOTAS_SALVAS_KEY, JSON.stringify(notasSalvas));
+      openSidebarView('calc');
+      switchCalculadoraTab('salvas');
+      renderNotasSalvas();
+      showToast('Notas salvas com sucesso!');
+    }
+
+    function deleteNota(idx) {
+      if (!confirm("Apagar notas desta matéria?")) return;
+      notasSalvas.splice(idx, 1);
+      localStorage.setItem(NOTAS_SALVAS_KEY, JSON.stringify(notasSalvas));
+      renderNotasSalvas();
+    }
+
+    // ── SIDEBAR & DICIONÁRIO LOGIC ──
+    function toggleSidebar() {
+      const sidebar = document.getElementById('utilsSidebar');
+      const overlay = document.getElementById('sidebarOverlay');
+      const isOpen = sidebar.classList.contains('open');
+      
+      if(isOpen) {
+        sidebar.classList.remove('open');
+        overlay.classList.remove('active');
+      } else {
+        sidebar.classList.add('open');
+        overlay.classList.add('active');
+        openSidebarView('home');
+      }
+    }
+
+    function openSidebarView(viewId) {
+      document.querySelectorAll('.sidebar-view').forEach(v => v.classList.remove('active'));
+      document.getElementById('sidebar-' + viewId).classList.add('active');
+
+      // Auto-expand sidebar to minimum usable width on desktop
+      const sidebar = document.getElementById('utilsSidebar');
+      if (window.innerWidth > 899) {
+        const currentWidth = sidebar.offsetWidth;
+        if (currentWidth < 380) sidebar.style.width = '380px';
+      }
+
+      if(viewId === 'calc') {
+        switchCalculadoraTab('calculadora');
+        renderNotasSalvas();
+      } else if(viewId === 'add-nota') {
+        document.getElementById('addNotaNome').value = '';
+        document.getElementById('addNotaP1').value = '';
+        document.getElementById('addNotaP2').value = '';
+        document.getElementById('addNotaS').value = '';
+      } else if(viewId === 'dict') {
+        setTimeout(() => document.getElementById('dictInput').focus(), 100);
+      }
+    }
+
+    // Sidebar resize logic
+    document.addEventListener('DOMContentLoaded', () => {
+      const sidebar = document.getElementById('utilsSidebar');
+      const resizer = document.getElementById('sidebarResizer');
+      let isResizing = false;
+
+      if(resizer) {
+        resizer.addEventListener('mousedown', (e) => {
+          isResizing = true;
+          resizer.classList.add('active');
+          document.body.style.cursor = 'col-resize';
+          document.body.style.userSelect = 'none';
+        });
+
+        document.addEventListener('mousemove', (e) => {
+          if (!isResizing) return;
+          let newWidth = e.clientX;
+          if (newWidth < 300) newWidth = 300;
+          if (newWidth > window.innerWidth * 0.8) newWidth = window.innerWidth * 0.8;
+          sidebar.style.width = newWidth + 'px';
+        });
+
+        document.addEventListener('mouseup', () => {
+          if (isResizing) {
+            isResizing = false;
+            resizer.classList.remove('active');
+            document.body.style.cursor = '';
+            document.body.style.userSelect = '';
+          }
+        });
+      }
+    });
+
+    // Dicionário API
+    const WIKTIONARY_API = 'https://pt.wiktionary.org/w/api.php';
+
+    async function searchDict(e) {
+      if(e) e.preventDefault();
+      const input = document.getElementById('dictInput').value.trim();
+      const valMsg = document.getElementById('dictValidationMsg');
+      const resContainer = document.getElementById('dictResult');
+      const loadMsg = document.getElementById('dictLoading');
+      const errMsg = document.getElementById('dictErrorMsg');
+      
+      if(!input) {
+        valMsg.style.display = 'block';
+        resContainer.style.display = 'none';
+        return;
+      }
+      
+      valMsg.style.display = 'none';
+      errMsg.style.display = 'none';
+      resContainer.style.display = 'none';
+      loadMsg.style.display = 'block';
+
+      try {
+        const response = await fetch(`${WIKTIONARY_API}?action=parse&page=${encodeURIComponent(input)}&format=json&prop=text&origin=*`);
+        const data = await response.json();
+
+        loadMsg.style.display = 'none';
+
+        if (data.error) {
+          errMsg.textContent = 'Palavra não encontrada no dicionário.';
+          errMsg.style.display = 'block';
+          return;
+        }
+
+        renderDictResult(data.parse);
+      } catch (error) {
+        loadMsg.style.display = 'none';
+        errMsg.textContent = 'Erro de conexão. Tente novamente.';
+        errMsg.style.display = 'block';
+      }
+    }
+
+    function renderDictResult(parseData) {
+      const word = parseData.title || '';
+      const html = parseData.text && parseData.text['*'] ? parseData.text['*'] : '';
+
+      document.getElementById('dictWordTitle').textContent = word;
+      
+      const container = document.getElementById('dictMeaningsContainer');
+      container.innerHTML = html;
+
+      const phoneticsSpan = container.querySelector('.IPA');
+      if(phoneticsSpan) {
+        document.getElementById('dictPhonetic').textContent = phoneticsSpan.textContent;
+      } else {
+        document.getElementById('dictPhonetic').textContent = '';
+      }
+
+      container.querySelectorAll('.navbox, .sistersitebox').forEach(el => el.style.display = 'none');
+
+      document.getElementById('dictSourceLink').href = 'https://pt.wiktionary.org/wiki/' + encodeURIComponent(word).replace(/%20/g, '_');
+      document.getElementById('dictResult').style.display = 'block';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('dictSearchForm')?.addEventListener('submit', searchDict);
+      
+      document.getElementById('dictMeaningsContainer')?.addEventListener('click', function(e) {
+        const a = e.target.closest('a[href^="/wiki/"]');
+        if (a) {
+          e.preventDefault();
+          const m = a.getAttribute('href').match(/^\/wiki\/([^#?]+)/);
+          if (m) {
+            const w = decodeURIComponent(m[1].replace(/_/g, ' ')).trim();
+            document.getElementById('dictInput').value = w;
+            searchDict();
+          }
+        }
+      });
+    });
+
+    function deleteNota(idx) {
+      if (!confirm("Apagar notas desta matéria?")) return;
+      notasSalvas.splice(idx, 1);
+      localStorage.setItem(NOTAS_SALVAS_KEY, JSON.stringify(notasSalvas));
+      renderNotasSalvas();
+    }
   </script>
 
   <!-- ══════════ IMAGE VIEWER ══════════ -->
@@ -4748,6 +6003,271 @@ let avisos = ${JSON.stringify(avisos, null, 2)};
     <img src="" alt="Questão ampliada" onclick="toggleZoom(event)">
     <div class="image-viewer-hint">Clique na imagem para dar zoom</div>
   </div>
+
+  <!-- ══════════ GALILEU AI ══════════ -->
+  <button class="ai-fab" onclick="openAIChat()">
+    <span>✨ Galileu AI</span>
+  </button>
+
+  <div class="ai-chat-window" id="aiChatWindow">
+    <div class="ai-chat-header">
+      <h3>✨ Galileu AI <span
+          style="font-size: 0.65rem; background: rgba(255,255,255,0.25); padding: 3px 8px; border-radius: 12px; margin-left: 8px; text-transform: uppercase; font-weight: 800; letter-spacing: 0.5px;" id="aiModelBadge">TESTE</span>
+      </h3>
+      <div class="ai-header-btns">
+        <button class="ai-header-btn" id="aiBtnNew" onclick="newAIChat()" title="Novo Chat">＋</button>
+        <button class="ai-header-btn" id="aiBtnSettings" onclick="openAISettings()" title="Configurações">⚙️</button>
+        <button class="ai-header-btn" onclick="closeAIChat()" title="Fechar">✕</button>
+      </div>
+    </div>
+
+    <!-- Vista principal: chat -->
+    <div id="aiChatMain">
+      <div class="ai-chat-tabs" id="aiChatTabs"></div>
+      <div class="ai-chat-messages" id="aiChatMessages">
+        <div class="ai-msg bot">Olá! Eu sou o assistente do Galileu. Como posso te ajudar com os estudos hoje?</div>
+      </div>
+      <div class="ai-typing" id="aiTyping">Galileu está pensando...</div>
+      <div class="ai-chat-input-area">
+        <input type="text" class="ai-chat-input" id="aiChatInput" placeholder="Pergunte qualquer coisa..."
+          onkeydown="if(event.key==='Enter')sendAIMessage()">
+        <button class="ai-send-btn" onclick="sendAIMessage()">✈️</button>
+      </div>
+    </div>
+
+    <!-- Vista: Configurações (dentro do chat) -->
+    <div id="aiSettingsPanel" style="display:none; flex-direction:column; flex:1; overflow:hidden;">
+      <div style="padding:16px 20px; border-bottom:1px solid var(--border-light); display:flex; align-items:center; gap:12px;">
+        <button onclick="closeAISettings()" style="background:none;border:none;font-size:1.2rem;cursor:pointer;color:var(--text3);line-height:1;">←</button>
+        <span style="font-weight:800; font-size:1rem;">Configurações da IA</span>
+      </div>
+      <div style="flex:1; overflow-y:auto; padding:20px;">
+
+        <!-- Modo de resposta -->
+        <div class="form-group" style="margin-bottom:20px;">
+          <label style="display:block; margin-bottom:8px; font-size:0.8rem; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; color:var(--text2);">Modo de Resposta</label>
+          <div style="display: flex; gap: 10px;">
+            <button id="btnAiConcise" class="btn btn-secondary" style="flex:1" onclick="setAIStyle('concise')">Concisa</button>
+            <button id="btnAiDetailed" class="btn btn-secondary" style="flex:1" onclick="setAIStyle('detailed')">Detalhada</button>
+          </div>
+        </div>
+
+        <!-- Prompt personalizado -->
+        <div class="form-group" style="margin-bottom:24px;">
+          <label style="display:block; margin-bottom:6px; font-size:0.8rem; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; color:var(--text2);">Prompt Personalizado</label>
+          <textarea id="aiCustomPrompt" class="form-input"
+            placeholder="Ex: Responda sempre em tópicos, use exemplos práticos, seja motivador..."
+            rows="4" style="width:100%; box-sizing:border-box; resize:vertical; min-height:90px;"></textarea>
+          <p style="font-size:0.75rem; color:var(--text3); margin-top:6px;">Acrescenta instruções extras ao comportamento da IA. O código base ainda prevalece.</p>
+        </div>
+
+        <!-- Botão Configurações Avançadas -->
+        <div id="aiAdvancedLockSection" style="border-top:1px solid var(--border-light); padding-top:20px;">
+          <div id="aiAdvancedToggleBtn" onclick="showAdvancedPasswordInput()" style="display:flex; align-items:center; justify-content:space-between; cursor:pointer; padding:8px 0;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span>⚡</span>
+              <span style="font-size:0.9rem; font-weight:800; color:var(--text2); text-transform:uppercase; letter-spacing:0.5px;">Configurações Avançadas</span>
+            </div>
+            <span id="aiAdvancedLockIcon" style="font-size:1.1rem;">🔒</span>
+          </div>
+          
+          <div id="aiAdvancedPasswordRow" style="display:none; gap:8px; margin-top:12px;">
+            <input type="password" id="aiAdvancedPwd" class="form-input" placeholder="Senha..." style="flex:1;"
+              onkeydown="if(event.key==='Enter')tryUnlockAdvanced()">
+            <button class="btn btn-secondary" onclick="tryUnlockAdvanced()">Entrar</button>
+          </div>
+          <p id="aiAdvancedPwdError" style="font-size:0.75rem; color:#dc2626; margin-top:6px; display:none;">Senha incorreta.</p>
+        </div>
+
+        <!-- Configurações avançadas (desbloqueadas) -->
+        <div id="aiAdvancedContent" style="display:none; margin-top:16px;">
+          <div class="form-group" style="margin-bottom:16px;">
+            <label style="display:block; margin-bottom:6px; font-size:0.8rem; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; color:var(--text2);">Modelo de IA</label>
+            <select id="aiModelSelect" class="form-input" style="width:100%;">
+              <option value="google/gemma-4-26b-a4b-it">Gemma 4 26B (padrão)</option>
+              <option value="nvidia/nemotron-3-super-120b-a12b:free">Nemotron 3 Super</option>
+            </select>
+            <p style="font-size:0.75rem; color:var(--text3); margin-top:6px;">Troque o modelo usado nas respostas.</p>
+          </div>
+          <div class="form-group" style="margin-bottom:8px;">
+            <label style="display:block; margin-bottom:6px; font-size:0.8rem; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; color:var(--text2);">🔑 Chave API Própria</label>
+            <input type="password" id="aiCustomApiKey" class="form-input" placeholder="sk-or-v1-..."
+              autocomplete="off" style="width:100%; box-sizing:border-box;">
+            <p style="font-size:0.75rem; color:var(--text3); margin-top:6px;">
+              Com sua própria chave, o modo de resposta fica <b>100% livre</b> (sem filtros de matéria).
+              Seus dados ficam apenas no seu navegador.
+            </p>
+          </div>
+        </div>
+
+        <div style="margin-top:24px; display:flex; gap:10px;">
+          <button class="btn btn-secondary" style="flex:1" onclick="closeAISettings()">Cancelar</button>
+          <button class="btn btn-primary" style="flex:1" onclick="saveAIAdvancedSettings()">Salvar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ MODAL CALCULADORA ══════════ -->
+  <!-- ══════════ SIDEBAR UTILITÁRIOS ══════════ -->
+  <!-- Desktop: side tab -->
+  <button class="sidebar-toggle-btn" id="sidebarToggleBtn" onclick="toggleSidebar()" aria-label="Abrir Utilitários">
+    🧰
+  </button>
+  <!-- Mobile: bottom-left FAB -->
+  <button class="sidebar-mobile-fab" id="sidebarMobileFab" onclick="toggleSidebar()" aria-label="Abrir Utilitários">
+    🧰 <span>Utilitários</span>
+  </button>
+
+  <div class="sidebar" id="utilsSidebar">
+    <div class="sidebar-resizer" id="sidebarResizer"></div>
+    <div class="sidebar-header">
+      <h3 id="sidebarTitle">🧰 Utilitários</h3>
+      <button class="sidebar-close" onclick="toggleSidebar()">✕</button>
+    </div>
+    
+    <div class="sidebar-content">
+      
+      <!-- ── VIEW: HOME ── -->
+      <div class="sidebar-view active" id="sidebar-home">
+        <div class="util-card calc-card" onclick="openSidebarView('calc')">
+          <div class="util-icon">📊</div>
+          <div class="util-info">
+            <h4>Calculadora de Notas</h4>
+            <p>Simulador e boletim</p>
+          </div>
+        </div>
+        <div class="util-card dict-card" onclick="openSidebarView('dict')">
+          <div class="util-icon">📖</div>
+          <div class="util-info">
+            <h4>Dicionário</h4>
+            <p>Consulte significados</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── VIEW: CALCULADORA ── -->
+      <div class="sidebar-view" id="sidebar-calc">
+        <button class="sidebar-back-btn" onclick="openSidebarView('home')">← Voltar aos Utilitários</button>
+        
+        <h2 style="margin-bottom: 8px;">📊 Calculadora</h2>
+        <p class="modal-sub">Calcule suas notas para saber quanto precisa ou salve no seu boletim local.</p>
+
+        <div class="action-tabs" style="padding: 0; margin: 16px 0;">
+          <button class="action-tab active" onclick="switchCalculadoraTab('calculadora')" style="flex:1">Calculadora</button>
+          <button class="action-tab" onclick="switchCalculadoraTab('salvas')" style="flex:1">Minhas Notas</button>
+        </div>
+
+        <div id="calcTabCalculadora">
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-bottom: 16px;">
+            <div class="calc-input-group">
+              <label>Prova 1 (P1)</label>
+              <div class="calc-input-wrapper">
+                <span class="input-icon">📝</span>
+                <input type="number" id="calcP1" class="calc-input" placeholder="Ex: 6.5" step="0.1" oninput="calculateMedia()">
+              </div>
+            </div>
+            <div class="calc-input-group">
+              <label>Prova 2 (P2)</label>
+              <div class="calc-input-wrapper">
+                <span class="input-icon">📝</span>
+                <input type="number" id="calcP2" class="calc-input" placeholder="Ex: 7.0" step="0.1" oninput="calculateMedia()">
+              </div>
+            </div>
+          </div>
+          <div class="calc-input-group">
+            <label>Avaliação Somativa</label>
+            <div class="calc-input-wrapper">
+              <span class="input-icon">🎯</span>
+              <input type="number" id="calcSomativa" class="calc-input" placeholder="Ex: 5.0" step="0.1" oninput="calculateMedia()">
+            </div>
+          </div>
+          <div style="background: #F8FAFC; padding: 20px; border-radius: 16px; margin-top: 20px; text-align: center; border: 1px solid var(--border-light);">
+             <div style="font-size: 0.85rem; font-weight:700; color:var(--text2); text-transform:uppercase; letter-spacing:0.5px;">Resultado</div>
+             <h3 id="calcResult" style="font-size: 2.5rem; color: #3B82F6; margin: 4px 0;">--</h3>
+             <p id="calcFeedback" style="font-size: 0.9rem; color: var(--text3); margin-top: 8px;">Digite pelo menos 2 notas para a calculadora prever quanto você precisa na avaliação que está faltando.</p>
+          </div>
+        </div>
+
+        <div id="calcTabSalvas" style="display:none;">
+          <button class="btn btn-primary" onclick="openSidebarView('add-nota')" style="width:100%; margin-bottom: 16px;">+ Adicionar Matéria</button>
+          <div id="savedNotasContainer" style="display: flex; flex-direction: column; gap: 12px; overflow-y: visible;">
+          </div>
+        </div>
+      </div>
+
+      <!-- ── VIEW: ADD NOTA ── -->
+      <div class="sidebar-view" id="sidebar-add-nota">
+        <button class="sidebar-back-btn" onclick="openSidebarView('calc')">← Voltar</button>
+        
+        <h2 style="margin-bottom: 8px;">📝 Adicionar Matéria</h2>
+        <p class="modal-sub" style="margin-bottom: 20px;">Insira o nome da matéria e as notas para salvar.</p>
+        
+        <div class="calc-input-group">
+          <label>Nome da Matéria</label>
+          <input type="text" id="addNotaNome" class="calc-input no-icon" placeholder="Ex: Matemática">
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:12px; margin-top: 16px;">
+          <div class="calc-input-group">
+            <label>P1</label>
+            <div class="calc-input-wrapper">
+              <span class="input-icon">📄</span>
+              <input type="number" id="addNotaP1" class="calc-input" placeholder="0.0" step="0.1">
+            </div>
+          </div>
+          <div class="calc-input-group">
+            <label>P2</label>
+            <div class="calc-input-wrapper">
+              <span class="input-icon">📄</span>
+              <input type="number" id="addNotaP2" class="calc-input" placeholder="0.0" step="0.1">
+            </div>
+          </div>
+          <div class="calc-input-group">
+            <label>Som.</label>
+            <div class="calc-input-wrapper">
+              <span class="input-icon">🎯</span>
+              <input type="number" id="addNotaS" class="calc-input" placeholder="0.0" step="0.1">
+            </div>
+          </div>
+        </div>
+        <div class="modal-actions" style="margin-top: 24px;">
+          <button class="btn btn-secondary" onclick="openSidebarView('calc')">Cancelar</button>
+          <button class="btn btn-primary" onclick="saveNovaNota()">Salvar</button>
+        </div>
+      </div>
+
+      <!-- ── VIEW: DICIONÁRIO ── -->
+      <div class="sidebar-view" id="sidebar-dict">
+        <button class="sidebar-back-btn" onclick="openSidebarView('home')">← Voltar aos Utilitários</button>
+        
+        <h2 style="margin-bottom: 16px;">📖 Dicionário</h2>
+        <form class="dict-search-form" id="dictSearchForm" onsubmit="searchDict(event)">
+          <div class="calc-input-wrapper">
+            <input type="text" id="dictInput" class="calc-input no-icon" placeholder="Digite uma palavra..." autocomplete="off">
+          </div>
+          <button type="submit" class="dict-search-btn" aria-label="Buscar">🔍</button>
+        </form>
+        <p class="dict-validation-msg" id="dictValidationMsg">Por favor, digite uma palavra.</p>
+
+        <div class="dict-loading" id="dictLoading" style="display: none;">Buscando definições...</div>
+        <p class="dict-error-msg" id="dictErrorMsg" style="display: none;"></p>
+
+        <div class="dict-result" id="dictResult" style="display:none;">
+          <div class="dict-word-header">
+            <div>
+              <h1 class="dict-word-title" id="dictWordTitle"></h1>
+              <p class="dict-phonetic" id="dictPhonetic"></p>
+            </div>
+          </div>
+          <div id="dictMeaningsContainer" class="wiktionary-content"></div>
+          <div class="dict-source-wrap">
+            <a href="#" class="dict-source-link" id="dictSourceLink" target="_blank" rel="noopener noreferrer">Ver no Wikcionário ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
 
 </body>
 
