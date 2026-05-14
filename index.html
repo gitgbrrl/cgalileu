@@ -75,13 +75,18 @@
     body {
       font-family: 'Outfit', sans-serif;
       background: #EDF0FA;
-      background-image:
-        radial-gradient(ellipse 100% 80% at 20% -10%, rgba(67, 97, 238, 0.18), transparent 60%),
-        radial-gradient(ellipse 80% 60% at 85% 10%, rgba(59, 130, 246, 0.12), transparent 50%);
       color: var(--text);
       min-height: 100vh;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+    }
+
+    @media (min-width: 900px) {
+      body {
+        background-image:
+          radial-gradient(ellipse 100% 80% at 20% -10%, rgba(67, 97, 238, 0.18), transparent 60%),
+          radial-gradient(ellipse 80% 60% at 85% 10%, rgba(59, 130, 246, 0.12), transparent 50%);
+      }
     }
 
     /* ── HEADER ── */
@@ -216,7 +221,6 @@
       display: none;
       animation: fadeUp 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
       padding-bottom: 90px;
-      contain: layout style;
     }
 
     .view.active {
@@ -312,7 +316,6 @@
       position: relative;
       overflow: hidden;
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
-      backdrop-filter: blur(10px);
     }
 
     .main-card::after {
@@ -505,7 +508,6 @@
       overflow: hidden;
       border: 1px solid var(--border-strong);
       box-shadow: var(--shadow-card);
-      backdrop-filter: blur(12px);
     }
 
     .schedule-row {
@@ -889,7 +891,6 @@
       border: 1px solid var(--border-strong);
       box-shadow: var(--shadow-card);
       margin-bottom: 10px;
-      backdrop-filter: blur(10px);
     }
 
     .content-card-header {
@@ -939,7 +940,6 @@
       margin-bottom: 12px;
       border: 1px solid var(--border-strong);
       box-shadow: var(--shadow-card);
-      backdrop-filter: blur(10px);
     }
 
     .quiz-q-header {
@@ -2533,26 +2533,27 @@
       box-shadow: 0 15px 40px rgba(6, 182, 212, 0.5);
     }
 
+    /* ── CHAT WINDOW ── */
     .ai-chat-window {
       position: fixed;
       bottom: 20px;
       right: 20px;
       width: 400px;
       height: 600px;
-      background: var(--bg);
-      border-radius: 24px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+      background: #F8FAFC;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.22);
       z-index: 1000;
       display: none;
       flex-direction: column;
       overflow: hidden;
       border: 1px solid var(--border-strong);
-      animation: ai-slide-in 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: ai-slide-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     @keyframes ai-slide-in {
       from {
-        transform: translateY(50px) scale(0.9);
+        transform: translateY(40px) scale(0.93);
         opacity: 0;
       }
 
@@ -2562,127 +2563,143 @@
       }
     }
 
+    /* ── HEADER ── */
     .ai-chat-header {
-      background: linear-gradient(135deg, #06B6D4 0%, #3B82F6 100%);
-      padding: 16px 20px;
+      background: linear-gradient(135deg, #0891B2 0%, #1D4ED8 100%);
+      padding: 14px 16px;
       color: #fff;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+      width: 100%;
+      box-sizing: border-box;
     }
 
     .ai-chat-header h3 {
       font-family: 'Nunito', sans-serif;
       font-weight: 900;
       margin: 0;
-      font-size: 1.1rem;
+      font-size: 1rem;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .ai-header-btns {
       display: flex;
-      gap: 10px;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .ai-header-btn {
-      background: rgba(255, 255, 255, 0.2);
-      border: none;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       color: #fff;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
       cursor: pointer;
       display: grid;
       place-items: center;
-      font-size: 16px;
-      transition: background 0.2s;
+      font-size: 15px;
+      transition: background 0.2s, transform 0.15s;
+      flex-shrink: 0;
     }
 
     .ai-header-btn:hover {
       background: rgba(255, 255, 255, 0.3);
+      transform: scale(1.08);
     }
 
+    /* ── TABS ── */
     .ai-chat-tabs {
       display: flex;
-      gap: 8px;
-      padding: 10px 16px;
-      background: #F8FAFC;
+      gap: 6px;
+      padding: 8px 12px;
+      background: #fff;
       border-bottom: 1px solid var(--border-strong);
       overflow-x: auto;
       scroll-behavior: smooth;
+      flex-shrink: 0;
+      width: 100%;
+      box-sizing: border-box;
+      scrollbar-width: none;
     }
 
     .ai-chat-tabs::-webkit-scrollbar {
-      height: 4px;
-    }
-
-    .ai-chat-tabs::-webkit-scrollbar-thumb {
-      background: #CBD5E1;
-      border-radius: 4px;
+      display: none;
     }
 
     .ai-chat-tab {
-      padding: 6px 12px;
-      background: #E2E8F0;
+      padding: 5px 10px;
+      background: #F1F5F9;
       color: var(--text2);
-      border-radius: 12px;
-      font-size: 0.8rem;
+      border-radius: 8px;
+      font-size: 0.75rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
       display: flex;
       align-items: center;
-      gap: 6px;
-      transition: all 0.2s;
+      gap: 5px;
+      transition: all 0.18s;
       border: 1px solid transparent;
+      flex-shrink: 0;
     }
 
     .ai-chat-tab:hover {
-      background: #CBD5E1;
+      background: #E2E8F0;
     }
 
     .ai-chat-tab.active {
       background: #EFF6FF;
-      color: #3B82F6;
-      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+      border-color: #BFDBFE;
     }
 
     .ai-chat-tab-close {
       background: none;
       border: none;
       color: inherit;
-      opacity: 0.5;
-      font-size: 14px;
+      opacity: 0.45;
+      font-size: 12px;
       cursor: pointer;
       display: grid;
       place-items: center;
-      padding: 0 4px;
-      margin-left: 2px;
-      border-radius: 50%;
+      padding: 0 2px;
+      border-radius: 4px;
+      line-height: 1;
     }
 
     .ai-chat-tab-close:hover {
       opacity: 1;
-      background: rgba(0, 0, 0, 0.1);
+      background: rgba(0, 0, 0, 0.08);
     }
 
+    /* ── MESSAGES ── */
     .ai-chat-messages {
       flex: 1;
       overflow-y: auto;
-      padding: 20px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 12px;
       background: #F8FAFC;
+      min-height: 0;
+      overscroll-behavior: contain;
     }
 
     .ai-msg {
-      max-width: 85%;
-      padding: 12px 16px;
-      border-radius: 18px;
-      font-size: 0.92rem;
+      max-width: 88%;
+      padding: 10px 14px;
+      border-radius: 16px;
+      font-size: 0.9rem;
       line-height: 1.5;
       position: relative;
       word-break: break-word;
@@ -2690,7 +2707,7 @@
 
     .ai-msg.user {
       align-self: flex-end;
-      background: #3B82F6;
+      background: linear-gradient(135deg, #1D4ED8, #0891B2);
       color: #fff;
       border-bottom-right-radius: 4px;
     }
@@ -2704,34 +2721,42 @@
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
     }
 
+    /* ── INPUT AREA ── */
     .ai-chat-input-area {
-      padding: 16px;
+      padding: 12px 14px;
       background: #fff;
       border-top: 1px solid var(--border-strong);
       display: flex;
-      gap: 10px;
-      align-items: center;
+      gap: 8px;
+      align-items: flex-end;
+      flex-shrink: 0;
+      width: 100%;
+      box-sizing: border-box;
     }
 
     .ai-chat-input {
       flex: 1;
       background: #F1F5F9;
-      border: 1px solid var(--border-strong);
+      border: 1.5px solid #E2E8F0;
       border-radius: 12px;
-      padding: 10px 16px;
+      padding: 10px 14px;
       font-family: inherit;
       font-size: 0.92rem;
       outline: none;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, background 0.2s;
+      resize: none;
+      min-height: 42px;
+      max-height: 120px;
+      line-height: 1.4;
     }
 
     .ai-chat-input:focus {
-      border-color: #3B82F6;
+      border-color: #0891B2;
       background: #fff;
     }
 
     .ai-send-btn {
-      background: #3B82F6;
+      background: linear-gradient(135deg, #0891B2, #1D4ED8);
       color: #fff;
       border: none;
       width: 42px;
@@ -2740,63 +2765,43 @@
       cursor: pointer;
       display: grid;
       place-items: center;
-      transition: transform 0.2s;
+      font-size: 16px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      flex-shrink: 0;
     }
 
     .ai-send-btn:hover {
-      transform: scale(1.05);
-      background: #2563EB;
+      transform: scale(1.08);
+      box-shadow: 0 4px 12px rgba(8, 145, 178, 0.4);
     }
 
     .ai-typing {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text3);
-      margin-left: 20px;
-      margin-bottom: 10px;
+      margin-left: 16px;
+      margin-bottom: 8px;
       display: none;
     }
 
     /* Fix layout for embedded views */
-    #aiChatMain, #aiSettingsPanel {
+    #aiChatMain,
+    #aiSettingsPanel {
       display: flex;
       flex-direction: column;
       flex: 1;
       width: 100%;
-      height: 100%;
-      overflow: hidden;
       min-height: 0;
+      overflow: hidden;
       box-sizing: border-box;
-      background: var(--bg);
     }
-
-    .ai-chat-header {
-      width: 100%;
-      box-sizing: border-box;
-      flex-shrink: 0;
-    }
-    
-    .ai-chat-tabs {
-      width: 100%;
-      box-sizing: border-box;
-      flex-shrink: 0;
-    }
-
-    .ai-chat-input-area {
-      width: 100%;
-      box-sizing: border-box;
-      flex-shrink: 0;
-    }
-
-
-
 
     .ai-welcome {
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      padding: 30px 20px;
-      gap: 15px;
+      padding: 24px 16px;
+      gap: 12px;
     }
 
     .ai-welcome-icon {
@@ -3407,6 +3412,7 @@
     .view.active {
       transform: translateZ(0);
     }
+
     /* ── SIDEBAR E DICIONÁRIO ── */
     /* Desktop: side-tab toggle button */
     .sidebar-toggle-btn {
@@ -3414,18 +3420,22 @@
       left: 0;
       top: 50%;
       transform: translateY(-50%);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-light);
+      background: #fff;
+      border: 1px solid var(--border-strong);
       border-left: none;
       padding: 16px 12px;
       border-radius: 0 16px 16px 0;
-      box-shadow: 4px 0 16px rgba(0,0,0,0.08);
+      box-shadow: 4px 0 16px rgba(0, 0, 0, 0.08);
       font-size: 1.5rem;
       cursor: pointer;
       z-index: 900;
       transition: all 0.2s;
     }
-    .sidebar-toggle-btn:hover { background: var(--bg-surface-hover); padding-left: 16px; }
+
+    .sidebar-toggle-btn:hover {
+      background: #F8FAFC;
+      padding-left: 16px;
+    }
 
     /* Mobile: pill FAB at bottom-left */
     .sidebar-mobile-fab {
@@ -3448,7 +3458,10 @@
       gap: 8px;
       transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-    .sidebar-mobile-fab:hover { transform: scale(1.06) translateY(-3px); }
+
+    .sidebar-mobile-fab:hover {
+      transform: scale(1.06) translateY(-3px);
+    }
 
     .sidebar {
       position: fixed;
@@ -3458,15 +3471,18 @@
       width: 380px;
       min-width: 320px;
       max-width: 80vw;
-      background: var(--bg);
-      box-shadow: 4px 0 24px rgba(0,0,0,0.15);
+      background: #fff;
+      box-shadow: 4px 0 24px rgba(0, 0, 0, 0.12);
       z-index: 1000;
       transform: translateX(-100%);
       transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
       display: flex;
       flex-direction: column;
     }
-    .sidebar.open { transform: translateX(0); }
+
+    .sidebar.open {
+      transform: translateX(0);
+    }
 
     .sidebar-resizer {
       position: absolute;
@@ -3479,26 +3495,37 @@
       z-index: 10;
       transition: background 0.2s;
     }
-    .sidebar-resizer:hover, .sidebar-resizer.active {
+
+    .sidebar-resizer:hover,
+    .sidebar-resizer.active {
       background: var(--primary);
     }
 
     .sidebar-header {
-      padding: 24px;
-      border-bottom: 1px solid var(--border-light);
+      padding: 20px 20px 16px;
+      border-bottom: 1px solid var(--border-strong);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: var(--bg-surface);
+      background: #fff;
+      flex-shrink: 0;
     }
-    .sidebar-header h3 { margin: 0; font-size: 1.2rem; }
+
+    .sidebar-header h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      color: var(--text);
+    }
+
     .sidebar-close {
-      background: rgba(239,68,68,0.12);
-      border: 1.5px solid rgba(239,68,68,0.3);
-      border-radius: 50%;
+      background: rgba(239, 68, 68, 0.1);
+      border: 1.5px solid rgba(239, 68, 68, 0.25);
+      border-radius: 10px;
       width: 36px;
       height: 36px;
-      font-size: 1rem;
+      font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
       color: #ef4444;
@@ -3507,62 +3534,182 @@
       justify-content: center;
       transition: all 0.2s;
     }
-    .sidebar-close:hover { background: #ef4444; color: #fff; }
-    
+
+    .sidebar-close:hover {
+      background: #ef4444;
+      color: #fff;
+    }
+
     .sidebar-content {
       flex: 1;
       overflow-y: auto;
-      padding: 24px;
+      padding: 20px;
       position: relative;
+      -webkit-overflow-scrolling: touch;
     }
 
-    .sidebar-view { display: none; animation: fadeIn 0.3s ease; }
-    .sidebar-view.active { display: block; }
+    .sidebar-view {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .sidebar-view.active {
+      display: block;
+    }
 
     .sidebar-back-btn {
-      background: none; border: none; color: var(--text3); font-weight: 700; font-family: 'Outfit'; font-size:0.9rem;
-      cursor: pointer; display: flex; align-items: center; margin-bottom: 24px; padding: 0; transition: color 0.2s;
+      background: #F1F5F9;
+      border: 1px solid var(--border-strong);
+      color: var(--text2);
+      font-weight: 700;
+      font-family: 'Outfit';
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 20px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      transition: all 0.2s;
     }
-    .sidebar-back-btn:hover { color: var(--text); }
+
+    .sidebar-back-btn:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: rgba(79, 70, 229, 0.2);
+    }
 
     .util-card {
-      display: flex; align-items: center; gap: 16px; padding: 20px; border-radius: 16px; margin-bottom: 16px; cursor: pointer;
-      transition: transform 0.2s, box-shadow 0.2s; border: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: 1.5px solid transparent;
     }
-    .util-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
-    .util-card.calc-card { background: linear-gradient(135deg, rgba(16,185,129,0.08), rgba(5,150,105,0.02)); border-color: rgba(16,185,129,0.2); }
-    .util-card.dict-card { background: linear-gradient(135deg, rgba(168,85,247,0.08), rgba(147,51,234,0.02)); border-color: rgba(168,85,247,0.2); }
-    
-    .util-icon { font-size: 2.2rem; }
-    .util-info h4 { margin: 0 0 4px; font-size: 1.05rem; color: var(--text); }
-    .util-info p { margin: 0; font-size: 0.85rem; color: var(--text3); }
+
+    .util-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+    }
+
+    .util-card.calc-card {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(5, 150, 105, 0.04));
+      border-color: rgba(16, 185, 129, 0.25);
+    }
+
+    .util-card.dict-card {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.1), rgba(147, 51, 234, 0.04));
+      border-color: rgba(168, 85, 247, 0.25);
+    }
+
+    .util-icon {
+      font-size: 1.8rem;
+      flex-shrink: 0;
+      width: 46px;
+      height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .util-info h4 {
+      margin: 0 0 3px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .util-info p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--text3);
+    }
 
     .sidebar-overlay {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 999; display: none;
-      backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 999;
+      display: none;
     }
-    .sidebar-overlay.active { display: block; }
+
+    .sidebar-overlay.active {
+      display: block;
+    }
 
     @media (max-width: 899px) {
-      .sidebar { width: 100% !important; max-width: none; min-width: unset; }
-      .sidebar-resizer { display: none; }
-      .sidebar-content { padding: 16px; }
-      .sidebar-header { padding: 16px 20px; }
+      .sidebar {
+        width: 100% !important;
+        max-width: none;
+        min-width: unset;
+      }
+
+      .sidebar-resizer {
+        display: none;
+      }
+
+      .sidebar-content {
+        padding: 16px;
+        padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .sidebar-header {
+        padding: 16px 20px;
+      }
+
       /* On mobile: hide side-tab, show FAB */
-      .sidebar-toggle-btn { display: none; }
-      .sidebar-mobile-fab { display: flex; }
-      /* Galileu AI FAB stays at bottom-right, same level as Utilitários FAB */
-      .ai-fab { bottom: 20px; right: 20px; }
-      /* Chat window fills full screen on mobile */
+      .sidebar-toggle-btn {
+        display: none;
+      }
+
+      .sidebar-mobile-fab {
+        display: flex;
+      }
+
+      /* Galileu AI FAB stays at bottom-right */
+      .ai-fab {
+        bottom: 20px;
+        right: 20px;
+      }
+
+      /* Chat window as bottom sheet on mobile */
       .ai-chat-window {
-        top: 0;
+        top: auto;
         bottom: 0;
         left: 0;
         right: 0;
         width: 100%;
-        height: 100%;
-        border-radius: 0;
+        height: 92dvh;
+        max-height: 92dvh;
+        border-radius: 20px 20px 0 0;
         border: none;
+        border-top: 1px solid var(--border-strong);
+      }
+
+      .ai-chat-input-area {
+        padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .ai-header-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+      }
+
+      .ai-send-btn {
+        width: 46px;
+        height: 46px;
+      }
+
+      .ai-chat-input {
+        font-size: 16px;
       }
     }
 
@@ -3577,11 +3724,13 @@
       width: 100%;
       min-width: 0;
     }
+
     .dict-search-form .calc-input-wrapper {
       flex: 1;
       min-width: 0;
       position: relative;
     }
+
     .dict-search-form #dictInput {
       width: 100%;
       box-sizing: border-box;
@@ -3589,6 +3738,7 @@
       border-right: none;
       padding-right: 12px;
     }
+
     .dict-search-btn {
       flex-shrink: 0;
       width: 48px;
@@ -3603,37 +3753,164 @@
       align-items: center;
       justify-content: center;
     }
-    .dict-search-btn:hover { background: #4338CA; }
-    .dict-validation-msg { color: #dc2626; font-size: 0.8rem; margin-top: 8px; display: none; margin-bottom: 16px; }
-    .dict-loading { text-align: center; color: var(--text-muted); padding: 20px; }
-    .dict-error-msg { text-align: center; color: #dc2626; padding: 20px; }
-    
-    .dict-word-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; border-bottom: 1px solid var(--border-light); padding-bottom: 16px; }
-    .dict-word-title { font-size: 2rem; font-weight: 700; margin: 0 0 4px; color: var(--text); line-height:1.2; }
-    .dict-phonetic { color: var(--accent); font-size: 1rem; margin:0; }
 
-    .dict-source-wrap { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border-light); }
-    .dict-source-link { color: var(--text3); font-size: 0.85rem; text-decoration: none; }
-    .dict-source-link:hover { color: var(--primary); text-decoration: underline; }
+    .dict-search-btn:hover {
+      background: #4338CA;
+    }
+
+    .dict-validation-msg {
+      color: #dc2626;
+      font-size: 0.8rem;
+      margin-top: 8px;
+      display: none;
+      margin-bottom: 16px;
+    }
+
+    .dict-loading {
+      text-align: center;
+      color: var(--text-muted);
+      padding: 20px;
+    }
+
+    .dict-error-msg {
+      text-align: center;
+      color: #dc2626;
+      padding: 20px;
+    }
+
+    .dict-word-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 16px;
+    }
+
+    .dict-word-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 0 0 4px;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .dict-phonetic {
+      color: var(--accent);
+      font-size: 1rem;
+      margin: 0;
+    }
+
+    .dict-source-wrap {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .dict-source-link {
+      color: var(--text3);
+      font-size: 0.85rem;
+      text-decoration: none;
+    }
+
+    .dict-source-link:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
 
     /* Wiktionary Content */
-    .wiktionary-content { font-family: 'Outfit', sans-serif; line-height: 1.6; font-size:0.95rem; overflow-x: hidden; word-break: break-word; }
-    .wiktionary-content h2 { font-size: 1.05rem; font-weight: 700; margin: 1.5rem 0 0.5rem; padding-left: 10px; border-left: 3px solid var(--accent); }
-    .wiktionary-content h3 { font-size: 0.95rem; font-weight: 600; margin: 1rem 0 0.4rem; color: var(--text); }
-    .wiktionary-content p { margin: 0.5rem 0; }
-    .wiktionary-content ul, .wiktionary-content ol { margin: 0.5rem 0 1rem; padding-left: 1.5rem; }
-    .wiktionary-content li { margin-bottom: 0.3rem; }
-    .wiktionary-content a { color: var(--accent); text-decoration: none; }
-    .wiktionary-content a:hover { text-decoration: underline; }
-    .wiktionary-content .toc { display: none; }
-    .wiktionary-content .wikitable-wrapper, .wiktionary-content .NavFrame { overflow-x: auto; display: block; }
-    .wiktionary-content table { border-collapse: collapse; margin: 12px 0; width: 100%; font-size:0.8rem; table-layout: fixed; }
-    .wiktionary-content th, .wiktionary-content td { border: 1px solid var(--border-light); padding: 5px 6px; text-align: left; word-break: break-word; }
-    .wiktionary-content .thumb { display: none; }
-    .wiktionary-content .mw-editsection { display: none; }
-    .wiktionary-content dl { margin: 0.5rem 0; padding-left: 1rem; }
-    .wiktionary-content dt { font-weight: 700; }
-    .wiktionary-content dd { margin-left: 1rem; }
+    .wiktionary-content {
+      font-family: 'Outfit', sans-serif;
+      line-height: 1.6;
+      font-size: 0.95rem;
+      overflow-x: hidden;
+      word-break: break-word;
+    }
+
+    .wiktionary-content h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 1.5rem 0 0.5rem;
+      padding-left: 10px;
+      border-left: 3px solid var(--accent);
+    }
+
+    .wiktionary-content h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin: 1rem 0 0.4rem;
+      color: var(--text);
+    }
+
+    .wiktionary-content p {
+      margin: 0.5rem 0;
+    }
+
+    .wiktionary-content ul,
+    .wiktionary-content ol {
+      margin: 0.5rem 0 1rem;
+      padding-left: 1.5rem;
+    }
+
+    .wiktionary-content li {
+      margin-bottom: 0.3rem;
+    }
+
+    .wiktionary-content a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .wiktionary-content a:hover {
+      text-decoration: underline;
+    }
+
+    .wiktionary-content .toc {
+      display: none;
+    }
+
+    .wiktionary-content .wikitable-wrapper,
+    .wiktionary-content .NavFrame {
+      overflow-x: auto;
+      display: block;
+    }
+
+    .wiktionary-content table {
+      border-collapse: collapse;
+      margin: 12px 0;
+      width: 100%;
+      font-size: 0.8rem;
+      table-layout: fixed;
+    }
+
+    .wiktionary-content th,
+    .wiktionary-content td {
+      border: 1px solid var(--border-light);
+      padding: 5px 6px;
+      text-align: left;
+      word-break: break-word;
+    }
+
+    .wiktionary-content .thumb {
+      display: none;
+    }
+
+    .wiktionary-content .mw-editsection {
+      display: none;
+    }
+
+    .wiktionary-content dl {
+      margin: 0.5rem 0;
+      padding-left: 1rem;
+    }
+
+    .wiktionary-content dt {
+      font-weight: 700;
+    }
+
+    .wiktionary-content dd {
+      margin-left: 1rem;
+    }
   </style>
 </head>
 
@@ -5506,12 +5783,12 @@
       if (sel) sel.value = aiConfig.model || 'google/gemma-4-26b-a4b-it';
       const keyInput = document.getElementById('aiCustomApiKey');
       if (keyInput) keyInput.value = aiConfig.customApiKey || '';
-      
+
       // Reset advanced lock UI on open
       document.getElementById('aiAdvancedPasswordRow').style.display = 'none';
       document.getElementById('aiAdvancedPwdError').style.display = 'none';
       document.getElementById('aiAdvancedToggleBtn').style.display = 'flex';
-      
+
       if (!advancedUnlocked) {
         document.getElementById('aiAdvancedContent').style.display = 'none';
         document.getElementById('aiAdvancedLockIcon').textContent = '🔒';
@@ -5560,14 +5837,14 @@
     function saveAIAdvancedSettings() {
       const promptInput = document.getElementById('aiCustomPrompt');
       if (promptInput) aiConfig.customPrompt = promptInput.value.trim();
-      
+
       if (advancedUnlocked) {
         const sel = document.getElementById('aiModelSelect');
         const keyInput = document.getElementById('aiCustomApiKey');
         if (sel) aiConfig.model = sel.value;
         if (keyInput) aiConfig.customApiKey = keyInput.value.trim();
       }
-      
+
       localStorage.setItem(AI_CONFIG_KEY, JSON.stringify(aiConfig));
       closeAISettings();
       showToast('Configurações salvas!');
@@ -5724,7 +6001,7 @@
       document.getElementById('calcTabSalvas').style.display = tab === 'salvas' ? 'block' : 'none';
 
       const btns = document.querySelectorAll('#sidebar-calc .action-tab');
-      if(btns.length >= 2) {
+      if (btns.length >= 2) {
         btns[0].classList.toggle('active', tab === 'calculadora');
         btns[1].classList.toggle('active', tab === 'salvas');
       }
@@ -5840,8 +6117,8 @@
       const sidebar = document.getElementById('utilsSidebar');
       const overlay = document.getElementById('sidebarOverlay');
       const isOpen = sidebar.classList.contains('open');
-      
-      if(isOpen) {
+
+      if (isOpen) {
         sidebar.classList.remove('open');
         overlay.classList.remove('active');
       } else {
@@ -5862,15 +6139,15 @@
         if (currentWidth < 380) sidebar.style.width = '380px';
       }
 
-      if(viewId === 'calc') {
+      if (viewId === 'calc') {
         switchCalculadoraTab('calculadora');
         renderNotasSalvas();
-      } else if(viewId === 'add-nota') {
+      } else if (viewId === 'add-nota') {
         document.getElementById('addNotaNome').value = '';
         document.getElementById('addNotaP1').value = '';
         document.getElementById('addNotaP2').value = '';
         document.getElementById('addNotaS').value = '';
-      } else if(viewId === 'dict') {
+      } else if (viewId === 'dict') {
         setTimeout(() => document.getElementById('dictInput').focus(), 100);
       }
     }
@@ -5881,7 +6158,7 @@
       const resizer = document.getElementById('sidebarResizer');
       let isResizing = false;
 
-      if(resizer) {
+      if (resizer) {
         resizer.addEventListener('mousedown', (e) => {
           isResizing = true;
           resizer.classList.add('active');
@@ -5912,19 +6189,19 @@
     const WIKTIONARY_API = 'https://pt.wiktionary.org/w/api.php';
 
     async function searchDict(e) {
-      if(e) e.preventDefault();
+      if (e) e.preventDefault();
       const input = document.getElementById('dictInput').value.trim();
       const valMsg = document.getElementById('dictValidationMsg');
       const resContainer = document.getElementById('dictResult');
       const loadMsg = document.getElementById('dictLoading');
       const errMsg = document.getElementById('dictErrorMsg');
-      
-      if(!input) {
+
+      if (!input) {
         valMsg.style.display = 'block';
         resContainer.style.display = 'none';
         return;
       }
-      
+
       valMsg.style.display = 'none';
       errMsg.style.display = 'none';
       resContainer.style.display = 'none';
@@ -5955,12 +6232,12 @@
       const html = parseData.text && parseData.text['*'] ? parseData.text['*'] : '';
 
       document.getElementById('dictWordTitle').textContent = word;
-      
+
       const container = document.getElementById('dictMeaningsContainer');
       container.innerHTML = html;
 
       const phoneticsSpan = container.querySelector('.IPA');
-      if(phoneticsSpan) {
+      if (phoneticsSpan) {
         document.getElementById('dictPhonetic').textContent = phoneticsSpan.textContent;
       } else {
         document.getElementById('dictPhonetic').textContent = '';
@@ -5974,8 +6251,8 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('dictSearchForm')?.addEventListener('submit', searchDict);
-      
-      document.getElementById('dictMeaningsContainer')?.addEventListener('click', function(e) {
+
+      document.getElementById('dictMeaningsContainer')?.addEventListener('click', function (e) {
         const a = e.target.closest('a[href^="/wiki/"]');
         if (a) {
           e.preventDefault();
@@ -6012,7 +6289,8 @@
   <div class="ai-chat-window" id="aiChatWindow">
     <div class="ai-chat-header">
       <h3>✨ Galileu AI <span
-          style="font-size: 0.65rem; background: rgba(255,255,255,0.25); padding: 3px 8px; border-radius: 12px; margin-left: 8px; text-transform: uppercase; font-weight: 800; letter-spacing: 0.5px;" id="aiModelBadge">TESTE</span>
+          style="font-size: 0.6rem; background: rgba(255,255,255,0.25); padding: 2px 7px; border-radius: 10px; margin-left: 6px; text-transform: uppercase; font-weight: 800; letter-spacing: 0.5px;"
+          id="aiModelBadge">TESTE</span>
       </h3>
       <div class="ai-header-btns">
         <button class="ai-header-btn" id="aiBtnNew" onclick="newAIChat()" title="Novo Chat">＋</button>
@@ -6037,52 +6315,67 @@
 
     <!-- Vista: Configurações (dentro do chat) -->
     <div id="aiSettingsPanel" style="display:none; flex-direction:column; flex:1; overflow:hidden;">
-      <div style="padding:16px 20px; border-bottom:1px solid var(--border-light); display:flex; align-items:center; gap:12px;">
-        <button onclick="closeAISettings()" style="background:none;border:none;font-size:1.2rem;cursor:pointer;color:var(--text3);line-height:1;">←</button>
+      <div
+        style="padding:16px 20px; border-bottom:1px solid var(--border-light); display:flex; align-items:center; gap:12px;">
+        <button onclick="closeAISettings()"
+          style="background:none;border:none;font-size:1.2rem;cursor:pointer;color:var(--text3);line-height:1;">←</button>
         <span style="font-weight:800; font-size:1rem;">Configurações da IA</span>
       </div>
       <div style="flex:1; overflow-y:auto; padding:20px;">
 
         <!-- Modo de resposta -->
         <div class="form-group" style="margin-bottom:20px;">
-          <label style="display:block; margin-bottom:8px; font-size:0.8rem; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; color:var(--text2);">Modo de Resposta</label>
+          <label
+            style="display:block; margin-bottom:8px; font-size:0.8rem; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; color:var(--text2);">Modo
+            de Resposta</label>
           <div style="display: flex; gap: 10px;">
-            <button id="btnAiConcise" class="btn btn-secondary" style="flex:1" onclick="setAIStyle('concise')">Concisa</button>
-            <button id="btnAiDetailed" class="btn btn-secondary" style="flex:1" onclick="setAIStyle('detailed')">Detalhada</button>
+            <button id="btnAiConcise" class="btn btn-secondary" style="flex:1"
+              onclick="setAIStyle('concise')">Concisa</button>
+            <button id="btnAiDetailed" class="btn btn-secondary" style="flex:1"
+              onclick="setAIStyle('detailed')">Detalhada</button>
           </div>
         </div>
 
         <!-- Prompt personalizado -->
         <div class="form-group" style="margin-bottom:24px;">
-          <label style="display:block; margin-bottom:6px; font-size:0.8rem; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; color:var(--text2);">Prompt Personalizado</label>
+          <label
+            style="display:block; margin-bottom:6px; font-size:0.8rem; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; color:var(--text2);">Prompt
+            Personalizado</label>
           <textarea id="aiCustomPrompt" class="form-input"
-            placeholder="Ex: Responda sempre em tópicos, use exemplos práticos, seja motivador..."
-            rows="4" style="width:100%; box-sizing:border-box; resize:vertical; min-height:90px;"></textarea>
-          <p style="font-size:0.75rem; color:var(--text3); margin-top:6px;">Acrescenta instruções extras ao comportamento da IA. O código base ainda prevalece.</p>
+            placeholder="Ex: Responda sempre em tópicos, use exemplos práticos, seja motivador..." rows="4"
+            style="width:100%; box-sizing:border-box; resize:vertical; min-height:90px;"></textarea>
+          <p style="font-size:0.75rem; color:var(--text3); margin-top:6px;">Acrescenta instruções extras ao
+            comportamento da IA. O código base ainda prevalece.</p>
         </div>
 
         <!-- Botão Configurações Avançadas -->
         <div id="aiAdvancedLockSection" style="border-top:1px solid var(--border-light); padding-top:20px;">
-          <div id="aiAdvancedToggleBtn" onclick="showAdvancedPasswordInput()" style="display:flex; align-items:center; justify-content:space-between; cursor:pointer; padding:8px 0;">
+          <div id="aiAdvancedToggleBtn" onclick="showAdvancedPasswordInput()"
+            style="display:flex; align-items:center; justify-content:space-between; cursor:pointer; padding:8px 0;">
             <div style="display:flex; align-items:center; gap:8px;">
               <span>⚡</span>
-              <span style="font-size:0.9rem; font-weight:800; color:var(--text2); text-transform:uppercase; letter-spacing:0.5px;">Configurações Avançadas</span>
+              <span
+                style="font-size:0.9rem; font-weight:800; color:var(--text2); text-transform:uppercase; letter-spacing:0.5px;">Configurações
+                Avançadas</span>
             </div>
             <span id="aiAdvancedLockIcon" style="font-size:1.1rem;">🔒</span>
           </div>
-          
+
           <div id="aiAdvancedPasswordRow" style="display:none; gap:8px; margin-top:12px;">
             <input type="password" id="aiAdvancedPwd" class="form-input" placeholder="Senha..." style="flex:1;"
               onkeydown="if(event.key==='Enter')tryUnlockAdvanced()">
             <button class="btn btn-secondary" onclick="tryUnlockAdvanced()">Entrar</button>
           </div>
-          <p id="aiAdvancedPwdError" style="font-size:0.75rem; color:#dc2626; margin-top:6px; display:none;">Senha incorreta.</p>
+          <p id="aiAdvancedPwdError" style="font-size:0.75rem; color:#dc2626; margin-top:6px; display:none;">Senha
+            incorreta.</p>
         </div>
 
         <!-- Configurações avançadas (desbloqueadas) -->
         <div id="aiAdvancedContent" style="display:none; margin-top:16px;">
           <div class="form-group" style="margin-bottom:16px;">
-            <label style="display:block; margin-bottom:6px; font-size:0.8rem; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; color:var(--text2);">Modelo de IA</label>
+            <label
+              style="display:block; margin-bottom:6px; font-size:0.8rem; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; color:var(--text2);">Modelo
+              de IA</label>
             <select id="aiModelSelect" class="form-input" style="width:100%;">
               <option value="google/gemma-4-26b-a4b-it">Gemma 4 26B (padrão)</option>
               <option value="nvidia/nemotron-3-super-120b-a12b:free">Nemotron 3 Super</option>
@@ -6090,9 +6383,11 @@
             <p style="font-size:0.75rem; color:var(--text3); margin-top:6px;">Troque o modelo usado nas respostas.</p>
           </div>
           <div class="form-group" style="margin-bottom:8px;">
-            <label style="display:block; margin-bottom:6px; font-size:0.8rem; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; color:var(--text2);">🔑 Chave API Própria</label>
-            <input type="password" id="aiCustomApiKey" class="form-input" placeholder="sk-or-v1-..."
-              autocomplete="off" style="width:100%; box-sizing:border-box;">
+            <label
+              style="display:block; margin-bottom:6px; font-size:0.8rem; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; color:var(--text2);">🔑
+              Chave API Própria</label>
+            <input type="password" id="aiCustomApiKey" class="form-input" placeholder="sk-or-v1-..." autocomplete="off"
+              style="width:100%; box-sizing:border-box;">
             <p style="font-size:0.75rem; color:var(--text3); margin-top:6px;">
               Com sua própria chave, o modo de resposta fica <b>100% livre</b> (sem filtros de matéria).
               Seus dados ficam apenas no seu navegador.
@@ -6125,9 +6420,9 @@
       <h3 id="sidebarTitle">🧰 Utilitários</h3>
       <button class="sidebar-close" onclick="toggleSidebar()">✕</button>
     </div>
-    
+
     <div class="sidebar-content">
-      
+
       <!-- ── VIEW: HOME ── -->
       <div class="sidebar-view active" id="sidebar-home">
         <div class="util-card calc-card" onclick="openSidebarView('calc')">
@@ -6149,12 +6444,13 @@
       <!-- ── VIEW: CALCULADORA ── -->
       <div class="sidebar-view" id="sidebar-calc">
         <button class="sidebar-back-btn" onclick="openSidebarView('home')">← Voltar aos Utilitários</button>
-        
+
         <h2 style="margin-bottom: 8px;">📊 Calculadora</h2>
         <p class="modal-sub">Calcule suas notas para saber quanto precisa ou salve no seu boletim local.</p>
 
         <div class="action-tabs" style="padding: 0; margin: 16px 0;">
-          <button class="action-tab active" onclick="switchCalculadoraTab('calculadora')" style="flex:1">Calculadora</button>
+          <button class="action-tab active" onclick="switchCalculadoraTab('calculadora')"
+            style="flex:1">Calculadora</button>
           <button class="action-tab" onclick="switchCalculadoraTab('salvas')" style="flex:1">Minhas Notas</button>
         </div>
 
@@ -6164,14 +6460,16 @@
               <label>Prova 1 (P1)</label>
               <div class="calc-input-wrapper">
                 <span class="input-icon">📝</span>
-                <input type="number" id="calcP1" class="calc-input" placeholder="Ex: 6.5" step="0.1" oninput="calculateMedia()">
+                <input type="number" id="calcP1" class="calc-input" placeholder="Ex: 6.5" step="0.1"
+                  oninput="calculateMedia()">
               </div>
             </div>
             <div class="calc-input-group">
               <label>Prova 2 (P2)</label>
               <div class="calc-input-wrapper">
                 <span class="input-icon">📝</span>
-                <input type="number" id="calcP2" class="calc-input" placeholder="Ex: 7.0" step="0.1" oninput="calculateMedia()">
+                <input type="number" id="calcP2" class="calc-input" placeholder="Ex: 7.0" step="0.1"
+                  oninput="calculateMedia()">
               </div>
             </div>
           </div>
@@ -6179,18 +6477,24 @@
             <label>Avaliação Somativa</label>
             <div class="calc-input-wrapper">
               <span class="input-icon">🎯</span>
-              <input type="number" id="calcSomativa" class="calc-input" placeholder="Ex: 5.0" step="0.1" oninput="calculateMedia()">
+              <input type="number" id="calcSomativa" class="calc-input" placeholder="Ex: 5.0" step="0.1"
+                oninput="calculateMedia()">
             </div>
           </div>
-          <div style="background: #F8FAFC; padding: 20px; border-radius: 16px; margin-top: 20px; text-align: center; border: 1px solid var(--border-light);">
-             <div style="font-size: 0.85rem; font-weight:700; color:var(--text2); text-transform:uppercase; letter-spacing:0.5px;">Resultado</div>
-             <h3 id="calcResult" style="font-size: 2.5rem; color: #3B82F6; margin: 4px 0;">--</h3>
-             <p id="calcFeedback" style="font-size: 0.9rem; color: var(--text3); margin-top: 8px;">Digite pelo menos 2 notas para a calculadora prever quanto você precisa na avaliação que está faltando.</p>
+          <div
+            style="background: #F8FAFC; padding: 20px; border-radius: 16px; margin-top: 20px; text-align: center; border: 1px solid var(--border-light);">
+            <div
+              style="font-size: 0.85rem; font-weight:700; color:var(--text2); text-transform:uppercase; letter-spacing:0.5px;">
+              Resultado</div>
+            <h3 id="calcResult" style="font-size: 2.5rem; color: #3B82F6; margin: 4px 0;">--</h3>
+            <p id="calcFeedback" style="font-size: 0.9rem; color: var(--text3); margin-top: 8px;">Digite pelo menos 2
+              notas para a calculadora prever quanto você precisa na avaliação que está faltando.</p>
           </div>
         </div>
 
         <div id="calcTabSalvas" style="display:none;">
-          <button class="btn btn-primary" onclick="openSidebarView('add-nota')" style="width:100%; margin-bottom: 16px;">+ Adicionar Matéria</button>
+          <button class="btn btn-primary" onclick="openSidebarView('add-nota')"
+            style="width:100%; margin-bottom: 16px;">+ Adicionar Matéria</button>
           <div id="savedNotasContainer" style="display: flex; flex-direction: column; gap: 12px; overflow-y: visible;">
           </div>
         </div>
@@ -6199,10 +6503,10 @@
       <!-- ── VIEW: ADD NOTA ── -->
       <div class="sidebar-view" id="sidebar-add-nota">
         <button class="sidebar-back-btn" onclick="openSidebarView('calc')">← Voltar</button>
-        
+
         <h2 style="margin-bottom: 8px;">📝 Adicionar Matéria</h2>
         <p class="modal-sub" style="margin-bottom: 20px;">Insira o nome da matéria e as notas para salvar.</p>
-        
+
         <div class="calc-input-group">
           <label>Nome da Matéria</label>
           <input type="text" id="addNotaNome" class="calc-input no-icon" placeholder="Ex: Matemática">
@@ -6239,11 +6543,12 @@
       <!-- ── VIEW: DICIONÁRIO ── -->
       <div class="sidebar-view" id="sidebar-dict">
         <button class="sidebar-back-btn" onclick="openSidebarView('home')">← Voltar aos Utilitários</button>
-        
+
         <h2 style="margin-bottom: 16px;">📖 Dicionário</h2>
         <form class="dict-search-form" id="dictSearchForm" onsubmit="searchDict(event)">
           <div class="calc-input-wrapper">
-            <input type="text" id="dictInput" class="calc-input no-icon" placeholder="Digite uma palavra..." autocomplete="off">
+            <input type="text" id="dictInput" class="calc-input no-icon" placeholder="Digite uma palavra..."
+              autocomplete="off">
           </div>
           <button type="submit" class="dict-search-btn" aria-label="Buscar">🔍</button>
         </form>
@@ -6261,7 +6566,8 @@
           </div>
           <div id="dictMeaningsContainer" class="wiktionary-content"></div>
           <div class="dict-source-wrap">
-            <a href="#" class="dict-source-link" id="dictSourceLink" target="_blank" rel="noopener noreferrer">Ver no Wikcionário ↗</a>
+            <a href="#" class="dict-source-link" id="dictSourceLink" target="_blank" rel="noopener noreferrer">Ver no
+              Wikcionário ↗</a>
           </div>
         </div>
       </div>
