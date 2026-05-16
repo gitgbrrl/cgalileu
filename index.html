@@ -18,6 +18,8 @@
 
   <!-- Carrega a configuração local (Chaves de API) protegida no gitignore -->
   <script src="config.js"></script>
+  <!-- Markdown Support -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
   <style>
     :root {
@@ -2720,6 +2722,17 @@
       border-bottom-left-radius: 4px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
     }
+
+    /* Markdown specifics in chat */
+    .ai-msg p { margin-bottom: 8px; }
+    .ai-msg p:last-child { margin-bottom: 0; }
+    .ai-msg strong { font-weight: 800; color: var(--text); }
+    .ai-msg ul, .ai-msg ol { margin-left: 20px; margin-bottom: 8px; }
+    .ai-msg li { margin-bottom: 4px; }
+    .ai-msg h1, .ai-msg h2, .ai-msg h3 { font-size: 1.1rem; margin: 12px 0 6px; }
+    .ai-msg code { background: #f1f5f9; padding: 2px 4px; border-radius: 4px; font-family: monospace; font-size: 0.85em; }
+    .ai-msg pre { background: #f1f5f9; padding: 10px; border-radius: 8px; overflow-x: auto; margin: 8px 0; }
+    .ai-msg pre code { background: none; padding: 0; }
 
     /* ── INPUT AREA ── */
     .ai-chat-input-area {
@@ -5780,7 +5793,13 @@
       const promptInput = document.getElementById('aiCustomPrompt');
       if (promptInput) promptInput.value = aiConfig.customPrompt || '';
       const sel = document.getElementById('aiModelSelect');
-      if (sel) sel.value = aiConfig.model || 'google/gemma-4-26b-a4b-it';
+      if (sel) {
+        sel.value = aiConfig.model || 'google/gemma-4-26b-a4b-it';
+        // Handle custom model initial visibility
+        toggleCustomModelField();
+      }
+      const customModelInput = document.getElementById('aiCustomModel');
+      if (customModelInput) customModelInput.value = aiConfig.customModel || '';
       const keyInput = document.getElementById('aiCustomApiKey');
       if (keyInput) keyInput.value = aiConfig.customApiKey || '';
 
@@ -5826,7 +5845,12 @@
         document.getElementById('aiAdvancedPwdError').style.display = 'none';
         // Restore saved values
         const sel = document.getElementById('aiModelSelect');
-        if (sel) sel.value = aiConfig.model || 'google/gemma-4-26b-a4b-it';
+        if (sel) {
+          sel.value = aiConfig.model || 'google/gemma-4-26b-a4b-it';
+          toggleCustomModelField();
+        }
+        const customModelInput = document.getElementById('aiCustomModel');
+        if (customModelInput) customModelInput.value = aiConfig.customModel || '';
         const keyInput = document.getElementById('aiCustomApiKey');
         if (keyInput) keyInput.value = aiConfig.customApiKey || '';
       } else {
@@ -5878,7 +5902,10 @@
       const messagesContainer = document.getElementById('aiChatMessages');
       messagesContainer.scrollTop = messagesContainer.scrollHeight;
 
-      const selectedModel = aiConfig.model || 'google/gemma-4-26b-a4b-it';
+      let selectedModel = aiConfig.model || 'google/gemma-4-26b-a4b-it';
+      if (selectedModel === 'custom' && aiConfig.customModel) {
+        selectedModel = aiConfig.customModel;
+      }
       const hasOwnKey = !!(aiConfig.customApiKey && aiConfig.customApiKey.length > 10);
 
       // Build system prompt
@@ -6376,11 +6403,17 @@
             <label
               style="display:block; margin-bottom:6px; font-size:0.8rem; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; color:var(--text2);">Modelo
               de IA</label>
-            <select id="aiModelSelect" class="form-input" style="width:100%;">
+            <select id="aiModelSelect" class="form-input" style="width:100%;" onchange="toggleCustomModelField()">
               <option value="google/gemma-4-26b-a4b-it">Gemma 4 26B (padrão)</option>
               <option value="nvidia/nemotron-3-super-120b-a12b:free">Nemotron 3 Super</option>
+              <option value="custom">Personalizado</option>
             </select>
             <p style="font-size:0.75rem; color:var(--text3); margin-top:6px;">Troque o modelo usado nas respostas.</p>
+          </div>
+          <div class="form-group" id="aiCustomModelContainer" style="margin-bottom:16px; display:none;">
+            <label style="display:block; margin-bottom:6px; font-size:0.8rem; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; color:var(--text2);">ID do Modelo Personalizado</label>
+            <input type="text" id="aiCustomModel" class="form-input" placeholder="Ex: openai/gpt-4o" style="width:100%; box-sizing:border-box;">
+            <p style="font-size:0.75rem; color:var(--text3); margin-top:6px;">Digite o ID do modelo (ex: anthropic/claude-3-opus).</p>
           </div>
           <div class="form-group" style="margin-bottom:8px;">
             <label
