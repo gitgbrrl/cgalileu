@@ -1,0 +1,6613 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Colégio Galileu</title>
+  <link rel="shortcut icon" type="image/png" href="img/galileu.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style"
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&family=Outfit:wght@400;600&display=swap"
+    onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&family=Outfit:wght@400;600&display=swap">
+  </noscript>
+
+  <!-- Carrega a configuração local (Chaves de API) protegida no gitignore -->
+  <script src="config.js"></script>
+  <!-- Markdown Support -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #F0F2F8;
+      --bg2: #E8EBF3;
+      --surface: rgba(255, 255, 255, 0.72);
+      --surface-solid: #FFFFFF;
+      --surface2: rgba(255, 255, 255, 0.5);
+      --glass: rgba(255, 255, 255, 0.45);
+      --glass-border: rgba(0, 0, 0, 0.06);
+      --glass-hover: rgba(255, 255, 255, 0.65);
+      --primary: #4F46E5;
+      --primary-glow: rgba(79, 70, 229, 0.18);
+      --primary-light: rgba(79, 70, 229, 0.08);
+      --accent: #EC4899;
+      --accent-glow: rgba(236, 72, 153, 0.15);
+      --green: #10B981;
+      --green-glow: rgba(16, 185, 129, 0.12);
+      --orange: #F59E0B;
+      --orange-glow: rgba(245, 158, 11, 0.12);
+      --purple: #8B5CF6;
+      --cyan: #06B6D4;
+      --text: #0F172A;
+      --text2: #334155;
+      --text3: #64748B;
+      --border: rgba(0, 0, 0, 0.05);
+      --border-strong: rgba(0, 0, 0, 0.08);
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      --shadow-card: 0 4px 20px rgba(67, 97, 238, 0.08);
+      --shadow-elevated: 0 8px 32px rgba(67, 97, 238, 0.12);
+      --card-tint: rgba(255, 255, 255, 0.6);
+      --radius: 20px;
+      --radius-sm: 14px;
+      --radius-xs: 10px;
+      --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Remove 300ms tap delay on all interactive elements */
+    a,
+    button,
+    [onclick],
+    input,
+    select,
+    textarea,
+    label {
+      touch-action: manipulation;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: #EDF0FA;
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @media (min-width: 900px) {
+      body {
+        background-image:
+          radial-gradient(ellipse 100% 80% at 20% -10%, rgba(67, 97, 238, 0.18), transparent 60%),
+          radial-gradient(ellipse 80% 60% at 85% 10%, rgba(59, 130, 246, 0.12), transparent 50%);
+      }
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: linear-gradient(135deg, #4361EE 0%, #3B51D4 100%);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 20px rgba(67, 97, 238, 0.25);
+    }
+
+    .back-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      cursor: pointer;
+      font-size: 18px;
+      transition: all var(--transition);
+      flex-shrink: 0;
+    }
+
+    .back-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateX(-2px);
+    }
+
+    .back-btn.visible {
+      display: flex;
+    }
+
+    .header-logo {
+      width: 38px;
+      height: 38px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 18px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .header-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .header-text h1 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 1.15rem;
+      color: #fff;
+      line-height: 1.1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color var(--transition);
+      user-select: none;
+    }
+
+    .header-text h1:hover {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .header-text span {
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.65);
+      font-weight: 500;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    .admin-badge {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .logout-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.85);
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+      gap: 4px;
+    }
+
+    .logout-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+      color: #fff;
+    }
+
+    /* ── VIEWS ── */
+    .view {
+      display: none;
+      animation: fadeUp 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+      padding-bottom: 90px;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ── HOME ── */
+    .home-hero {
+      background: linear-gradient(145deg, rgba(79, 70, 229, 0.06) 0%, rgba(139, 92, 246, 0.04) 50%, rgba(236, 72, 153, 0.03) 100%);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 32px 20px 40px;
+      color: var(--text);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .home-hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -30%;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(79, 70, 229, 0.08), transparent 70%);
+      pointer-events: none;
+    }
+
+    .home-hero .greeting {
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text2);
+      opacity: 0.85;
+    }
+
+    .home-hero h2 {
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.7rem;
+      font-weight: 900;
+      line-height: 1.2;
+      color: var(--text);
+    }
+
+    .home-hero .date-badge {
+      margin-top: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text2);
+      backdrop-filter: blur(10px);
+    }
+
+    .cards-grid {
+      padding: 20px 16px 36px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .card-full {
+      grid-column: 1 / -1;
+    }
+
+    .main-card {
+      border-radius: var(--radius);
+      padding: 22px 16px 18px;
+      cursor: pointer;
+      border: none;
+      transition: transform var(--transition), box-shadow var(--transition);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .main-card::after {
+      content: '';
+      position: absolute;
+      bottom: -25px;
+      right: -25px;
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .main-card::before {
+      content: '';
+      position: absolute;
+      top: -35px;
+      left: -25px;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .main-card:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.2);
+    }
+
+    .main-card:active {
+      transform: scale(0.97);
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+    }
+
+    .card-label {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .card-sub {
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.65);
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .card-badge {
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-top: 2px;
+      background: rgba(255, 255, 255, 0.15);
+      color: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(4px);
+    }
+
+    .card-horario {
+      background: linear-gradient(145deg, #4F46E5 0%, #8B5CF6 100%);
+    }
+
+    .card-provas {
+      background: linear-gradient(145deg, #EC4899 0%, #F59E0B 100%);
+    }
+
+    .card-dever {
+      background: linear-gradient(145deg, #10B981 0%, #06B6D4 100%);
+    }
+
+    .card-avisos {
+      background: linear-gradient(145deg, #F59E0B 0%, #EC4899 100%);
+    }
+
+    .card-bernoulli {
+      background: linear-gradient(135deg, #004A99 0%, #002B5C 100%);
+      position: relative;
+      overflow: hidden;
+      width: 90%;
+      max-width: 320px;
+      height: 60px;
+      margin: 0 auto 10px;
+      padding: 0 20px !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 12px;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0, 74, 153, 0.3);
+    }
+
+    .card-bernoulli .card-icon {
+      background: #fff;
+      padding: 4px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+    }
+
+    .card-bernoulli img {
+      height: 18px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .card-bernoulli .card-label {
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    .card-bernoulli .card-sub,
+    .card-bernoulli .card-badge {
+      display: none;
+    }
+
+    /* ── INNER PAGES ── */
+    .page-header {
+      padding: 24px 16px 8px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .page-header-text {
+      flex: 1;
+    }
+
+    .page-title {
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .page-sub {
+      font-size: 0.82rem;
+      color: var(--text2);
+      margin-top: 4px;
+    }
+
+    .section {
+      padding: 12px 16px;
+    }
+
+    .section-title {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--text2);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-title::before {
+      content: '';
+      width: 4px;
+      height: 14px;
+      border-radius: 2px;
+      background: var(--primary);
+      display: inline-block;
+      box-shadow: 0 0 8px var(--primary-glow);
+    }
+
+    /* ── HORÁRIOS ── */
+    .schedule-table {
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-card);
+    }
+
+    .schedule-row {
+      display: grid;
+      grid-template-columns: 80px 1fr auto;
+      border-bottom: 1px solid var(--border);
+      transition: background var(--transition);
+    }
+
+    .schedule-row:nth-child(even) {
+      background: var(--glass);
+    }
+
+    .schedule-row:last-child {
+      border-bottom: none;
+    }
+
+    .schedule-row:hover {
+      background: rgba(79, 70, 229, 0.04);
+    }
+
+    .schedule-time {
+      padding: 12px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: var(--primary);
+      border-right: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .schedule-subject {
+      padding: 12px 14px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      color: var(--text);
+    }
+
+    .schedule-edit-col {
+      display: none;
+      align-items: center;
+      padding-right: 10px;
+    }
+
+    .subject-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: none;
+    }
+
+    .day-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 0 16px 12px;
+      scrollbar-width: none;
+    }
+
+    .day-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .day-tab {
+      flex-shrink: 0;
+      padding: 8px 18px;
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--border-strong);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+      background: var(--glass);
+      color: var(--text2);
+      box-shadow: none;
+      transition: all var(--transition);
+    }
+
+    .day-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 16px var(--primary-glow);
+    }
+
+    /* ── PROVA CARDS (GRID) ── */
+    .view#view-provas .section {
+      padding: 8px 16px 40px;
+      position: relative;
+    }
+
+    .prova-month-group {
+      margin-bottom: 28px;
+    }
+
+    .prova-month-label {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 0.78rem;
+      color: var(--text3);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-left: 2px;
+    }
+
+    .prova-month-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border-strong);
+      border-radius: 2px;
+    }
+
+    .prova-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 480px) {
+      .prova-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .prova-card {
+      background: var(--surface);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      position: relative;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      backdrop-filter: blur(10px);
+      overflow: hidden;
+    }
+
+    .prova-card::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--primary);
+      border-radius: 0 2px 2px 0;
+      opacity: 0.4;
+    }
+
+    .prova-card.status-today::after {
+      background: #ef4444;
+      opacity: 1;
+    }
+
+    .prova-card.status-tomorrow::after {
+      background: #f97316;
+      opacity: 0.9;
+    }
+
+    .prova-card.status-soon::after {
+      background: var(--accent);
+      opacity: 0.7;
+    }
+
+    .prova-card.status-passed::after {
+      background: var(--text3);
+      opacity: 0.25;
+    }
+
+    .prova-card.status-passed {
+      background: rgba(148, 163, 184, 0.08);
+      filter: grayscale(0.75);
+      opacity: 0.65;
+    }
+
+    .prova-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      border-color: rgba(79, 70, 229, 0.15);
+    }
+
+    .prova-card.status-today {
+      border-color: rgba(239, 68, 68, 0.25) !important;
+      box-shadow: 0 0 20px rgba(239, 68, 68, 0.15), var(--shadow-card);
+      background: rgba(239, 68, 68, 0.04);
+    }
+
+    .prova-card.status-tomorrow {
+      border-color: rgba(249, 115, 22, 0.2) !important;
+      box-shadow: 0 0 15px rgba(249, 115, 22, 0.12), var(--shadow-card);
+      background: rgba(249, 115, 22, 0.03);
+    }
+
+    .prova-date-box {
+      background: var(--primary-light);
+      border: 1px solid rgba(79, 70, 229, 0.1);
+      border-radius: var(--radius-xs);
+      padding: 8px 10px;
+      text-align: center;
+      min-width: 50px;
+      flex-shrink: 0;
+    }
+
+    .prova-day {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 1.4rem;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .prova-month {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--text2);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .prova-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .prova-info h3 {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .prova-info p {
+      font-size: 0.75rem;
+      color: var(--text3);
+      margin-top: 3px;
+    }
+
+    .prova-chip {
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .chip-soon {
+      background: rgba(236, 72, 153, 0.08);
+      color: var(--accent);
+      border: 1px solid rgba(236, 72, 153, 0.15);
+    }
+
+    .chip-ok {
+      background: rgba(16, 185, 129, 0.08);
+      color: var(--green);
+      border: 1px solid rgba(16, 185, 129, 0.15);
+    }
+
+    .chip-today {
+      background: rgba(245, 158, 11, 0.1);
+      color: #B45309;
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      animation: pulse-today 2s ease-in-out infinite;
+    }
+
+    .chip-tomorrow {
+      background: rgba(234, 88, 12, 0.08);
+      color: #C2410C;
+      border: 1px solid rgba(234, 88, 12, 0.2);
+    }
+
+    .chip-passed {
+      background: rgba(148, 163, 184, 0.1);
+      color: var(--text3);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    @keyframes pulse-today {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.6;
+      }
+    }
+
+    /* ── DETALHE PROVA ── */
+    .detail-header {
+      background: linear-gradient(145deg, rgba(236, 72, 153, 0.06), rgba(139, 92, 246, 0.05));
+      border-bottom: 1px solid var(--glass-border);
+      padding: 24px 16px;
+      color: var(--text);
+      border-radius: 0;
+      margin-bottom: 4px;
+    }
+
+    .detail-header h2 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 1.4rem;
+    }
+
+    .detail-header p {
+      font-size: 0.82rem;
+      color: var(--text2);
+      margin-top: 4px;
+    }
+
+    .action-tabs {
+      display: flex;
+      gap: 10px;
+      padding: 12px 16px;
+    }
+
+    .action-tab {
+      flex: 1;
+      padding: 10px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      background: var(--glass);
+      color: var(--text2);
+      box-shadow: none;
+      transition: all var(--transition);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .action-tab span {
+      font-size: 18px;
+    }
+
+    .action-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 16px var(--primary-glow);
+    }
+
+    .tab-content {
+      padding: 0 16px 32px;
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+      animation: fadeUp 0.25s ease;
+    }
+
+    .content-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 16px;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 10px;
+    }
+
+    .content-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .content-card h4 {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--primary);
+    }
+
+    .content-card p,
+    .content-card li {
+      font-size: 0.85rem;
+      color: var(--text2);
+      line-height: 1.6;
+    }
+
+    .content-card ul {
+      padding-left: 16px;
+    }
+
+    /* Conteúdo list item editable */
+    .conteudo-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 0;
+    }
+
+    .conteudo-item span {
+      flex: 1;
+      font-size: 0.85rem;
+      color: var(--text2);
+      line-height: 1.6;
+    }
+
+    /* Quiz */
+    .quiz-q {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-card);
+    }
+
+    .quiz-q-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .quiz-q-header p {
+      font-weight: 600;
+      font-size: 0.9rem;
+      flex: 1;
+      color: var(--text);
+    }
+
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--glass);
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.83rem;
+      cursor: pointer;
+      margin-bottom: 6px;
+      transition: all var(--transition);
+      color: var(--text);
+    }
+
+    .quiz-option:hover {
+      border-color: rgba(79, 70, 229, 0.3);
+      background: var(--primary-light);
+    }
+
+    .quiz-option.correct {
+      border-color: var(--green);
+      background: rgba(16, 185, 129, 0.08);
+      color: #059669;
+    }
+
+    .quiz-option.wrong {
+      border-color: var(--accent);
+      background: rgba(236, 72, 153, 0.06);
+      color: var(--accent);
+    }
+
+    /* ── DEVER ── */
+    /* ── DEVERES REDESIGN ── */
+    #deverPendentes,
+    #deverConcluidos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, 240px);
+      gap: 8px;
+      margin-top: 12px;
+      justify-content: flex-start;
+    }
+
+    .dever-item {
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      color: #fff;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      transition: all 0.2s ease;
+      background: var(--surface);
+      color: white;
+    }
+
+    .dever-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .dever-item::before,
+    .dever-item::after {
+      content: '';
+      position: absolute;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .dever-item::before {
+      width: 120px;
+      height: 120px;
+      top: -40px;
+      left: -30px;
+    }
+
+    .dever-item::after {
+      width: 80px;
+      height: 80px;
+      bottom: -30px;
+      right: -20px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .dever-item.done {
+      filter: grayscale(100%);
+      opacity: 0.6;
+      transform: scale(0.95);
+      box-shadow: none;
+    }
+
+    .dever-item-subject {
+      font-size: 1.8rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+      z-index: 2;
+      word-break: break-word;
+      padding: 0 10px;
+      text-align: center;
+      width: 100%;
+    }
+
+    .dever-item-check {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.35);
+      border: 2px solid white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 5;
+      font-size: 22px;
+      font-weight: 900;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .dever-item-check.checked {
+      background: #fff;
+      color: #333;
+    }
+
+    .dever-item-body {
+      position: absolute;
+      bottom: 20px;
+      left: 0;
+      right: 0;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+    }
+
+    .dever-item-date {
+      font-size: 1.1rem;
+      font-weight: 800;
+      opacity: 0.9;
+    }
+
+    /* Modal de detalhes customizado */
+    .dever-detail-card {
+      background: var(--bg);
+      border-radius: 32px;
+      width: 95%;
+      max-width: 550px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 40px 32px 32px;
+      position: relative;
+      animation: modalSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      cursor: pointer;
+      color: var(--text2);
+      transition: all 0.2s;
+      z-index: 100;
+    }
+
+    .modal-close:hover {
+      background: #ef4444;
+      color: white;
+      border-color: #ef4444;
+    }
+
+    .dever-detail-header {
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border-strong);
+      padding-bottom: 20px;
+    }
+
+    .dever-detail-subject {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.75rem;
+      color: white;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .dever-detail-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .dever-detail-info {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 24px;
+      color: var(--text2);
+      font-size: 0.9rem;
+    }
+
+    .dever-detail-section {
+      margin-bottom: 24px;
+    }
+
+    .dever-detail-section h5 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dever-detail-desc {
+      background: var(--surface);
+      padding: 16px;
+      border-radius: 16px;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--text2);
+      border: 1px solid var(--border-strong);
+    }
+
+    /* Expandable content */
+    .expandable-container {
+      position: relative;
+      background: var(--surface);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+    }
+
+    .expandable-content {
+      max-height: 350px;
+      padding: 16px;
+      font-size: 0.92rem;
+      line-height: 1.7;
+      color: var(--text2);
+      overflow: hidden;
+      position: relative;
+      transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+    }
+
+    .expandable-content.expanded {
+      max-height: 8000px;
+      mask-image: none;
+      -webkit-mask-image: none;
+      padding-bottom: 30px;
+    }
+
+    .expandable-content img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      margin-top: 15px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      display: block;
+    }
+
+    .expand-btn {
+      width: 100%;
+      padding: 14px;
+      background: var(--surface-strong);
+      border: none;
+      border-top: 1px solid var(--border-strong);
+      color: #10B981;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .expand-btn:hover {
+      background: var(--border);
+    }
+
+    .expand-btn.active {
+      color: #ef4444;
+    }
+
+    .dever-item-admin-actions {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      display: flex;
+      gap: 6px;
+      z-index: 10;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .dever-item:hover .dever-item-admin-actions {
+      opacity: 1;
+    }
+
+    .dever-manage-btn {
+      grid-column: 1 / -1;
+    }
+
+    .btn-dever-local-edit {
+      flex-shrink: 0;
+      padding: 10px 16px;
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--border-strong);
+      background: var(--glass);
+      color: var(--primary);
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: none;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-dever-local-edit:hover {
+      border-color: rgba(79, 70, 229, 0.2);
+      background: var(--primary-light);
+    }
+
+    .btn-dever-local-edit.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 16px var(--primary-glow);
+    }
+
+    #view-dever .page-header {
+      align-items: flex-start;
+    }
+
+    #view-dever .page-header-text {
+      min-width: 0;
+      flex: 1;
+    }
+
+    @media (max-width: 520px) {
+      #view-dever .page-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+
+      #view-dever .btn-dever-local-edit {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    .dever-manage-btn {
+      display: none !important;
+    }
+
+    body.admin-mode .dever-manage-btn,
+    body.dever-edit-mode .dever-manage-btn {
+      display: flex !important;
+    }
+
+    /* ── AVISOS (mural) ── */
+    .avisos-view {
+      background: linear-gradient(180deg, rgba(79, 70, 229, 0.04) 0%, transparent 280px);
+    }
+
+    .avisos-mural {
+      padding: 22px 16px 20px;
+      border-bottom: 1px solid var(--border-strong);
+      background:
+        radial-gradient(ellipse 120% 100% at 0% -20%, rgba(79, 70, 229, 0.11), transparent 55%),
+        radial-gradient(ellipse 90% 80% at 100% 0%, rgba(245, 158, 11, 0.1), transparent 50%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.7) 0%, rgba(248, 250, 252, 0.4) 100%);
+    }
+
+    .avisos-mural-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .avisos-mural-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      background: rgba(79, 70, 229, 0.1);
+      border: 1px solid rgba(79, 70, 229, 0.18);
+      border-radius: 999px;
+      padding: 6px 14px;
+      margin-bottom: 12px;
+    }
+
+    .avisos-mural-title-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    .avisos-mural-ico {
+      flex-shrink: 0;
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 1.65rem;
+      background: linear-gradient(145deg, #fff 0%, rgba(238, 242, 255, 0.9) 100%);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 10px 28px rgba(79, 70, 229, 0.12);
+    }
+
+    .avisos-mural-title {
+      margin: 0;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: clamp(1.55rem, 4.5vw, 2rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+
+    .avisos-mural-lead {
+      margin: 0;
+      margin-left: 68px;
+      max-width: 36em;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--text2);
+    }
+
+    @media(max-width: 520px) {
+      .avisos-mural-lead {
+        margin-left: 0;
+        margin-top: 6px;
+      }
+
+      .avisos-mural-title-wrap {
+        flex-wrap: wrap;
+      }
+    }
+
+    .avisos-mural-tipos {
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .avisos-mural-tipos li {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.75);
+      color: var(--text2);
+    }
+
+    .avisos-mural-tipos .tipo-ico {
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .avisos-mural-tipos .tip-urgente {
+      border-left: 4px solid var(--accent);
+    }
+
+    .avisos-mural-tipos .tip-geral {
+      border-left: 4px solid var(--orange);
+    }
+
+    .avisos-mural-tipos .tip-info {
+      border-left: 4px solid var(--primary);
+    }
+
+    .avisos-section {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .avisos-board-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 4px;
+    }
+
+    .avisos-board-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .avisos-board-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      background: var(--glass);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    .avisos-board-h {
+      display: block;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    #avisosCountBadge {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text3);
+    }
+
+    #avisoList {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      width: 100%;
+      margin-top: 16px;
+    }
+
+    #avisoList>.empty {
+      margin-top: 0;
+      width: 100%;
+    }
+
+    #avisoList>.empty.avisos-empty {
+      padding: 36px 20px;
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.5);
+      max-width: 100%;
+    }
+
+    #avisoList>.empty.avisos-empty .avisos-empty-ico {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+    }
+
+    #avisoList>.empty.avisos-empty p {
+      max-width: 22em;
+    }
+
+    .aviso-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 16px 16px 16px 14px;
+      margin-bottom: 0;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+      border-left: none;
+      position: relative;
+      overflow: hidden;
+      transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+    }
+
+    .aviso-item::before {
+      content: '';
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 5px;
+      background: var(--orange);
+      border-radius: 5px 0 0 5px;
+    }
+
+    .aviso-item:hover {
+      border-color: rgba(79, 70, 229, 0.15);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      transform: translateY(-1px);
+    }
+
+    .aviso-item.geral::before {
+      background: var(--orange);
+    }
+
+    .aviso-item.urgente::before {
+      background: var(--accent);
+    }
+
+    .aviso-item.info::before {
+      background: var(--primary);
+    }
+
+    .aviso-item.geral:hover {
+      box-shadow: 0 12px 32px rgba(245, 158, 11, 0.12);
+    }
+
+    .aviso-item.urgente {
+      background: linear-gradient(180deg, rgba(236, 72, 153, 0.04), var(--surface) 72%);
+    }
+
+    .aviso-item.urgente:hover {
+      box-shadow: 0 12px 32px rgba(236, 72, 153, 0.14);
+    }
+
+    .aviso-item.info:hover {
+      box-shadow: 0 12px 32px rgba(79, 70, 229, 0.12);
+    }
+
+    .aviso-item__icon-shell {
+      flex-shrink: 0;
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: rgba(248, 250, 252, 1);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.06);
+    }
+
+    .aviso-item.urgente .aviso-item__icon-shell {
+      background: rgba(236, 72, 153, 0.08);
+      border-color: rgba(236, 72, 153, 0.2);
+    }
+
+    .aviso-item.geral .aviso-item__icon-shell {
+      background: rgba(245, 158, 11, 0.1);
+      border-color: rgba(245, 158, 11, 0.22);
+    }
+
+    .aviso-item.info .aviso-item__icon-shell {
+      background: rgba(79, 70, 229, 0.08);
+      border-color: rgba(79, 70, 229, 0.18);
+    }
+
+    .aviso-item__glyph {
+      font-size: 1.45rem;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .aviso-item__main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .aviso-item__meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .aviso-date {
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--text3);
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .aviso-date .aviso-cal-ico {
+      opacity: 0.85;
+    }
+
+    .aviso-chip-type {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .aviso-title {
+      margin: 0;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 1.02rem;
+      line-height: 1.3;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .aviso-body {
+      font-size: 0.865rem;
+      color: var(--text2);
+      line-height: 1.58;
+      white-space: pre-wrap;
+      word-break: break-word;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.02);
+      border: 1px solid rgba(15, 23, 42, 0.04);
+    }
+
+    .chip-urgente {
+      background: rgba(236, 72, 153, 0.14);
+      color: #BE185D;
+    }
+
+    .chip-geral {
+      background: rgba(245, 158, 11, 0.16);
+      color: #B45309;
+    }
+
+    .chip-info {
+      background: rgba(79, 70, 229, 0.12);
+      color: var(--primary);
+    }
+
+    .aviso-actions {
+      display: none;
+      gap: 8px;
+      margin-top: 4px;
+      flex-wrap: wrap;
+    }
+
+    body.admin-mode .avisos-board-head .icon-btn-add.admin-only {
+      flex-shrink: 0;
+    }
+
+    .dever-extra-btn {
+      margin-top: 8px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--glass);
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all var(--transition);
+    }
+
+    .dever-extra-btn:hover {
+      background: var(--primary-light);
+    }
+
+    .dever-extra-content {
+      display: none;
+      margin-top: 10px;
+      padding: 12px;
+      background: rgba(0, 0, 0, 0.02);
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+    }
+
+    .dever-extra-content.active {
+      display: block;
+    }
+
+    .respostas-text {
+      font-size: 0.82rem;
+      color: var(--text);
+      font-family: 'Outfit', sans-serif;
+      line-height: 1.5;
+    }
+
+    /* ── Fotos da atividade (carrossel) ── */
+    .fotos-carousel {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      margin-top: 12px;
+      outline: none;
+    }
+
+    .fotos-carousel:focus-visible {
+      outline: 3px solid rgba(79, 70, 229, 0.35);
+      outline-offset: 4px;
+      border-radius: 12px;
+    }
+
+    .fotos-carousel-stage {
+      flex: 1;
+      min-width: 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 140px;
+      padding: 12px;
+      background: rgba(15, 23, 42, 0.04);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+    }
+
+    .fotos-carousel-img {
+      display: block;
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      max-height: min(72vh, 640px);
+      object-fit: contain;
+      margin: 0 auto;
+      border-radius: 10px;
+      cursor: zoom-in;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    .fotos-carousel-img:hover {
+      transform: scale(1.02);
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.16);
+    }
+
+    .fotos-carousel-counter {
+      display: none;
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.95);
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      z-index: 2;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+    }
+
+    .fotos-carousel-btn {
+      flex-shrink: 0;
+      width: clamp(44px, 12vw, 54px);
+      height: clamp(44px, 12vw, 54px);
+      padding: 0;
+      border: none;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary) 0%, #6366f1 100%);
+      color: #fff;
+      font-size: clamp(1.15rem, 4vw, 1.5rem);
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(79, 70, 229, 0.3);
+      transition: transform 0.2s ease, opacity 0.2s ease, filter 0.2s ease;
+    }
+
+    .fotos-carousel-btn:hover:not(:disabled):not(.is-disabled) {
+      transform: scale(1.06);
+      filter: brightness(1.06);
+    }
+
+    .fotos-carousel-btn:active:not(:disabled):not(.is-disabled) {
+      transform: scale(0.95);
+    }
+
+    .fotos-carousel-btn:disabled,
+    .fotos-carousel-btn.is-disabled {
+      opacity: 0.34;
+      cursor: default;
+      pointer-events: none;
+      box-shadow: none;
+      background: linear-gradient(135deg, #94a3b8 0%, #64748b 100%);
+    }
+
+    .respostas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .res-block {
+      background: var(--primary-light);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 8px;
+      text-align: center;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .res-block .res-num {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--text2);
+      display: block;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .res-block .res-val {
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    /* ── IMAGE VIEWER MODAL ── */
+    .image-viewer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(10px);
+      cursor: zoom-out;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .image-viewer-overlay img {
+      max-width: 95%;
+      max-height: 95%;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      cursor: zoom-in;
+      transition: transform 0.3s cubic-bezier(0.2, 0, 0.2, 1);
+      animation: zoomIn 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .image-viewer-overlay img.zoomed {
+      transform: scale(2);
+      cursor: zoom-out;
+    }
+
+    .image-viewer-hint {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.6);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      pointer-events: none;
+      opacity: 0.8;
+      transition: opacity 0.3s;
+    }
+
+    .image-viewer-overlay:has(img.zoomed) .image-viewer-hint {
+      opacity: 0;
+    }
+
+    @keyframes zoomIn {
+      from {
+        transform: scale(0.9);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .image-viewer-close {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      width: 44px;
+      height: 44px;
+      background: #ef4444;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      font-size: 24px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+      transition: transform 0.2s, background 0.2s;
+      z-index: 1001;
+    }
+
+    .image-viewer-close:hover {
+      background: #dc2626;
+      transform: scale(1.1);
+    }
+
+    .image-viewer-close:active {
+      transform: scale(0.95);
+    }
+
+    /* ── EMPTY STATE ── */
+    .empty {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .empty .icon {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    .empty p {
+      font-size: 0.88rem;
+    }
+
+    /* ── CALENDAR STRIP ── */
+    .cal-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 0 16px 12px;
+      scrollbar-width: none;
+    }
+
+    .cal-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cal-day {
+      flex-shrink: 0;
+      width: 50px;
+      padding: 8px 4px;
+      border-radius: var(--radius-sm);
+      text-align: center;
+      background: var(--glass);
+      border: 1px solid var(--border-strong);
+      box-shadow: none;
+      transition: all var(--transition);
+    }
+
+    .cal-day.has-prova {
+      background: rgba(236, 72, 153, 0.05);
+      border-color: rgba(236, 72, 153, 0.15);
+    }
+
+    .cal-day.today {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 16px var(--primary-glow);
+    }
+
+    .cal-day-name {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      opacity: 0.5;
+    }
+
+    .cal-day-num {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 1.1rem;
+      line-height: 1.2;
+    }
+
+    .cal-day-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin: 2px auto 0;
+      box-shadow: 0 0 6px var(--accent-glow);
+    }
+
+    .cal-day.today .cal-day-dot {
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    /* ── ADMIN CONTROLS ── */
+    .admin-only {
+      display: none !important;
+    }
+
+    body.admin-mode .admin-only {
+      display: initial !important;
+    }
+
+    body.admin-mode .admin-only-flex {
+      display: flex !important;
+    }
+
+    body.admin-mode .admin-badge {
+      display: flex !important;
+    }
+
+    body.admin-mode .logout-btn {
+      display: flex !important;
+    }
+
+    body.admin-mode .dever-actions,
+    body.dever-edit-mode .dever-actions {
+      display: flex !important;
+    }
+
+    body.admin-mode .aviso-actions {
+      display: flex !important;
+    }
+
+    body.admin-mode .schedule-edit-col {
+      display: flex !important;
+    }
+
+    /* ── ICON BUTTONS ── */
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all var(--transition);
+      flex-shrink: 0;
+    }
+
+    .icon-btn-edit {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .icon-btn-edit:hover {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 0 12px var(--primary-glow);
+    }
+
+    .icon-btn-del {
+      background: rgba(236, 72, 153, 0.06);
+      color: var(--accent);
+    }
+
+    .icon-btn-del:hover {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    .icon-btn-add {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px dashed rgba(79, 70, 229, 0.3);
+      background: var(--primary-light);
+      color: var(--primary);
+      cursor: pointer;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all var(--transition);
+      width: 100%;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    .icon-btn-add:hover {
+      background: var(--primary);
+      color: #fff;
+      border-style: solid;
+      border-color: var(--primary);
+      box-shadow: 0 4px 16px var(--primary-glow);
+    }
+
+    .quiz-reset-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      margin-top: 16px;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--glass);
+      color: var(--text2);
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .quiz-reset-btn:hover {
+      border-color: rgba(79, 70, 229, 0.2);
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    /* ── MODALS ── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 30, 46, 0.4);
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(12px);
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .modal-box {
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 28px 24px 24px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.04);
+      animation: slideUp 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(20px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .modal-box h2 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 1.25rem;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .modal-box .modal-sub {
+      font-size: 0.82rem;
+      color: var(--text2);
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text2);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xs);
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: var(--glass);
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none;
+    }
+
+    .form-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-glow);
+    }
+
+    .form-input::placeholder {
+      color: var(--text3);
+    }
+
+    textarea.form-input {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    select.form-input {
+      cursor: pointer;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 11px 20px;
+      border-radius: var(--radius-xs);
+      border: none;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 16px var(--primary-glow);
+    }
+
+    .btn-primary:hover {
+      background: #4338CA;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px var(--primary-glow);
+    }
+
+    .btn-secondary {
+      background: var(--glass);
+      color: var(--text2);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--glass-hover);
+      color: var(--text);
+    }
+
+    .btn-calculadora {
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      color: #fff;
+      border: none;
+      padding: 16px 32px;
+      border-radius: 16px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      font-family: 'Nunito', sans-serif;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+      width: 100%;
+      max-width: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn-calculadora:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 28px rgba(16, 185, 129, 0.4);
+    }
+
+    /* ── MODERN INPUTS FOR CALCULATOR ── */
+    .calc-input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .calc-input-group label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text2);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .calc-input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .calc-input-wrapper .input-icon {
+      position: absolute;
+      left: 14px;
+      color: #94A3B8;
+      font-size: 1rem;
+    }
+
+    .calc-input {
+      width: 100%;
+      background: #F8FAFC;
+      border: 2px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 12px 14px 12px 38px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      transition: all 0.2s ease;
+      outline: none;
+      box-sizing: border-box;
+    }
+
+    .calc-input.no-icon {
+      padding-left: 16px;
+    }
+
+    .calc-input:focus {
+      background: #fff;
+      border-color: #3B82F6;
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+    }
+
+    .calc-input::placeholder {
+      color: #CBD5E1;
+      font-weight: 500;
+    }
+
+    .login-error {
+      font-size: 0.8rem;
+      color: var(--accent);
+      text-align: center;
+      min-height: 18px;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    /* Quiz modal option rows */
+    .quiz-opt-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .quiz-opt-row input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .quiz-opt-row label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      width: 22px;
+      flex-shrink: 0;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .quiz-opt-row .form-input {
+      margin: 0;
+    }
+
+    /* ── RESUMO EDIT ── */
+    .resumo-area {
+      font-size: 0.85rem;
+      color: var(--text2);
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+
+    .resumo-edit {
+      display: none;
+      width: 100%;
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    /* ── GALILEU AI ── */
+    .ai-fab {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 201;
+      background: linear-gradient(135deg, #0891B2 0%, #1D4ED8 100%);
+      color: #fff;
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
+      border-radius: 50px;
+      padding: 12px 22px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: ai-pulse 2s infinite;
+    }
+
+    @keyframes ai-pulse {
+      0% {
+        box-shadow: 0 10px 25px rgba(6, 182, 212, 0.3);
+      }
+
+      50% {
+        box-shadow: 0 10px 35px rgba(6, 182, 212, 0.6);
+      }
+
+      100% {
+        box-shadow: 0 10px 25px rgba(6, 182, 212, 0.3);
+      }
+    }
+
+    .ai-fab:hover {
+      transform: scale(1.08) translateY(-5px);
+      box-shadow: 0 15px 40px rgba(6, 182, 212, 0.5);
+    }
+
+    /* ── CHAT WINDOW ── */
+    .ai-chat-window {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 400px;
+      height: 600px;
+      background: #F8FAFC;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.22);
+      z-index: 1000;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      animation: ai-slide-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes ai-slide-in {
+      from {
+        transform: translateY(40px) scale(0.93);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+    }
+
+    /* ── HEADER ── */
+    .ai-chat-header {
+      background: linear-gradient(135deg, #0891B2 0%, #1D4ED8 100%);
+      padding: 14px 16px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .ai-chat-header h3 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      margin: 0;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ai-header-btns {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .ai-header-btn {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      transition: background 0.2s, transform 0.15s;
+      flex-shrink: 0;
+    }
+
+    .ai-header-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: scale(1.08);
+    }
+
+    /* ── TABS ── */
+    .ai-chat-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 8px 12px;
+      background: #fff;
+      border-bottom: 1px solid var(--border-strong);
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      flex-shrink: 0;
+      width: 100%;
+      box-sizing: border-box;
+      scrollbar-width: none;
+    }
+
+    .ai-chat-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .ai-chat-tab {
+      padding: 5px 10px;
+      background: #F1F5F9;
+      color: var(--text2);
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.18s;
+      border: 1px solid transparent;
+      flex-shrink: 0;
+    }
+
+    .ai-chat-tab:hover {
+      background: #E2E8F0;
+    }
+
+    .ai-chat-tab.active {
+      background: #EFF6FF;
+      color: #1D4ED8;
+      border-color: #BFDBFE;
+    }
+
+    .ai-chat-tab-close {
+      background: none;
+      border: none;
+      color: inherit;
+      opacity: 0.45;
+      font-size: 12px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      padding: 0 2px;
+      border-radius: 4px;
+      line-height: 1;
+    }
+
+    .ai-chat-tab-close:hover {
+      opacity: 1;
+      background: rgba(0, 0, 0, 0.08);
+    }
+
+    /* ── MESSAGES ── */
+    .ai-chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: #F8FAFC;
+      min-height: 0;
+      overscroll-behavior: contain;
+    }
+
+    .ai-msg {
+      max-width: 88%;
+      padding: 10px 14px;
+      border-radius: 16px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      position: relative;
+      word-break: break-word;
+    }
+
+    .ai-msg.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #1D4ED8, #0891B2);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .ai-msg.bot {
+      align-self: flex-start;
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-bottom-left-radius: 4px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Markdown specifics in chat */
+    .ai-msg p { margin-bottom: 8px; }
+    .ai-msg p:last-child { margin-bottom: 0; }
+    .ai-msg strong { font-weight: 800; color: var(--text); }
+    .ai-msg ul, .ai-msg ol { margin-left: 20px; margin-bottom: 8px; }
+    .ai-msg li { margin-bottom: 4px; }
+    .ai-msg h1, .ai-msg h2, .ai-msg h3 { font-size: 1.1rem; margin: 12px 0 6px; }
+    .ai-msg code { background: #f1f5f9; padding: 2px 4px; border-radius: 4px; font-family: monospace; font-size: 0.85em; }
+    .ai-msg pre { background: #f1f5f9; padding: 10px; border-radius: 8px; overflow-x: auto; margin: 8px 0; }
+    .ai-msg pre code { background: none; padding: 0; }
+
+    /* ── INPUT AREA ── */
+    .ai-chat-input-area {
+      padding: 12px 14px;
+      background: #fff;
+      border-top: 1px solid var(--border-strong);
+      display: flex;
+      gap: 8px;
+      align-items: flex-end;
+      flex-shrink: 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .ai-chat-input {
+      flex: 1;
+      background: #F1F5F9;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+      resize: none;
+      min-height: 42px;
+      max-height: 120px;
+      line-height: 1.4;
+    }
+
+    .ai-chat-input:focus {
+      border-color: #0891B2;
+      background: #fff;
+    }
+
+    .ai-send-btn {
+      background: linear-gradient(135deg, #0891B2, #1D4ED8);
+      color: #fff;
+      border: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      flex-shrink: 0;
+    }
+
+    .ai-send-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 4px 12px rgba(8, 145, 178, 0.4);
+    }
+
+    .ai-typing {
+      font-size: 0.78rem;
+      color: var(--text3);
+      margin-left: 16px;
+      margin-bottom: 8px;
+      display: none;
+    }
+
+    /* Fix layout for embedded views */
+    #aiChatMain,
+    #aiSettingsPanel {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      width: 100%;
+      min-height: 0;
+      overflow: hidden;
+      box-sizing: border-box;
+    }
+
+    .ai-welcome {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 24px 16px;
+      gap: 12px;
+    }
+
+    .ai-welcome-icon {
+      font-size: 40px;
+      animation: ai-float 3s ease-in-out infinite;
+    }
+
+    @keyframes ai-float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    .ai-welcome h4 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 1.2rem;
+      color: var(--text);
+    }
+
+    .ai-welcome p {
+      font-size: 0.85rem;
+      color: var(--text2);
+      line-height: 1.5;
+    }
+
+    .ai-setup-options {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .ai-chat-window {
+        width: 100%;
+        height: 100%;
+        bottom: 0;
+        right: 0;
+        border-radius: 0;
+      }
+
+      .ai-fab {
+        bottom: 110px;
+      }
+    }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(30, 30, 46, 0.9);
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      z-index: 600;
+      opacity: 0;
+      transition: all 0.3s ease;
+      pointer-events: none;
+      white-space: nowrap;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ── EDIT RESUMO BUTTON ── */
+    .resumo-btn-edit {
+      display: none;
+      padding: 5px 12px;
+      border-radius: 8px;
+      border: none;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      gap: 4px;
+      align-items: center;
+      transition: all var(--transition);
+    }
+
+    .resumo-btn-edit:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    body.admin-mode .resumo-btn-edit {
+      display: flex;
+    }
+
+    @media(min-width: 600px) {
+      .home-hero {
+        padding: 40px 40px 52px;
+      }
+
+      .section,
+      .page-header {
+        padding-left: 32px;
+        padding-right: 32px;
+      }
+
+      .day-tabs,
+      .cal-strip {
+        padding-left: 32px;
+      }
+
+      .cards-grid {
+        padding: 28px 32px 40px;
+        gap: 18px;
+      }
+    }
+
+    @media(min-width: 900px) {
+
+      /* ── LAYOUT DESKTOP ── */
+      header {
+        padding: 18px 48px;
+      }
+
+      .header-logo {
+        width: 42px;
+        height: 42px;
+        font-size: 20px;
+        border-radius: 12px;
+      }
+
+      .header-text h1 {
+        font-size: 1.35rem;
+      }
+
+      .header-text span {
+        font-size: 0.8rem;
+      }
+
+      .back-btn {
+        width: 44px;
+        height: 44px;
+        font-size: 20px;
+      }
+
+      .home-hero {
+        padding: 52px 48px 64px;
+        text-align: left;
+      }
+
+      .home-hero h2 {
+        font-size: 2.2rem;
+        max-width: 700px;
+      }
+
+      .home-hero .greeting {
+        font-size: 1rem;
+      }
+
+      .home-hero .date-badge {
+        font-size: 0.88rem;
+        padding: 6px 16px;
+        margin-top: 14px;
+      }
+
+      .cards-grid {
+        grid-template-columns: repeat(4, 1fr);
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 36px 48px 48px;
+        gap: 20px;
+      }
+
+      .main-card {
+        padding: 28px 22px 24px;
+        gap: 14px;
+      }
+
+      .card-icon {
+        width: 58px;
+        height: 58px;
+        font-size: 28px;
+        border-radius: 16px;
+      }
+
+      .card-label {
+        font-size: 1.15rem;
+      }
+
+      .card-sub {
+        font-size: 0.8rem;
+      }
+
+      .card-badge {
+        font-size: 0.73rem;
+        padding: 4px 12px;
+      }
+
+      .section {
+        padding-left: 48px;
+        padding-right: 48px;
+        max-width: 1000px;
+        margin-left: auto;
+        margin-right: auto;
+        box-sizing: border-box;
+        width: 100%;
+      }
+
+      .page-header {
+        padding: 32px 48px 12px;
+        max-width: 1000px;
+        margin: 0 auto;
+        width: 100%;
+      }
+
+      .day-tabs {
+        padding-left: 48px;
+        padding-right: 48px;
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+
+      .cal-strip {
+        padding-left: 48px;
+        padding-right: 48px;
+        max-width: 1000px;
+        margin: 0 auto;
+        flex-wrap: wrap;
+      }
+
+      .page-title {
+        font-size: 1.9rem;
+      }
+
+      .page-sub {
+        font-size: 0.92rem;
+        margin-top: 4px;
+      }
+
+      .section-title {
+        font-size: 0.95rem;
+        margin-bottom: 14px;
+      }
+
+      .schedule-table {
+        max-width: 700px;
+      }
+
+      .schedule-row {
+        grid-template-columns: 110px 1fr auto;
+      }
+
+      .schedule-time {
+        font-size: 0.9rem;
+        padding: 14px 12px;
+      }
+
+      .schedule-subject {
+        font-size: 1rem;
+        padding: 14px 18px;
+      }
+
+      .subject-dot {
+        width: 10px;
+        height: 10px;
+      }
+
+      .day-tab {
+        padding: 9px 22px;
+        font-size: 0.9rem;
+      }
+
+      .prova-grid {
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 14px;
+      }
+
+      .prova-card {
+        padding: 16px 18px;
+      }
+
+      .prova-day {
+        font-size: 1.5rem;
+      }
+
+      .prova-info h3 {
+        font-size: 1rem;
+      }
+
+      .prova-info p {
+        font-size: 0.82rem;
+      }
+
+      .detail-header {
+        padding: 36px 48px;
+      }
+
+      .detail-header h2 {
+        font-size: 1.8rem;
+      }
+
+      .detail-header p {
+        font-size: 0.92rem;
+        margin-top: 6px;
+      }
+
+      .action-tabs {
+        padding: 16px 48px;
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+
+      .action-tab {
+        padding: 14px 10px;
+        font-size: 0.92rem;
+      }
+
+      .action-tab span {
+        font-size: 22px;
+      }
+
+      .tab-content {
+        padding: 0 48px 48px;
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+
+      .content-card {
+        padding: 22px 24px;
+        margin-bottom: 14px;
+      }
+
+      .content-card h4 {
+        font-size: 1rem;
+        margin-bottom: 10px;
+      }
+
+      .content-card p,
+      .content-card li {
+        font-size: 0.92rem;
+      }
+
+      #quizContainer {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        align-items: start;
+      }
+
+      .quiz-q {
+        padding: 18px 20px;
+        margin-bottom: 0;
+      }
+
+      .quiz-q-header p {
+        font-size: 0.95rem;
+      }
+
+      .quiz-option {
+        font-size: 0.88rem;
+        padding: 11px 14px;
+      }
+
+      #avisoList {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        align-items: start;
+      }
+
+      #avisoList>.empty {
+        grid-column: 1 / -1;
+      }
+
+      .aviso-item {
+        margin-bottom: 0;
+        padding: 20px 22px 22px;
+        gap: 18px;
+      }
+
+      .aviso-item__icon-shell {
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+      }
+
+      .aviso-item__glyph {
+        font-size: 1.6rem;
+      }
+
+      .aviso-title {
+        font-size: 1.05rem;
+      }
+
+      .aviso-body {
+        font-size: 0.895rem;
+        line-height: 1.62;
+      }
+
+      .cal-day {
+        width: 58px;
+        padding: 10px 4px;
+      }
+
+      .cal-day-num {
+        font-size: 1.2rem;
+      }
+
+      .cal-day-name {
+        font-size: 0.7rem;
+      }
+
+      .export-fab {
+        bottom: 32px;
+        right: 32px;
+        padding: 14px 26px;
+        font-size: 0.92rem;
+      }
+
+      .toast {
+        bottom: 88px;
+      }
+    }
+
+    @media(min-width: 1300px) {
+      header {
+        padding: 20px 64px;
+      }
+
+      .home-hero {
+        padding: 60px 64px 72px;
+      }
+
+      .cards-grid {
+        padding: 40px 64px 56px;
+        max-width: 1200px;
+        gap: 24px;
+      }
+
+      .section,
+      .page-header {
+        padding-left: 64px;
+        padding-right: 64px;
+        max-width: 1100px;
+      }
+
+      .day-tabs {
+        padding-left: 64px;
+      }
+
+      .cal-strip {
+        padding-left: 64px;
+        max-width: 1100px;
+        margin: 0 auto;
+        overflow-x: auto;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        padding-right: 64px;
+      }
+
+      .action-tabs {
+        padding-left: 64px;
+        padding-right: 64px;
+        max-width: 1100px;
+      }
+
+      .tab-content {
+        padding-left: 64px;
+        padding-right: 64px;
+        max-width: 1100px;
+      }
+
+      .detail-header {
+        padding: 40px 64px;
+      }
+
+      .main-card {
+        padding: 32px 26px 28px;
+      }
+
+      .card-icon {
+        width: 64px;
+        height: 64px;
+        font-size: 30px;
+      }
+
+      .card-label {
+        font-size: 1.2rem;
+      }
+    }
+
+    /* ── MOBILE PERFORMANCE ── */
+    @media (max-width: 899px) {
+
+      .schedule-table,
+      .prova-card,
+      .dever-item,
+      .aviso-item,
+      .content-card,
+      .quiz-q,
+      .main-card,
+      .day-tab,
+      .cal-day,
+      .quiz-option,
+      .back-btn,
+      .toast,
+      .modal-overlay,
+      .home-hero .date-badge {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+
+      .prova-card,
+      .aviso-item,
+      .content-card,
+      .quiz-q {
+        background: #fff !important;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .main-card:hover,
+      .prova-card:hover,
+      .aviso-item:hover {
+        transform: none;
+      }
+
+      .main-card {
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+      }
+
+      /* Detalhe da prova: não estourar a largura do telemóvel */
+      .view {
+        max-width: 100%;
+        overflow-x: clip;
+      }
+
+      #view-prova-detail .detail-header {
+        padding-left: max(16px, env(safe-area-inset-left, 0px));
+        padding-right: max(16px, env(safe-area-inset-right, 0px));
+        box-sizing: border-box;
+      }
+
+      #view-prova-detail .action-tabs {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding-left: max(12px, env(safe-area-inset-left, 0px));
+        padding-right: max(12px, env(safe-area-inset-right, 0px));
+      }
+
+      #view-prova-detail .action-tab {
+        flex: 1 1 calc(33.333% - 10px);
+        min-width: 0;
+      }
+
+      #view-prova-detail .tab-content {
+        padding-left: max(16px, env(safe-area-inset-left, 0px));
+        padding-right: max(16px, env(safe-area-inset-right, 0px));
+      }
+
+      #view-prova-detail .quiz-q-header p,
+      #view-prova-detail .quiz-option,
+      #view-prova-detail .conteudo-item span,
+      #view-prova-detail .content-card li,
+      #view-prova-detail .content-card p {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+
+      #quizContainer {
+        display: block;
+      }
+
+      #view-prova-detail .content-card {
+        max-width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    .view.active {
+      transform: translateZ(0);
+    }
+
+    /* ── SIDEBAR E DICIONÁRIO ── */
+    /* Desktop: side-tab toggle button */
+    .sidebar-toggle-btn {
+      position: fixed;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #fff;
+      border: 1px solid var(--border-strong);
+      border-left: none;
+      padding: 16px 12px;
+      border-radius: 0 16px 16px 0;
+      box-shadow: 4px 0 16px rgba(0, 0, 0, 0.08);
+      font-size: 1.5rem;
+      cursor: pointer;
+      z-index: 900;
+      transition: all 0.2s;
+    }
+
+    .sidebar-toggle-btn:hover {
+      background: #F8FAFC;
+      padding-left: 16px;
+    }
+
+    /* Mobile: pill FAB at bottom-left */
+    .sidebar-mobile-fab {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 201;
+      background: linear-gradient(135deg, #6D28D9 0%, #9333EA 100%);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 12px 20px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(109, 40, 217, 0.35);
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .sidebar-mobile-fab:hover {
+      transform: scale(1.06) translateY(-3px);
+    }
+
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 380px;
+      min-width: 320px;
+      max-width: 80vw;
+      background: #fff;
+      box-shadow: 4px 0 24px rgba(0, 0, 0, 0.12);
+      z-index: 1000;
+      transform: translateX(-100%);
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar.open {
+      transform: translateX(0);
+    }
+
+    .sidebar-resizer {
+      position: absolute;
+      right: -4px;
+      top: 0;
+      bottom: 0;
+      width: 8px;
+      cursor: col-resize;
+      background: transparent;
+      z-index: 10;
+      transition: background 0.2s;
+    }
+
+    .sidebar-resizer:hover,
+    .sidebar-resizer.active {
+      background: var(--primary);
+    }
+
+    .sidebar-header {
+      padding: 20px 20px 16px;
+      border-bottom: 1px solid var(--border-strong);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      flex-shrink: 0;
+    }
+
+    .sidebar-header h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .sidebar-close {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1.5px solid rgba(239, 68, 68, 0.25);
+      border-radius: 10px;
+      width: 36px;
+      height: 36px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #ef4444;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .sidebar-close:hover {
+      background: #ef4444;
+      color: #fff;
+    }
+
+    .sidebar-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      position: relative;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .sidebar-view {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .sidebar-view.active {
+      display: block;
+    }
+
+    .sidebar-back-btn {
+      background: #F1F5F9;
+      border: 1px solid var(--border-strong);
+      color: var(--text2);
+      font-weight: 700;
+      font-family: 'Outfit';
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 20px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      transition: all 0.2s;
+    }
+
+    .sidebar-back-btn:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: rgba(79, 70, 229, 0.2);
+    }
+
+    .util-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: 1.5px solid transparent;
+    }
+
+    .util-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+    }
+
+    .util-card.calc-card {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(5, 150, 105, 0.04));
+      border-color: rgba(16, 185, 129, 0.25);
+    }
+
+    .util-card.dict-card {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.1), rgba(147, 51, 234, 0.04));
+      border-color: rgba(168, 85, 247, 0.25);
+    }
+
+    .util-icon {
+      font-size: 1.8rem;
+      flex-shrink: 0;
+      width: 46px;
+      height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .util-info h4 {
+      margin: 0 0 3px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .util-info p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--text3);
+    }
+
+    .sidebar-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 999;
+      display: none;
+    }
+
+    .sidebar-overlay.active {
+      display: block;
+    }
+
+    @media (max-width: 899px) {
+      .sidebar {
+        width: 100% !important;
+        max-width: none;
+        min-width: unset;
+      }
+
+      .sidebar-resizer {
+        display: none;
+      }
+
+      .sidebar-content {
+        padding: 16px;
+        padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .sidebar-header {
+        padding: 16px 20px;
+      }
+
+      /* On mobile: hide side-tab, show FAB */
+      .sidebar-toggle-btn {
+        display: none;
+      }
+
+      .sidebar-mobile-fab {
+        display: flex;
+      }
+
+      /* Galileu AI FAB stays at bottom-right */
+      .ai-fab {
+        bottom: 20px;
+        right: 20px;
+      }
+
+      /* Chat window as bottom sheet on mobile */
+      .ai-chat-window {
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: 92dvh;
+        max-height: 92dvh;
+        border-radius: 20px 20px 0 0;
+        border: none;
+        border-top: 1px solid var(--border-strong);
+      }
+
+      .ai-chat-input-area {
+        padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .ai-header-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+      }
+
+      .ai-send-btn {
+        width: 46px;
+        height: 46px;
+      }
+
+      .ai-chat-input {
+        font-size: 16px;
+      }
+    }
+
+
+    /* Dicionário interno */
+    .dict-search-form {
+      display: flex;
+      flex-direction: row;
+      align-items: stretch;
+      gap: 0;
+      margin-bottom: 8px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .dict-search-form .calc-input-wrapper {
+      flex: 1;
+      min-width: 0;
+      position: relative;
+    }
+
+    .dict-search-form #dictInput {
+      width: 100%;
+      box-sizing: border-box;
+      border-radius: 12px 0 0 12px;
+      border-right: none;
+      padding-right: 12px;
+    }
+
+    .dict-search-btn {
+      flex-shrink: 0;
+      width: 48px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 0 12px 12px 0;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dict-search-btn:hover {
+      background: #4338CA;
+    }
+
+    .dict-validation-msg {
+      color: #dc2626;
+      font-size: 0.8rem;
+      margin-top: 8px;
+      display: none;
+      margin-bottom: 16px;
+    }
+
+    .dict-loading {
+      text-align: center;
+      color: var(--text-muted);
+      padding: 20px;
+    }
+
+    .dict-error-msg {
+      text-align: center;
+      color: #dc2626;
+      padding: 20px;
+    }
+
+    .dict-word-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 16px;
+    }
+
+    .dict-word-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 0 0 4px;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .dict-phonetic {
+      color: var(--accent);
+      font-size: 1rem;
+      margin: 0;
+    }
+
+    .dict-source-wrap {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .dict-source-link {
+      color: var(--text3);
+      font-size: 0.85rem;
+      text-decoration: none;
+    }
+
+    .dict-source-link:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    /* Wiktionary Content */
+    .wiktionary-content {
+      font-family: 'Outfit', sans-serif;
+      line-height: 1.6;
+      font-size: 0.95rem;
+      overflow-x: hidden;
+      word-break: break-word;
+    }
+
+    .wiktionary-content h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 1.5rem 0 0.5rem;
+      padding-left: 10px;
+      border-left: 3px solid var(--accent);
+    }
+
+    .wiktionary-content h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin: 1rem 0 0.4rem;
+      color: var(--text);
+    }
+
+    .wiktionary-content p {
+      margin: 0.5rem 0;
+    }
+
+    .wiktionary-content ul,
+    .wiktionary-content ol {
+      margin: 0.5rem 0 1rem;
+      padding-left: 1.5rem;
+    }
+
+    .wiktionary-content li {
+      margin-bottom: 0.3rem;
+    }
+
+    .wiktionary-content a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .wiktionary-content a:hover {
+      text-decoration: underline;
+    }
+
+    .wiktionary-content .toc {
+      display: none;
+    }
+
+    .wiktionary-content .wikitable-wrapper,
+    .wiktionary-content .NavFrame {
+      overflow-x: auto;
+      display: block;
+    }
+
+    .wiktionary-content table {
+      border-collapse: collapse;
+      margin: 12px 0;
+      width: 100%;
+      font-size: 0.8rem;
+      table-layout: fixed;
+    }
+
+    .wiktionary-content th,
+    .wiktionary-content td {
+      border: 1px solid var(--border-light);
+      padding: 5px 6px;
+      text-align: left;
+      word-break: break-word;
+    }
+
+    .wiktionary-content .thumb {
+      display: none;
+    }
+
+    .wiktionary-content .mw-editsection {
+      display: none;
+    }
+
+    .wiktionary-content dl {
+      margin: 0.5rem 0;
+      padding-left: 1rem;
+    }
+
+    .wiktionary-content dt {
+      font-weight: 700;
+    }
+
+    .wiktionary-content dd {
+      margin-left: 1rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <button class="back-btn" id="backBtn" onclick="goBack()" aria-label="Voltar">←</button>
+    <div class="header-logo">G</div>
+    <div class="header-text">
+      <h1 onclick="headerTitleClick()" title="Área Administrativa">Colégio Galileu 📖<span id="lockIcon"
+          style="font-size:0.85rem"></span></h1>
+      <span id="headerSub">Meu espaço escolar</span>
+    </div>
+    <div class="header-right">
+      <div class="admin-badge" id="adminBadge">✏️ Admin</div>
+      <button class="logout-btn" id="logoutBtn" onclick="doLogout()">🚪 Sair</button>
+    </div>
+  </header>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">Aviso atualizado!</div>
+
+  <!-- ══════════ MODAL LOGIN ══════════ -->
+  <div class="modal-overlay" id="loginModal" style="display:none">
+    <div class="modal-box">
+      <h2>🔐 Área Administrativa</h2>
+      <p class="modal-sub">Entre com suas credenciais para editar o conteúdo da página.</p>
+      <div class="form-group">
+        <label>Usuário</label>
+        <input class="form-input" type="text" id="loginUser" placeholder="admin" autocomplete="username"
+          onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+      <div class="form-group">
+        <label>Senha</label>
+        <input class="form-input" type="password" id="loginPass" placeholder="••••••••" autocomplete="current-password"
+          onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+      <p class="login-error" id="loginError"></p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="closeModal('loginModal')">Cancelar</button>
+        <button class="btn btn-primary" onclick="doLogin()">Entrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ MODAL AVISO ══════════ -->
+  <div class="modal-overlay" id="avisoModal" style="display:none">
+    <div class="modal-box">
+      <h2 id="avisoModalTitle">✏️ Editar Aviso</h2>
+      <p class="modal-sub">Preencha as informações do comunicado.</p>
+      <input type="hidden" id="avisoEditIdx" value="2">
+      <div class="form-group">
+        <label>Título</label>
+        <input class="form-input" type="text" id="avisoTitulo" placeholder="Título do aviso">
+      </div>
+      <div class="form-group">
+        <label>Texto</label>
+        <textarea class="form-input" id="avisoTexto" placeholder="Descrição do aviso..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Tipo</label>
+        <select class="form-input" id="avisoTipo">
+          <option value="geral">📢 Geral</option>
+          <option value="urgente">⚠️ Urgente</option>
+          <option value="info">ℹ️ Info</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Data</label>
+        <input class="form-input" type="text" id="avisoData" placeholder="Ex: Hoje, 10/03, Amanhã">
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="closeModal('avisoModal')">Cancelar</button>
+        <button class="btn btn-primary" onclick="saveAviso()">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ MODAL DETALHE DEVER ══════════ -->
+  <div class="modal-overlay" id="deverDetailModal" style="display:none">
+    <div class="dever-detail-card" id="deverDetailContent">
+      <!-- Injetado via JS -->
+    </div>
+  </div>
+
+  <!-- ══════════ MODAL QUIZ ══════════ -->
+  <div class="modal-overlay" id="quizModal" style="display:none">
+    <div class="modal-box">
+      <h2>🎯 Nova Questão</h2>
+      <p class="modal-sub">Preencha a pergunta, as opções e marque a correta.</p>
+      <div class="form-group">
+        <label>Pergunta</label>
+        <input class="form-input" type="text" id="quizQ" placeholder="Digite a pergunta aqui...">
+      </div>
+      <div class="form-group">
+        <label>Alternativas — marque (•) a correta</label>
+        <div class="quiz-opt-row">
+          <input type="radio" name="quizCorrect" value="0" id="qc0" checked="">
+          <label for="qc0">A)</label>
+          <input class="form-input" type="text" id="qopt0" placeholder="Opção A">
+        </div>
+        <div class="quiz-opt-row">
+          <input type="radio" name="quizCorrect" value="1" id="qc1">
+          <label for="qc1">B)</label>
+          <input class="form-input" type="text" id="qopt1" placeholder="Opção B">
+        </div>
+        <div class="quiz-opt-row">
+          <input type="radio" name="quizCorrect" value="2" id="qc2">
+          <label for="qc2">C)</label>
+          <input class="form-input" type="text" id="qopt2" placeholder="Opção C">
+        </div>
+        <div class="quiz-opt-row">
+          <input type="radio" name="quizCorrect" value="3" id="qc3">
+          <label for="qc3">D)</label>
+          <input class="form-input" type="text" id="qopt3" placeholder="Opção D">
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="closeModal('quizModal')">Cancelar</button>
+        <button class="btn btn-primary" onclick="saveQuizQuestion()">Adicionar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ MODAL CONTEÚDO ITEM ══════════ -->
+  <div class="modal-overlay" id="conteudoModal" style="display:none">
+    <div class="modal-box">
+      <h2 id="conteudoModalTitle">➕ Novo Tópico</h2>
+      <p class="modal-sub">Digite o conteúdo que será exibido na lista de tópicos da prova.</p>
+      <input type="hidden" id="conteudoEditIdx" value="-1">
+      <div class="form-group">
+        <label>Tópico</label>
+        <input class="form-input" type="text" id="conteudoText" placeholder="Ex: Equações do 2º grau">
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="closeModal('conteudoModal')">Cancelar</button>
+        <button class="btn btn-primary" onclick="saveConteudo()">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ MODAL ESCOLHA MATÉRIA ══════════ -->
+  <div class="modal-overlay" id="escolhaMateriaModal" style="display:none">
+    <div class="modal-box" style="text-align: center;">
+      <h2>📚 Escolha a Matéria</h2>
+      <p class="modal-sub" style="margin-bottom: 24px;">Qual matéria você deseja estudar?</p>
+      <div style="display: flex; gap: 12px; margin-bottom: 12px;">
+        <button class="btn btn-primary" onclick="window.location.href='content/historia.html'"
+          style="background: #FF9F1C; flex: 1;">História</button>
+        <button class="btn btn-primary" onclick="window.location.href='content/redacao.html'"
+          style="background: #9B59B6; flex: 1;">Redação</button>
+      </div>
+      <button class="btn btn-secondary" onclick="closeModal('escolhaMateriaModal')"
+        style="width: 100%;">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- ══════════ MODAL SLOT HORÁRIO ══════════ -->
+  <div class="modal-overlay" id="scheduleModal" style="display:none">
+    <div class="modal-box">
+      <h2>✏️ Editar Aula</h2>
+      <p class="modal-sub" id="scheduleModalSub">Altere a matéria neste horário.</p>
+      <input type="hidden" id="scheduleDayIdx" value="">
+      <input type="hidden" id="scheduleSlotIdx" value="">
+      <div class="form-group">
+        <label>Matéria</label>
+        <input class="form-input" type="text" id="scheduleSubject" placeholder="Ex: Matemática, Inglês...">
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="closeModal('scheduleModal')">Cancelar</button>
+        <button class="btn btn-primary" onclick="saveScheduleSlot()">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ HOME ══════════ -->
+  <div class="view active" id="view-home">
+    <div class="home-hero">
+      <p class="greeting">👋 Olá, estudante!</p>
+      <h2>O que você<br>precisa hoje?</h2>
+      <div class="date-badge">📅 <span id="currentDate">quinta-feira, 5 de março</span></div>
+    </div>
+    <div class="cards-grid">
+      <div class="main-card card-horario" onclick="showView('horario')">
+        <div class="card-icon">🕐</div>
+        <div class="card-label">Horários</div>
+        <div class="card-sub">Aulas e calendário de provas</div>
+        <div class="card-badge">5 dias</div>
+      </div>
+      <div class="main-card card-provas" onclick="showView('provas')">
+        <div class="card-icon">📝</div>
+        <div class="card-label">Provas</div>
+        <div class="card-sub">Páginas de estudo por matéria</div>
+        <div class="card-badge">11 provas</div>
+      </div>
+      <div class="main-card card-dever" onclick="showView('dever')">
+        <div class="card-icon">📚</div>
+        <div class="card-label">Atividades</div>
+        <div class="card-sub">Tarefas e trabalhos</div>
+        <div class="card-badge">2 pendentes</div>
+      </div>
+      <div class="main-card card-avisos" onclick="showView('avisos')">
+        <div class="card-icon">🔔</div>
+        <div class="card-label">Avisos</div>
+        <div class="card-sub">Comunicados da escola</div>
+        <div class="card-badge">1 novo</div>
+      </div>
+      <div class="main-card card-bernoulli card-full" onclick="window.open('https://mb4.bernoulli.com.br/', '_blank')">
+        <div class="card-icon"><img src="img/mb.webp" alt="Bernoulli Logo" loading="lazy" decoding="async"></div>
+        <div class="card-label">Meu Bernoulli</div>
+        <div class="card-sub">Acesse o sistema de ensino e conteúdos digitais</div>
+        <div class="card-badge">Portal Externo</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ HORÁRIO ══════════ -->
+  <div class="view" id="view-horario">
+    <div class="page-header">
+      <div class="page-header-text">
+        <div class="page-title">🕐 Horários</div>
+        <div class="page-sub">Grade de aulas e calendário de provas</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Grade de Aulas</div>
+    </div>
+
+    <div class="day-tabs">
+      <button class="day-tab active" onclick="selectDay(this, 0)">Seg</button>
+      <button class="day-tab" onclick="selectDay(this, 1)">Ter</button>
+      <button class="day-tab" onclick="selectDay(this, 2)">Qua</button>
+      <button class="day-tab" onclick="selectDay(this, 3)">Qui</button>
+      <button class="day-tab" onclick="selectDay(this, 4)">Sex</button>
+    </div>
+
+    <div class="section">
+      <div class="schedule-table" id="scheduleTable">
+        <div class="schedule-row">
+          <div class="schedule-time">07:00</div>
+          <div class="schedule-subject">
+            <span class="subject-dot" style="background:#FF9F1C"></span>
+            História
+          </div>
+          <div class="schedule-edit-col">
+            <button class="icon-btn icon-btn-edit" onclick="openScheduleModal(0,0,'07:00','História')">✏️</button>
+          </div>
+        </div>
+        <div class="schedule-row">
+          <div class="schedule-time">07:50</div>
+          <div class="schedule-subject">
+            <span class="subject-dot" style="background:#7B2FBE"></span>
+            Português
+          </div>
+          <div class="schedule-edit-col">
+            <button class="icon-btn icon-btn-edit" onclick="openScheduleModal(0,1,'07:50','Português')">✏️</button>
+          </div>
+        </div>
+        <div class="schedule-row">
+          <div class="schedule-time">08:40</div>
+          <div class="schedule-subject">
+            <span class="subject-dot" style="background:#FF9F1C"></span>
+            História
+          </div>
+          <div class="schedule-edit-col">
+            <button class="icon-btn icon-btn-edit" onclick="openScheduleModal(0,2,'08:40','História')">✏️</button>
+          </div>
+        </div>
+        <div class="schedule-row">
+          <div class="schedule-time">09:30</div>
+          <div class="schedule-subject">
+            <span class="subject-dot" style="background:#aaa"></span>
+            Intervalo
+          </div>
+          <div class="schedule-edit-col" style="visibility:hidden">
+            <button class="icon-btn icon-btn-edit" onclick="openScheduleModal(0,2,'09:30','Intervalo')">✏️</button>
+          </div>
+        </div>
+        <div class="schedule-row">
+          <div class="schedule-time">09:50</div>
+          <div class="schedule-subject">
+            <span class="subject-dot" style="background:#9B59B6"></span>
+            Redação
+          </div>
+          <div class="schedule-edit-col">
+            <button class="icon-btn icon-btn-edit" onclick="openScheduleModal(0,3,'09:50','Redação')">✏️</button>
+          </div>
+        </div>
+        <div class="schedule-row">
+          <div class="schedule-time">10:40</div>
+          <div class="schedule-subject">
+            <span class="subject-dot" style="background:#4361EE"></span>
+            Matemática
+          </div>
+          <div class="schedule-edit-col">
+            <button class="icon-btn icon-btn-edit" onclick="openScheduleModal(0,4,'10:40','Matemática')">✏️</button>
+          </div>
+        </div>
+        <div class="schedule-row">
+          <div class="schedule-time">11:30</div>
+          <div class="schedule-subject">
+            <span class="subject-dot" style="background:#4361EE"></span>
+            Matemática
+          </div>
+          <div class="schedule-edit-col">
+            <button class="icon-btn icon-btn-edit" onclick="openScheduleModal(0,5,'11:30','Matemática')">✏️</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Calendário de Provas</div>
+    </div>
+    <div class="cal-strip" id="calStrip">
+      <div class="cal-day  ">
+        <div class="cal-day-name">Qua</div>
+        <div class="cal-day-num">4</div>
+        <div style="height:7px"></div>
+      </div>
+      <div class="cal-day today ">
+        <div class="cal-day-name">Qui</div>
+        <div class="cal-day-num">5</div>
+        <div style="height:7px"></div>
+      </div>
+      <div class="cal-day  ">
+        <div class="cal-day-name">Sex</div>
+        <div class="cal-day-num">6</div>
+        <div style="height:7px"></div>
+      </div>
+      <div class="cal-day  ">
+        <div class="cal-day-name">Sáb</div>
+        <div class="cal-day-num">7</div>
+        <div style="height:7px"></div>
+      </div>
+      <div class="cal-day  ">
+        <div class="cal-day-name">Dom</div>
+        <div class="cal-day-num">8</div>
+        <div style="height:7px"></div>
+      </div>
+      <div class="cal-day  has-prova">
+        <div class="cal-day-name">Seg</div>
+        <div class="cal-day-num">9</div>
+        <div class="cal-day-dot"></div>
+      </div>
+      <div class="cal-day  has-prova">
+        <div class="cal-day-name">Ter</div>
+        <div class="cal-day-num">10</div>
+        <div class="cal-day-dot"></div>
+      </div>
+      <div class="cal-day  has-prova">
+        <div class="cal-day-name">Qua</div>
+        <div class="cal-day-num">11</div>
+        <div class="cal-day-dot"></div>
+      </div>
+      <div class="cal-day  has-prova">
+        <div class="cal-day-name">Qui</div>
+        <div class="cal-day-num">12</div>
+        <div class="cal-day-dot"></div>
+      </div>
+      <div class="cal-day  has-prova">
+        <div class="cal-day-name">Sex</div>
+        <div class="cal-day-num">13</div>
+        <div class="cal-day-dot"></div>
+      </div>
+      <div class="cal-day  ">
+        <div class="cal-day-name">Sáb</div>
+        <div class="cal-day-num">14</div>
+        <div style="height:7px"></div>
+      </div>
+      <div class="cal-day  ">
+        <div class="cal-day-name">Dom</div>
+        <div class="cal-day-num">15</div>
+        <div style="height:7px"></div>
+      </div>
+      <div class="cal-day  has-prova">
+        <div class="cal-day-name">Seg</div>
+        <div class="cal-day-num">16</div>
+        <div class="cal-day-dot"></div>
+      </div>
+      <div class="cal-day  has-prova">
+        <div class="cal-day-name">Ter</div>
+        <div class="cal-day-num">17</div>
+        <div class="cal-day-dot"></div>
+      </div>
+    </div>
+    <div class="section">
+      <div id="horarioProvaGridContainer"></div>
+    </div>
+  </div>
+
+  <!-- ══════════ PROVAS ══════════ -->
+  <div class="view" id="view-provas">
+    <div class="page-header">
+      <div class="page-header-text">
+        <div class="page-title">📝 Provas</div>
+        <div class="page-sub">Clique nas provas para ver o resumo das matérias!</div>
+      </div>
+    </div>
+    <div class="section">
+      <div id="provaGridContainer"></div>
+    </div>
+  </div>
+
+  <!-- ══════════ DETALHE PROVA ══════════ -->
+  <div class="view" id="view-prova-detail">
+    <div class="detail-header" id="detailHeader">
+      <h2 id="detailTitle">⚛️ Física</h2>
+      <p id="detailDate">📅 11 de Mar · 1º Trimestre</p>
+    </div>
+    <div class="action-tabs">
+      <button class="action-tab" onclick="selectTab(this,'conteudo')"><span>📋</span>Conteúdo</button>
+      <button class="action-tab" onclick="selectTab(this,'resumo')"><span>📖</span>Resumo</button>
+      <button class="action-tab active" onclick="selectTab(this,'quiz')"><span>🎯</span>Quiz</button>
+    </div>
+
+    <!-- Tab Conteúdo -->
+    <div class="tab-content" id="tab-conteudo">
+      <div class="content-card">
+        <div class="content-card-header">
+          <h4>Tópicos da Prova</h4>
+        </div>
+        <ul id="conteudoList" style="list-style:none;padding:0">
+          <li class="conteudo-item">
+            <span>• Conteúdo a preencher</span>
+            <button class="icon-btn icon-btn-edit admin-only" onclick="openConteudoModal(0)"
+              style="display:inline-flex">✏️</button>
+            <button class="icon-btn icon-btn-del admin-only" onclick="deleteConteudo(0)"
+              style="display:inline-flex">✕</button>
+          </li>
+        </ul>
+        <button class="icon-btn-add admin-only" onclick="openConteudoModal(-1)">+ Adicionar Tópico</button>
+      </div>
+    </div>
+
+    <!-- Tab Resumo -->
+    <div class="tab-content" id="tab-resumo">
+      <div class="content-card">
+        <div class="content-card-header">
+          <h4>Resumo</h4>
+          <button class="resumo-btn-edit" id="resumoEditBtn" onclick="toggleResumoEdit()">✏️ Editar</button>
+        </div>
+        <p class="resumo-area" id="resumoText">Resumo a preencher.</p>
+        <textarea class="form-input resumo-edit" id="resumoEditArea" placeholder="Digite o resumo aqui..."
+          oninput="updateResumoPreview()" style="display: none;"></textarea>
+      </div>
+    </div>
+
+    <!-- Tab Quiz -->
+    <div class="tab-content active" id="tab-quiz">
+      <div id="quizContainer">
+        <div class="quiz-q">
+          <div class="quiz-q-header">
+            <p>1. Questão de exemplo de Física</p>
+            <button class="icon-btn icon-btn-del admin-only" onclick="deleteQuizQuestion(0)" style="display:inline-flex"
+              title="Remover questão">✕</button>
+          </div>
+
+          <button class="quiz-option" onclick="answerQuiz(this, true)">A) A</button>
+
+          <button class="quiz-option" onclick="answerQuiz(this, false)">B) B</button>
+
+          <button class="quiz-option" onclick="answerQuiz(this, false)">C) C</button>
+
+          <button class="quiz-option" onclick="answerQuiz(this, false)">D) D</button>
+
+        </div>
+      </div>
+      <button class="quiz-reset-btn" id="quizResetBtn" onclick="resetQuiz()" style="display: flex;">🔄 Resetar
+        quiz</button>
+      <button class="icon-btn-add admin-only" onclick="openQuizModal()">+ Adicionar Questão</button>
+    </div>
+  </div>
+
+  <!-- ══════════ DEVERES ══════════ -->
+  <div class="view" id="view-dever">
+    <div class="page-header">
+      <div class="page-header-text">
+        <div class="page-title">📚 Atividades</div>
+        <div class="page-sub">Deveres e trabalhos · Clique para ver detalhes</div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">Pendentes</div>
+      <div id="deverPendentes"></div>
+
+      <div class="section-title" style="margin-top:18px">Concluídos</div>
+      <div id="deverConcluidos"></div>
+    </div>
+  </div>
+
+  <!-- ══════════ AVISOS ══════════ -->
+  <div class="view avisos-view" id="view-avisos">
+    <section class="avisos-mural" aria-labelledby="avisos-mural-heading">
+      <div class="avisos-mural-inner">
+        <div class="avisos-mural-title-wrap">
+          <div class="avisos-mural-ico" aria-hidden="true">📣</div>
+          <div>
+            <h2 id="avisos-mural-heading" class="avisos-mural-title">Central de avisos</h2>
+            <p class="avisos-mural-lead">Consulta rápida de avisos da escola.</p>
+          </div>
+        </div>
+        <ul class="avisos-mural-tipos" aria-label="Significado dos tipos de aviso">
+          <li class="tip-urgente"><span class="tipo-ico" aria-hidden="true">🚨</span>Atenção imediata</li>
+          <li class="tip-geral"><span class="tipo-ico" aria-hidden="true">📢</span>Comunicado geral ou da turma</li>
+          <li class="tip-info"><span class="tipo-ico" aria-hidden="true">📘</span>Informativo ou lembrete</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="section avisos-section">
+      <div class="avisos-board-head">
+        <div class="avisos-board-title">
+          <span class="avisos-board-ico" aria-hidden="true">📋</span>
+          <div>
+            <span class="avisos-board-h">Publicações no mural</span>
+            <span id="avisosCountBadge">—</span>
+          </div>
+        </div>
+        <button class="icon-btn-add admin-only" onclick="openAvisoModal(-1)"><span
+            aria-hidden="true">➕</span>&nbsp;&nbsp;Novo aviso</button>
+      </div>
+      <div id="avisoList">
+        <div class="aviso-item info">
+          <div class="aviso-item__icon-shell"><span class="aviso-item__glyph" aria-hidden="true">📘</span></div>
+          <div class="aviso-item__main">
+            <div class="aviso-item__meta">
+              <span class="aviso-chip-type chip-info">ℹ️ Info</span>
+              <span class="aviso-date"><span class="aviso-cal-ico" aria-hidden="true">📅</span><span>19/08</span></span>
+            </div>
+            <h4 class="aviso-title">NR 2026</h4>
+            <div class="aviso-body">O nono ano vai ir ao NR em agosto desse ano</div>
+            <div class="aviso-actions">
+              <button class="icon-btn icon-btn-edit" onclick="openAvisoModal(0)">✏️ Editar</button>
+              <button class="icon-btn icon-btn-del" onclick="deleteAviso(0)">✕ Excluir</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="aviso-item info">
+          <div class="aviso-item__icon-shell"><span class="aviso-item__glyph" aria-hidden="true">📘</span></div>
+          <div class="aviso-item__main">
+            <div class="aviso-item__meta">
+              <span class="aviso-chip-type chip-info">ℹ️ Info</span>
+              <span class="aviso-date"><span class="aviso-cal-ico"
+                  aria-hidden="true">📅</span><span>Imprevisto</span></span>
+            </div>
+            <h4 class="aviso-title">Livros do ano para ler</h4>
+            <div class="aviso-body">Livros de literatura para as provas:
+
+              - A revolução dos bichos
+              - O diário de Anne Frank
+              - Quarto de despejo: O Diário de uma favelada
+              - Vidas Secas</div>
+            <div class="aviso-actions">
+              <button class="icon-btn icon-btn-edit" onclick="openAvisoModal(1)">✏️ Editar</button>
+              <button class="icon-btn icon-btn-del" onclick="deleteAviso(1)">✕ Excluir</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ EXPORT FAB ══════════ -->
+  <button class="export-fab admin-only" onclick="exportPage()" title="Baixar a página com todas as modificações">
+    ⬇️ Exportar Página
+  </button>
+
+  <script>
+    // ── DATA ──
+    const subColors = {
+      'História': '#FF9F1C', 'Português': '#7B2FBE', 'Redação': '#9B59B6',
+      'Matemática': '#10B981', 'Inglês': '#F72585', 'Geografia': '#E84393',
+      'Biologia': '#06D6A0', 'Literatura': '#8B5CF6', 'Física': '#3B82F6',
+      'Proj. Flores': '#10B981', 'Ed. Física': '#059669', 'Química': '#EF4444',
+      'Filosofia': '#6366F1', 'Arte': '#F59E0B', 'Intervalo': '#A0A0A0',
+    };
+    const timeSlots = ['07:00', '07:50', '08:40', '09:30', '09:50', '10:40', '11:30'];
+
+    function buildDay(subs) {
+      const full = [...subs.slice(0, 3), 'Intervalo', ...subs.slice(3)];
+      return full.map((s, i) => ({ time: timeSlots[i], sub: s, color: subColors[s] || '#888' }));
+    }
+
+    const HOJE = new Date();
+    function provaToDate(p) {
+      if (p.dateISO) {
+        const parts = p.dateISO.split('-').map(Number);
+        return new Date(parts[0], parts[1] - 1, parts[2]);
+      }
+      const meses = { Jan: 0, Fev: 1, Mar: 2, Abr: 3, Mai: 4, Jun: 5, Jul: 6, Ago: 7, Set: 8, Out: 9, Nov: 10, Dez: 11 };
+      const month = meses[p.mes] != null ? meses[p.mes] : HOJE.getMonth();
+      const y = HOJE.getFullYear();
+      return new Date(y, month, parseInt(p.dia, 10));
+    }
+    function soonForProva(p) {
+      const exam = provaToDate(p);
+      const t0 = new Date(HOJE.getFullYear(), HOJE.getMonth(), HOJE.getDate());
+      const t1 = new Date(exam.getFullYear(), exam.getMonth(), exam.getDate());
+      const diff = t1 - t0;
+      return diff >= 0 && diff <= 5 * 86400000;
+    }
+
+    function provaStatus(p) {
+      const exam = provaToDate(p);
+      const t0 = new Date(HOJE.getFullYear(), HOJE.getMonth(), HOJE.getDate());
+      const t1 = new Date(exam.getFullYear(), exam.getMonth(), exam.getDate());
+      const diff = t1 - t0;
+      if (diff < 0) return 'passed';
+      if (diff === 0) return 'today';
+      if (diff <= 86400000) return 'tomorrow';
+      if (diff <= 5 * 86400000) return 'soon';
+      return 'ok';
+    }
+    function provaDateKey(p) {
+      if (p.dateISO) return p.dateISO;
+      const t = provaToDate(p);
+      const y = t.getFullYear();
+      const m = String(t.getMonth() + 1).padStart(2, '0');
+      const d = String(t.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    /* ===DATA_START=== */
+    let rawSchedule = [
+      [
+        "História",
+        "Geografia",
+        "História",
+        "Redação",
+        "Matemática",
+        "Matemática"
+      ],
+      [
+        "Português",
+        "Português",
+        "Inglês",
+        "Geografia",
+        "Biologia",
+        "Ed. Física"
+      ],
+      [
+        "História",
+        "Matemática",
+        "Literatura",
+        "Inglês",
+        "Física",
+        "Matemática"
+      ],
+      [
+        "Português",
+        "Inglês",
+        "Geografia",
+        "Biologia",
+        "Proj. Flores",
+        "Arte"
+      ],
+      [
+        "Matemática",
+        "Matemática",
+        "Inglês",
+        "Química",
+        "Filosofia",
+        "Português"
+      ]
+    ];
+    let schedule = rawSchedule.map(buildDay);
+
+    const provasRaw = [
+      {
+        "id": 0,
+        "materia": "Filosofia",
+        "emoji": "🧠",
+        "dia": "17",
+        "mes": "Abr",
+        "dateISO": "2026-04-17",
+        "trimestre": "2º Bimestre",
+        "link": "content/filosofia.html",
+        "conteudo": ["Resumo e quiz na página dedicada."],
+        "resumo": "",
+        "quiz": []
+      },
+      {
+        "id": 1,
+        "materia": "Arte",
+        "emoji": "🎨",
+        "dia": "24",
+        "mes": "Abr",
+        "dateISO": "2026-04-24",
+        "trimestre": "2º Bimestre",
+        "conteudo": ["Conteúdo a preencher"],
+        "resumo": "Resumo a preencher.",
+        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
+      },
+      {
+        "id": 2,
+        "materia": "Matemática",
+        "emoji": "➕",
+        "dia": "27",
+        "mes": "Abr",
+        "dateISO": "2026-04-27",
+        "trimestre": "2º Bimestre",
+        "link": "content/matematica.html",
+        "conteudo": ["Conteúdo a preencher"],
+        "resumo": "Resumo a preencher.",
+        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
+      },
+      {
+        "id": 3,
+        "materia": "Português",
+        "emoji": "📖",
+        "dia": "28",
+        "mes": "Abr",
+        "dateISO": "2026-04-28",
+        "trimestre": "2º Bimestre",
+        "link": "content/portugues.html",
+        "conteudo": ["Conteúdo a preencher"],
+        "resumo": "Resumo a preencher.",
+        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
+      },
+      {
+        "id": 4,
+        "materia": "Física",
+        "emoji": "⚛️",
+        "dia": "29",
+        "mes": "Abr",
+        "dateISO": "2026-04-29",
+        "trimestre": "2º Bimestre",
+        "link": "content/fisica.html",
+        "conteudo": ["Conteúdo a preencher"],
+        "resumo": "Resumo a preencher.",
+        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
+      },
+      {
+        "id": 5,
+        "materia": "Biologia",
+        "emoji": "🧬",
+        "dia": "30",
+        "mes": "Abr",
+        "dateISO": "2026-04-30",
+        "trimestre": "2º Bimestre",
+        "link": "content/biologia.html",
+        "conteudo": ["Resumo e quiz na página dedicada."],
+        "resumo": "",
+        "quiz": []
+      },
+      {
+        "id": 6,
+        "materia": "Redação e História",
+        "emoji": "✍️",
+        "dia": "4",
+        "mes": "Mai",
+        "dateISO": "2026-05-04",
+        "trimestre": "2º Bimestre",
+        "conteudo": ["Conteúdo a preencher"],
+        "resumo": "Resumo a preencher.",
+        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
+      },
+      {
+        "id": 7,
+        "materia": "Geografia",
+        "emoji": "🌍",
+        "dia": "5",
+        "mes": "Mai",
+        "dateISO": "2026-05-05",
+        "trimestre": "2º Bimestre",
+        "link": "content/geografia.html",
+        "conteudo": ["Conteúdo a preencher"],
+        "resumo": "Resumo a preencher.",
+        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
+      },
+      {
+        "id": 8,
+        "materia": "Literatura",
+        "emoji": "📚",
+        "dia": "6",
+        "mes": "Mai",
+        "dateISO": "2026-05-06",
+        "trimestre": "2º Bimestre",
+        "link": "content/literatura.html",
+        "conteudo": ["Conteúdo a preencher"],
+        "resumo": "Resumo a preencher.",
+        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
+      },
+      {
+        "id": 9,
+        "materia": "Inglês",
+        "emoji": "🌎",
+        "dia": "7",
+        "mes": "Mai",
+        "dateISO": "2026-05-07",
+        "trimestre": "2º Bimestre",
+        "link": "content/ingles.html",
+        "conteudo": ["Conteúdo a preencher"],
+        "resumo": "Resumo a preencher.",
+        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
+      },
+      {
+        "id": 10,
+        "materia": "Química",
+        "emoji": "🧪",
+        "dia": "8",
+        "mes": "Mai",
+        "dateISO": "2026-05-08",
+        "trimestre": "2º Bimestre",
+        "link": "content/quimica.html",
+        "conteudo": ["Conteúdo a preencher"],
+        "resumo": "Resumo a preencher.",
+        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
+      }
+    ];
+    let provas = provasRaw.map(p => ({ ...p, soon: soonForProva(p) }))
+      .sort((a, b) => provaToDate(a) - provaToDate(b));
+
+    let deveres = [
+      {
+        id: 102,
+        materia: 'Matemática',
+        desc: 'Exercícios: Teorema de Tales e Semelhança de Triângulos',
+        entrega: '13/05',
+        done: false,
+        respostas: `![Gabarito](img/gabarito.png)`,
+        fotos: ['img/1.png', 'img/2.png', 'img/3.png', 'img/4.png', 'img/5.png', 'img/6.png', 'img/7.png', 'img/8.png']
+      }
+    ];
+
+    let avisos = [
+      {
+        "tipo": "info",
+        "titulo": "NR 2026",
+        "data": "19/08",
+        "texto": "O nono ano vai ir ao NR em agosto desse ano"
+      },
+      {
+        "tipo": "info",
+        "titulo": "Livros do ano para ler",
+        "data": "Imprevisto",
+        "texto": "Livros de literatura para as provas:\n- A revolução dos bichos\n- O diário de Anne Frank\n- Quarto de despejo: O Diário de uma favelada\n- Vidas Secas"
+      }
+    ];
+    /* ===DATA_END=== */
+
+    const LS_KEY = 'galileu_data';
+    const DATA_VERSION = 13;
+
+    function saveToStorage() {
+      const deveresStatus = {};
+      deveres.forEach(d => {
+        deveresStatus[d.id] = d.done;
+      });
+
+      const data = {
+        version: DATA_VERSION,
+        rawSchedule,
+        provas: provas.map(({ soon: _s, ...p }) => p),
+        deveresStatus,
+        avisos,
+      };
+      localStorage.setItem(LS_KEY, JSON.stringify(data));
+    }
+
+    function loadFromStorage() {
+      try {
+        const raw = localStorage.getItem(LS_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (data.version !== DATA_VERSION) {
+          localStorage.removeItem(LS_KEY);
+          return;
+        }
+        if (data.rawSchedule) {
+          rawSchedule = data.rawSchedule;
+          schedule = rawSchedule.map(buildDay);
+        }
+        if (data.provas) provas = data.provas.map(p => ({ ...p, soon: soonForProva(p) }));
+
+        if (data.deveresStatus) {
+          deveres.forEach(d => {
+            if (data.deveresStatus[d.id] !== undefined) {
+              d.done = data.deveresStatus[d.id];
+            }
+          });
+        }
+
+        if (data.avisos) avisos = data.avisos;
+      } catch (e) {
+        console.warn('Erro ao carregar dados salvos:', e);
+      }
+    }
+
+    // ── NAVIGATION ──
+    let viewStack = ['home'];
+    let currentDay = 0;
+    let selectedProva = null;
+    let resumoEditMode = false;
+
+    function showView(name) {
+      window.scrollTo(0, 0);
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + name).classList.add('active');
+      viewStack.push(name);
+
+      if (name === 'horario') {
+        const d = new Date().getDay();
+        const dayIdx = (d >= 1 && d <= 5) ? d - 1 : 0;
+        selectDay(null, dayIdx);
+      }
+
+      document.getElementById('backBtn').classList.add('visible');
+      document.getElementById('headerSub').textContent = {
+        horario: 'Horários de aula',
+        provas: 'Suas provas',
+        'prova-detail': 'Detalhes da prova',
+        dever: 'Tarefas',
+        avisos: 'Comunicados'
+      }[name] || 'Meu espaço escolar';
+    }
+
+    function goBack() {
+      window.scrollTo(0, 0);
+      viewStack.pop();
+      const prev = viewStack[viewStack.length - 1];
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + prev).classList.add('active');
+      if (viewStack.length <= 1) {
+        document.getElementById('backBtn').classList.remove('visible');
+        document.getElementById('headerSub').textContent = 'Meu espaço escolar';
+      } else {
+        document.getElementById('headerSub').textContent = {
+          horario: 'Horários de aula',
+          provas: 'Suas provas',
+          dever: 'Tarefas',
+          avisos: 'Comunicados'
+        }[prev] || '';
+      }
+    }
+
+    // ── AUTH ──
+    const ADMIN_USER = 'master';
+    const ADMIN_PASS = 'gabriel';
+    let isLoggedIn = false;
+
+    function headerTitleClick() {
+      if (isLoggedIn) {
+        if (confirm('Deseja sair da área administrativa?')) doLogout();
+      } else {
+        openLoginModal();
+      }
+    }
+
+    function openLoginModal() {
+      document.getElementById('loginUser').value = '';
+      document.getElementById('loginPass').value = '';
+      document.getElementById('loginError').textContent = '';
+      document.getElementById('loginModal').style.display = 'flex';
+      setTimeout(() => document.getElementById('loginUser').focus(), 100);
+    }
+
+    function doLogin() {
+      const user = document.getElementById('loginUser').value.trim();
+      const pass = document.getElementById('loginPass').value;
+      if (user === ADMIN_USER && pass === ADMIN_PASS) {
+        isLoggedIn = true;
+        closeModal('loginModal');
+        document.body.classList.add('admin-mode');
+        document.getElementById('lockIcon').textContent = '🔓';
+        showToast('Bem-vindo, Admin! Edição habilitada.');
+        renderAll();
+      } else {
+        document.getElementById('loginError').textContent = 'Usuário ou senha incorretos.';
+        document.getElementById('loginPass').value = '';
+        document.getElementById('loginPass').focus();
+      }
+    }
+
+    function doLogout() {
+      isLoggedIn = false;
+      document.body.classList.remove('admin-mode');
+      document.getElementById('lockIcon').textContent = '🔒';
+      exitResumoEdit();
+      showToast('Sessão encerrada.');
+      renderAll();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = 'none';
+    }
+
+    // ── TOAST ──
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    // ── SCHEDULE ──
+    function renderSchedule(day) {
+      const tbl = document.getElementById('scheduleTable');
+      tbl.innerHTML = schedule[day].map((r, i) => {
+        const isIntervalo = r.sub === 'Intervalo';
+        const rawIdx = i < 3 ? i : i - 1;
+        return `
+    <div class="schedule-row">
+      <div class="schedule-time">${r.time}</div>
+      <div class="schedule-subject">
+        <span class="subject-dot" style="background:${r.color}"></span>
+        ${r.sub}
+      </div>
+      <div class="schedule-edit-col" style="${isIntervalo ? 'visibility:hidden' : ''}">
+        <button class="icon-btn icon-btn-edit" onclick="openScheduleModal(${day},${rawIdx},'${r.time}','${r.sub.replace(/'/g, "\\'")}')">✏️</button>
+      </div>
+    </div>`;
+      }).join('');
+    }
+
+    function selectDay(btn, idx) {
+      document.querySelectorAll('.day-tab').forEach(b => b.classList.remove('active'));
+      if (btn) {
+        btn.classList.add('active');
+      } else {
+        const tabs = document.querySelectorAll('.day-tab');
+        if (tabs[idx]) tabs[idx].classList.add('active');
+      }
+      currentDay = idx;
+      renderSchedule(idx);
+    }
+
+    function openScheduleModal(dayIdx, slotIdx, time, currentSub) {
+      document.getElementById('scheduleDayIdx').value = dayIdx;
+      document.getElementById('scheduleSlotIdx').value = slotIdx;
+      document.getElementById('scheduleModalSub').textContent = `Horário: ${time}`;
+      document.getElementById('scheduleSubject').value = currentSub;
+      document.getElementById('scheduleModal').style.display = 'flex';
+      setTimeout(() => document.getElementById('scheduleSubject').focus(), 100);
+    }
+
+    function saveScheduleSlot() {
+      const dayIdx = parseInt(document.getElementById('scheduleDayIdx').value);
+      const slotIdx = parseInt(document.getElementById('scheduleSlotIdx').value);
+      const newSub = document.getElementById('scheduleSubject').value.trim();
+      if (!newSub) return;
+      rawSchedule[dayIdx][slotIdx] = newSub;
+      schedule = rawSchedule.map(buildDay);
+      closeModal('scheduleModal');
+      renderSchedule(currentDay);
+      renderCalStrip();
+      renderHorarioProvas();
+      saveToStorage();
+      showToast('Horário atualizado!');
+    }
+
+    // ── CALENDAR STRIP ──
+    function renderCalStrip() {
+      const strip = document.getElementById('calStrip');
+      const today = new Date();
+      const days = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+      const provaKeys = provas.map(provaDateKey);
+      let html = '';
+      for (let i = -1; i <= 12; i++) {
+        const d = new Date(today);
+        d.setDate(today.getDate() + i);
+        const num = d.getDate();
+        const dayN = days[d.getDay()];
+        const isToday = i === 0;
+        const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        const hasProva = provaKeys.includes(key);
+        html += `<div class="cal-day ${isToday ? 'today' : ''} ${hasProva && !isToday ? 'has-prova' : ''}">
+      <div class="cal-day-name">${dayN}</div>
+      <div class="cal-day-num">${num}</div>
+      ${hasProva ? `<div class="cal-day-dot"></div>` : '<div style="height:7px"></div>'}
+    </div>`;
+      }
+      strip.innerHTML = html;
+    }
+
+    function getProvaTemplate(p) {
+      const st = provaStatus(p);
+      const chipClass = { passed: 'chip-passed', today: 'chip-today', tomorrow: 'chip-tomorrow', soon: 'chip-soon', ok: 'chip-ok' }[st];
+      const chipLabel = { passed: 'Passou', today: 'HOJE!', tomorrow: 'Amanhã', soon: 'Em breve', ok: 'OK' }[st];
+      const dateBg = { passed: 'rgba(148,163,184,0.08)', today: 'rgba(245,158,11,0.08)', tomorrow: 'rgba(234,88,12,0.06)', soon: 'rgba(236,72,153,0.06)', ok: 'rgba(16,185,129,0.06)' }[st];
+      const dateColor = { passed: '#94A3B8', today: '#B45309', tomorrow: '#C2410C', soon: '#EC4899', ok: '#059669' }[st];
+
+      return `
+    <div class="prova-card status-${st}" onclick="openProva(${p.id})">
+      <div class="prova-date-box" style="background:${dateBg}; border-color:transparent">
+        <div class="prova-day" style="color:${dateColor}">${p.dia}</div>
+        <div class="prova-month" style="color:${dateColor}">${p.mes}</div>
+      </div>
+      <div class="prova-info">
+        <h3>${p.emoji} ${p.materia}</h3>
+        <p>${p.trimestre || p.bimestre || '1º Trimestre'}</p>
+      </div>
+      <div class="prova-chip ${chipClass}">${chipLabel}</div>
+    </div>`;
+    }
+
+    function renderHorarioProvas() {
+      const container = document.getElementById('horarioProvaGridContainer');
+      if (!container) return;
+
+      const upcoming = provas.filter(p => provaStatus(p) !== 'passed');
+      const passed = provas.filter(p => provaStatus(p) === 'passed');
+
+      let html = '';
+
+      const monthMap = {};
+      upcoming.forEach(p => {
+        if (!monthMap[p.mes]) monthMap[p.mes] = [];
+        monthMap[p.mes].push(p);
+      });
+
+      Object.entries(monthMap).forEach(([mes, list]) => {
+        html += `<div class="prova-month-group">
+          <div class="prova-month-label">${mes}</div>
+          <div class="prova-grid">${list.map(getProvaTemplate).join('')}</div>
+        </div>`;
+      });
+
+      if (passed.length > 0) {
+        html += `<div class="prova-month-group">
+          <div class="prova-month-label" style="opacity:0.5">Já realizadas</div>
+          <div class="prova-grid">${passed.map(getProvaTemplate).join('')}</div>
+        </div>`;
+      }
+
+      if (!html) {
+        html = '<div class="empty"><div class="icon">📝</div><p>Nenhuma prova cadastrada.</p></div>';
+      }
+
+      container.innerHTML = html;
+    }
+
+    // ── PROVAS LIST ──
+    function renderProvaList() {
+      const container = document.getElementById('provaGridContainer');
+      if (!container) return;
+
+      // Separate upcoming from passed
+      const upcoming = provas.filter(p => provaStatus(p) !== 'passed');
+      const passed = provas.filter(p => provaStatus(p) === 'passed');
+
+      let html = '';
+
+      // Group upcoming by month
+      const monthMap = {};
+      upcoming.forEach(p => {
+        const key = p.mes;
+        if (!monthMap[key]) monthMap[key] = [];
+        monthMap[key].push(p);
+      });
+
+      Object.entries(monthMap).forEach(([mes, list]) => {
+        html += `<div class="prova-month-group">
+          <div class="prova-month-label">${mes}</div>
+          <div class="prova-grid">${list.map(getProvaTemplate).join('')}</div>
+        </div>`;
+      });
+
+      // Passed provas as a collapsed group
+      if (passed.length > 0) {
+        html += `<div class="prova-month-group">
+          <div class="prova-month-label" style="opacity:0.5">Já realizadas</div>
+          <div class="prova-grid">${passed.map(getProvaTemplate).join('')}</div>
+        </div>`;
+      }
+
+      if (!html) {
+        html = '<div class="empty"><div class="icon">📝</div><p>Nenhuma prova cadastrada.</p></div>';
+      }
+
+      container.innerHTML = html;
+    }
+
+    function openProva(id) {
+      selectedProva = provas.find(p => p.id === id);
+      if (!selectedProva) return;
+
+      if (selectedProva.materia === "Redação e História") {
+        document.getElementById('escolhaMateriaModal').style.display = 'flex';
+        return;
+      }
+
+      if (selectedProva.link) {
+        window.location.href = selectedProva.link;
+        return;
+      }
+      showToast('Conteúdo ainda não foi adicionado');
+    }
+
+    function selectTab(btn, name) {
+      window.scrollTo(0, 0);
+      document.querySelectorAll('.action-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + name).classList.add('active');
+    }
+
+    // ── CONTEÚDO ──
+    function renderConteudo() {
+      if (!selectedProva) return;
+      const list = document.getElementById('conteudoList');
+      list.innerHTML = selectedProva.conteudo.map((c, i) => `
+    <li class="conteudo-item">
+      <span>• ${escHtml(c)}</span>
+      <button class="icon-btn icon-btn-edit admin-only" onclick="openConteudoModal(${i})" style="display:${isLoggedIn ? 'inline-flex' : 'none'}">✏️</button>
+      <button class="icon-btn icon-btn-del admin-only" onclick="deleteConteudo(${i})" style="display:${isLoggedIn ? 'inline-flex' : 'none'}">✕</button>
+    </li>
+  `).join('');
+    }
+
+    function openConteudoModal(idx) {
+      document.getElementById('conteudoEditIdx').value = idx;
+      document.getElementById('conteudoModalTitle').textContent = idx === -1 ? '➕ Novo Tópico' : '✏️ Editar Tópico';
+      document.getElementById('conteudoText').value = idx === -1 ? '' : (selectedProva.conteudo[idx] || '');
+      document.getElementById('conteudoModal').style.display = 'flex';
+      setTimeout(() => document.getElementById('conteudoText').focus(), 100);
+    }
+
+    function saveConteudo() {
+      const idx = parseInt(document.getElementById('conteudoEditIdx').value);
+      const text = document.getElementById('conteudoText').value.trim();
+      if (!text || !selectedProva) return;
+      if (idx === -1) {
+        selectedProva.conteudo.push(text);
+      } else {
+        selectedProva.conteudo[idx] = text;
+      }
+      closeModal('conteudoModal');
+      renderConteudo();
+      saveToStorage();
+      showToast(idx === -1 ? 'Tópico adicionado!' : 'Tópico atualizado!');
+    }
+
+    function deleteConteudo(idx) {
+      if (!selectedProva || !confirm('Remover este tópico?')) return;
+      selectedProva.conteudo.splice(idx, 1);
+      renderConteudo();
+      saveToStorage();
+      showToast('Tópico removido.');
+    }
+
+    // ── RESUMO ──
+    function renderResumo() {
+      if (!selectedProva) return;
+      document.getElementById('resumoText').textContent = selectedProva.resumo;
+      document.getElementById('resumoEditArea').value = selectedProva.resumo;
+    }
+
+    function toggleResumoEdit() {
+      resumoEditMode = !resumoEditMode;
+      const area = document.getElementById('resumoEditArea');
+      const p = document.getElementById('resumoText');
+      const btn = document.getElementById('resumoEditBtn');
+      if (resumoEditMode) {
+        p.style.display = 'none';
+        area.style.display = 'block';
+        area.focus();
+        btn.textContent = '✅ Salvar';
+      } else {
+        const newText = area.value.trim();
+        if (newText && selectedProva) selectedProva.resumo = newText;
+        p.textContent = selectedProva ? selectedProva.resumo : '';
+        p.style.display = '';
+        area.style.display = 'none';
+        btn.textContent = '✏️ Editar';
+        saveToStorage();
+        showToast('Resumo salvo!');
+      }
+    }
+
+    function exitResumoEdit() {
+      resumoEditMode = false;
+      document.getElementById('resumoEditArea').style.display = 'none';
+      document.getElementById('resumoText').style.display = '';
+      document.getElementById('resumoEditBtn').textContent = '✏️ Editar';
+    }
+
+    function updateResumoPreview() {
+      if (selectedProva) selectedProva.resumo = document.getElementById('resumoEditArea').value;
+    }
+
+    // ── QUIZ ──
+    function renderQuiz(quiz) {
+      const c = document.getElementById('quizContainer');
+      c.innerHTML = quiz.map((q, qi) => `
+    <div class="quiz-q">
+      <div class="quiz-q-header">
+        <p>${qi + 1}. ${escHtml(q.q)}</p>
+        <button class="icon-btn icon-btn-del admin-only" onclick="deleteQuizQuestion(${qi})" style="display:${isLoggedIn ? 'inline-flex' : 'none'}" title="Remover questão">✕</button>
+      </div>
+      ${q.opts.map((o, oi) => `
+        <button class="quiz-option" onclick="answerQuiz(this, ${oi === q.correct})">${String.fromCharCode(65 + oi)}) ${escHtml(o)}</button>
+      `).join('')}
+    </div>
+  `).join('') || '<div class="empty"><div class="icon">📝</div><p>Nenhuma questão adicionada ainda.</p></div>';
+      const resetBtn = document.getElementById('quizResetBtn');
+      if (resetBtn) resetBtn.style.display = quiz && quiz.length > 0 ? 'flex' : 'none';
+    }
+
+    function answerQuiz(btn, correct) {
+      const siblings = btn.parentElement.querySelectorAll('.quiz-option');
+      siblings.forEach(s => s.disabled = true);
+      btn.classList.add(correct ? 'correct' : 'wrong');
+    }
+
+    function resetQuiz() {
+      if (!selectedProva) return;
+      renderQuiz(selectedProva.quiz);
+      showToast('Quiz resetado. Boa sorte!');
+    }
+
+    function openQuizModal() {
+      document.getElementById('quizQ').value = '';
+      ['qopt0', 'qopt1', 'qopt2', 'qopt3'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('qc0').checked = true;
+      document.getElementById('quizModal').style.display = 'flex';
+      setTimeout(() => document.getElementById('quizQ').focus(), 100);
+    }
+
+    function saveQuizQuestion() {
+      const q = document.getElementById('quizQ').value.trim();
+      const opts = [
+        document.getElementById('qopt0').value.trim(),
+        document.getElementById('qopt1').value.trim(),
+        document.getElementById('qopt2').value.trim(),
+        document.getElementById('qopt3').value.trim(),
+      ];
+      const correct = parseInt(document.querySelector('input[name="quizCorrect"]:checked').value);
+      if (!q || opts.some(o => !o)) {
+        showToast('Preencha a pergunta e todas as alternativas!');
+        return;
+      }
+      if (!selectedProva) return;
+      selectedProva.quiz.push({ q, opts, correct });
+      closeModal('quizModal');
+      renderQuiz(selectedProva.quiz);
+      saveToStorage();
+      showToast('Questão adicionada!');
+    }
+
+    function deleteQuizQuestion(qi) {
+      if (!selectedProva || !confirm('Remover esta questão?')) return;
+      selectedProva.quiz.splice(qi, 1);
+      renderQuiz(selectedProva.quiz);
+      saveToStorage();
+      showToast('Questão removida.');
+    }
+
+    // ── DEVERES ──
+    function renderDeveres() {
+      const pend = document.getElementById('deverPendentes');
+      const conc = document.getElementById('deverConcluidos');
+
+      const renderItem = (d) => {
+        const baseColor = subColors[d.materia] || '#888';
+        // Gerar 3 cores para o gradiente (base, mais clara/vibrante, mais escura)
+        const c1 = baseColor;
+        const c2 = baseColor + 'CC'; // 80% opacidade
+        const c3 = baseColor + '99'; // 60% opacidade
+
+        return `
+          <div class="dever-item ${d.done ? 'done' : ''}" 
+               style="background: linear-gradient(135deg, ${c1} 0%, ${c2} 50%, ${c3} 100%)" 
+               onclick="openDeverDetail(${d.id})">
+            
+            <div class="dever-item-check ${d.done ? 'checked' : ''}" 
+                 onclick="event.stopPropagation(); toggleDever(${d.id})">
+              ${d.done ? '✓' : ''}
+            </div>
+
+            <span class="dever-item-subject">${escHtml(d.materia)}</span>
+            
+            <div class="dever-item-body">
+              <div class="dever-item-date">📅 ${escHtml(d.entrega)}</div>
+            </div>
+          </div>
+        `;
+      };
+
+      const pendentes = deveres.filter(d => !d.done);
+      if (pendentes.length === 0) {
+        pend.innerHTML = `<div class="empty" style="grid-column: 1/-1"><div class="icon">🎉</div><p>Nenhum dever pendente!</p></div>`;
+      } else {
+        pend.innerHTML = pendentes.map(renderItem).join('');
+      }
+
+      const concluidos = deveres.filter(d => d.done);
+      conc.innerHTML = concluidos.map(renderItem).join('') || '';
+    }
+
+    function openDeverDetail(id) {
+      const d = deveres.find(x => x.id === id);
+      if (!d) return;
+
+      const color = subColors[d.materia] || '#888';
+      const container = document.getElementById('deverDetailContent');
+
+      container.innerHTML = `
+        <button class="modal-close" onclick="closeModal('deverDetailModal')">✕</button>
+        
+        <div class="dever-detail-header">
+          <div class="dever-detail-subject" style="background:${color}">${escHtml(d.materia)}</div>
+          <h3 class="dever-detail-title">${escHtml(d.desc)}</h3>
+        </div>
+
+        <div class="dever-detail-info">
+          <span>📅 Entrega: <strong>${escHtml(d.entrega)}</strong></span>
+          <span>Status: <strong>${d.done ? 'Concluído' : 'Pendente'}</strong></span>
+        </div>
+
+        <div class="dever-detail-section">
+          <h5>📝 Descrição</h5>
+          <div class="dever-detail-desc">${escHtml(d.desc)}</div>
+        </div>
+
+        ${d.respostas ? `
+          <div class="dever-detail-section">
+            <h5>✅ Gabarito</h5>
+            ${d.materia === 'Química' ? `
+              <p style="font-size: 0.8rem; color: #ef4444; font-weight: 800; margin-bottom: 12px;">
+                ⚠️ A ordem das perguntas pode mudar, por isso é importante ver as fotos!
+              </p>
+            ` : ''}
+            ${(d.materia === 'Matemática' || d.respostas.includes('![')) ? `
+              <div class="expandable-content" style="max-height: none; mask-image: none; -webkit-mask-image: none;">
+                ${d.respostas.includes('![') ?
+              d.respostas.replace(/!\[.*?\]\((.*?)\)/g, '<img src="$1" alt="Gabarito" onclick="openImageViewer(\'$1\')" style="cursor: zoom-in;">') :
+              d.respostas.split(';').map(item => `<div>${item}</div>`).join('')}
+              </div>
+            ` : `
+              <div class="respostas-grid">
+                ${d.respostas.split(';').map(item => {
+                const parts = item.trim().split(')');
+                const num = parts.length > 1 ? parts[0].trim() : '?';
+                const val = parts.length > 1 ? parts[1].trim() : item.trim();
+                return `
+                  <div class="res-block">
+                    <span class="res-num">${escHtml(num)}</span>
+                    <span class="res-val">${escHtml(val)}</span>
+                  </div>
+                `;
+              }).join('')}
+              </div>
+            `}
+          </div>
+        ` : ''}
+
+        ${Array.isArray(d.fotos) && d.fotos.length ? `
+          <div class="dever-detail-section">
+            <h5>📸 Fotos da Atividade</h5>
+            <div class="fotos-carousel" role="region" aria-roledescription="carrossel" aria-label="Fotos da atividade" tabindex="0">
+              <button type="button" class="fotos-carousel-btn fotos-carousel-prev" aria-label="Foto anterior">❮</button>
+              <div class="fotos-carousel-stage">
+                <span class="fotos-carousel-counter"></span>
+                <img alt="" class="fotos-carousel-img" decoding="async" loading="eager">
+              </div>
+              <button type="button" class="fotos-carousel-btn fotos-carousel-next" aria-label="Próxima foto">❯</button>
+            </div>
+          </div>
+        ` : ''}
+      `;
+
+      initDeverPhotosCarousel(container.querySelector('.fotos-carousel'), Array.isArray(d.fotos) ? d.fotos : []);
+
+      document.getElementById('deverDetailModal').style.display = 'flex';
+    }
+
+    function toggleDever(id) {
+      const d = deveres.find(d => d.id === id);
+      if (d) d.done = !d.done;
+      saveToStorage();
+      renderDeveres();
+    }
+
+    function initDeverPhotosCarousel(root, urls) {
+      if (!root || !urls || !urls.length) return;
+      const imgEl = root.querySelector('.fotos-carousel-img');
+      const prev = root.querySelector('.fotos-carousel-prev');
+      const next = root.querySelector('.fotos-carousel-next');
+      const counter = root.querySelector('.fotos-carousel-counter');
+      if (!imgEl || !prev || !next) return;
+
+      let i = 0;
+      const multi = urls.length > 1;
+
+      function render() {
+        imgEl.src = urls[i];
+        imgEl.alt = `Foto ${i + 1} de ${urls.length} da atividade`;
+        if (counter) {
+          counter.textContent = `${i + 1} / ${urls.length}`;
+          counter.style.display = multi ? 'inline-block' : 'none';
+        }
+        prev.disabled = !multi;
+        next.disabled = !multi;
+        prev.classList.toggle('is-disabled', !multi);
+        next.classList.toggle('is-disabled', !multi);
+      }
+
+      prev.addEventListener('click', e => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (!multi) return;
+        i = (i - 1 + urls.length) % urls.length;
+        render();
+      });
+      next.addEventListener('click', e => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (!multi) return;
+        i = (i + 1) % urls.length;
+        render();
+      });
+
+      imgEl.addEventListener('click', e => {
+        e.stopPropagation();
+        openImageViewer(urls[i]);
+      });
+
+      root.addEventListener('keydown', e => {
+        if (!multi) return;
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          i = (i - 1 + urls.length) % urls.length;
+          render();
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          i = (i + 1) % urls.length;
+          render();
+        }
+      });
+
+      render();
+    }
+
+    function openImageViewer(url) {
+      const overlay = document.getElementById('imageViewer');
+      const img = overlay.querySelector('img');
+      img.src = url;
+      img.classList.remove('zoomed');
+      overlay.style.display = 'flex';
+    }
+
+    function closeImageViewer() {
+      const overlay = document.getElementById('imageViewer');
+      overlay.querySelector('img').classList.remove('zoomed');
+      overlay.style.display = 'none';
+    }
+
+    function toggleZoom(e) {
+      e.stopPropagation();
+      const img = document.querySelector('#imageViewer img');
+      img.classList.toggle('zoomed');
+    }
+
+
+
+    // ── AVISOS ──
+    function renderAvisos() {
+      const list = document.getElementById('avisoList');
+      const badge = document.getElementById('avisosCountBadge');
+      const tipos = { urgente: '⚠️ Urgente', geral: '📢 Geral', info: 'ℹ️ Info' };
+      const tipoGlyphs = { urgente: '🚨', geral: '📣', info: '📘' };
+      list.innerHTML = avisos.map((a, i) => {
+        const tipoKey = (a.tipo === 'urgente' || a.tipo === 'info' || a.tipo === 'geral') ? a.tipo : 'geral';
+        return `
+    <div class="aviso-item ${tipoKey}">
+      <div class="aviso-item__icon-shell"><span class="aviso-item__glyph" aria-hidden="true">${tipoGlyphs[tipoKey] || '📌'}</span></div>
+      <div class="aviso-item__main">
+      <div class="aviso-item__meta">
+        <span class="aviso-chip-type chip-${tipoKey}">${tipos[a.tipo] || escHtml(String(a.tipo))}</span>
+        <span class="aviso-date"><span class="aviso-cal-ico" aria-hidden="true">📅</span><span>${escHtml(a.data)}</span></span>
+      </div>
+      <h4 class="aviso-title">${escHtml(a.titulo)}</h4>
+      <div class="aviso-body">${escHtml(a.texto)}</div>
+      <div class="aviso-actions">
+        <button class="icon-btn icon-btn-edit" onclick="openAvisoModal(${i})">✏️ Editar</button>
+        <button class="icon-btn icon-btn-del" onclick="deleteAviso(${i})">✕ Excluir</button>
+      </div>
+      </div>
+    </div>
+  `;
+      }).join('') || '<div class="empty avisos-empty"><div class="avisos-empty-ico" aria-hidden="true">📭</div><p><strong>Nenhum comunicado no mural.</strong><br>Avisos aparecem assim que forem adicionados.</p></div>';
+      if (badge) {
+        const n = avisos.length;
+        badge.textContent = n === 0 ? 'Nenhum comunicado publicado por agora'
+          : n === 1 ? '1 comunicado neste mural' : `${n} comunicados neste mural`;
+      }
+    }
+
+    function openAvisoModal(idx) {
+      const a = idx === -1 ? null : avisos[idx];
+      document.getElementById('avisoEditIdx').value = idx;
+      document.getElementById('avisoModalTitle').textContent = a ? '✏️ Editar Aviso' : '➕ Novo Aviso';
+      document.getElementById('avisoTitulo').value = a ? a.titulo : '';
+      document.getElementById('avisoTexto').value = a ? a.texto : '';
+      document.getElementById('avisoTipo').value = a ? a.tipo : 'geral';
+      document.getElementById('avisoData').value = a ? a.data : '';
+      document.getElementById('avisoModal').style.display = 'flex';
+      setTimeout(() => document.getElementById('avisoTitulo').focus(), 100);
+    }
+
+    function saveAviso() {
+      const idx = parseInt(document.getElementById('avisoEditIdx').value);
+      const titulo = document.getElementById('avisoTitulo').value.trim();
+      const texto = document.getElementById('avisoTexto').value.trim();
+      const tipo = document.getElementById('avisoTipo').value;
+      const data = document.getElementById('avisoData').value.trim();
+      if (!titulo || !texto || !data) {
+        showToast('Preencha todos os campos!');
+        return;
+      }
+      if (idx === -1) {
+        avisos.unshift({ tipo, titulo, data, texto });
+        showToast('Aviso adicionado!');
+      } else {
+        avisos[idx] = { tipo, titulo, data, texto };
+        showToast('Aviso atualizado!');
+      }
+      closeModal('avisoModal');
+      saveToStorage();
+      renderAvisos();
+    }
+
+    function deleteAviso(idx) {
+      if (!confirm('Excluir este aviso?')) return;
+      avisos.splice(idx, 1);
+      saveToStorage();
+      renderAvisos();
+      showToast('Aviso excluído.');
+    }
+
+    function closeAllModals() {
+      ['loginModal', 'avisoModal', 'deverModal', 'deverDetailModal', 'quizModal', 'conteudoModal', 'scheduleModal', 'escolhaMateriaModal', 'calculadoraModal', 'addNotaModal'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = 'none';
+      });
+    }
+
+    // ── UTILS ──
+    function escHtml(str) {
+      if (typeof str !== 'string') return '';
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    // ── DATE ──
+    function setDate() {
+      const d = new Date();
+      const opts = { weekday: 'long', day: 'numeric', month: 'long' };
+      document.getElementById('currentDate').textContent = d.toLocaleDateString('pt-BR', opts);
+    }
+
+    // ── RENDER ALL ──
+    function renderAll() {
+      renderSchedule(currentDay);
+      renderCalStrip();
+      renderHorarioProvas();
+      renderProvaList();
+      renderDeveres();
+      renderAvisos();
+      if (selectedProva) {
+        renderConteudo();
+        renderQuiz(selectedProva.quiz);
+      }
+    }
+
+    // Close modals on overlay click
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+      overlay.addEventListener('click', function (e) {
+        if (e.target === this) {
+          if (this.id === 'loginModal') {
+            closeModal('loginModal');
+          } else {
+            this.style.display = 'none';
+          }
+        }
+      });
+    });
+
+    // ── INIT ──
+    loadFromStorage();
+    setDate();
+    renderSchedule(0);
+    renderCalStrip();
+    renderHorarioProvas();
+    renderProvaList();
+    renderDeveres();
+    renderAvisos();
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const viewer = document.getElementById('imageViewer');
+        if (viewer && getComputedStyle(viewer).display !== 'none') {
+          closeImageViewer();
+          return;
+        }
+        closeAllModals();
+      }
+    });
+
+    // ── GALILEU AI LOGIC ──
+    const AI_CONFIG_KEY = 'galileu_ai_config';
+    const AI_CHATS_KEY = 'galileu_ai_chats';
+    const OPENROUTER_KEY = window.CONFIG?.OPENROUTER_KEY || '';
+
+    let aiConfig = JSON.parse(localStorage.getItem(AI_CONFIG_KEY)) || { setupDone: false, style: 'detailed', model: 'google/gemma-4-26b-a4b-it', customApiKey: '', customPrompt: '' };
+    let aiChats = JSON.parse(localStorage.getItem(AI_CHATS_KEY)) || [];
+    let currentChatId = aiChats.length > 0 ? aiChats[0].id : null;
+
+    // Default label for the AI
+    document.addEventListener('DOMContentLoaded', () => {
+      const badge = document.getElementById('aiModelBadge');
+      if (badge) {
+        badge.textContent = 'TESTE';
+      }
+    });
+
+    function saveAIChats() {
+      localStorage.setItem(AI_CHATS_KEY, JSON.stringify(aiChats));
+      renderAIChatTabs();
+    }
+
+    function renderAIChatTabs() {
+      const container = document.getElementById('aiChatTabs');
+      if (!container) return;
+      container.innerHTML = '';
+
+      aiChats.forEach(chat => {
+        const tab = document.createElement('div');
+        tab.className = 'ai-chat-tab' + (chat.id === currentChatId ? ' active' : '');
+
+        const titleSpan = document.createElement('span');
+        titleSpan.textContent = chat.title || 'Nova Conversa';
+        titleSpan.onclick = () => switchAIChat(chat.id);
+
+        const closeBtn = document.createElement('button');
+        closeBtn.className = 'ai-chat-tab-close';
+        closeBtn.innerHTML = '✕';
+        closeBtn.title = 'Apagar chat';
+        closeBtn.onclick = (e) => {
+          e.stopPropagation();
+          deleteAIChat(chat.id);
+        };
+
+        tab.appendChild(titleSpan);
+        tab.appendChild(closeBtn);
+        container.appendChild(tab);
+      });
+    }
+
+    function switchAIChat(id) {
+      currentChatId = id;
+      renderAIChatTabs();
+      renderCurrentChatMessages();
+    }
+
+    function deleteAIChat(id) {
+      if (!confirm("Tem certeza que deseja apagar este chat?")) return;
+      aiChats = aiChats.filter(c => c.id !== id);
+      if (aiChats.length === 0) {
+        newAIChat();
+      } else {
+        if (currentChatId === id) {
+          currentChatId = aiChats[0].id;
+        }
+        saveAIChats();
+        renderCurrentChatMessages();
+      }
+    }
+
+    function renderCurrentChatMessages() {
+      const container = document.getElementById('aiChatMessages');
+      container.innerHTML = '';
+
+      const chat = aiChats.find(c => c.id === currentChatId);
+      if (!chat || !chat.messages || chat.messages.length === 0) {
+        if (!aiConfig.setupDone) {
+          showAIWelcome();
+        } else {
+          container.innerHTML = '<div class="ai-msg bot">Olá! Eu sou o assistente do Galileu. Como posso te ajudar com os estudos hoje?</div>';
+        }
+        return;
+      }
+
+      chat.messages.forEach(msg => {
+        const div = document.createElement('div');
+        div.className = `ai-msg ${msg.role === 'user' ? 'user' : 'bot'}`;
+        if (msg.role === 'bot') {
+          div.innerHTML = marked.parse(msg.content);
+        } else {
+          div.textContent = msg.content;
+        }
+        container.appendChild(div);
+      });
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function openAIChat() {
+      document.getElementById('aiChatWindow').style.display = 'flex';
+      if (aiChats.length === 0) {
+        newAIChat();
+      } else {
+        renderAIChatTabs();
+        renderCurrentChatMessages();
+      }
+
+      if (aiConfig.setupDone) {
+        document.getElementById('aiChatInput').focus();
+      }
+    }
+
+    function closeAIChat() {
+      document.getElementById('aiChatWindow').style.display = 'none';
+    }
+
+    function newAIChat() {
+      const newId = Date.now();
+      aiChats.unshift({
+        id: newId,
+        title: 'Nova Conversa',
+        messages: []
+      });
+      currentChatId = newId;
+      saveAIChats();
+      renderCurrentChatMessages();
+
+      if (aiConfig.setupDone) {
+        document.getElementById('aiChatInput').focus();
+      }
+    }
+
+    function showAIWelcome() {
+      const container = document.getElementById('aiChatMessages');
+      container.innerHTML = `
+        <div class="ai-welcome">
+          <div class="ai-welcome-icon">✨</div>
+          <h4>Bem-vindo ao Galileu AI!</h4>
+          <p>Como você prefere que eu responda aos seus estudos?</p>
+          <div class="ai-setup-options">
+            <button class="btn btn-primary" onclick="startAIWithStyle('concise')" style="flex:1">Conciso</button>
+            <button class="btn btn-primary" onclick="startAIWithStyle('detailed')" style="flex:1">Detalhado</button>
+          </div>
+          <p style="font-size: 0.7rem; opacity: 0.7;">Você pode mudar isso depois nas configurações ⚙️</p>
+        </div>
+      `;
+    }
+
+    function startAIWithStyle(style) {
+      aiConfig.style = style;
+      aiConfig.setupDone = true;
+      localStorage.setItem(AI_CONFIG_KEY, JSON.stringify(aiConfig));
+      renderCurrentChatMessages();
+      document.getElementById('aiChatInput').focus();
+    }
+
+    function openAISettings() {
+      // Show settings panel inside the chat window
+      document.getElementById('aiChatMain').style.display = 'none';
+      document.getElementById('aiBtnNew').style.visibility = 'hidden';
+      const panel = document.getElementById('aiSettingsPanel');
+      panel.style.display = 'flex';
+      updateAIStyleButtons();
+      // Populate fields
+      const promptInput = document.getElementById('aiCustomPrompt');
+      if (promptInput) promptInput.value = aiConfig.customPrompt || '';
+      const sel = document.getElementById('aiModelSelect');
+      if (sel) {
+        sel.value = aiConfig.model || 'google/gemma-4-26b-a4b-it';
+        // Handle custom model initial visibility
+        toggleCustomModelField();
+      }
+      const customModelInput = document.getElementById('aiCustomModel');
+      if (customModelInput) customModelInput.value = aiConfig.customModel || '';
+      const keyInput = document.getElementById('aiCustomApiKey');
+      if (keyInput) keyInput.value = aiConfig.customApiKey || '';
+
+      // Reset advanced lock UI on open
+      document.getElementById('aiAdvancedPasswordRow').style.display = 'none';
+      document.getElementById('aiAdvancedPwdError').style.display = 'none';
+      document.getElementById('aiAdvancedToggleBtn').style.display = 'flex';
+
+      if (!advancedUnlocked) {
+        document.getElementById('aiAdvancedContent').style.display = 'none';
+        document.getElementById('aiAdvancedLockIcon').textContent = '🔒';
+        document.getElementById('aiAdvancedPwd').value = '';
+      } else {
+        document.getElementById('aiAdvancedContent').style.display = 'block';
+        document.getElementById('aiAdvancedLockIcon').textContent = '🔓';
+        document.getElementById('aiAdvancedToggleBtn').style.display = 'none';
+      }
+    }
+
+    function showAdvancedPasswordInput() {
+      if (advancedUnlocked) return;
+      document.getElementById('aiAdvancedPasswordRow').style.display = 'flex';
+      document.getElementById('aiAdvancedToggleBtn').style.display = 'none';
+      setTimeout(() => document.getElementById('aiAdvancedPwd').focus(), 100);
+    }
+
+    function closeAISettings() {
+      document.getElementById('aiSettingsPanel').style.display = 'none';
+      document.getElementById('aiChatMain').style.display = 'flex';
+      document.getElementById('aiBtnNew').style.visibility = 'visible';
+    }
+
+    let advancedUnlocked = false;
+
+    function tryUnlockAdvanced() {
+      const pwd = document.getElementById('aiAdvancedPwd').value;
+      if (pwd === 'openrouter') {
+        advancedUnlocked = true;
+        document.getElementById('aiAdvancedContent').style.display = 'block';
+        document.getElementById('aiAdvancedLockIcon').textContent = '🔓';
+        document.getElementById('aiAdvancedPasswordRow').style.display = 'none';
+        document.getElementById('aiAdvancedToggleBtn').style.display = 'none';
+        document.getElementById('aiAdvancedPwdError').style.display = 'none';
+        // Restore saved values
+        const sel = document.getElementById('aiModelSelect');
+        if (sel) {
+          sel.value = aiConfig.model || 'google/gemma-4-26b-a4b-it';
+          toggleCustomModelField();
+        }
+        const customModelInput = document.getElementById('aiCustomModel');
+        if (customModelInput) customModelInput.value = aiConfig.customModel || '';
+        const keyInput = document.getElementById('aiCustomApiKey');
+        if (keyInput) keyInput.value = aiConfig.customApiKey || '';
+      } else {
+        document.getElementById('aiAdvancedPwdError').style.display = 'block';
+      }
+    }
+
+    function saveAIAdvancedSettings() {
+      const promptInput = document.getElementById('aiCustomPrompt');
+      if (promptInput) aiConfig.customPrompt = promptInput.value.trim();
+
+      if (advancedUnlocked) {
+        const sel = document.getElementById('aiModelSelect');
+        const keyInput = document.getElementById('aiCustomApiKey');
+        if (sel) aiConfig.model = sel.value;
+        if (keyInput) aiConfig.customApiKey = keyInput.value.trim();
+      }
+
+      localStorage.setItem(AI_CONFIG_KEY, JSON.stringify(aiConfig));
+      closeAISettings();
+      showToast('Configurações salvas!');
+    }
+
+    function setAIStyle(style) {
+      aiConfig.style = style;
+      aiConfig.setupDone = true;
+      localStorage.setItem(AI_CONFIG_KEY, JSON.stringify(aiConfig));
+      updateAIStyleButtons();
+      showToast(`Modo ${style === 'concise' ? 'Conciso' : 'Detalhado'} ativado!`);
+    }
+
+    function updateAIStyleButtons() {
+      const isConcise = aiConfig.style === 'concise';
+      document.getElementById('btnAiConcise').className = isConcise ? 'btn btn-primary' : 'btn btn-secondary';
+      document.getElementById('btnAiDetailed').className = !isConcise ? 'btn btn-primary' : 'btn btn-secondary';
+    }
+
+    async function sendAIMessage() {
+      const input = document.getElementById('aiChatInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      addAIMessage(text, 'user');
+      input.value = '';
+
+      const typing = document.getElementById('aiTyping');
+      typing.style.display = 'block';
+
+      const messagesContainer = document.getElementById('aiChatMessages');
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+      let selectedModel = aiConfig.model || 'google/gemma-4-26b-a4b-it';
+      if (selectedModel === 'custom' && aiConfig.customModel) {
+        selectedModel = aiConfig.customModel;
+      }
+      const hasOwnKey = !!(aiConfig.customApiKey && aiConfig.customApiKey.length > 10);
+
+      // Build system prompt
+      let systemPrompt;
+      if (hasOwnKey) {
+        // Liberal mode: only the custom prompt (if any), otherwise minimal
+        systemPrompt = aiConfig.customPrompt ||
+          "Você é um assistente inteligente e prestativo. Responda em português.";
+      } else {
+        const basePrompt = "Você é o Galileu AI, tutor do Colégio Galileu. Escopo: Apenas matérias escolares e a plataforma do Colégio. Recuse outros temas brevemente. Diretriz de Resposta: Seja ultra-conciso. Máximo de 3 frases ou uma lista curta. Use linguagem simples para alunos. Restrição: Proibido introduções (ex: 'Claro!', 'Entendi') ou saudações. Vá direto ao ponto. Visual: Use no máximo 1 emoji por resposta, sempre ao final. Não use negrito desnecessário.";
+        const modeExtra = aiConfig.style === 'concise'
+          ? " MODO ATUAL: Responda de forma extremamente concisa e direta ao ponto."
+          : " MODO ATUAL: Responda de forma detalhada e didática (mas ainda respeitando o limite razoável de texto).";
+        const customExtra = aiConfig.customPrompt ? ` INSTRUÇÕES EXTRAS: ${aiConfig.customPrompt}` : '';
+        systemPrompt = basePrompt + modeExtra + customExtra;
+      }
+
+      // Pick the right API key: custom > nemotron-specific > gemma (default)
+      const NEMOTRON_KEY = window.CONFIG?.NEMOTRON_KEY || '';
+      let activeKey;
+      if (hasOwnKey) {
+        activeKey = aiConfig.customApiKey;
+      } else if (selectedModel.includes('nemotron')) {
+        activeKey = NEMOTRON_KEY || OPENROUTER_KEY;
+      } else {
+        activeKey = OPENROUTER_KEY;
+      }
+
+      const chat = aiChats.find(c => c.id === currentChatId);
+      const history = chat && chat.messages ? chat.messages : [];
+
+      try {
+        let response;
+        const payload = {
+          "model": selectedModel,
+          "messages": [
+            { "role": "system", "content": systemPrompt },
+            ...history
+          ]
+        };
+
+        if (activeKey) {
+
+          // Desenvolvimento Local
+          response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+            method: "POST",
+            headers: {
+              "Authorization": `Bearer ${activeKey}`,
+              "Content-Type": "application/json",
+              "HTTP-Referer": window.location.origin || "https://colegiogalileu.local",
+              "X-Title": "Colégio Galileu Portal"
+            },
+            body: JSON.stringify(payload)
+          });
+        } else {
+          // Produção (Vercel API)
+          response = await fetch("/api/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+        }
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          console.error('OpenRouter Error:', data);
+          throw new Error(data.error?.message || 'Erro na API');
+        }
+
+        const reply = data.choices[0].message.content;
+        addAIMessage(reply, 'bot');
+      } catch (error) {
+        console.error("Erro completo:", error);
+        addAIMessage("Ops! Tive um problema ao me conectar. Detalhe: " + error.message, 'bot');
+      } finally {
+        typing.style.display = 'none';
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+      }
+    }
+
+    function addAIMessage(text, side) {
+      const container = document.getElementById('aiChatMessages');
+      const div = document.createElement('div');
+      div.className = `ai-msg ${side}`;
+
+      if (side === 'bot') {
+        // Usa fallback try-catch caso o marked dê problema ou não tenha carregado a tempo
+        try { div.innerHTML = marked.parse(text); } catch (e) { div.textContent = text; }
+      } else {
+        div.textContent = text;
+      }
+
+      container.appendChild(div);
+      container.scrollTop = container.scrollHeight;
+
+      // Salva no histórico da aba atual
+      const chat = aiChats.find(c => c.id === currentChatId);
+      if (chat) {
+        if (!chat.messages) chat.messages = [];
+        chat.messages.push({ role: side === 'bot' ? 'assistant' : 'user', content: text });
+
+        // Define título da aba com base na primeira mensagem do usuário
+        if (side === 'user' && chat.messages.length === 1) {
+          const words = text.split(' ').slice(0, 3).join(' ');
+          chat.title = words.length > 20 ? words.substring(0, 20) + '...' : words;
+          renderAIChatTabs();
+        }
+
+        saveAIChats();
+      }
+    }
+
+    // ── CALCULADORA E NOTAS SALVAS ──
+    const NOTAS_SALVAS_KEY = 'galileu_notas_salvas';
+    let notasSalvas = JSON.parse(localStorage.getItem(NOTAS_SALVAS_KEY)) || [];
+
+    function switchCalculadoraTab(tab) {
+      document.getElementById('calcTabCalculadora').style.display = tab === 'calculadora' ? 'block' : 'none';
+      document.getElementById('calcTabSalvas').style.display = tab === 'salvas' ? 'block' : 'none';
+
+      const btns = document.querySelectorAll('#sidebar-calc .action-tab');
+      if (btns.length >= 2) {
+        btns[0].classList.toggle('active', tab === 'calculadora');
+        btns[1].classList.toggle('active', tab === 'salvas');
+      }
+    }
+
+    function calculateMedia() {
+      const p1Str = document.getElementById('calcP1').value;
+      const p2Str = document.getElementById('calcP2').value;
+      const sStr = document.getElementById('calcSomativa').value;
+
+      const p1 = parseFloat(p1Str);
+      const p2 = parseFloat(p2Str);
+      const s = parseFloat(sStr);
+
+      const resEl = document.getElementById('calcResult');
+      const feedEl = document.getElementById('calcFeedback');
+
+      let vals = 0;
+      let sum = 0;
+      let missingName = "";
+
+      if (!isNaN(p1)) { vals++; sum += p1; } else { missingName = "Prova 1 (P1)"; }
+      if (!isNaN(p2)) { vals++; sum += p2; } else { missingName = "Prova 2 (P2)"; }
+      if (!isNaN(s)) { vals++; sum += s; } else { missingName = "Avaliação Somativa"; }
+
+      if (vals === 3) {
+        const media = sum / 3;
+        resEl.textContent = media.toFixed(1);
+        if (media >= 6) {
+          resEl.style.color = '#10B981';
+          feedEl.textContent = 'Parabéns! Você alcançou a média.';
+        } else {
+          resEl.style.color = '#EF4444';
+          feedEl.textContent = 'Você ficou abaixo da média (6.0).';
+        }
+      } else if (vals === 2) {
+        const needed = 18 - sum;
+        resEl.style.color = '#3B82F6';
+        if (needed <= 0) {
+          resEl.textContent = 'Aprovado!';
+          feedEl.textContent = `Você já atingiu os pontos necessários! Pode tirar 0 na ${missingName}.`;
+        } else if (needed > 10) {
+          resEl.textContent = needed.toFixed(1);
+          resEl.style.color = '#EF4444';
+          feedEl.textContent = `Matematicamente impossível passar (você precisa de mais de 10 na ${missingName}).`;
+        } else {
+          resEl.textContent = needed.toFixed(1);
+          feedEl.textContent = `Você precisa tirar exatamente esta nota na ${missingName} para fechar o trimestre com média 6.0.`;
+        }
+      } else {
+        resEl.textContent = '--';
+        resEl.style.color = '#3B82F6';
+        feedEl.textContent = 'Digite pelo menos 2 notas para a calculadora prever quanto você precisa na avaliação que está faltando.';
+      }
+    }
+
+    function renderNotasSalvas() {
+      const container = document.getElementById('savedNotasContainer');
+      container.innerHTML = '';
+      if (notasSalvas.length === 0) {
+        container.innerHTML = '<p style="text-align:center; color:var(--text3); font-size: 0.9rem; margin-top:20px;">Nenhuma matéria salva ainda.</p>';
+        return;
+      }
+
+      notasSalvas.forEach((n, idx) => {
+        const sum = (n.p1 || 0) + (n.p2 || 0) + (n.s || 0);
+        const media = (sum / 3).toFixed(1);
+        const color = media >= 6 ? '#10B981' : '#EF4444';
+
+        container.innerHTML += `
+          <div style="background:#F8FAFC; border:1px solid var(--border-strong); border-radius:12px; padding:14px; position:relative;">
+            <button onclick="deleteNota(${idx})" style="position:absolute; right:12px; top:12px; background:none; border:none; color:#ef4444; cursor:pointer;">🗑️</button>
+            <h4 style="margin:0 0 8px 0; font-size:1.05rem;">${n.nome}</h4>
+            <div style="display:flex; justify-content:space-between; font-size:0.85rem; color:var(--text2); margin-bottom:8px;">
+              <span>P1: <b>${n.p1 || '-'}</b></span>
+              <span>P2: <b>${n.p2 || '-'}</b></span>
+              <span>Som: <b>${n.s || '-'}</b></span>
+            </div>
+            <div style="font-weight:bold; color:${color}; font-size:1.1rem; text-align:right;">Média: ${media}</div>
+          </div>
+        `;
+      });
+    }
+
+    function saveNovaNota() {
+      const nome = document.getElementById('addNotaNome').value.trim();
+      const p1 = parseFloat(document.getElementById('addNotaP1').value);
+      const p2 = parseFloat(document.getElementById('addNotaP2').value);
+      const s = parseFloat(document.getElementById('addNotaS').value);
+
+      if (!nome) {
+        showToast('Digite o nome da matéria!');
+        return;
+      }
+
+      notasSalvas.push({ nome, p1: isNaN(p1) ? 0 : p1, p2: isNaN(p2) ? 0 : p2, s: isNaN(s) ? 0 : s });
+      localStorage.setItem(NOTAS_SALVAS_KEY, JSON.stringify(notasSalvas));
+      openSidebarView('calc');
+      switchCalculadoraTab('salvas');
+      renderNotasSalvas();
+      showToast('Notas salvas com sucesso!');
+    }
+
+    function deleteNota(idx) {
+      if (!confirm("Apagar notas desta matéria?")) return;
+      notasSalvas.splice(idx, 1);
+      localStorage.setItem(NOTAS_SALVAS_KEY, JSON.stringify(notasSalvas));
+      renderNotasSalvas();
+    }
+
+    // ── SIDEBAR & DICIONÁRIO LOGIC ──
+    function toggleSidebar() {
+      const sidebar = document.getElementById('utilsSidebar');
+      const overlay = document.getElementById('sidebarOverlay');
+      const isOpen = sidebar.classList.contains('open');
+
+      if (isOpen) {
+        sidebar.classList.remove('open');
+        overlay.classList.remove('active');
+      } else {
+        sidebar.classList.add('open');
+        overlay.classList.add('active');
+        openSidebarView('home');
+      }
+    }
+
+    function openSidebarView(viewId) {
+      document.querySelectorAll('.sidebar-view').forEach(v => v.classList.remove('active'));
+      document.getElementById('sidebar-' + viewId).classList.add('active');
+
+      // Auto-expand sidebar to minimum usable width on desktop
+      const sidebar = document.getElementById('utilsSidebar');
+      if (window.innerWidth > 899) {
+        const currentWidth = sidebar.offsetWidth;
+        if (currentWidth < 380) sidebar.style.width = '380px';
+      }
+
+      if (viewId === 'calc') {
+        switchCalculadoraTab('calculadora');
+        renderNotasSalvas();
+      } else if (viewId === 'add-nota') {
+        document.getElementById('addNotaNome').value = '';
+        document.getElementById('addNotaP1').value = '';
+        document.getElementById('addNotaP2').value = '';
+        document.getElementById('addNotaS').value = '';
+      } else if (viewId === 'dict') {
+        setTimeout(() => document.getElementById('dictInput').focus(), 100);
+      }
+    }
+
+    // Sidebar resize logic
+    document.addEventListener('DOMContentLoaded', () => {
+      const sidebar = document.getElementById('utilsSidebar');
+      const resizer = document.getElementById('sidebarResizer');
+      let isResizing = false;
+
+      if (resizer) {
+        resizer.addEventListener('mousedown', (e) => {
+          isResizing = true;
+          resizer.classList.add('active');
+          document.body.style.cursor = 'col-resize';
+          document.body.style.userSelect = 'none';
+        });
+
+        document.addEventListener('mousemove', (e) => {
+          if (!isResizing) return;
+          let newWidth = e.clientX;
+          if (newWidth < 300) newWidth = 300;
+          if (newWidth > window.innerWidth * 0.8) newWidth = window.innerWidth * 0.8;
+          sidebar.style.width = newWidth + 'px';
+        });
+
+        document.addEventListener('mouseup', () => {
+          if (isResizing) {
+            isResizing = false;
+            resizer.classList.remove('active');
+            document.body.style.cursor = '';
+            document.body.style.userSelect = '';
+          }
+        });
+      }
+    });
+
+    // Dicionário API
+    const WIKTIONARY_API = 'https://pt.wiktionary.org/w/api.php';
+
+    async function searchDict(e) {
+      if (e) e.preventDefault();
+      const input = document.getElementById('dictInput').value.trim();
+      const valMsg = document.getElementById('dictValidationMsg');
+      const resContainer = document.getElementById('dictResult');
+      const loadMsg = document.getElementById('dictLoading');
+      const errMsg = document.getElementById('dictErrorMsg');
+
+      if (!input) {
+        valMsg.style.display = 'block';
+        resContainer.style.display = 'none';
+        return;
+      }
+
+      valMsg.style.display = 'none';
+      errMsg.style.display = 'none';
+      resContainer.style.display = 'none';
+      loadMsg.style.display = 'block';
+
+      try {
+        const response = await fetch(`${WIKTIONARY_API}?action=parse&page=${encodeURIComponent(input)}&format=json&prop=text&origin=*`);
+        const data = await response.json();
+
+        loadMsg.style.display = 'none';
+
+        if (data.error) {
+          errMsg.textContent = 'Palavra não encontrada no dicionário.';
+          errMsg.style.display = 'block';
+          return;
+        }
+
+        renderDictResult(data.parse);
+      } catch (error) {
+        loadMsg.style.display = 'none';
+        errMsg.textContent = 'Erro de conexão. Tente novamente.';
+        errMsg.style.display = 'block';
+      }
+    }
+
+    function renderDictResult(parseData) {
+      const word = parseData.title || '';
+      const html = parseData.text && parseData.text['*'] ? parseData.text['*'] : '';
+
+      document.getElementById('dictWordTitle').textContent = word;
+
+      const container = document.getElementById('dictMeaningsContainer');
+      container.innerHTML = html;
+
+      const phoneticsSpan = container.querySelector('.IPA');
+      if (phoneticsSpan) {
+        document.getElementById('dictPhonetic').textContent = phoneticsSpan.textContent;
+      } else {
+        document.getElementById('dictPhonetic').textContent = '';
+      }
+
+      container.querySelectorAll('.navbox, .sistersitebox').forEach(el => el.style.display = 'none');
+
+      document.getElementById('dictSourceLink').href = 'https://pt.wiktionary.org/wiki/' + encodeURIComponent(word).replace(/%20/g, '_');
+      document.getElementById('dictResult').style.display = 'block';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('dictSearchForm')?.addEventListener('submit', searchDict);
+
+      document.getElementById('dictMeaningsContainer')?.addEventListener('click', function (e) {
+        const a = e.target.closest('a[href^="/wiki/"]');
+        if (a) {
+          e.preventDefault();
+          const m = a.getAttribute('href').match(/^\/wiki\/([^#?]+)/);
+          if (m) {
+            const w = decodeURIComponent(m[1].replace(/_/g, ' ')).trim();
+            document.getElementById('dictInput').value = w;
+            searchDict();
+          }
+        }
+      });
+    });
+
+    function deleteNota(idx) {
+      if (!confirm("Apagar notas desta matéria?")) return;
+      notasSalvas.splice(idx, 1);
+      localStorage.setItem(NOTAS_SALVAS_KEY, JSON.stringify(notasSalvas));
+      renderNotasSalvas();
+    }
+  </script>
+
+  <!-- ══════════ IMAGE VIEWER ══════════ -->
+  <div class="image-viewer-overlay" id="imageViewer" onclick="closeImageViewer()">
+    <button class="image-viewer-close" onclick="closeImageViewer()" title="Fechar (Esc)">✕</button>
+    <img src="" alt="Questão ampliada" onclick="toggleZoom(event)">
+    <div class="image-viewer-hint">Clique na imagem para dar zoom</div>
+  </div>
+
+  <!-- ══════════ GALILEU AI ══════════ -->
+  <button class="ai-fab" onclick="openAIChat()">
+    <span>✨ Galileu AI</span>
+  </button>
+
+  <div class="ai-chat-window" id="aiChatWindow">
+    <div class="ai-chat-header">
+      <h3>✨ Galileu AI <span
+          style="font-size: 0.6rem; background: rgba(255,255,255,0.25); padding: 2px 7px; border-radius: 10px; margin-left: 6px; text-transform: uppercase; font-weight: 800; letter-spacing: 0.5px;"
+          id="aiModelBadge">TESTE</span>
+      </h3>
+      <div class="ai-header-btns">
+        <button class="ai-header-btn" id="aiBtnNew" onclick="newAIChat()" title="Novo Chat">＋</button>
+        <button class="ai-header-btn" id="aiBtnSettings" onclick="openAISettings()" title="Configurações">⚙️</button>
+        <button class="ai-header-btn" onclick="closeAIChat()" title="Fechar">✕</button>
+      </div>
+    </div>
+
+    <!-- Vista principal: chat -->
+    <div id="aiChatMain">
+      <div class="ai-chat-tabs" id="aiChatTabs"></div>
+      <div class="ai-chat-messages" id="aiChatMessages">
+        <div class="ai-msg bot">Olá! Eu sou o assistente do Galileu. Como posso te ajudar com os estudos hoje?</div>
+      </div>
+      <div class="ai-typing" id="aiTyping">Galileu está pensando...</div>
+      <div class="ai-chat-input-area">
+        <input type="text" class="ai-chat-input" id="aiChatInput" placeholder="Pergunte qualquer coisa..."
+          onkeydown="if(event.key==='Enter')sendAIMessage()">
+        <button class="ai-send-btn" onclick="sendAIMessage()">✈️</button>
+      </div>
+    </div>
+
+    <!-- Vista: Configurações (dentro do chat) -->
+    <div id="aiSettingsPanel" style="display:none; flex-direction:column; flex:1; overflow:hidden;">
+      <div
+        style="padding:16px 20px; border-bottom:1px solid var(--border-light); display:flex; align-items:center; gap:12px;">
+        <button onclick="closeAISettings()"
+          style="background:none;border:none;font-size:1.2rem;cursor:pointer;color:var(--text3);line-height:1;">←</button>
+        <span style="font-weight:800; font-size:1rem;">Configurações da IA</span>
+      </div>
+      <div style="flex:1; overflow-y:auto; padding:20px;">
+
+        <!-- Modo de resposta -->
+        <div class="form-group" style="margin-bottom:20px;">
+          <label
+            style="display:block; margin-bottom:8px; font-size:0.8rem; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; color:var(--text2);">Modo
+            de Resposta</label>
+          <div style="display: flex; gap: 10px;">
+            <button id="btnAiConcise" class="btn btn-secondary" style="flex:1"
+              onclick="setAIStyle('concise')">Concisa</button>
+            <button id="btnAiDetailed" class="btn btn-secondary" style="flex:1"
+              onclick="setAIStyle('detailed')">Detalhada</button>
+          </div>
+        </div>
+
+        <!-- Prompt personalizado -->
+        <div class="form-group" style="margin-bottom:24px;">
+          <label
+            style="display:block; margin-bottom:6px; font-size:0.8rem; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; color:var(--text2);">Prompt
+            Personalizado</label>
+          <textarea id="aiCustomPrompt" class="form-input"
+            placeholder="Ex: Responda sempre em tópicos, use exemplos práticos, seja motivador..." rows="4"
+            style="width:100%; box-sizing:border-box; resize:vertical; min-height:90px;"></textarea>
+          <p style="font-size:0.75rem; color:var(--text3); margin-top:6px;">Acrescenta instruções extras ao
+            comportamento da IA. O código base ainda prevalece.</p>
+        </div>
+
+        <!-- Botão Configurações Avançadas -->
+        <div id="aiAdvancedLockSection" style="border-top:1px solid var(--border-light); padding-top:20px;">
+          <div id="aiAdvancedToggleBtn" onclick="showAdvancedPasswordInput()"
+            style="display:flex; align-items:center; justify-content:space-between; cursor:pointer; padding:8px 0;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span>⚡</span>
+              <span
+                style="font-size:0.9rem; font-weight:800; color:var(--text2); text-transform:uppercase; letter-spacing:0.5px;">Configurações
+                Avançadas</span>
+            </div>
+            <span id="aiAdvancedLockIcon" style="font-size:1.1rem;">🔒</span>
+          </div>
+
+          <div id="aiAdvancedPasswordRow" style="display:none; gap:8px; margin-top:12px;">
+            <input type="password" id="aiAdvancedPwd" class="form-input" placeholder="Senha..." style="flex:1;"
+              onkeydown="if(event.key==='Enter')tryUnlockAdvanced()">
+            <button class="btn btn-secondary" onclick="tryUnlockAdvanced()">Entrar</button>
+          </div>
+          <p id="aiAdvancedPwdError" style="font-size:0.75rem; color:#dc2626; margin-top:6px; display:none;">Senha
+            incorreta.</p>
+        </div>
+
+        <!-- Configurações avançadas (desbloqueadas) -->
+        <div id="aiAdvancedContent" style="display:none; margin-top:16px;">
+          <div class="form-group" style="margin-bottom:16px;">
+            <label
+              style="display:block; margin-bottom:6px; font-size:0.8rem; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; color:var(--text2);">Modelo
+              de IA</label>
+            <select id="aiModelSelect" class="form-input" style="width:100%;" onchange="toggleCustomModelField()">
+              <option value="google/gemma-4-26b-a4b-it">Gemma 4 26B (padrão)</option>
+              <option value="nvidia/nemotron-3-super-120b-a12b:free">Nemotron 3 Super</option>
+              <option value="custom">Personalizado</option>
+            </select>
+            <p style="font-size:0.75rem; color:var(--text3); margin-top:6px;">Troque o modelo usado nas respostas.</p>
+          </div>
+          <div class="form-group" id="aiCustomModelContainer" style="margin-bottom:16px; display:none;">
+            <label style="display:block; margin-bottom:6px; font-size:0.8rem; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; color:var(--text2);">ID do Modelo Personalizado</label>
+            <input type="text" id="aiCustomModel" class="form-input" placeholder="Ex: openai/gpt-4o" style="width:100%; box-sizing:border-box;">
+            <p style="font-size:0.75rem; color:var(--text3); margin-top:6px;">Digite o ID do modelo (ex: anthropic/claude-3-opus).</p>
+          </div>
+          <div class="form-group" style="margin-bottom:8px;">
+            <label
+              style="display:block; margin-bottom:6px; font-size:0.8rem; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; color:var(--text2);">🔑
+              Chave API Própria</label>
+            <input type="password" id="aiCustomApiKey" class="form-input" placeholder="sk-or-v1-..." autocomplete="off"
+              style="width:100%; box-sizing:border-box;">
+            <p style="font-size:0.75rem; color:var(--text3); margin-top:6px;">
+              Com sua própria chave, o modo de resposta fica <b>100% livre</b> (sem filtros de matéria).
+              Seus dados ficam apenas no seu navegador.
+            </p>
+          </div>
+        </div>
+
+        <div style="margin-top:24px; display:flex; gap:10px;">
+          <button class="btn btn-secondary" style="flex:1" onclick="closeAISettings()">Cancelar</button>
+          <button class="btn btn-primary" style="flex:1" onclick="saveAIAdvancedSettings()">Salvar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ MODAL CALCULADORA ══════════ -->
+  <!-- ══════════ SIDEBAR UTILITÁRIOS ══════════ -->
+  <!-- Desktop: side tab -->
+  <button class="sidebar-toggle-btn" id="sidebarToggleBtn" onclick="toggleSidebar()" aria-label="Abrir Utilitários">
+    🧰
+  </button>
+  <!-- Mobile: bottom-left FAB -->
+  <button class="sidebar-mobile-fab" id="sidebarMobileFab" onclick="toggleSidebar()" aria-label="Abrir Utilitários">
+    🧰 <span>Utilitários</span>
+  </button>
+
+  <div class="sidebar" id="utilsSidebar">
+    <div class="sidebar-resizer" id="sidebarResizer"></div>
+    <div class="sidebar-header">
+      <h3 id="sidebarTitle">🧰 Utilitários</h3>
+      <button class="sidebar-close" onclick="toggleSidebar()">✕</button>
+    </div>
+
+    <div class="sidebar-content">
+
+      <!-- ── VIEW: HOME ── -->
+      <div class="sidebar-view active" id="sidebar-home">
+        <div class="util-card calc-card" onclick="openSidebarView('calc')">
+          <div class="util-icon">📊</div>
+          <div class="util-info">
+            <h4>Calculadora de Notas</h4>
+            <p>Simulador e boletim</p>
+          </div>
+        </div>
+        <div class="util-card dict-card" onclick="openSidebarView('dict')">
+          <div class="util-icon">📖</div>
+          <div class="util-info">
+            <h4>Dicionário</h4>
+            <p>Consulte significados</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── VIEW: CALCULADORA ── -->
+      <div class="sidebar-view" id="sidebar-calc">
+        <button class="sidebar-back-btn" onclick="openSidebarView('home')">← Voltar aos Utilitários</button>
+
+        <h2 style="margin-bottom: 8px;">📊 Calculadora</h2>
+        <p class="modal-sub">Calcule suas notas para saber quanto precisa ou salve no seu boletim local.</p>
+
+        <div class="action-tabs" style="padding: 0; margin: 16px 0;">
+          <button class="action-tab active" onclick="switchCalculadoraTab('calculadora')"
+            style="flex:1">Calculadora</button>
+          <button class="action-tab" onclick="switchCalculadoraTab('salvas')" style="flex:1">Minhas Notas</button>
+        </div>
+
+        <div id="calcTabCalculadora">
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-bottom: 16px;">
+            <div class="calc-input-group">
+              <label>Prova 1 (P1)</label>
+              <div class="calc-input-wrapper">
+                <span class="input-icon">📝</span>
+                <input type="number" id="calcP1" class="calc-input" placeholder="Ex: 6.5" step="0.1"
+                  oninput="calculateMedia()">
+              </div>
+            </div>
+            <div class="calc-input-group">
+              <label>Prova 2 (P2)</label>
+              <div class="calc-input-wrapper">
+                <span class="input-icon">📝</span>
+                <input type="number" id="calcP2" class="calc-input" placeholder="Ex: 7.0" step="0.1"
+                  oninput="calculateMedia()">
+              </div>
+            </div>
+          </div>
+          <div class="calc-input-group">
+            <label>Avaliação Somativa</label>
+            <div class="calc-input-wrapper">
+              <span class="input-icon">🎯</span>
+              <input type="number" id="calcSomativa" class="calc-input" placeholder="Ex: 5.0" step="0.1"
+                oninput="calculateMedia()">
+            </div>
+          </div>
+          <div
+            style="background: #F8FAFC; padding: 20px; border-radius: 16px; margin-top: 20px; text-align: center; border: 1px solid var(--border-light);">
+            <div
+              style="font-size: 0.85rem; font-weight:700; color:var(--text2); text-transform:uppercase; letter-spacing:0.5px;">
+              Resultado</div>
+            <h3 id="calcResult" style="font-size: 2.5rem; color: #3B82F6; margin: 4px 0;">--</h3>
+            <p id="calcFeedback" style="font-size: 0.9rem; color: var(--text3); margin-top: 8px;">Digite pelo menos 2
+              notas para a calculadora prever quanto você precisa na avaliação que está faltando.</p>
+          </div>
+        </div>
+
+        <div id="calcTabSalvas" style="display:none;">
+          <button class="btn btn-primary" onclick="openSidebarView('add-nota')"
+            style="width:100%; margin-bottom: 16px;">+ Adicionar Matéria</button>
+          <div id="savedNotasContainer" style="display: flex; flex-direction: column; gap: 12px; overflow-y: visible;">
+          </div>
+        </div>
+      </div>
+
+      <!-- ── VIEW: ADD NOTA ── -->
+      <div class="sidebar-view" id="sidebar-add-nota">
+        <button class="sidebar-back-btn" onclick="openSidebarView('calc')">← Voltar</button>
+
+        <h2 style="margin-bottom: 8px;">📝 Adicionar Matéria</h2>
+        <p class="modal-sub" style="margin-bottom: 20px;">Insira o nome da matéria e as notas para salvar.</p>
+
+        <div class="calc-input-group">
+          <label>Nome da Matéria</label>
+          <input type="text" id="addNotaNome" class="calc-input no-icon" placeholder="Ex: Matemática">
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:12px; margin-top: 16px;">
+          <div class="calc-input-group">
+            <label>P1</label>
+            <div class="calc-input-wrapper">
+              <span class="input-icon">📄</span>
+              <input type="number" id="addNotaP1" class="calc-input" placeholder="0.0" step="0.1">
+            </div>
+          </div>
+          <div class="calc-input-group">
+            <label>P2</label>
+            <div class="calc-input-wrapper">
+              <span class="input-icon">📄</span>
+              <input type="number" id="addNotaP2" class="calc-input" placeholder="0.0" step="0.1">
+            </div>
+          </div>
+          <div class="calc-input-group">
+            <label>Som.</label>
+            <div class="calc-input-wrapper">
+              <span class="input-icon">🎯</span>
+              <input type="number" id="addNotaS" class="calc-input" placeholder="0.0" step="0.1">
+            </div>
+          </div>
+        </div>
+        <div class="modal-actions" style="margin-top: 24px;">
+          <button class="btn btn-secondary" onclick="openSidebarView('calc')">Cancelar</button>
+          <button class="btn btn-primary" onclick="saveNovaNota()">Salvar</button>
+        </div>
+      </div>
+
+      <!-- ── VIEW: DICIONÁRIO ── -->
+      <div class="sidebar-view" id="sidebar-dict">
+        <button class="sidebar-back-btn" onclick="openSidebarView('home')">← Voltar aos Utilitários</button>
+
+        <h2 style="margin-bottom: 16px;">📖 Dicionário</h2>
+        <form class="dict-search-form" id="dictSearchForm" onsubmit="searchDict(event)">
+          <div class="calc-input-wrapper">
+            <input type="text" id="dictInput" class="calc-input no-icon" placeholder="Digite uma palavra..."
+              autocomplete="off">
+          </div>
+          <button type="submit" class="dict-search-btn" aria-label="Buscar">🔍</button>
+        </form>
+        <p class="dict-validation-msg" id="dictValidationMsg">Por favor, digite uma palavra.</p>
+
+        <div class="dict-loading" id="dictLoading" style="display: none;">Buscando definições...</div>
+        <p class="dict-error-msg" id="dictErrorMsg" style="display: none;"></p>
+
+        <div class="dict-result" id="dictResult" style="display:none;">
+          <div class="dict-word-header">
+            <div>
+              <h1 class="dict-word-title" id="dictWordTitle"></h1>
+              <p class="dict-phonetic" id="dictPhonetic"></p>
+            </div>
+          </div>
+          <div id="dictMeaningsContainer" class="wiktionary-content"></div>
+          <div class="dict-source-wrap">
+            <a href="#" class="dict-source-link" id="dictSourceLink" target="_blank" rel="noopener noreferrer">Ver no
+              Wikcionário ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+</body>
+
+</html>
