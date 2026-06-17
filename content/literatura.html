@@ -8,7 +8,7 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-    <title>Ficha Literária | A Revolução dos Bichos · Colégio Galileu</title>
+    <title>Ficha Literária | O Diário de Anne Frank em Quadrinhos · Colégio Galileu</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
 
@@ -2730,6 +2730,406 @@ article.topic th {
 
 
 
+/* ── Literatura: personagens, citações e resumo ── */
+
+.char-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+
+    gap: 1rem;
+
+    margin-top: 0.5rem;
+
+}
+
+
+
+.char-box {
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--r-md);
+
+    padding: 1.1rem 1.2rem;
+
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+}
+
+
+
+.char-box:hover {
+
+    border-color: color-mix(in srgb, var(--accent) 28%, var(--border));
+
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+
+}
+
+
+
+.char-box h4 {
+
+    margin: 0 0 0.45rem;
+
+    font-family: var(--font-display);
+
+    font-size: 1.02rem;
+
+    color: var(--text);
+
+}
+
+
+
+.char-box p {
+
+    margin: 0;
+
+    font-size: 0.94rem;
+
+    line-height: 1.55;
+
+    color: var(--muted);
+
+}
+
+
+
+.char-box .allegory {
+
+    display: inline-block;
+
+    margin-top: 0.65rem;
+
+    padding: 0.2rem 0.55rem;
+
+    border-radius: 999px;
+
+    font-size: 0.72rem;
+
+    font-weight: 700;
+
+    letter-spacing: 0.02em;
+
+    text-transform: uppercase;
+
+    color: var(--accent-dark);
+
+    background: var(--accent-soft);
+
+}
+
+
+
+.quote {
+
+    margin: 0.85rem 0 1.25rem;
+
+    padding: 0.9rem 1.1rem;
+
+    border-left: 3px solid var(--accent);
+
+    border-radius: 0 var(--r-sm) var(--r-sm) 0;
+
+    background: var(--accent-soft);
+
+    font-style: italic;
+
+    font-size: 0.95rem;
+
+    line-height: 1.55;
+
+    color: var(--text);
+
+}
+
+
+
+.resumo-toggle-wrap {
+
+    margin: 1.25rem 0 1.5rem;
+
+    padding: 1rem 1.1rem;
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--r-md);
+
+    background: linear-gradient(180deg, #fff 0%, color-mix(in srgb, var(--accent-soft) 55%, #fff) 100%);
+
+}
+
+
+
+.resumo-toggle-label {
+
+    margin: 0 0 0.75rem;
+
+    font-size: 0.82rem;
+
+    font-weight: 700;
+
+    letter-spacing: 0.04em;
+
+    text-transform: uppercase;
+
+    color: var(--muted);
+
+    text-align: center;
+
+}
+
+
+
+.resumo-toggle-bar {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 0.5rem;
+
+    padding: 0.35rem;
+
+    border-radius: calc(var(--r-md) + 2px);
+
+    background: color-mix(in srgb, var(--border) 40%, #fff);
+
+    border: 1px solid var(--border);
+
+}
+
+
+
+@media (min-width: 520px) {
+
+    .resumo-toggle-bar {
+
+        max-width: 520px;
+
+        margin-inline: auto;
+
+    }
+
+}
+
+
+
+.resumo-toggle-btn {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 0.4rem;
+
+    flex-wrap: wrap;
+
+    min-height: 2.75rem;
+
+    padding: 0.65rem 0.85rem;
+
+    border: none;
+
+    border-radius: var(--r-sm);
+
+    background: transparent;
+
+    font-family: var(--font-body);
+
+    font-size: 0.92rem;
+
+    font-weight: 700;
+
+    color: var(--muted);
+
+    cursor: pointer;
+
+    transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+
+}
+
+
+
+.resumo-toggle-btn:hover {
+
+    color: var(--text);
+
+    background: rgba(255, 255, 255, 0.7);
+
+}
+
+
+
+.resumo-toggle-btn.is-active {
+
+    color: #fff;
+
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 45%, transparent);
+
+}
+
+
+
+.resumo-toggle-btn__badge {
+
+    padding: 0.12rem 0.45rem;
+
+    border-radius: 999px;
+
+    font-size: 0.68rem;
+
+    font-weight: 800;
+
+    letter-spacing: 0.02em;
+
+    text-transform: uppercase;
+
+    background: rgba(255, 255, 255, 0.22);
+
+    color: inherit;
+
+}
+
+
+
+.resumo-toggle-btn.is-active .resumo-toggle-btn__badge {
+
+    background: rgba(255, 255, 255, 0.28);
+
+}
+
+
+
+.resumo-panel {
+
+    margin-top: 0.25rem;
+
+}
+
+
+
+.resumo-panel[hidden] {
+
+    display: none !important;
+
+}
+
+
+
+#resumo-geral p {
+
+    margin: 0 0 1rem;
+
+    line-height: 1.65;
+
+    font-size: 1rem;
+
+    color: var(--text);
+
+}
+
+
+
+#resumo-geral p:last-child {
+
+    margin-bottom: 0;
+
+}
+
+
+
+.resumo-panel--parts {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 0.85rem;
+
+}
+
+
+
+.chapter-box {
+
+    position: relative;
+
+    padding: 1rem 1.1rem 1rem 1.35rem;
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--r-md);
+
+    background: var(--surface);
+
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+
+}
+
+
+
+.chapter-box::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+
+    top: 0.85rem;
+
+    bottom: 0.85rem;
+
+    width: 4px;
+
+    border-radius: 0 4px 4px 0;
+
+    background: linear-gradient(180deg, var(--accent) 0%, var(--gold) 100%);
+
+}
+
+
+
+.chapter-box h4 {
+
+    margin: 0 0 0.5rem;
+
+    font-family: var(--font-display);
+
+    font-size: 0.98rem;
+
+    line-height: 1.35;
+
+    color: var(--accent-dark);
+
+}
+
+
+
+.chapter-box p {
+
+    margin: 0;
+
+    font-size: 0.94rem;
+
+    line-height: 1.6;
+
+    color: var(--muted);
+
+}
+
+
+
 /* === Tema da página === */
 
 :root {
@@ -2839,9 +3239,9 @@ article.topic th {
 
                 <p class="eyebrow">Colégio Galileu · Literatura</p>
 
-                <h1 class="page-title">Ficha Literária: A Revolução dos Bichos</h1>
+                <h1 class="page-title">Ficha Literária: O Diário de Anne Frank em Quadrinhos</h1>
 
-                <p class="page-lede">Explore a complexa alegoria de George Orwell sobre o poder, a corrupção e os perigos do totalitarismo.</p>
+                <p class="page-lede">Testemunho visual sobre o Holocausto, a adolescência de Anne Frank e a vida clandestina no Anexo Secreto de Amsterdã.</p>
 
                 <div class="hero-stats" aria-label="Dados rápidos">
 
@@ -2865,7 +3265,7 @@ article.topic th {
 
                         </div>
 
-                        <div><div class="hero-stat__lbl">Quiz</div><div class="hero-stat__val">Ao final</div></div>
+                        <div><div class="hero-stat__lbl">Quiz</div><div class="hero-stat__val">30 questões</div></div>
 
                     </div>
 
@@ -2911,7 +3311,7 @@ article.topic th {
 
                         <a href="#tempo-espaco-e-foco-narrativo">Tempo, Espaço e Foco Narrativo</a>
 
-                        <a href="#resumo-por-capitulos">Resumo por Capítulos</a>
+                        <a href="#resumo-do-livro">Resumo do Livro</a>
 
                         <a href="#apreciacao-e-contexto-historico">Apreciação e Contexto Histórico</a>
 
@@ -2963,7 +3363,7 @@ article.topic th {
 
                             <a href="#tempo-espaco-e-foco-narrativo" class="kw-chip">Tempo, Espaço e Foco Narrativo</a>
 
-                            <a href="#resumo-por-capitulos" class="kw-chip">Resumo por Capítulos</a>
+                            <a href="#resumo-do-livro" class="kw-chip">Resumo do Livro</a>
 
                             <a href="#apreciacao-e-contexto-historico" class="kw-chip">Apreciação e Contexto Histórico</a>
 
@@ -2980,6 +3380,7 @@ article.topic th {
 
 
         <div class="articles-flow" id="hl-root">
+
 
 
 
@@ -3013,13 +3414,11 @@ article.topic th {
 
 
 
-<p><strong>Título:</strong> A Revolução dos Bichos (<em>Animal Farm</em>)</p>
+<p><strong>Título:</strong> O Diário de Anne Frank em Quadrinhos</p>
 
-            <p><strong>Autor:</strong> George Orwell</p>
+            <p><strong>Autor/Adaptadores:</strong> Texto original de Anne Frank, com adaptação de roteiro gráfico por Ari Folman e ilustrações de David Polonsky.</p>
 
-            <p><strong>Editora, Edição e Ano de Publicação:</strong> Publicado originalmente em 1945. No Brasil, a
-
-                edição mais comum é a da Companhia das Letras (2007).</p>
+            <p><strong>Editora, Edição e Ano de Publicação:</strong> Editora Record, 1ª edição, Rio de Janeiro / São Paulo, 2017.</p>
 
             </div>
 
@@ -3045,7 +3444,7 @@ article.topic th {
 
                     <div class="topic-head-meta">
 
-                        <span class="topic-tag">🎭 2. Elenco Alegórico</span>
+                        <span class="topic-tag">🎭 2. Personagens</span>
 
                         <h2>Apresentação dos Personagens</h2>
 
@@ -3059,71 +3458,91 @@ article.topic th {
 
                 <div class="char-box">
 
-                    <h4>Napoleão (Porco)</h4>
+                    <h4>Anne Frank</h4>
 
-                    <p>Protagonista e principal antagonista. É um personagem redondo, pois evolui de um líder da revolução para um ditador cruel, frio e calculista.</p>
+                    <p>Protagonista e narradora. Personagem redonda: evolui de menina vaidosa e popular para jovem autoconsciente, poética e perspicaz durante o isolamento.</p>
 
-                    <span class="allegory">Alegoria: Josef Stalin</span>
-
-                </div>
-
-                <div class="char-box">
-
-                    <h4>Bola-de-Neve (Porco)</h4>
-
-                    <p>Intelectual, idealista e excelente estrategista. Personagem redondo (começa como herói e é transformado no inimigo imaginário da quinta).</p>
-
-                    <span class="allegory">Alegoria: Leon Trotsky</span>
+                    <span class="allegory">Narradora · Kitty</span>
 
                 </div>
 
                 <div class="char-box">
 
-                    <h4>Velho Major (Porco)</h4>
+                    <h4>Otto Frank ("Pim")</h4>
 
-                    <p>O sábio que planta a semente da rebelião. É um personagem plano (serve como um símbolo intocável do idealismo puro).</p>
+                    <p>Pai de Anne. Pilar emocional da protagonista — bondoso, paciente e modesto. Líder pacificador do esconderijo.</p>
 
-                    <span class="allegory">Alegoria: Karl Marx / Lênin</span>
-
-                </div>
-
-                <div class="char-box">
-
-                    <h4>Garganta (Porco)</h4>
-
-                    <p>Porta-voz de Napoleão. Mentiroso e mestre na manipulação das palavras. Personagem plano.</p>
-
-                    <span class="allegory">Alegoria: Máquina de Propaganda</span>
+                    <span class="allegory">Personagem redonda/plana</span>
 
                 </div>
 
                 <div class="char-box">
 
-                    <h4>Sansão (Cavalo)</h4>
+                    <h4>Edith Frank</h4>
 
-                    <p>Muito forte e trabalhador, mas ingénuo. O seu lema é "Trabalharei mais". Personagem plano, representando a classe trabalhadora explorada (o proletariado).</p>
+                    <p>Mãe de Anne. Relação inicialmente fria e cheia de atritos; mais tarde Anne tenta compreender o seu lado.</p>
 
-                    <span class="allegory">Alegoria: Proletariado</span>
-
-                </div>
-
-                <div class="char-box">
-
-                    <h4>Sr. Jones (Humano)</h4>
-
-                    <p>O antigo dono da granja, cruel e negligente. Personagem plano. Representa o Czar Nicolau II (a monarquia que foi derrubada).</p>
-
-                    <span class="allegory">Alegoria: Czar Nicolau II</span>
+                    <span class="allegory">Personagem plana</span>
 
                 </div>
 
                 <div class="char-box">
 
-                    <h4>Benjamim (Burro)</h4>
+                    <h4>Margot Frank</h4>
 
-                    <p>Cínico, inteligente e pessimista. Entende que os porcos estão a corromper tudo, mas recusa-se a agir. Personagem plano, representando os intelectuais céticos.</p>
+                    <p>Irmã mais velha (três anos). Retratada como a filha "perfeita", inteligente e obediente — constante referência que magoa Anne.</p>
 
-                    <span class="allegory">Alegoria: Intelectuais Céticos</span>
+                    <span class="allegory">Personagem plana</span>
+
+                </div>
+
+                <div class="char-box">
+
+                    <h4>Peter van Daan (van Pels)</h4>
+
+                    <p>Jovem de 16 anos no esconderijo. Inicialmente tímido e hipocondríaco; torna-se o primeiro amor e confidente de Anne.</p>
+
+                    <span class="allegory">Personagem redonda</span>
+
+                </div>
+
+                <div class="char-box">
+
+                    <h4>Auguste van Daan ("Madame")</h4>
+
+                    <p>Mãe de Peter. Vaidosa e intrometida; Anne descreve-a sarcasticamente como "diva do inferno".</p>
+
+                    <span class="allegory">Personagem plana</span>
+
+                </div>
+
+                <div class="char-box">
+
+                    <h4>Hermann van Daan</h4>
+
+                    <p>Pai de Peter, especialista em temperos e embutidos. Envolve-se em discussões sobre comida e finanças.</p>
+
+                    <span class="allegory">Personagem plana</span>
+
+                </div>
+
+                <div class="char-box">
+
+                    <h4>Albert Dussel (Fritz Pfeffer)</h4>
+
+                    <p>Dentista que se junta mais tarde ao grupo e divide o quarto com Anne. Egoísta, irritante e rígido.</p>
+
+                    <span class="allegory">Personagem plana</span>
+
+                </div>
+
+                <div class="char-box">
+
+                    <h4>Os Ajudantes</h4>
+
+                    <p>Miep Gies, Jan Gies, Jo Kleiman, Victor Kugler, Bep Voskuijl e Johan Voskuijl — funcionários leais que arriscam a vida para trazer comida, notícias e apoio.</p>
+
+                    <span class="allegory">Personagens planos · heróis reais</span>
 
                 </div>
 
@@ -3165,25 +3584,25 @@ article.topic th {
 
 <h3>Tempo</h3>
 
-            <p>A história segue uma ordem cronológica ao longo de vários anos. O tempo é marcado pela passagem das estações e envelhecimento dos animais, mostrando a lenta degradação da utopia.</p>
+            <p>Cronológico e linear, durante os anos mais tensos da Segunda Guerra Mundial — o esconderijo de 1942 a 1944, com posfácio até 1945 e o pós-guerra.</p>
 
-            <div class="quote">"Os anos passaram. As estações sucediam-se, e a curta vida dos animais fugia."</div>
+            <div class="quote">"Sexta-feira, 12 de junho - Sábado, 20 de junho de 1942"</div>
 
 
 
             <h3>Espaço</h3>
 
-            <p>A ação ocorre num espaço fechado, a "Granja do Solar" (renomeada para "Granja dos Bichos"), que funciona como um microcosmo isolado do mundo humano.</p>
+            <p>Amsterdã, Holanda. A maior parte da ação passa no Anexo Secreto, nos fundos do edifício comercial da empresa Opekta — claustrofóbico e fechado.</p>
 
-            <div class="quote">"A Granja do Solar, de propriedade do Sr. Jones, era uma das fazendas mais antigas do condado..."</div>
+            <div class="quote">"Uma escada muito íngreme... Depois uma estante de livros que se desloca para fora e leva ao... Anexo Secreto!"</div>
 
 
 
             <h3>Foco Narrativo</h3>
 
-            <p>A história é contada por um Narrador Observador (3ª pessoa), que é omnisciente mas mantém uma postura neutra, deixando que as atitudes hipócritas dos porcos falem por si.</p>
+            <p>Primeira pessoa (narrador-personagem). Anne conta a história em formato epistolar, desabafando com a amiga imaginária Kitty — o diário.</p>
 
-            <div class="quote">"Era a primeira vez que os animais se viam donos de si mesmos, e parecia-lhes que nunca se cansariam de olhar."</div>
+            <div class="quote">"Querida Kitty, espero poder contar tudo a você, como nunca pude contar a ninguém, e espero que você seja uma grande fonte de conforto e ajuda."</div>
 
             </div>
 
@@ -3193,7 +3612,7 @@ article.topic th {
 
         <!-- RESUMO -->
 
-                <article class="topic" id="resumo-por-capitulos">
+                <article class="topic" id="resumo-do-livro">
 
             <div class="topic-inner">
 
@@ -3211,7 +3630,7 @@ article.topic th {
 
                         <span class="topic-tag">📚 4. Enredo</span>
 
-                        <h2>Resumo por Capítulos</h2>
+                        <h2>Resumo do Livro</h2>
 
                     </div>
 
@@ -3219,133 +3638,29 @@ article.topic th {
 
 
 
-<div class="toggle-container">
+<div class="resumo-toggle-wrap">
 
-                <button class="btn-toggle" id="btn-toggle-resumo" onclick="toggleResumo()">Ver Resumo Detalhado</button>
+                <p class="resumo-toggle-label">Escolha a versão do resumo</p>
 
-            </div>
+                <div class="resumo-toggle-bar" role="tablist" aria-label="Versão do resumo">
 
+                    <button type="button" class="resumo-toggle-btn is-active" id="btn-resumo-geral" role="tab" aria-selected="true" aria-controls="resumo-geral" onclick="showResumo('geral')">
 
+                        <span class="resumo-toggle-btn__icon" aria-hidden="true">📄</span>
 
-            <!-- Resumo Breve -->
+                        Resumo Geral
 
-            <div id="resumo-breve">
+                    </button>
 
-                <div class="chapter-box">
+                    <button type="button" class="resumo-toggle-btn" id="btn-resumo-completo" role="tab" aria-selected="false" aria-controls="resumo-completo" onclick="showResumo('completo')">
 
-                    <h4>Capítulo 1</h4>
+                        <span class="resumo-toggle-btn__icon" aria-hidden="true">📚</span>
 
-                    <p>O Velho Major reúne os animais à noite para partilhar um sonho de um mundo sem humanos.
+                        Resumo Completo
 
-                        Ensina-lhes a canção "Bichos da Inglaterra", plantando a semente da rebelião contra a tirania.
+                        <span class="resumo-toggle-btn__badge">9 partes</span>
 
-                    </p>
-
-                </div>
-
-                <div class="chapter-box">
-
-                    <h4>Capítulo 2</h4>
-
-                    <p>Após a morte do Major, os porcos organizam os seus ideais no "Animalismo". Quando o dono esquece
-
-                        de os alimentar, a revolução explode espontaneamente, os humanos são expulsos e criam-se os 7
-
-                        Mandamentos da igualdade.</p>
-
-                </div>
-
-                <div class="chapter-box">
-
-                    <h4>Capítulo 3</h4>
-
-                    <p>A primeira colheita é um sucesso e todos trabalham felizes. No entanto, nas assembleias, Napoleão
-
-                        e Bola-de-Neve começam a discordar, e os porcos começam a guardar a melhor comida (leite e
-
-                        maçãs) apenas para eles.</p>
-
-                </div>
-
-                <div class="chapter-box">
-
-                    <h4>Capítulo 4</h4>
-
-                    <p>O Sr. Jones e outros humanos tentam recuperar a fazenda pela força militar. Graças à tática
-
-                        genial de Bola-de-Neve, os animais vencem a sangrenta e épica "Batalha do Estábulo".</p>
-
-                </div>
-
-                <div class="chapter-box">
-
-                    <h4>Capítulo 5</h4>
-
-                    <p>Bola-de-Neve propõe construir um moinho de vento para gerar energia, mas Napoleão é contra. No
-
-                        dia da votação, Napoleão usa cães ferozes (criados em segredo) para expulsar Bola-de-Neve da
-
-                        quinta e tomar o poder à força.</p>
-
-                </div>
-
-                <div class="chapter-box">
-
-                    <h4>Capítulo 6</h4>
-
-                    <p>O trabalho aumenta drasticamente e as rações diminuem, exceto para os porcos. O moinho desmorona
-
-                        devido a uma tempestade, mas Napoleão mente e culpa Bola-de-Neve, usando-o como bode expiatório
-
-                        para tudo de mau que acontece.</p>
-
-                </div>
-
-                <div class="chapter-box">
-
-                    <h4>Capítulo 7</h4>
-
-                    <p>O inverno traz fome e miséria. Napoleão usa os cães para executar brutalmente vários animais
-
-                        inocentes que são forçados a "confessar" traição, instaurando o terror. O hino da liberdade é
-
-                        proibido.</p>
-
-                </div>
-
-                <div class="chapter-box">
-
-                    <h4>Capítulo 8</h4>
-
-                    <p>Os porcos começam a alterar secretamente as leis escritas na parede para justificar os seus
-
-                        crimes. A fazenda é atacada por humanos com explosivos, resultando na trágica "Batalha do Moinho
-
-                        de Vento", onde o moinho é destruído.</p>
-
-                </div>
-
-                <div class="chapter-box">
-
-                    <h4>Capítulo 9</h4>
-
-                    <p>O cavalo Sansão adoece de tanto trabalhar. Em vez de o tratar, Napoleão vende-o a um matadouro
-
-                        para comprar whisky. O porco Garganta manipula todos dizendo que ele morreu num hospital chique.
-
-                    </p>
-
-                </div>
-
-                <div class="chapter-box">
-
-                    <h4>Capítulo 10</h4>
-
-                    <p>Anos depois, os porcos andam sobre duas patas, usam roupas e carregam chicotes. Os mandamentos
-
-                        são apagados e sobra apenas um: "Todos os animais são iguais, mas alguns são mais iguais que
-
-                        outros". Os animais não conseguem mais distinguir os porcos dos humanos.</p>
+                    </button>
 
                 </div>
 
@@ -3353,237 +3668,91 @@ article.topic th {
 
 
 
-            <!-- Resumo Detalhado -->
+            <div class="resumo-panel is-visible" id="resumo-geral" role="tabpanel">
 
-            <div id="resumo-detalhado">
+                <p>Aos 13 anos, a jovem judia alemã Anne Frank vive com a família em Amsterdã, na Holanda, para onde fugiram tentando escapar à ascensão do Nazismo na Alemanha. Contudo, a Alemanha invade a Holanda e começa a aplicar leis severas e humilhantes contra a população judaica, restringindo a liberdade de andar na rua, de transporte ou de frequentar espaços públicos. A situação atinge um limite crítico quando Margot, a irmã mais velha de Anne, recebe uma convocação oficial da SS para ser enviada para um campo de trabalhos forçados.</p>
 
-                <div class="chapter-box">
+                <p>Diante do perigo iminente de morte, a família Frank inicia um plano de fuga previamente preparado por Otto Frank: esconderem-se numa secção secreta nos fundos do edifício da sua empresa, acessível apenas por trás de uma estante de livros móvel. Pouco depois, juntam-se a eles a família van Daan (três pessoas) e o dentista Albert Dussel, totalizando oito moradores confinados num espaço minúsculo e sem privacidade. Com o auxílio vital de um grupo de funcionários corajosos que lhes fornecem mantimentos e notícias do exterior, os moradores do Anexo Secreto enfrentam mais de dois anos de isolamento absoluto, fome severa, racionamento e o pavor constante dos bombardeamentos noturnos.</p>
 
-                    <h4>Capítulo 1</h4>
-
-                    <p>O Sr. Jones vai dormir bêbado, e o Velho Major, um porco respeitado, reúne todos os animais no
-
-                        celeiro. Ele faz um discurso comovente sobre como a vida deles é miserável e escravizada pelos
-
-                        humanos, que roubam o fruto do seu trabalho. Ele partilha um sonho onde a Terra pertence apenas
-
-                        aos animais e ensina-lhes a velha canção "Bichos da Inglaterra". O canto atrai a atenção de
-
-                        Jones, que dá um tiro para o escuro, encerrando a reunião, mas a semente da rebelião já está
-
-                        plantada.</p>
-
-                </div>
-
-                <div class="chapter-box">
-
-                    <h4>Capítulo 2</h4>
-
-                    <p>Três noites depois, o Major morre. Os porcos (especialmente Napoleão, Bola-de-Neve e Garganta)
-
-                        assumem a liderança e transformam os ensinamentos no sistema filosófico do "Animalismo". A
-
-                        revolução acontece mais cedo do que o esperado: o Sr. Jones perde dinheiro, bebe demais e os
-
-                        seus peões esquecem-se de alimentar os animais durante dias. Famintos, os animais arrombam o
-
-                        depósito de comida. Os humanos tentam puni-los com chicotes, mas os bichos revoltam-se, atacam
-
-                        em conjunto e expulsam os humanos da granja. Queimam as ferramentas de tortura e escrevem os 7
-
-                        Mandamentos na parede do celeiro.</p>
-
-                </div>
-
-                <div class="chapter-box">
-
-                    <h4>Capítulo 3</h4>
-
-                    <p>Os animais assumem o trabalho na fazenda e conseguem a maior e mais rápida colheita de sempre. O
-
-                        cavalo Sansão destaca-se pela sua força brutal, adotando o lema "Trabalharei mais". Aos
-
-                        domingos, não há trabalho: eles hasteiam uma bandeira verde (com um chifre e um casco), fazem
-
-                        assembleias e debatem o futuro. Bola-de-Neve cria aulas de leitura e escrita. No entanto, os
-
-                        primeiros sinais de corrupção aparecem: os porcos desviam o leite e as maçãs apenas para si.
-
-                        Garganta justifica isso dizendo que os porcos são os "trabalhadores intelectuais" e precisam
-
-                        dessa comida para não deixarem o Sr. Jones voltar.</p>
-
-                </div>
-
-                <div class="chapter-box">
-
-                    <h4>Capítulo 4</h4>
-
-                    <p>A notícia da rebelião espalha-se por todo o país através de pombos, e animais de outras fazendas
-
-                        começam a cantar "Bichos da Inglaterra". Furioso, o Sr. Jones junta-se a agricultores vizinhos
-
-                        (Pilkington e Frederick) e invade a granja armado para a retomar. Bola-de-Neve, que tinha
-
-                        estudado as táticas de guerra de Júlio César, lidera uma defesa brilhante e elaborada em
-
-                        emboscadas. Os animais vencem de forma esmagadora na chamada "Batalha do Estábulo". Bola-de-Neve
-
-                        e Sansão são condecorados como heróis.</p>
-
-                </div>
-
-                <div class="chapter-box">
-
-                    <h4>Capítulo 5</h4>
-
-                    <p>Bola-de-Neve desenha plantas para construir um moinho de vento, prometendo que isso geraria
-
-                        eletricidade e reduziria o trabalho para apenas três dias por semana. Napoleão é contra desde o
-
-                        início e chega a urinar nas plantas do projeto. No dia da assembleia para votar a construção,
-
-                        quando Bola-de-Neve está a ganhar o apoio de todos com o seu discurso, Napoleão dá um grito
-
-                        agudo. Nove cães ferozes (que ele tinha criado em segredo desde filhotes) invadem o celeiro e
-
-                        expulsam Bola-de-Neve violentamente da fazenda. Napoleão cancela as reuniões de domingo e assume
-
-                        o controlo absoluto.</p>
-
-                </div>
-
-                <div class="chapter-box">
-
-                    <h4>Capítulo 6</h4>
-
-                    <p>Os animais passam a trabalhar como escravos, 60 horas por semana, e a construção do moinho (que
-
-                        Napoleão agora diz ser ideia sua) é um trabalho de quebrar pedras exaustivo. Napoleão quebra a
-
-                        regra de não negociar com humanos e contrata um advogado (Sr. Whymper) para fazer comércio com
-
-                        as fazendas vizinhas. Os porcos mudam-se para a casa grande e começam a dormir nas camas dos
-
-                        humanos (alterando o mandamento para "não dormirão em camas com lençóis"). Em novembro, uma
-
-                        forte tempestade destrói o moinho quase pronto. Para não assumir a culpa, Napoleão acusa o
-
-                        exilado Bola-de-Neve de sabotagem e condena-o à morte.</p>
-
-                </div>
-
-                <div class="chapter-box">
-
-                    <h4>Capítulo 7</h4>
-
-                    <p>Um inverno rigoroso traz fome profunda, mas Napoleão esconde isso do mundo exterior. Ele exige os
-
-                        ovos das galinhas para vender; quando elas se revoltam quebrando os próprios ovos, Napoleão
-
-                        corta-lhes a comida e nove morrem de fome. A paranóia instala-se: Napoleão diz que Bola-de-Neve
-
-                        está escondido na fazenda. Ele convoca uma reunião terrível onde os cães arrancam as gargantas
-
-                        de vários porcos e outros animais que são forçados a "confessar" traição. É um massacre.
-
-                        Assustados e tristes, os sobreviventes tentam cantar "Bichos da Inglaterra" para se consolarem,
-
-                        mas Napoleão proíbe a canção para sempre.</p>
-
-                </div>
-
-                <div class="chapter-box">
-
-                    <h4>Capítulo 8</h4>
-
-                    <p>Os animais percebem que o mandamento sobre assassinato foi alterado para "Nenhum animal matará
-
-                        outro sem motivo". Napoleão é agora um ditador isolado e idolatrado. O moinho é finalmente
-
-                        reconstruído. O vizinho humano Frederick engana Napoleão, compra madeira com dinheiro falso e
-
-                        logo a seguir ataca a granja com homens armados. Eles usam dinamite e explodem o moinho inteiro.
-
-                        Enfurecidos, os animais atacam e expulsam os humanos, mas muitos ficam feridos gravemente
-
-                        ("Batalha do Moinho de Vento"). Os porcos celebram a "vitória" bebendo whisky que acharam na
-
-                        casa, e alteram a regra do álcool para "Nenhum animal beberá em excesso".</p>
-
-                </div>
-
-                <div class="chapter-box">
-
-                    <h4>Capítulo 9</h4>
-
-                    <p>Sansão, o trabalhador mais leal, já está velho e com o casco ferido, mas recusa-se a parar de
-
-                        trabalhar na reconstrução do moinho. As rações de todos continuam a diminuir, enquanto os porcos
-
-                        engordam. A granja é declarada uma República e Napoleão é o único candidato e presidente eleito.
-
-                        Um dia, Sansão colapsa de exaustão. Napoleão diz que chamou um veterinário da cidade, mas o
-
-                        burro Benjamim lê a lateral da carroça que o vem buscar: é o matadouro de cavalos. Sansão tenta
-
-                        chutar a porta, mas não tem forças. Mais tarde, Garganta mente, dizendo que era uma carroça
-
-                        velha comprada pelo hospital e que Sansão morreu em paz. Com o dinheiro da venda do amigo, os
-
-                        porcos compram mais whisky.</p>
-
-                </div>
-
-                <div class="chapter-box">
-
-                    <h4>Capítulo 10</h4>
-
-                    <p>Passam-se anos. Apenas alguns animais se lembram do início da rebelião. A granja está maior e
-
-                        mais rica, mas os animais continuam a viver na miséria e a trabalhar arduamente (o moinho só mói
-
-                        milho para dar lucro aos porcos). O choque final acontece quando os porcos começam a andar sobre
-
-                        as duas patas traseiras, a carregar chicotes e a vestir as roupas do Sr. Jones. Os mandamentos
-
-                        são todos apagados e substituídos por um só: "Todos os animais são iguais, mas alguns são mais
-
-                        iguais que outros". O livro termina com os porcos a darem um jantar para os fazendeiros humanos
-
-                        vizinhos. Ao espiarem pela janela, os outros animais olham dos porcos para os homens, e dos
-
-                        homens para os porcos, percebendo com terror que já é impossível distinguir quem é quem.</p>
-
-                </div>
+                <p>Nesse ambiente tenso, Anne usa o seu diário (Kitty) para registar não só o medo da guerra e as notícias terríveis sobre o extermínio de judeus, mas também as brigas diárias dos adultos, as transformações do seu próprio corpo na puberdade, as suas crises depressivas e o nascimento de um terno romance com Peter van Daan. A narrativa escrita por Anne cessa abruptamente em agosto de 1944, quando o esconderijo é delatado e invadido pela Gestapo. O grupo é capturado e enviado para campos de concentração, onde quase todos perdem a vida devido às terríveis condições, restando apenas o pai, Otto Frank, como sobrevivente para partilhar o diário da filha com o mundo.</p>
 
             </div>
 
 
 
-            <!-- Parede do Celeiro -->
+            <div class="resumo-panel resumo-panel--parts" id="resumo-completo" role="tabpanel" hidden>
 
-            <div class="mandamentos-container">
+                <div class="chapter-box">
 
-                <div class="mandamentos-header">
+                    <h4>Parte 1: Junho de 1942 (O Início e a Vida em Liberdade)</h4>
 
-                    <h3>A Parede do Celeiro</h3>
-
-                    <div style="display: flex; align-items: center; gap: 1rem;">
-
-                        <span class="phase-badge" id="phase-badge">Fase 1: Revolução</span>
-
-                        <button class="btn-phase" onclick="avancarTempo()">
-
-                            <span>Mudar Era</span> 🕒
-
-                        </button>
-
-                    </div>
+                    <p>Anne comemora o 13º aniversário e ganha o diário de capa xadrez, a quem batiza de Kitty. Descreve a vida escolar, as amigas e os rapazes que a admiravam, mas confessa sentir-se secretamente sozinha. A família fugiu da Alemanha para a Holanda em 1933; com a invasão alemã, impõem-se leis draconianas — proibição de bicicletas, bondes, parques e circulação após o anoitecer.</p>
 
                 </div>
 
-                <ul class="mandamentos-list" id="mandamentos-list"></ul>
+                <div class="chapter-box">
+
+                    <h4>Parte 2: Julho de 1942 (A Fuga Urgente e a Entrada no Anexo)</h4>
+
+                    <p>Margot recebe convocação da SS para campo de trabalhos forçados na Alemanha. Otto Frank antecipa o plano de fuga: a família veste várias camadas de roupa, deixa bilhete falso sugerindo fuga para a Suíça e, sob chuva, entra no Anexo Secreto atrás da estante de livros móvel.</p>
+
+                </div>
+
+                <div class="chapter-box">
+
+                    <h4>Parte 3: Julho a Setembro de 1942 (Os van Daan e a Rotina de Silêncio)</h4>
+
+                    <p>A família van Daan junta-se aos Frank. Anne apelida a Sra. van Daan de "diva do inferno" e nota que Peter é tímido e hipocondríaco. Durante o horário de trabalho no armazém, todos mantêm "silêncio mortal"; à noite ganham liberdade para banho partilhado e jantar ouvindo a BBC.</p>
+
+                </div>
+
+                <div class="chapter-box">
+
+                    <h4>Parte 4: Outubro a Novembro de 1942 (Horrores do Exterior e Novo Morador)</h4>
+
+                    <p>Miep Gies traz notícias de judeus deportados para Westerbork e câmaras de gás. Chega o dentista Albert Dussel, que divide quarto com Anne. O grupo estoca 130 kg de feijão no sótão; um saco rebenta e causa pânico de bombardeamento.</p>
+
+                </div>
+
+                <div class="chapter-box">
+
+                    <h4>Parte 5: Dezembro de 1942 a Março de 1943 (Conflitos e Medo Noturno)</h4>
+
+                    <p>O convívio degrada-se: van Daan faz salsichas com carne do mercado negro; Dussel acende luzes de madrugada. Anne usa uma "máscara" de alegria. Bombardeios britânicos intensificam-se e ela rasteja de pavor para a cama do pai.</p>
+
+                </div>
+
+                <div class="chapter-box">
+
+                    <h4>Parte 6: Abril a Julho de 1943 (Protetores Doentes e Ladrões)</h4>
+
+                    <p>Kleiman, Bep e o Sr. Voskuijl adoecem gravemente; Voskuijl tem cancro avançado. Rádios civis são confiscados. Ladrões invadem o armazém e o grupo fica paralisado em silêncio absoluto. Anne descobre miopia, mas teme sair à rua para consulta.</p>
+
+                </div>
+
+                <div class="chapter-box">
+
+                    <h4>Parte 7: Agosto a Outubro de 1943 (Crise Financeira e Paranoia)</h4>
+
+                    <p>Capitulação da Itália traz esperança, mas os van Daan ficam falidos e brigam para vender roupas. O funcionário van Maaren faz perguntas suspeitas. Anne toma valeriana, afasta-se emocionalmente da mãe e de Margot.</p>
+
+                </div>
+
+                <div class="chapter-box">
+
+                    <h4>Parte 8: Novembro de 1943 a Janeiro de 1944 (Gripe, Puberdade e Peter)</h4>
+
+                    <p>Anne sonha com a amiga Hanneli implorando por salvação. Após gripe, relê o diário, amadurece e contém a língua. Encara a puberdade e aproxima-se de Peter, reparando pela primeira vez nos seus olhos.</p>
+
+                </div>
+
+                <div class="chapter-box">
+
+                    <h4>Parte 9: Posfácio (A Invasão da Gestapo e o Fim Trágico)</h4>
+
+                    <p>Em 4 de agosto de 1944, após denúncia anónima, Karl Silberbauer e polícias invadem o Anexo. O grupo vai para Westerbork e depois Auschwitz; quase todos morrem. Anne e Margot morrem de tifo em Bergen-Belsen em 1945. Otto Frank sobrevive, recupera o diário guardado por Miep Gies e publica-o.</p>
+
+                </div>
 
             </div>
 
@@ -3621,15 +3790,17 @@ article.topic th {
 
 
 
-<h3>5. Apreciação (A Mensagem da Obra)</h3>
+<h3>5. Apreciação (Mensagem e Crítica)</h3>
 
-            <p>A obra é uma crítica sombria sobre como o poder corrompe. Orwell mostra que revoluções baseadas na igualdade podem ser sequestradas por ditadores através da ignorância do povo, do uso do medo (os cães) e, principalmente, da manipulação da verdade e da linguagem (propaganda de Garganta).</p>
+            <p>Esta adaptação em banda desenhada traz uma abordagem visualmente poderosa e sensível de um dos relatos mais importantes da humanidade. O livro critica abertamente a brutalidade da guerra e o preconceito cego. Os autores balanceiam a tragédia histórica com o humor ácido, o sarcasmo e a imaginação de Anne — sonhos e cenários fantásticos ilustram depressão e fome. É um testemunho essencial sobre resiliência humana e a importância de manter a voz ativa mesmo sob opressão terrível.</p>
 
 
 
             <h3>6. Relação com o Conteúdo Histórico</h3>
 
-            <p>O livro é uma alegoria exata da Revolução Russa de 1917 e da União Soviética. A queda do fazendeiro espelha a queda do Czar; a rivalidade de Bola-de-Neve e Napoleão representa a disputa entre Trotsky e Josef Stalin; e os cães de Napoleão representam a polícia secreta (KGB). No fim, a nova liderança torna-se tão opressora quanto a anterior.</p>
+            <p>O livro está ligado ao <strong>Holocausto</strong> e à <strong>Segunda Guerra Mundial (1939-1945)</strong>, ilustrando o regime totalitário nazista liderado por Adolf Hitler. Retrata o antissemitismo e a segregação racial (proibição de judeus em transportes públicos e estrela amarela), a resistência civil e o mercado negro de alimentos, e o horror dos campos de triagem e extermínio — Westerbork, Auschwitz e Bergen-Belsen — para onde os moradores foram deportados após a traição em 1944.</p>
+
+            <p>A edição em quadrinhos organiza a narrativa por <strong>períodos de datas</strong>, não por capítulos numerados tradicionais, agrupando os principais acontecimentos da vida de Anne e do Anexo Secreto.</p>
 
             </div>
 
@@ -3637,11 +3808,13 @@ article.topic th {
 
 
 
+
+
         <!-- QUIZ -->
 
         <section id="exercicios-section">
 
-            <div class="quiz-head"><h2>Quiz de revisão</h2><p>Finalize para ver o gabarito.</p></div>
+            <div class="quiz-head"><h2>Quiz de revisão</h2><p>30 questões sobre enredo, personagens, locais e contexto histórico de Anne Frank — finalize para ver o gabarito.</p></div>
 
             <div style="display:none;text-align:center">
 
@@ -5023,151 +5196,101 @@ article.topic th {
 
 <script>
 
-        // --- Lógica Toggle Resumo ---
 
-        let detailed = false;
+        // --- Alternar resumo geral / completo ---
 
-        function toggleResumo() {
+        function showResumo(mode) {
 
-            detailed = !detailed;
+            const geral = document.getElementById('resumo-geral');
 
-            document.getElementById('resumo-breve').style.display = detailed ? 'none' : 'block';
+            const completo = document.getElementById('resumo-completo');
 
-            document.getElementById('resumo-detalhado').style.display = detailed ? 'block' : 'none';
+            const btnGeral = document.getElementById('btn-resumo-geral');
 
-            document.getElementById('btn-toggle-resumo').innerText = detailed ? 'Ver Resumo Breve' : 'Ver Resumo Detalhado';
+            const btnCompleto = document.getElementById('btn-resumo-completo');
 
-        }
+            const isCompleto = mode === 'completo';
 
+            geral.hidden = isCompleto;
 
+            completo.hidden = !isCompleto;
 
-        // --- Lógica Mandamentos ---
+            btnGeral.classList.toggle('is-active', !isCompleto);
 
-        const fases = [
+            btnCompleto.classList.toggle('is-active', isCompleto);
 
-            {
+            btnGeral.setAttribute('aria-selected', !isCompleto);
 
-                badge: "Início: Idealismo",
-
-                rules: [
-
-                    "1. Qualquer coisa que ande sobre duas pernas é inimigo.",
-
-                    "2. Qualquer coisa que ande sobre quatro pernas é amigo.",
-
-                    "3. Nenhum animal usará roupas.",
-
-                    "4. Nenhum animal dormirá em cama.",
-
-                    "5. Nenhum animal beberá álcool.",
-
-                    "6. Nenhum animal matará outro animal.",
-
-                    "7. Todos os animais são iguais."
-
-                ]
-
-            },
-
-            {
-
-                badge: "Meio: O Desvio",
-
-                rules: [
-
-                    "1. Duas pernas: Inimigo?",
-
-                    "2. Quatro pernas: Bom. Duas pernas: Melhor!",
-
-                    "3. Porcos podem usar roupas.",
-
-                    "4. Nenhum animal dormirá em cama <span class='added'>com lençóis.</span>",
-
-                    "5. Nenhum animal beberá álcool <span class='added'>em excesso.</span>",
-
-                    "6. Nenhum animal matará outro <span class='added'>sem motivo.</span>",
-
-                    "7. Todos os animais são iguais."
-
-                ]
-
-            },
-
-            {
-
-                badge: "Fim: Totalitarismo",
-
-                rules: [
-
-                    "<div class='final-rule'>TODOS OS ANIMAIS SÃO IGUAIS,<br>MAS ALGUNS SÃO MAIS IGUAIS QUE OUTROS.</div>"
-
-                ]
-
-            }
-
-        ];
-
-
-
-        let faseIdx = 0;
-
-        function renderMandamentos() {
-
-            const list = document.getElementById('mandamentos-list');
-
-            const badge = document.getElementById('phase-badge');
-
-            badge.innerText = fases[faseIdx].badge;
-
-            list.innerHTML = fases[faseIdx].rules.map(r => `<li>${r}</li>`).join('');
+            btnCompleto.setAttribute('aria-selected', isCompleto);
 
         }
 
-        function avancarTempo() {
-
-            faseIdx = (faseIdx + 1) % fases.length;
-
-            renderMandamentos();
-
-        }
-
-        renderMandamentos();
 
 
 
-        // --- QUIZ DATA: 15 QUESTÕES (10 Fechadas, 5 Abertas) ---
+        // --- QUIZ DATA: 30 QUESTÕES (24 Fechadas, 6 Abertas) — enredo e história ---
 
         const questionsData = [
 
-            { type: 'mcq', q: "O que motivou a revolução imediata dos animais no Capítulo 2?", options: ["Um discurso de Napoleão sobre o moinho.", "O Velho Major liderando o ataque físico.", "O Sr. Jones esquecer de alimentar os animais por dias.", "Uma votação democrática em assembleia."], answer: 2, rationale: "O estopim foi a negligência de Jones, que deixou os animais famintos por dias." },
+            { type: 'mcq', q: "Com quantos anos Anne Frank ganha o diário de capa xadrez?", options: ["11 anos", "12 anos", "13 anos", "15 anos"], answer: 2, rationale: "No 13º aniversário, em junho de 1942, ela batiza o diário de Kitty." },
 
-            { type: 'mcq', q: "Qual era o lema simplificado criado para as ovelhas que não conseguiam decorar os 7 mandamentos?", options: ["Trabalharei mais!", "Napoleão tem sempre razão!", "Quatro pernas bom, duas pernas ruim!", "Bichos da Inglaterra para sempre!"], answer: 2, rationale: "O mantra simplificava o Animalismo para os animais menos instruídos." },
+            { type: 'mcq', q: "Como Anne chama o diário a quem escreve cartas?", options: ["Margot", "Kitty", "Pim", "Hanneli"], answer: 1, rationale: "Kitty é a amiga imaginária destinatária das entradas do diário." },
 
-            { type: 'mcq', q: "Como Bola-de-Neve foi expulso definitivamente da granja?", options: ["Ele fugiu voluntariamente após perder uma votação.", "Napoleão usou os nove cães ferozes que criou em segredo.", "Os humanos o capturaram durante um ataque.", "O burro Benjamim provou que ele era um traidor."], answer: 1, rationale: "Napoleão usou a força bruta e o terror para eliminar a oposição política." },
+            { type: 'mcq', q: "Qual apelido carinhoso Anne usa para o pai Otto Frank?", options: ["Madame", "Pim", "Dussel", "Major"], answer: 1, rationale: "Otto é o pilar emocional de Anne e aparece no diário como Pim." },
 
-            { type: 'mcq', q: "O que aconteceu com as galinhas quando elas protestaram contra a entrega de seus ovos?", options: ["Napoleão as enviou para o matadouro de Sansão.", "Bola-de-Neve as ajudou a fugir da fazenda.", "Napoleão cortou a comida e nove delas morreram de fome.", "Elas conseguiram convencer os outros animais a parar de trabalhar."], answer: 2, rationale: "Napoleão respondeu ao protesto com uma punição cruel e fome." },
+            { type: 'mcq', q: "Para onde a família Frank fugiu da Alemanha em 1933?", options: ["França", "Suíça", "Holanda (Amsterdã)", "Polónia"], answer: 2, rationale: "Buscavam escapar à ascensão do nazismo, instalando-se em Amsterdã." },
 
-            { type: 'mcq', q: "Quem era o Sr. Whymper na história?", options: ["Um fazendeiro que tentou explodir o moinho.", "O advogado humano que fazia a ponte comercial entre a granja e os homens.", "O novo dono da granja após a morte de Jones.", "O cozinheiro contratado pelos porcos."], answer: 1, rationale: "Ele representava a quebra do isolacionismo e o início do comércio com humanos." },
+            { type: 'mcq', q: "O que motiva a fuga urgente para o Anexo Secreto em julho de 1942?", options: ["Bombardeio da casa", "Convocação da SS para Margot", "Perda da empresa Opekta", "Doença grave de Otto"], answer: 1, rationale: "A convocação de Margot para trabalhos forçados torna o esconderijo imediato." },
 
-            { type: 'mcq', q: "Qual animal percebeu, horrorizado, que a carroça levando Sansão pertencia ao matadouro?", options: ["Garganta", "Clover (Égua)", "Benjamim (Burro)", "Mollie"], answer: 2, rationale: "A inteligência e o cinismo de Benjamim permitiram que ele visse a verdade que outros ignoravam." },
+            { type: 'mcq', q: "Como a família entra no Anexo Secreto?", options: ["Por porta na rua", "Atrás de uma estante de livros móvel", "Por túnel no porão", "Pela chaminé"], answer: 1, rationale: "A entrada fica oculta nos fundos do edifício comercial, atrás da estante." },
 
-            { type: 'mcq', q: "Por que os porcos mudaram o mandamento sobre o álcool para 'em excesso'?", options: ["Para incentivar os animais a produzir cerveja.", "Para justificar a bebedeira de whisky que encontraram na casa grande.", "Para evitar que Sansão bebesse demais.", "Porque Bola-de-Neve odiava álcool."], answer: 1, rationale: "A alteração das leis era uma ferramenta constante para justificar os vícios dos líderes." },
+            { type: 'mcq', q: "Que pista falsa deixaram ao fugir para enganar os nazistas?", options: ["Que tinham ido para a Suíça", "Que tinham ido para a Inglaterra", "Que tinham sido deportados", "Que tinham mudado de nome"], answer: 0, rationale: "Deixaram a casa desarrumada e um bilhete sugerindo fuga para a Suíça." },
 
-            { type: 'mcq', q: "No final do livro, para que o moinho reconstruído passou a ser usado?", options: ["Para gerar eletricidade e aquecimento para todos.", "Para moer milho e gerar lucro para os porcos.", "Como memorial para o Velho Major.", "Como dormitório para os cães."], answer: 1, rationale: "O sonho de conforto para todos foi substituído pela produtividade visando apenas o lucro da elite." },
+            { type: 'mcq', q: "Quantas pessoas vivem no Anexo após a chegada de Albert Dussel?", options: ["Seis", "Sete", "Oito", "Dez"], answer: 2, rationale: "Dois Frank, três van Daan e Dussel totalizam oito moradores confinados." },
 
-            { type: 'mcq', q: "O que a canção 'Bichos da Inglaterra' representava para os animais?", options: ["O hino da vitória final de Napoleão.", "Um símbolo de esperança, igualdade e liberdade futura.", "A canção preferida dos humanos de Jones.", "Uma música para ninar os filhotes de cães."], answer: 1, rationale: "A música era o símbolo máximo da utopia animalista original." },
+            { type: 'mcq', q: "Como Anne descreve sarcasticamente a Sra. van Daan?", options: ["Anjo da paz", "Diva do inferno", "Rainha do Anexo", "Mãe exemplar"], answer: 1, rationale: "Anne usa humor ácido para as reclamações e futilidades de Auguste van Daan." },
 
-            { type: 'mcq', q: "Qual a cena final que encerra a narrativa do livro?", options: ["Os animais retomam a fazenda e expulsam os porcos.", "A fazenda explode em um incêndio criminoso.", "Animais olham porcos e humanos jantando e não conseguem mais distingui-los.", "Bola-de-Neve volta com um exército para salvar Sansão."], answer: 2, rationale: "A cena simboliza a completa traição dos ideais revolucionários pelos novos líderes." },
+            { type: 'mcq', q: "Durante o horário de trabalho no armazém, os escondidos devem manter:", options: ["Conversas baixas", "Silêncio mortal", "Rádio ligado", "Estudos em voz alta"], answer: 1, rationale: "Qualquer barulho poderia denunciá-los aos operários no andar de baixo." },
 
-            { type: 'open', q: "Explique como a manipulação da linguagem por parte de Garganta impediu que os animais percebessem a perda gradual de seus direitos.", keywords: ["distorção", "mentira", "reescrever", "confuso", "estatística", "garganta", "convincente", "medo"], minMatch: 2, rationale: "Garganta usava retórica e dados falsos para convencer os animais de que sua memória estava errada, fazendo-os acreditar que as condições eram melhores do que na época de Jones." },
+            { type: 'mcq', q: "Quem passa a dividir o quarto com Anne após outubro de 1942?", options: ["Margot", "Peter", "Albert Dussel", "Edith Frank"], answer: 2, rationale: "O dentista Dussel (Fritz Pfeffer) tira a privacidade de Anne no quarto." },
 
-            { type: 'open', q: "Descreva o papel do cavalo Sansão na construção do moinho e analise como o regime de Napoleão 'retribuiu' sua lealdade.", keywords: ["leal", "trabalharei mais", "sacrifício", "matadouro", "traição", "descartável", "whisky"], minMatch: 2, rationale: "Sansão foi a força motriz da granja, trabalhando até a exaustão física. O regime o traiu vendendo-o para o abatedouro de cavalos quando ele não tinha mais utilidade produtiva." },
+            { type: 'mcq', q: "Que notícias terríveis Miep Gies traz do exterior sobre os judeus?", options: ["Fuga em massa para a Suíça", "Deportação para Westerbork e câmaras de gás", "Libertação imediata de Amsterdã", "Fim da guerra na Holanda"], answer: 1, rationale: "Miep relata vizinhos levados em comboios de gado para triagem e morte." },
 
-            { type: 'open', q: "Por que o burro Benjamim, mesmo sendo inteligente o suficiente para ver a corrupção, decidiu não agir na maior parte do tempo?", keywords: ["cinismo", "pessimismo", "silêncio", "inação", "intelectual", "fome", "sofrimento", "imutável"], minMatch: 2, rationale: "Benjamim acreditava que, independentemente do regime, a vida dos animais seria sempre marcada por fome e sofrimento, adotando uma postura cética e apática diante das mudanças." },
+            { type: 'mcq', q: "Onde se passa a maior parte da história narrada por Anne?", options: ["Berlim", "Anexo Secreto em Amsterdã", "Campo de Auschwitz", "Bergen-Belsen"], answer: 1, rationale: "O claustrofóbico Anexo, nos fundos da Opekta, concentra quase toda a ação." },
 
-            { type: 'open', q: "Explique o significado literal e social da frase: 'Todos os animais são iguais, mas alguns são mais iguais que outros'.", keywords: ["paradoxo", "desigualdade", "hierarquia", "hipocrisia", "elite", "porcos", "privilégio"], minMatch: 2, rationale: "Essa frase resume a falência da revolução: o que começou como uma proposta de igualdade absoluta tornou-se um sistema de castas onde os porcos detinham todos os privilégios." },
+            { type: 'mcq', q: "Qual jovem torna-se o primeiro amor e confidente de Anne?", options: ["Albert Dussel", "Peter van Daan", "Victor Kugler", "Jan Gies"], answer: 1, rationale: "Peter deixa de ser apenas tímido e hipocondríaco e aproxima-se de Anne." },
 
-            { type: 'open', q: "Discorra sobre a transformação física e social dos porcos descrita no Capítulo 10.", keywords: ["duas patas", "chicote", "roupa", "humano", "idêntico", "opressor", "casa grande"], minMatch: 2, rationale: "No final, os porcos abandonam completamente a identidade animal, adotando todos os vícios e comportamentos dos humanos que antes combatiam, tornando-se os novos opressores." }
+            { type: 'mcq', q: "O que provoca grande pânico no Anexo por causa de barulho no sótão?", options: ["Queda de saco de feijão", "Explosão do rádio", "Grito de Peter", "Queda da estante"], answer: 0, rationale: "Um dos sacos de 130 kg de feijão rebenta e desce a escada fazendo estrondo." },
+
+            { type: 'mcq', q: "Por que Anne não vai ao oftalmologista apesar de estar míope?", options: ["Não gosta de óculos", "Teme ser descoberta ao sair à rua", "Dussel proíbe", "Margot já foi consultada"], answer: 1, rationale: "Sair clandestinamente representaria risco mortal de denúncia aos nazistas." },
+
+            { type: 'mcq', q: "O que Anne usa para esconder o sofrimento diante dos adultos?", options: ["Para de escrever", "Uma máscara de alegria", "Isola-se de Peter", "Deixa o Anexo"], answer: 1, rationale: "Críticas e acusações a levam a disfarçar tristeza com aparente alegria." },
+
+            { type: 'mcq', q: "Em que data a Gestapo invade o Anexo Secreto?", options: ["12 de junho de 1942", "4 de agosto de 1944", "1 de setembro de 1939", "8 de maio de 1945"], answer: 1, rationale: "Após denúncia anónima, polícias e SS invadem o esconderijo em 4/8/1944." },
+
+            { type: 'mcq', q: "Para qual campo o grupo é deportado após Westerbork?", options: ["Dachau", "Auschwitz", "Treblinka", "Bergen-Belsen (direto)"], answer: 1, rationale: "Após triagem em Westerbork, são enviados ao campo de extermínio de Auschwitz." },
+
+            { type: 'mcq', q: "Como morre o Sr. van Daan, segundo o desfecho narrado?", options: ["De tifo no inverno", "Na câmara de gás", "De fome em Auschwitz", "Durante a fuga"], answer: 1, rationale: "O posfácio relata a morte de Hermann van Daan na câmara de gás." },
+
+            { type: 'mcq', q: "Onde Anne e Margot morrem no inverno de 1945?", options: ["Auschwitz", "Westerbork", "Bergen-Belsen", "Amsterdã"], answer: 2, rationale: "As irmãs morrem de tifo em Bergen-Belsen, pouco antes da libertação." },
+
+            { type: 'mcq', q: "Quem é o único dos oito moradores do Anexo a sobreviver?", options: ["Anne Frank", "Peter van Daan", "Otto Frank", "Edith Frank"], answer: 2, rationale: "Otto regressa a Amsterdã, recupera o diário guardado por Miep e publica-o." },
+
+            { type: 'mcq', q: "Quem guarda o diário de Anne após a captura do grupo?", options: ["Margot Frank", "Miep Gies", "Karl Silberbauer", "Edith Frank"], answer: 1, rationale: "Miep Gies, uma das protetoras, preserva o manuscrito para o pai." },
+
+            { type: 'mcq', q: "A história de Anne insere-se historicamente no contexto de:", options: ["Revolução Francesa", "Holocausto e Segunda Guerra Mundial", "Guerra Fria", "Primeira Guerra Mundial"], answer: 1, rationale: "Perseguição nazista, esconderijo clandestino e deportação fazem parte do genocídio judeu." },
+
+            { type: 'open', q: "Descreva as leis e restrições impostas aos judeus na Holanda antes do esconderijo.", keywords: ["bicicleta", "bonde", "parque", "noite", "rua", "transporte", "público", "nazismo", "invasão"], minMatch: 2, rationale: "Após a invasão alemã, judeus perdem liberdade de movimento: proibição de bicicletas, bondes, parques e circulação noturna." },
+
+            { type: 'open', q: "Explique a rotina de silêncio no Anexo e por que ela era vital para a sobrevivência.", keywords: ["armazém", "operários", "silêncio", "trabalho", "descobrir", "sussurrar", "torneira", "banho"], minMatch: 2, rationale: "Durante o expediente, qualquer ruído poderia alertar funcionários; por isso sussurram e evitam usar torneiras ou casa de banho." },
+
+            { type: 'open', q: "Qual é o papel de Miep Gies e dos outros ajudantes na vida do Anexo?", keywords: ["comida", "notícias", "risco", "coragem", "apoio", "Miep", "mantimentos", "exterior"], minMatch: 2, rationale: "Arriscam a vida para levar comida, informação e apoio, sustentando o esconderijo por mais de dois anos." },
+
+            { type: 'open', q: "Relacione a captura de agosto de 1944 com o destino dos moradores nos campos.", keywords: ["Gestapo", "Westerbork", "Auschwitz", "Bergen-Belsen", "deportação", "tifo", "gás", "Holocausto"], minMatch: 2, rationale: "Após a invasão, o grupo é deportado: triagem, extermínio e mortes por fome, gás e tifo ilustram o genocídio." },
+
+            { type: 'open', q: "Como Anne amadurece emocionalmente durante o isolamento no Anexo?", keywords: ["diário", "mãe", "Peter", "puberdade", "máscara", "relê", "amadurece", "autoconsciência"], minMatch: 2, rationale: "Anne relê entradas antigas, controla conflitos, encara a puberdade e torna-se mais reflexiva e autoconsciente." },
+
+            { type: 'open', q: "Analise a relação conflituosa entre Anne e a mãe Edith no convívio fechado do esconderijo.", keywords: ["fria", "atrito", "crítica", "máscara", "distância", "impertinente", "adultos", "compreensão"], minMatch: 2, rationale: "Anne sente rejeição e rotulação; tenta compreender Edith, mas mantém distância e busca autonomia emocional." }
 
         ];
 

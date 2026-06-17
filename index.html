@@ -2355,6 +2355,54 @@
       color: var(--text);
     }
 
+    .prova-escolha-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .prova-escolha-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      border-left: 4px solid var(--prova-color, var(--primary));
+      background: #fff;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+      box-shadow: var(--shadow-card);
+    }
+
+    .prova-escolha-btn:hover {
+      background: var(--primary-light);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(79, 70, 229, 0.12);
+    }
+
+    .prova-escolha-emoji {
+      font-size: 1.45rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .prova-escolha-label {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    .prova-card--dual h3 {
+      font-size: 0.84rem;
+      line-height: 1.35;
+      white-space: normal;
+    }
+
     .btn-calculadora {
       background: linear-gradient(135deg, #10B981 0%, #059669 100%);
       color: #fff;
@@ -2493,69 +2541,138 @@
       resize: vertical;
     }
 
-    /* ── GALILEU AI ── */
-    .ai-fab {
+    /* ── GALILEU AI + DOCK ── */
+    .quick-dock {
+      display: none;
       position: fixed;
-      bottom: 20px;
-      right: 20px;
-      z-index: 201;
-      background: linear-gradient(135deg, #0891B2 0%, #1D4ED8 100%);
-      color: #fff;
-      border: 1.5px solid rgba(255, 255, 255, 0.4);
-      border-radius: 50px;
-      padding: 12px 22px;
-      font-family: 'Nunito', sans-serif;
-      font-weight: 900;
-      font-size: 0.95rem;
-      cursor: pointer;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-      display: flex;
+      left: 50%;
+      bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%);
+      z-index: 200;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      border-radius: 999px;
+      padding: 4px;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.14);
+      gap: 4px;
       align-items: center;
-      gap: 10px;
-      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-      animation: ai-pulse 2s infinite;
+      transition: opacity 0.2s ease, transform 0.2s ease;
     }
 
-    @keyframes ai-pulse {
-      0% {
-        box-shadow: 0 10px 25px rgba(6, 182, 212, 0.3);
-      }
+    .quick-dock-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-width: 68px;
+      padding: 7px 11px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
 
-      50% {
-        box-shadow: 0 10px 35px rgba(6, 182, 212, 0.6);
-      }
+    .quick-dock-btn:active {
+      transform: scale(0.96);
+    }
 
-      100% {
-        box-shadow: 0 10px 25px rgba(6, 182, 212, 0.3);
-      }
+    .quick-dock-icon {
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    .quick-dock-label {
+      font-size: 0.6rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--text2);
+      line-height: 1.1;
+    }
+
+    .quick-dock-btn--utils:hover,
+    .quick-dock-btn--utils.is-active {
+      background: rgba(109, 40, 217, 0.12);
+    }
+
+    .quick-dock-btn--utils.is-active .quick-dock-label {
+      color: #6D28D9;
+    }
+
+    .quick-dock-btn--ai:hover,
+    .quick-dock-btn--ai.is-active {
+      background: rgba(8, 145, 178, 0.12);
+    }
+
+    .quick-dock-btn--ai.is-active .quick-dock-label {
+      color: #0891B2;
+    }
+
+    body.ai-chat-open .quick-dock,
+    body.sidebar-open .quick-dock {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-50%) translateY(10px);
+    }
+
+    .ai-fab {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 200;
+      background: linear-gradient(135deg, #0891B2 0%, #1D4ED8 100%);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(29, 78, 216, 0.28);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .ai-fab-icon {
+      font-size: 1.05rem;
+      line-height: 1;
     }
 
     .ai-fab:hover {
-      transform: scale(1.08) translateY(-5px);
-      box-shadow: 0 15px 40px rgba(6, 182, 212, 0.5);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(29, 78, 216, 0.35);
     }
 
     /* ── CHAT WINDOW ── */
     .ai-chat-window {
+      --ai-chat-width: min(420px, calc(100vw - 32px));
+      --ai-chat-height: min(640px, calc(100dvh - 112px));
       position: fixed;
-      bottom: 20px;
-      right: 20px;
-      width: 400px;
-      height: 600px;
-      background: #F8FAFC;
-      border-radius: 20px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.22);
+      bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+      right: max(16px, env(safe-area-inset-right, 0px));
+      width: var(--ai-chat-width);
+      height: var(--ai-chat-height);
+      max-height: var(--ai-chat-height);
+      background: #fff;
+      border-radius: 22px;
+      box-shadow: 0 24px 64px rgba(15, 23, 42, 0.22), 0 0 0 1px rgba(148, 163, 184, 0.18);
       z-index: 1000;
       display: none;
       flex-direction: column;
       overflow: hidden;
-      border: 1px solid var(--border-strong);
-      animation: ai-slide-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: ai-slide-in 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     @keyframes ai-slide-in {
       from {
-        transform: translateY(40px) scale(0.93);
+        transform: translateY(24px) scale(0.96);
         opacity: 0;
       }
 
@@ -2563,6 +2680,25 @@
         transform: translateY(0) scale(1);
         opacity: 1;
       }
+    }
+
+    .ai-chat-sheet-handle {
+      display: none;
+      width: 40px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.45);
+      margin: 10px auto 0;
+      flex-shrink: 0;
+    }
+
+    .ai-chat-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      background: #F8FAFC;
     }
 
     /* ── HEADER ── */
@@ -2573,24 +2709,68 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       flex-shrink: 0;
       width: 100%;
       box-sizing: border-box;
     }
 
-    .ai-chat-header h3 {
+    .ai-chat-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .ai-chat-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .ai-chat-title-wrap {
+      min-width: 0;
+    }
+
+    .ai-chat-title-wrap h3 {
       font-family: 'Nunito', sans-serif;
       font-weight: 900;
       margin: 0;
-      font-size: 1rem;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      min-width: 0;
+      font-size: 0.98rem;
+      line-height: 1.2;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    .ai-chat-subtitle {
+      margin: 2px 0 0;
+      font-size: 0.72rem;
+      opacity: 0.88;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ai-model-badge {
+      font-size: 0.58rem;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 3px 7px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+      align-self: flex-start;
+      margin-top: 2px;
     }
 
     .ai-header-btns {
@@ -2600,12 +2780,12 @@
     }
 
     .ai-header-btn {
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       color: #fff;
       width: 34px;
       height: 34px;
-      border-radius: 10px;
+      border-radius: 11px;
       cursor: pointer;
       display: grid;
       place-items: center;
@@ -2615,11 +2795,19 @@
     }
 
     .ai-header-btn:hover {
-      background: rgba(255, 255, 255, 0.3);
-      transform: scale(1.08);
+      background: rgba(255, 255, 255, 0.28);
+      transform: scale(1.05);
     }
 
     /* ── TABS ── */
+    .ai-chat-main {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+
     .ai-chat-tabs {
       display: flex;
       gap: 6px;
@@ -2639,20 +2827,26 @@
     }
 
     .ai-chat-tab {
-      padding: 5px 10px;
+      padding: 6px 10px;
       background: #F1F5F9;
       color: var(--text2);
-      border-radius: 8px;
-      font-size: 0.75rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       transition: all 0.18s;
       border: 1px solid transparent;
       flex-shrink: 0;
+      max-width: 160px;
+    }
+
+    .ai-chat-tab span:first-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .ai-chat-tab:hover {
@@ -2670,13 +2864,16 @@
       border: none;
       color: inherit;
       opacity: 0.45;
-      font-size: 12px;
+      font-size: 11px;
       cursor: pointer;
       display: grid;
       place-items: center;
-      padding: 0 2px;
-      border-radius: 4px;
+      padding: 0;
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
       line-height: 1;
+      flex-shrink: 0;
     }
 
     .ai-chat-tab-close:hover {
@@ -2688,115 +2885,176 @@
     .ai-chat-messages {
       flex: 1;
       overflow-y: auto;
-      padding: 16px;
+      overflow-x: hidden;
+      padding: 16px 14px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      background: #F8FAFC;
+      gap: 10px;
+      background: linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 100%);
       min-height: 0;
       overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .ai-empty-state {
+      align-self: center;
+      text-align: center;
+      max-width: 260px;
+      padding: 28px 16px;
+      color: var(--text2);
+    }
+
+    .ai-empty-icon {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .ai-empty-state p {
+      margin: 0;
+      font-size: 0.86rem;
+      line-height: 1.55;
     }
 
     .ai-msg {
-      max-width: 88%;
-      padding: 10px 14px;
-      border-radius: 16px;
+      max-width: min(88%, 320px);
+      padding: 11px 14px;
+      border-radius: 18px;
       font-size: 0.9rem;
-      line-height: 1.5;
+      line-height: 1.55;
       position: relative;
       word-break: break-word;
+      overflow-wrap: anywhere;
     }
 
     .ai-msg.user {
       align-self: flex-end;
       background: linear-gradient(135deg, #1D4ED8, #0891B2);
       color: #fff;
-      border-bottom-right-radius: 4px;
+      border-bottom-right-radius: 6px;
+      box-shadow: 0 4px 14px rgba(29, 78, 216, 0.22);
     }
 
     .ai-msg.bot {
       align-self: flex-start;
       background: #fff;
       color: var(--text);
-      border: 1px solid var(--border-strong);
-      border-bottom-left-radius: 4px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-bottom-left-radius: 6px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
     }
 
-    /* Markdown specifics in chat */
     .ai-msg p { margin-bottom: 8px; }
     .ai-msg p:last-child { margin-bottom: 0; }
-    .ai-msg strong { font-weight: 800; color: var(--text); }
-    .ai-msg ul, .ai-msg ol { margin-left: 20px; margin-bottom: 8px; }
+    .ai-msg strong { font-weight: 800; color: inherit; }
+    .ai-msg.user strong { color: #fff; }
+    .ai-msg ul, .ai-msg ol { margin: 0 0 8px 18px; padding: 0; }
     .ai-msg li { margin-bottom: 4px; }
-    .ai-msg h1, .ai-msg h2, .ai-msg h3 { font-size: 1.1rem; margin: 12px 0 6px; }
-    .ai-msg code { background: #f1f5f9; padding: 2px 4px; border-radius: 4px; font-family: monospace; font-size: 0.85em; }
-    .ai-msg pre { background: #f1f5f9; padding: 10px; border-radius: 8px; overflow-x: auto; margin: 8px 0; }
+    .ai-msg h1, .ai-msg h2, .ai-msg h3 { font-size: 1rem; margin: 10px 0 6px; }
+    .ai-msg code { background: rgba(15, 23, 42, 0.06); padding: 2px 5px; border-radius: 5px; font-family: ui-monospace, monospace; font-size: 0.84em; }
+    .ai-msg pre { background: rgba(15, 23, 42, 0.06); padding: 10px; border-radius: 10px; overflow-x: auto; margin: 8px 0; max-width: 100%; }
     .ai-msg pre code { background: none; padding: 0; }
 
-    /* ── INPUT AREA ── */
-    .ai-chat-input-area {
-      padding: 12px 14px;
+    /* ── COMPOSER ── */
+    .ai-chat-composer {
+      flex-shrink: 0;
       background: #fff;
       border-top: 1px solid var(--border-strong);
+    }
+
+    .ai-typing {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px 0;
+      font-size: 0.76rem;
+      color: var(--text3);
+      font-weight: 600;
+    }
+
+    .ai-typing-dots {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .ai-typing-dots span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #0891B2;
+      animation: ai-dot-bounce 1.2s infinite ease-in-out;
+    }
+
+    .ai-typing-dots span:nth-child(2) { animation-delay: 0.15s; }
+    .ai-typing-dots span:nth-child(3) { animation-delay: 0.3s; }
+
+    @keyframes ai-dot-bounce {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
+      40% { transform: translateY(-4px); opacity: 1; }
+    }
+
+    .ai-chat-input-area {
+      padding: 10px 12px 12px;
       display: flex;
       gap: 8px;
       align-items: flex-end;
-      flex-shrink: 0;
       width: 100%;
       box-sizing: border-box;
     }
 
     .ai-chat-input {
       flex: 1;
-      background: #F1F5F9;
+      min-width: 0;
+      background: #F8FAFC;
       border: 1.5px solid #E2E8F0;
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 10px 14px;
       font-family: inherit;
       font-size: 0.92rem;
       outline: none;
-      transition: border-color 0.2s, background 0.2s;
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
       resize: none;
-      min-height: 42px;
+      min-height: 44px;
       max-height: 120px;
-      line-height: 1.4;
+      line-height: 1.45;
+      field-sizing: content;
     }
 
     .ai-chat-input:focus {
       border-color: #0891B2;
       background: #fff;
+      box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.12);
     }
 
     .ai-send-btn {
       background: linear-gradient(135deg, #0891B2, #1D4ED8);
       color: #fff;
       border: none;
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
       cursor: pointer;
       display: grid;
       place-items: center;
-      font-size: 16px;
-      transition: transform 0.2s, box-shadow 0.2s;
+      font-size: 1.1rem;
+      line-height: 1;
+      transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
       flex-shrink: 0;
     }
 
     .ai-send-btn:hover {
-      transform: scale(1.08);
-      box-shadow: 0 4px 12px rgba(8, 145, 178, 0.4);
+      transform: scale(1.05);
+      box-shadow: 0 4px 14px rgba(8, 145, 178, 0.35);
     }
 
-    .ai-typing {
-      font-size: 0.78rem;
-      color: var(--text3);
-      margin-left: 16px;
-      margin-bottom: 8px;
-      display: none;
+    .ai-send-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
     }
 
-    /* Fix layout for embedded views */
+    /* Embedded views */
     #aiChatMain,
     #aiSettingsPanel {
       display: flex;
@@ -2808,63 +3066,144 @@
       box-sizing: border-box;
     }
 
+    .ai-settings-panel {
+      flex-direction: column;
+      flex: 1;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .ai-settings-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .ai-settings-back {
+      background: #F1F5F9;
+      border: 1px solid var(--border-strong);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      cursor: pointer;
+      color: var(--text2);
+      font-size: 1rem;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+    }
+
+    .ai-settings-header span {
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .ai-settings-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .ai-settings-section {
+      margin-bottom: 18px;
+    }
+
+    .ai-settings-label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text2);
+    }
+
+    .ai-settings-hint {
+      font-size: 0.74rem;
+      color: var(--text3);
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+
+    .ai-settings-actions {
+      margin-top: 20px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .ai-advanced-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      padding: 8px 0;
+    }
+
+    .ai-advanced-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text2);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
     .ai-welcome {
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      padding: 24px 16px;
-      gap: 12px;
+      padding: 20px 14px;
+      gap: 10px;
+      max-width: 300px;
+      margin: 0 auto;
     }
 
     .ai-welcome-icon {
-      font-size: 40px;
-      animation: ai-float 3s ease-in-out infinite;
-    }
-
-    @keyframes ai-float {
-
-      0%,
-      100% {
-        transform: translateY(0);
-      }
-
-      50% {
-        transform: translateY(-10px);
-      }
+      font-size: 36px;
     }
 
     .ai-welcome h4 {
       font-family: 'Nunito', sans-serif;
       font-weight: 900;
-      font-size: 1.2rem;
+      font-size: 1.05rem;
       color: var(--text);
+      margin: 0;
     }
 
     .ai-welcome p {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--text2);
       line-height: 1.5;
+      margin: 0;
     }
 
     .ai-setup-options {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       width: 100%;
-      margin-top: 10px;
+      margin-top: 8px;
     }
 
-    @media (max-width: 600px) {
+    @media (min-width: 900px) and (max-width: 1199px) {
       .ai-chat-window {
-        width: 100%;
-        height: 100%;
-        bottom: 0;
-        right: 0;
-        border-radius: 0;
+        --ai-chat-width: min(380px, calc(100vw - 48px));
+        --ai-chat-height: min(580px, calc(100dvh - 100px));
+        right: 20px;
+        bottom: calc(84px + env(safe-area-inset-bottom, 0px));
       }
+    }
 
-      .ai-fab {
-        bottom: 110px;
+    @media (min-width: 1200px) {
+      .ai-chat-window {
+        --ai-chat-width: 440px;
+        --ai-chat-height: min(680px, calc(100dvh - 108px));
       }
     }
 
@@ -3427,53 +3766,39 @@
     }
 
     /* ── SIDEBAR E DICIONÁRIO ── */
-    /* Desktop: side-tab toggle button */
     .sidebar-toggle-btn {
       position: fixed;
-      left: 0;
-      top: 50%;
-      transform: translateY(-50%);
-      background: #fff;
-      border: 1px solid var(--border-strong);
-      border-left: none;
-      padding: 16px 12px;
-      border-radius: 0 16px 16px 0;
-      box-shadow: 4px 0 16px rgba(0, 0, 0, 0.08);
-      font-size: 1.5rem;
-      cursor: pointer;
-      z-index: 900;
-      transition: all 0.2s;
-    }
-
-    .sidebar-toggle-btn:hover {
-      background: #F8FAFC;
-      padding-left: 16px;
-    }
-
-    /* Mobile: pill FAB at bottom-left */
-    .sidebar-mobile-fab {
-      display: none;
-      position: fixed;
-      bottom: 20px;
-      left: 20px;
-      z-index: 201;
+      bottom: 24px;
+      left: 24px;
+      z-index: 200;
       background: linear-gradient(135deg, #6D28D9 0%, #9333EA 100%);
       color: #fff;
       border: none;
-      border-radius: 50px;
-      padding: 12px 20px;
+      border-radius: 999px;
+      padding: 10px 16px;
+      box-shadow: 0 8px 24px rgba(109, 40, 217, 0.28);
       font-family: 'Nunito', sans-serif;
-      font-weight: 900;
-      font-size: 0.95rem;
+      font-weight: 800;
+      font-size: 0.88rem;
       cursor: pointer;
-      box-shadow: 0 10px 30px rgba(109, 40, 217, 0.35);
+      display: flex;
       align-items: center;
       gap: 8px;
-      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .sidebar-mobile-fab:hover {
-      transform: scale(1.06) translateY(-3px);
+    .sidebar-toggle-icon {
+      font-size: 1.05rem;
+      line-height: 1;
+    }
+
+    .sidebar-toggle-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(109, 40, 217, 0.35);
+    }
+
+    .sidebar-mobile-fab {
+      display: none;
     }
 
     .sidebar {
@@ -3658,10 +3983,44 @@
     }
 
     @media (max-width: 899px) {
+      .sidebar-toggle-btn,
+      .ai-fab {
+        display: none !important;
+      }
+
+      .quick-dock {
+        display: flex;
+      }
+
+      .view.active {
+        padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px));
+      }
+
+      body.ai-chat-open {
+        overflow: hidden;
+      }
+
+      .toast {
+        bottom: calc(70px + env(safe-area-inset-bottom, 0px));
+      }
+
       .sidebar {
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
         width: 100% !important;
         max-width: none;
         min-width: unset;
+        max-height: min(76dvh, 620px);
+        height: auto;
+        border-radius: 20px 20px 0 0;
+        transform: translateY(100%);
+        box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.15);
+      }
+
+      .sidebar.open {
+        transform: translateY(0);
       }
 
       .sidebar-resizer {
@@ -3669,60 +4028,195 @@
       }
 
       .sidebar-content {
-        padding: 16px;
-        padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+        padding: 12px 14px;
+        padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
       }
 
       .sidebar-header {
-        padding: 16px 20px;
+        padding: 12px 16px;
       }
 
-      /* On mobile: hide side-tab, show FAB */
-      .sidebar-toggle-btn {
+      .sidebar-header h3 {
+        font-size: 0.95rem;
+      }
+
+      .sidebar-close {
+        width: 32px;
+        height: 32px;
+        font-size: 0.85rem;
+      }
+
+      #sidebar-home {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .util-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 14px 10px;
+        margin-bottom: 0;
+        gap: 8px;
+      }
+
+      .util-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 1.35rem;
+      }
+
+      .util-info h4 {
+        font-size: 0.78rem;
+      }
+
+      .util-info p {
         display: none;
       }
 
-      .sidebar-mobile-fab {
-        display: flex;
+      .sidebar-back-btn {
+        font-size: 0.78rem;
+        padding: 6px 10px;
+        margin-bottom: 12px;
       }
 
-      /* Galileu AI FAB stays at bottom-right */
-      .ai-fab {
-        bottom: 20px;
-        right: 20px;
+      .sidebar-view > h2 {
+        font-size: 1rem;
+        margin-bottom: 4px;
       }
 
-      /* Chat window as bottom sheet on mobile */
+      .sidebar-view > .modal-sub {
+        font-size: 0.78rem;
+        margin-bottom: 10px;
+      }
+
+      .sidebar-view .action-tabs {
+        margin: 10px 0 !important;
+      }
+
+      .sidebar-view .action-tab {
+        padding: 10px 8px;
+        font-size: 0.8rem;
+      }
+
+      #calcResult {
+        font-size: 2rem !important;
+      }
+
+      .sidebar-view .calc-input-group {
+        margin-bottom: 8px;
+      }
+
+      .sidebar-view .calc-input {
+        padding: 10px 12px 10px 34px;
+        font-size: 0.95rem;
+      }
+
+      #aiModelBadge,
+      .ai-model-badge {
+        display: none;
+      }
+
       .ai-chat-window {
+        --ai-chat-width: 100%;
+        --ai-chat-height: min(78dvh, 680px);
         top: auto;
         bottom: 0;
         left: 0;
         right: 0;
         width: 100%;
-        height: 92dvh;
-        max-height: 92dvh;
+        max-height: var(--ai-chat-height);
+        height: var(--ai-chat-height);
         border-radius: 20px 20px 0 0;
-        border: none;
-        border-top: 1px solid var(--border-strong);
+        box-shadow: 0 -16px 48px rgba(15, 23, 42, 0.18);
       }
 
-      .ai-chat-input-area {
-        padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+      .ai-chat-sheet-handle {
+        display: block;
+      }
+
+      .ai-chat-header {
+        padding: 10px 14px 12px;
+      }
+
+      .ai-chat-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 12px;
+        font-size: 1rem;
+      }
+
+      .ai-chat-title-wrap h3 {
+        font-size: 0.9rem;
+      }
+
+      .ai-chat-subtitle {
+        font-size: 0.68rem;
       }
 
       .ai-header-btn {
-        width: 40px;
-        height: 40px;
-        font-size: 16px;
+        width: 32px;
+        height: 32px;
+        font-size: 14px;
+        border-radius: 9px;
+      }
+
+      .ai-chat-tabs {
+        padding: 6px 10px;
+      }
+
+      .ai-chat-tab {
+        padding: 5px 9px;
+        font-size: 0.7rem;
+        max-width: 130px;
+      }
+
+      .ai-chat-messages {
+        padding: 12px 10px;
+        gap: 8px;
+      }
+
+      .ai-msg {
+        font-size: 0.86rem;
+        padding: 10px 12px;
+        max-width: 92%;
+      }
+
+      .ai-chat-input-area {
+        padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
       }
 
       .ai-send-btn {
-        width: 46px;
-        height: 46px;
+        width: 40px;
+        height: 40px;
       }
 
       .ai-chat-input {
+        min-height: 40px;
+        padding: 9px 12px;
         font-size: 16px;
+      }
+
+      .ai-welcome {
+        padding: 16px 12px;
+      }
+
+      .ai-welcome-icon {
+        font-size: 30px;
+      }
+
+      .ai-welcome h4 {
+        font-size: 0.98rem;
+      }
+
+      .ai-settings-body {
+        padding: 14px;
+        padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .dict-search-form {
+        margin-bottom: 6px;
       }
     }
 
@@ -4066,19 +4560,15 @@
     </div>
   </div>
 
-  <!-- ══════════ MODAL ESCOLHA MATÉRIA ══════════ -->
-  <div class="modal-overlay" id="escolhaMateriaModal" style="display:none">
-    <div class="modal-box" style="text-align: center;">
-      <h2>📚 Escolha a Matéria</h2>
-      <p class="modal-sub" style="margin-bottom: 24px;">Qual matéria você deseja estudar?</p>
-      <div style="display: flex; gap: 12px; margin-bottom: 12px;">
-        <button class="btn btn-primary" onclick="window.location.href='content/historia.html'"
-          style="background: #FF9F1C; flex: 1;">História</button>
-        <button class="btn btn-primary" onclick="window.location.href='content/redacao.html'"
-          style="background: #9B59B6; flex: 1;">Redação</button>
+  <!-- ══════════ MODAL ESCOLHA DE PROVA (mesmo dia) ══════════ -->
+  <div class="modal-overlay" id="provaEscolhaModal" style="display:none">
+    <div class="modal-box">
+      <h2 id="provaEscolhaTitle">📚 Qual prova você quer revisar?</h2>
+      <p class="modal-sub" id="provaEscolhaSub">Escolha a matéria para abrir o resumo.</p>
+      <div class="prova-escolha-list" id="provaEscolhaList"></div>
+      <div class="modal-actions" style="margin-top:16px">
+        <button class="btn btn-secondary" onclick="closeModal('provaEscolhaModal')" style="width:100%">Cancelar</button>
       </div>
-      <button class="btn btn-secondary" onclick="closeModal('escolhaMateriaModal')"
-        style="width: 100%;">Cancelar</button>
     </div>
   </div>
 
@@ -4598,140 +5088,284 @@
     const provasRaw = [
       {
         "id": 0,
-        "materia": "Filosofia",
-        "emoji": "🧠",
-        "dia": "17",
-        "mes": "Abr",
-        "dateISO": "2026-04-17",
-        "trimestre": "2º Bimestre",
-        "link": "content/filosofia.html",
-        "conteudo": ["Resumo e quiz na página dedicada."],
-        "resumo": "",
-        "quiz": []
+        "materia": "História",
+        "emoji": "📜",
+        "dia": "22",
+        "mes": "Jun",
+        "dateISO": "2026-06-22",
+        "trimestre": "2º Trimestre",
+        "link": "content/historia.html",
+        "conteudo": ["Conteúdo a preencher"],
+        "resumo": "Resumo a preencher.",
+        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
       },
       {
         "id": 1,
-        "materia": "Arte",
-        "emoji": "🎨",
-        "dia": "24",
-        "mes": "Abr",
-        "dateISO": "2026-04-24",
-        "trimestre": "2º Bimestre",
-        "conteudo": ["Conteúdo a preencher"],
-        "resumo": "Resumo a preencher.",
-        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
-      },
-      {
-        "id": 2,
-        "materia": "Matemática",
-        "emoji": "➕",
-        "dia": "27",
-        "mes": "Abr",
-        "dateISO": "2026-04-27",
-        "trimestre": "2º Bimestre",
-        "link": "content/matematica.html",
-        "conteudo": ["Conteúdo a preencher"],
-        "resumo": "Resumo a preencher.",
-        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
-      },
-      {
-        "id": 3,
         "materia": "Português",
         "emoji": "📖",
-        "dia": "28",
-        "mes": "Abr",
-        "dateISO": "2026-04-28",
-        "trimestre": "2º Bimestre",
+        "dia": "23",
+        "mes": "Jun",
+        "dateISO": "2026-06-23",
+        "trimestre": "2º Trimestre",
         "link": "content/portugues.html",
         "conteudo": ["Conteúdo a preencher"],
         "resumo": "Resumo a preencher.",
         "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
       },
       {
-        "id": 4,
-        "materia": "Física",
-        "emoji": "⚛️",
-        "dia": "29",
-        "mes": "Abr",
-        "dateISO": "2026-04-29",
-        "trimestre": "2º Bimestre",
-        "link": "content/fisica.html",
-        "conteudo": ["Conteúdo a preencher"],
-        "resumo": "Resumo a preencher.",
-        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
-      },
-      {
-        "id": 5,
-        "materia": "Biologia",
-        "emoji": "🧬",
-        "dia": "30",
-        "mes": "Abr",
-        "dateISO": "2026-04-30",
-        "trimestre": "2º Bimestre",
-        "link": "content/biologia.html",
-        "conteudo": ["Resumo e quiz na página dedicada."],
-        "resumo": "",
-        "quiz": []
-      },
-      {
-        "id": 6,
-        "materia": "Redação e História",
-        "emoji": "✍️",
-        "dia": "4",
-        "mes": "Mai",
-        "dateISO": "2026-05-04",
-        "trimestre": "2º Bimestre",
-        "conteudo": ["Conteúdo a preencher"],
-        "resumo": "Resumo a preencher.",
-        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
-      },
-      {
-        "id": 7,
-        "materia": "Geografia",
-        "emoji": "🌍",
-        "dia": "5",
-        "mes": "Mai",
-        "dateISO": "2026-05-05",
-        "trimestre": "2º Bimestre",
-        "link": "content/geografia.html",
-        "conteudo": ["Conteúdo a preencher"],
-        "resumo": "Resumo a preencher.",
-        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
-      },
-      {
-        "id": 8,
+        "id": 2,
         "materia": "Literatura",
         "emoji": "📚",
-        "dia": "6",
-        "mes": "Mai",
-        "dateISO": "2026-05-06",
-        "trimestre": "2º Bimestre",
+        "dia": "24",
+        "mes": "Jun",
+        "dateISO": "2026-06-24",
+        "trimestre": "2º Trimestre",
         "link": "content/literatura.html",
         "conteudo": ["Conteúdo a preencher"],
         "resumo": "Resumo a preencher.",
         "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
       },
       {
-        "id": 9,
+        "id": 3,
+        "materia": "Biologia",
+        "emoji": "🧬",
+        "dia": "25",
+        "mes": "Jun",
+        "dateISO": "2026-06-25",
+        "trimestre": "2º Trimestre",
+        "link": "content/biologia.html",
+        "conteudo": ["Conteúdo a preencher"],
+        "resumo": "Resumo a preencher.",
+        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
+      },
+      {
+        "id": 4,
+        "materia": "Matemática",
+        "emoji": "➕",
+        "dia": "26",
+        "mes": "Jun",
+        "dateISO": "2026-06-26",
+        "trimestre": "2º Trimestre",
+        "link": "content/matematica.html",
+        "conteudo": ["Conteúdo a preencher"],
+        "resumo": "Resumo a preencher.",
+        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
+      },
+      {
+        "id": 5,
+        "materia": "Redação",
+        "emoji": "✍️",
+        "dia": "29",
+        "mes": "Jun",
+        "dateISO": "2026-06-29",
+        "trimestre": "2º Trimestre",
+        "link": "content/redacao.html",
+        "conteudo": ["Conteúdo a preencher"],
+        "resumo": "Resumo a preencher.",
+        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
+      },
+      {
+        "id": 6,
+        "materia": "Geografia",
+        "emoji": "🌍",
+        "dia": "30",
+        "mes": "Jun",
+        "dateISO": "2026-06-30",
+        "trimestre": "2º Trimestre",
+        "link": "content/geografia.html",
+        "conteudo": ["Conteúdo a preencher"],
+        "resumo": "Resumo a preencher.",
+        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
+      },
+      {
+        "id": 7,
+        "materia": "Física",
+        "emoji": "⚛️",
+        "dia": "1",
+        "mes": "Jul",
+        "dateISO": "2026-07-01",
+        "trimestre": "2º Trimestre",
+        "link": "content/fisica.html",
+        "conteudo": ["Conteúdo a preencher"],
+        "resumo": "Resumo a preencher.",
+        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
+      },
+      {
+        "id": 8,
         "materia": "Inglês",
         "emoji": "🌎",
-        "dia": "7",
-        "mes": "Mai",
-        "dateISO": "2026-05-07",
-        "trimestre": "2º Bimestre",
+        "dia": "2",
+        "mes": "Jul",
+        "dateISO": "2026-07-02",
+        "trimestre": "2º Trimestre",
         "link": "content/ingles.html",
         "conteudo": ["Conteúdo a preencher"],
         "resumo": "Resumo a preencher.",
         "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
       },
       {
-        "id": 10,
+        "id": 9,
         "materia": "Química",
         "emoji": "🧪",
-        "dia": "8",
-        "mes": "Mai",
-        "dateISO": "2026-05-08",
-        "trimestre": "2º Bimestre",
+        "dia": "3",
+        "mes": "Jul",
+        "dateISO": "2026-07-03",
+        "trimestre": "2º Trimestre",
+        "link": "content/quimica.html",
+        "conteudo": ["Conteúdo a preencher"],
+        "resumo": "Resumo a preencher.",
+        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
+      },
+      {
+        "id": 10,
+        "materia": "Matemática",
+        "emoji": "➕",
+        "dia": "10",
+        "mes": "Ago",
+        "dateISO": "2026-08-10",
+        "trimestre": "2º Trimestre",
+        "link": "content/matematica.html",
+        "conteudo": ["Conteúdo a preencher"],
+        "resumo": "Resumo a preencher.",
+        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
+      },
+      {
+        "id": 11,
+        "materia": "Português",
+        "emoji": "📖",
+        "dia": "11",
+        "mes": "Ago",
+        "dateISO": "2026-08-11",
+        "trimestre": "2º Trimestre",
+        "link": "content/portugues.html",
+        "conteudo": ["Conteúdo a preencher"],
+        "resumo": "Resumo a preencher.",
+        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
+      },
+      {
+        "id": 12,
+        "materia": "Inglês",
+        "emoji": "🌎",
+        "dia": "12",
+        "mes": "Ago",
+        "dateISO": "2026-08-12",
+        "trimestre": "2º Trimestre",
+        "link": "content/ingles.html",
+        "conteudo": ["Conteúdo a preencher"],
+        "resumo": "Resumo a preencher.",
+        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
+      },
+      {
+        "id": 19,
+        "materia": "Literatura",
+        "emoji": "📚",
+        "dia": "12",
+        "mes": "Ago",
+        "dateISO": "2026-08-12",
+        "trimestre": "2º Trimestre",
+        "link": "content/literatura.html",
+        "conteudo": ["Conteúdo a preencher"],
+        "resumo": "Resumo a preencher.",
+        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
+      },
+      {
+        "id": 13,
+        "materia": "Arte",
+        "emoji": "🎨",
+        "dia": "13",
+        "mes": "Ago",
+        "dateISO": "2026-08-13",
+        "trimestre": "2º Trimestre",
+        "conteudo": ["Conteúdo a preencher"],
+        "resumo": "Resumo a preencher.",
+        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
+      },
+      {
+        "id": 20,
+        "materia": "Geografia",
+        "emoji": "🌍",
+        "dia": "13",
+        "mes": "Ago",
+        "dateISO": "2026-08-13",
+        "trimestre": "2º Trimestre",
+        "link": "content/geografia.html",
+        "conteudo": ["Conteúdo a preencher"],
+        "resumo": "Resumo a preencher.",
+        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
+      },
+      {
+        "id": 14,
+        "materia": "Filosofia",
+        "emoji": "🧠",
+        "dia": "14",
+        "mes": "Ago",
+        "dateISO": "2026-08-14",
+        "trimestre": "2º Trimestre",
+        "link": "content/filosofia.html",
+        "conteudo": ["Conteúdo a preencher"],
+        "resumo": "Resumo a preencher.",
+        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
+      },
+      {
+        "id": 15,
+        "materia": "História",
+        "emoji": "📜",
+        "dia": "17",
+        "mes": "Ago",
+        "dateISO": "2026-08-17",
+        "trimestre": "2º Trimestre",
+        "link": "content/historia.html",
+        "conteudo": ["Conteúdo a preencher"],
+        "resumo": "Resumo a preencher.",
+        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
+      },
+      {
+        "id": 21,
+        "materia": "Redação",
+        "emoji": "✍️",
+        "dia": "17",
+        "mes": "Ago",
+        "dateISO": "2026-08-17",
+        "trimestre": "2º Trimestre",
+        "link": "content/redacao.html",
+        "conteudo": ["Conteúdo a preencher"],
+        "resumo": "Resumo a preencher.",
+        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
+      },
+      {
+        "id": 16,
+        "materia": "Biologia",
+        "emoji": "🧬",
+        "dia": "18",
+        "mes": "Ago",
+        "dateISO": "2026-08-18",
+        "trimestre": "2º Trimestre",
+        "link": "content/biologia.html",
+        "conteudo": ["Conteúdo a preencher"],
+        "resumo": "Resumo a preencher.",
+        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
+      },
+      {
+        "id": 17,
+        "materia": "Física",
+        "emoji": "⚛️",
+        "dia": "26",
+        "mes": "Ago",
+        "dateISO": "2026-08-26",
+        "trimestre": "2º Trimestre",
+        "link": "content/fisica.html",
+        "conteudo": ["Conteúdo a preencher"],
+        "resumo": "Resumo a preencher.",
+        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
+      },
+      {
+        "id": 18,
+        "materia": "Química",
+        "emoji": "🧪",
+        "dia": "28",
+        "mes": "Ago",
+        "dateISO": "2026-08-28",
+        "trimestre": "2º Trimestre",
         "link": "content/quimica.html",
         "conteudo": ["Conteúdo a preencher"],
         "resumo": "Resumo a preencher.",
@@ -4770,7 +5404,7 @@
     /* ===DATA_END=== */
 
     const LS_KEY = 'galileu_data';
-    const DATA_VERSION = 14;
+    const DATA_VERSION = 16;
 
     function saveToStorage() {
       const deveresStatus = {};
@@ -5003,25 +5637,104 @@
       strip.innerHTML = html;
     }
 
-    function getProvaTemplate(p) {
-      const st = provaStatus(p);
+    function getProvaGroupTemplate(group) {
+      const p = group[0];
+      const st = provaGroupStatus(group);
       const chipClass = { passed: 'chip-passed', today: 'chip-today', tomorrow: 'chip-tomorrow', soon: 'chip-soon', ok: 'chip-ok' }[st];
-      const chipLabel = { passed: 'Passou', today: 'HOJE!', tomorrow: 'Amanhã', soon: 'Em breve', ok: 'OK' }[st];
+      const chipLabel = group.length > 1
+        ? `${group.length} provas`
+        : { passed: 'Passou', today: 'HOJE!', tomorrow: 'Amanhã', soon: 'Em breve', ok: 'OK' }[st];
       const dateBg = { passed: 'rgba(148,163,184,0.08)', today: 'rgba(245,158,11,0.08)', tomorrow: 'rgba(234,88,12,0.06)', soon: 'rgba(236,72,153,0.06)', ok: 'rgba(16,185,129,0.06)' }[st];
       const dateColor = { passed: '#94A3B8', today: '#B45309', tomorrow: '#C2410C', soon: '#EC4899', ok: '#059669' }[st];
+      const dual = group.length > 1;
+      const title = dual
+        ? group.map(g => `${g.emoji} ${escHtml(g.materia)}`).join(' · ')
+        : `${p.emoji} ${escHtml(p.materia)}`;
+      const click = dual ? `openProvaDia('${provaDateKey(p)}')` : `openProva(${p.id})`;
 
       return `
-    <div class="prova-card status-${st}" onclick="openProva(${p.id})">
+    <div class="prova-card status-${st}${dual ? ' prova-card--dual' : ''}" onclick="${click}">
       <div class="prova-date-box" style="background:${dateBg}; border-color:transparent">
         <div class="prova-day" style="color:${dateColor}">${p.dia}</div>
         <div class="prova-month" style="color:${dateColor}">${p.mes}</div>
       </div>
       <div class="prova-info">
-        <h3>${p.emoji} ${p.materia}</h3>
+        <h3>${title}</h3>
         <p>${p.trimestre || p.bimestre || '1º Trimestre'}</p>
       </div>
       <div class="prova-chip ${chipClass}">${chipLabel}</div>
     </div>`;
+    }
+
+    function provasNoMesmoDia(p) {
+      const key = provaDateKey(p);
+      return provas.filter(x => provaDateKey(x) === key);
+    }
+
+    function provaGroupStatus(group) {
+      const priority = ['today', 'tomorrow', 'soon', 'ok', 'passed'];
+      for (const st of priority) {
+        if (group.some(x => provaStatus(x) === st)) return st;
+      }
+      return 'ok';
+    }
+
+    function groupProvasByDate(list) {
+      const order = [];
+      const map = new Map();
+      list.forEach(p => {
+        const k = provaDateKey(p);
+        if (!map.has(k)) {
+          map.set(k, []);
+          order.push(k);
+        }
+        map.get(k).push(p);
+      });
+      return order.map(k => map.get(k));
+    }
+
+    function navigateToProvaResumo(p) {
+      if (!p) return;
+      closeModal('provaEscolhaModal');
+      if (p.link) {
+        window.location.href = p.link;
+        return;
+      }
+      showToast('Conteúdo ainda não foi adicionado');
+    }
+
+    function pickProvaResumo(id) {
+      navigateToProvaResumo(provas.find(x => x.id === id));
+    }
+
+    function showProvaEscolhaModal(dayProvas) {
+      const modal = document.getElementById('provaEscolhaModal');
+      const listEl = document.getElementById('provaEscolhaList');
+      const subEl = document.getElementById('provaEscolhaSub');
+      if (!modal || !listEl || !dayProvas.length) return;
+      const p0 = dayProvas[0];
+      subEl.textContent = `${dayProvas.length} provas no dia ${p0.dia} de ${p0.mes} — escolha uma para abrir o resumo.`;
+      listEl.innerHTML = dayProvas.map(p => {
+        const color = subColors[p.materia] || '#4F46E5';
+        return `<button type="button" class="prova-escolha-btn" style="--prova-color:${color}" onclick="pickProvaResumo(${p.id})">
+          <span class="prova-escolha-emoji" aria-hidden="true">${p.emoji}</span>
+          <span class="prova-escolha-label">${escHtml(p.materia)}</span>
+        </button>`;
+      }).join('');
+      modal.style.display = 'flex';
+    }
+
+    function openProvaDia(dateKey) {
+      const dayProvas = provas.filter(p => provaDateKey(p) === dateKey);
+      if (dayProvas.length > 1) {
+        showProvaEscolhaModal(dayProvas);
+        return;
+      }
+      if (dayProvas.length === 1) navigateToProvaResumo(dayProvas[0]);
+    }
+
+    function getProvaTemplate(p) {
+      return getProvaGroupTemplate([p]);
     }
 
     function renderHorarioProvas() {
@@ -5034,22 +5747,23 @@
       let html = '';
 
       const monthMap = {};
-      upcoming.forEach(p => {
-        if (!monthMap[p.mes]) monthMap[p.mes] = [];
-        monthMap[p.mes].push(p);
+      groupProvasByDate(upcoming).forEach(group => {
+        const mes = group[0].mes;
+        if (!monthMap[mes]) monthMap[mes] = [];
+        monthMap[mes].push(group);
       });
 
-      Object.entries(monthMap).forEach(([mes, list]) => {
+      Object.entries(monthMap).forEach(([mes, groups]) => {
         html += `<div class="prova-month-group">
           <div class="prova-month-label">${mes}</div>
-          <div class="prova-grid">${list.map(getProvaTemplate).join('')}</div>
+          <div class="prova-grid">${groups.map(getProvaGroupTemplate).join('')}</div>
         </div>`;
       });
 
       if (passed.length > 0) {
         html += `<div class="prova-month-group">
           <div class="prova-month-label" style="opacity:0.5">Já realizadas</div>
-          <div class="prova-grid">${passed.map(getProvaTemplate).join('')}</div>
+          <div class="prova-grid">${groupProvasByDate(passed).map(getProvaGroupTemplate).join('')}</div>
         </div>`;
       }
 
@@ -5073,24 +5787,23 @@
 
       // Group upcoming by month
       const monthMap = {};
-      upcoming.forEach(p => {
-        const key = p.mes;
-        if (!monthMap[key]) monthMap[key] = [];
-        monthMap[key].push(p);
+      groupProvasByDate(upcoming).forEach(group => {
+        const mes = group[0].mes;
+        if (!monthMap[mes]) monthMap[mes] = [];
+        monthMap[mes].push(group);
       });
 
-      Object.entries(monthMap).forEach(([mes, list]) => {
+      Object.entries(monthMap).forEach(([mes, groups]) => {
         html += `<div class="prova-month-group">
           <div class="prova-month-label">${mes}</div>
-          <div class="prova-grid">${list.map(getProvaTemplate).join('')}</div>
+          <div class="prova-grid">${groups.map(getProvaGroupTemplate).join('')}</div>
         </div>`;
       });
 
-      // Passed provas as a collapsed group
       if (passed.length > 0) {
         html += `<div class="prova-month-group">
           <div class="prova-month-label" style="opacity:0.5">Já realizadas</div>
-          <div class="prova-grid">${passed.map(getProvaTemplate).join('')}</div>
+          <div class="prova-grid">${groupProvasByDate(passed).map(getProvaGroupTemplate).join('')}</div>
         </div>`;
       }
 
@@ -5104,17 +5817,12 @@
     function openProva(id) {
       selectedProva = provas.find(p => p.id === id);
       if (!selectedProva) return;
-
-      if (selectedProva.materia === "Redação e História") {
-        document.getElementById('escolhaMateriaModal').style.display = 'flex';
+      const dayProvas = provasNoMesmoDia(selectedProva);
+      if (dayProvas.length > 1) {
+        showProvaEscolhaModal(dayProvas);
         return;
       }
-
-      if (selectedProva.link) {
-        window.location.href = selectedProva.link;
-        return;
-      }
-      showToast('Conteúdo ainda não foi adicionado');
+      navigateToProvaResumo(selectedProva);
     }
 
     function selectTab(btn, name) {
@@ -5560,7 +6268,7 @@
     }
 
     function closeAllModals() {
-      ['loginModal', 'avisoModal', 'deverModal', 'deverDetailModal', 'quizModal', 'conteudoModal', 'scheduleModal', 'escolhaMateriaModal', 'calculadoraModal', 'addNotaModal'].forEach(id => {
+      ['loginModal', 'avisoModal', 'deverModal', 'deverDetailModal', 'quizModal', 'conteudoModal', 'scheduleModal', 'provaEscolhaModal', 'calculadoraModal', 'addNotaModal'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.style.display = 'none';
       });
@@ -5649,6 +6357,34 @@
       renderAIChatTabs();
     }
 
+    function scrollAIChatToBottom() {
+      const container = document.getElementById('aiChatMessages');
+      if (!container) return;
+      requestAnimationFrame(() => {
+        container.scrollTop = container.scrollHeight;
+      });
+    }
+
+    function resizeAIChatInput(el) {
+      if (!el) return;
+      el.style.height = 'auto';
+      el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+    }
+
+    function handleAIChatKeydown(e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendAIMessage();
+      }
+    }
+
+    function getAIEmptyStateHTML() {
+      return `<div class="ai-empty-state">
+        <div class="ai-empty-icon">📚</div>
+        <p>Pergunte sobre matérias, provas ou atividades do Colégio Galileu.</p>
+      </div>`;
+    }
+
     function renderAIChatTabs() {
       const container = document.getElementById('aiChatTabs');
       if (!container) return;
@@ -5706,7 +6442,7 @@
         if (!aiConfig.setupDone) {
           showAIWelcome();
         } else {
-          container.innerHTML = '<div class="ai-msg bot">Olá! Eu sou o assistente do Galileu. Como posso te ajudar com os estudos hoje?</div>';
+          container.innerHTML = getAIEmptyStateHTML();
         }
         return;
       }
@@ -5721,10 +6457,12 @@
         }
         container.appendChild(div);
       });
-      container.scrollTop = container.scrollHeight;
+      scrollAIChatToBottom();
     }
 
     function openAIChat() {
+      document.body.classList.add('ai-chat-open');
+      document.getElementById('quickDockAi')?.classList.add('is-active');
       document.getElementById('aiChatWindow').style.display = 'flex';
       if (aiChats.length === 0) {
         newAIChat();
@@ -5740,6 +6478,8 @@
 
     function closeAIChat() {
       document.getElementById('aiChatWindow').style.display = 'none';
+      document.body.classList.remove('ai-chat-open');
+      document.getElementById('quickDockAi')?.classList.remove('is-active');
     }
 
     function newAIChat() {
@@ -5895,12 +6635,11 @@
 
       addAIMessage(text, 'user');
       input.value = '';
+      resizeAIChatInput(input);
 
       const typing = document.getElementById('aiTyping');
-      typing.style.display = 'block';
-
-      const messagesContainer = document.getElementById('aiChatMessages');
-      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+      typing.style.display = 'flex';
+      scrollAIChatToBottom();
 
       let selectedModel = aiConfig.model || 'google/gemma-4-26b-a4b-it';
       if (selectedModel === 'custom' && aiConfig.customModel) {
@@ -5983,24 +6722,26 @@
         addAIMessage("Ops! Tive um problema ao me conectar. Detalhe: " + error.message, 'bot');
       } finally {
         typing.style.display = 'none';
-        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        scrollAIChatToBottom();
       }
     }
 
     function addAIMessage(text, side) {
       const container = document.getElementById('aiChatMessages');
+      const empty = container.querySelector('.ai-empty-state, .ai-welcome');
+      if (empty) empty.remove();
+
       const div = document.createElement('div');
       div.className = `ai-msg ${side}`;
 
       if (side === 'bot') {
-        // Usa fallback try-catch caso o marked dê problema ou não tenha carregado a tempo
         try { div.innerHTML = marked.parse(text); } catch (e) { div.textContent = text; }
       } else {
         div.textContent = text;
       }
 
       container.appendChild(div);
-      container.scrollTop = container.scrollHeight;
+      scrollAIChatToBottom();
 
       // Salva no histórico da aba atual
       const chat = aiChats.find(c => c.id === currentChatId);
@@ -6148,9 +6889,13 @@
       if (isOpen) {
         sidebar.classList.remove('open');
         overlay.classList.remove('active');
+        document.body.classList.remove('sidebar-open');
+        document.getElementById('quickDockUtils')?.classList.remove('is-active');
       } else {
         sidebar.classList.add('open');
         overlay.classList.add('active');
+        document.body.classList.add('sidebar-open');
+        document.getElementById('quickDockUtils')?.classList.add('is-active');
         openSidebarView('home');
       }
     }
@@ -6309,16 +7054,33 @@
   </div>
 
   <!-- ══════════ GALILEU AI ══════════ -->
-  <button class="ai-fab" onclick="openAIChat()">
-    <span>✨ Galileu AI</span>
+  <nav class="quick-dock" id="quickDock" aria-label="Atalhos rápidos">
+    <button type="button" class="quick-dock-btn quick-dock-btn--utils" id="quickDockUtils" onclick="toggleSidebar()" aria-label="Utilitários">
+      <span class="quick-dock-icon" aria-hidden="true">🧰</span>
+      <span class="quick-dock-label">Utilitários</span>
+    </button>
+    <button type="button" class="quick-dock-btn quick-dock-btn--ai" id="quickDockAi" onclick="openAIChat()" aria-label="Galileu AI">
+      <span class="quick-dock-icon" aria-hidden="true">✨</span>
+      <span class="quick-dock-label">Galileu AI</span>
+    </button>
+  </nav>
+
+  <button class="ai-fab" onclick="openAIChat()" aria-label="Galileu AI">
+    <span class="ai-fab-icon" aria-hidden="true">✨</span>
+    <span class="ai-fab-label">Galileu AI</span>
   </button>
 
-  <div class="ai-chat-window" id="aiChatWindow">
+  <div class="ai-chat-window" id="aiChatWindow" role="dialog" aria-label="Galileu AI">
+    <div class="ai-chat-sheet-handle" aria-hidden="true"></div>
     <div class="ai-chat-header">
-      <h3>✨ Galileu AI <span
-          style="font-size: 0.6rem; background: rgba(255,255,255,0.25); padding: 2px 7px; border-radius: 10px; margin-left: 6px; text-transform: uppercase; font-weight: 800; letter-spacing: 0.5px;"
-          id="aiModelBadge">TESTE</span>
-      </h3>
+      <div class="ai-chat-brand">
+        <div class="ai-chat-avatar" aria-hidden="true">✨</div>
+        <div class="ai-chat-title-wrap">
+          <h3>Galileu AI</h3>
+          <p class="ai-chat-subtitle">Tutor escolar do Colégio</p>
+        </div>
+        <span class="ai-model-badge" id="aiModelBadge">TESTE</span>
+      </div>
       <div class="ai-header-btns">
         <button class="ai-header-btn" id="aiBtnNew" onclick="newAIChat()" title="Novo Chat">＋</button>
         <button class="ai-header-btn" id="aiBtnSettings" onclick="openAISettings()" title="Configurações">⚙️</button>
@@ -6326,111 +7088,97 @@
       </div>
     </div>
 
-    <!-- Vista principal: chat -->
-    <div id="aiChatMain">
-      <div class="ai-chat-tabs" id="aiChatTabs"></div>
-      <div class="ai-chat-messages" id="aiChatMessages">
-        <div class="ai-msg bot">Olá! Eu sou o assistente do Galileu. Como posso te ajudar com os estudos hoje?</div>
-      </div>
-      <div class="ai-typing" id="aiTyping">Galileu está pensando...</div>
-      <div class="ai-chat-input-area">
-        <input type="text" class="ai-chat-input" id="aiChatInput" placeholder="Pergunte qualquer coisa..."
-          onkeydown="if(event.key==='Enter')sendAIMessage()">
-        <button class="ai-send-btn" onclick="sendAIMessage()">✈️</button>
-      </div>
-    </div>
-
-    <!-- Vista: Configurações (dentro do chat) -->
-    <div id="aiSettingsPanel" style="display:none; flex-direction:column; flex:1; overflow:hidden;">
-      <div
-        style="padding:16px 20px; border-bottom:1px solid var(--border-light); display:flex; align-items:center; gap:12px;">
-        <button onclick="closeAISettings()"
-          style="background:none;border:none;font-size:1.2rem;cursor:pointer;color:var(--text3);line-height:1;">←</button>
-        <span style="font-weight:800; font-size:1rem;">Configurações da IA</span>
-      </div>
-      <div style="flex:1; overflow-y:auto; padding:20px;">
-
-        <!-- Modo de resposta -->
-        <div class="form-group" style="margin-bottom:20px;">
-          <label
-            style="display:block; margin-bottom:8px; font-size:0.8rem; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; color:var(--text2);">Modo
-            de Resposta</label>
-          <div style="display: flex; gap: 10px;">
-            <button id="btnAiConcise" class="btn btn-secondary" style="flex:1"
-              onclick="setAIStyle('concise')">Concisa</button>
-            <button id="btnAiDetailed" class="btn btn-secondary" style="flex:1"
-              onclick="setAIStyle('detailed')">Detalhada</button>
+    <div class="ai-chat-body">
+      <div id="aiChatMain" class="ai-chat-main">
+        <div class="ai-chat-tabs" id="aiChatTabs"></div>
+        <div class="ai-chat-messages" id="aiChatMessages">
+          <div class="ai-empty-state">
+            <div class="ai-empty-icon">📚</div>
+            <p>Pergunte sobre matérias, provas ou atividades do Colégio Galileu.</p>
           </div>
         </div>
-
-        <!-- Prompt personalizado -->
-        <div class="form-group" style="margin-bottom:24px;">
-          <label
-            style="display:block; margin-bottom:6px; font-size:0.8rem; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; color:var(--text2);">Prompt
-            Personalizado</label>
-          <textarea id="aiCustomPrompt" class="form-input"
-            placeholder="Ex: Responda sempre em tópicos, use exemplos práticos, seja motivador..." rows="4"
-            style="width:100%; box-sizing:border-box; resize:vertical; min-height:90px;"></textarea>
-          <p style="font-size:0.75rem; color:var(--text3); margin-top:6px;">Acrescenta instruções extras ao
-            comportamento da IA. O código base ainda prevalece.</p>
+        <div class="ai-chat-composer">
+          <div class="ai-typing" id="aiTyping">
+            <span class="ai-typing-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+            Galileu está pensando...
+          </div>
+          <div class="ai-chat-input-area">
+            <textarea class="ai-chat-input" id="aiChatInput" rows="1" placeholder="Pergunte sobre suas matérias..."
+              onkeydown="handleAIChatKeydown(event)" oninput="resizeAIChatInput(this)"></textarea>
+            <button class="ai-send-btn" id="aiSendBtn" onclick="sendAIMessage()" aria-label="Enviar">↑</button>
+          </div>
         </div>
+      </div>
 
-        <!-- Botão Configurações Avançadas -->
-        <div id="aiAdvancedLockSection" style="border-top:1px solid var(--border-light); padding-top:20px;">
-          <div id="aiAdvancedToggleBtn" onclick="showAdvancedPasswordInput()"
-            style="display:flex; align-items:center; justify-content:space-between; cursor:pointer; padding:8px 0;">
-            <div style="display:flex; align-items:center; gap:8px;">
-              <span>⚡</span>
-              <span
-                style="font-size:0.9rem; font-weight:800; color:var(--text2); text-transform:uppercase; letter-spacing:0.5px;">Configurações
-                Avançadas</span>
+      <div id="aiSettingsPanel" class="ai-settings-panel" style="display:none;">
+        <div class="ai-settings-header">
+          <button type="button" class="ai-settings-back" onclick="closeAISettings()" aria-label="Voltar">←</button>
+          <span>Configurações da IA</span>
+        </div>
+        <div class="ai-settings-body">
+
+          <div class="ai-settings-section">
+            <label class="ai-settings-label">Modo de Resposta</label>
+            <div style="display:flex; gap:10px;">
+              <button id="btnAiConcise" class="btn btn-secondary" style="flex:1"
+                onclick="setAIStyle('concise')">Concisa</button>
+              <button id="btnAiDetailed" class="btn btn-secondary" style="flex:1"
+                onclick="setAIStyle('detailed')">Detalhada</button>
             </div>
-            <span id="aiAdvancedLockIcon" style="font-size:1.1rem;">🔒</span>
           </div>
 
-          <div id="aiAdvancedPasswordRow" style="display:none; gap:8px; margin-top:12px;">
-            <input type="password" id="aiAdvancedPwd" class="form-input" placeholder="Senha..." style="flex:1;"
-              onkeydown="if(event.key==='Enter')tryUnlockAdvanced()">
-            <button class="btn btn-secondary" onclick="tryUnlockAdvanced()">Entrar</button>
+          <div class="ai-settings-section">
+            <label class="ai-settings-label" for="aiCustomPrompt">Prompt Personalizado</label>
+            <textarea id="aiCustomPrompt" class="form-input"
+              placeholder="Ex: Responda sempre em tópicos, use exemplos práticos, seja motivador..." rows="4"
+              style="width:100%; box-sizing:border-box; resize:vertical; min-height:90px;"></textarea>
+            <p class="ai-settings-hint">Acrescenta instruções extras ao comportamento da IA. O código base ainda prevalece.</p>
           </div>
-          <p id="aiAdvancedPwdError" style="font-size:0.75rem; color:#dc2626; margin-top:6px; display:none;">Senha
-            incorreta.</p>
-        </div>
 
-        <!-- Configurações avançadas (desbloqueadas) -->
-        <div id="aiAdvancedContent" style="display:none; margin-top:16px;">
-          <div class="form-group" style="margin-bottom:16px;">
-            <label
-              style="display:block; margin-bottom:6px; font-size:0.8rem; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; color:var(--text2);">Modelo
-              de IA</label>
-            <select id="aiModelSelect" class="form-input" style="width:100%;" onchange="toggleCustomModelField()">
-              <option value="google/gemma-4-26b-a4b-it">Gemma 4 26B (padrão)</option>
-              <option value="nvidia/nemotron-3-super-120b-a12b:free">Nemotron 3 Super</option>
-              <option value="custom">Personalizado</option>
-            </select>
-            <p style="font-size:0.75rem; color:var(--text3); margin-top:6px;">Troque o modelo usado nas respostas.</p>
-          </div>
-          <div class="form-group" id="aiCustomModelContainer" style="margin-bottom:16px; display:none;">
-            <label style="display:block; margin-bottom:6px; font-size:0.8rem; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; color:var(--text2);">ID do Modelo Personalizado</label>
-            <input type="text" id="aiCustomModel" class="form-input" placeholder="Ex: openai/gpt-4o" style="width:100%; box-sizing:border-box;">
-            <p style="font-size:0.75rem; color:var(--text3); margin-top:6px;">Digite o ID do modelo (ex: anthropic/claude-3-opus).</p>
-          </div>
-          <div class="form-group" style="margin-bottom:8px;">
-            <label
-              style="display:block; margin-bottom:6px; font-size:0.8rem; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; color:var(--text2);">🔑
-              Chave API Própria</label>
-            <input type="password" id="aiCustomApiKey" class="form-input" placeholder="sk-or-v1-..." autocomplete="off"
-              style="width:100%; box-sizing:border-box;">
-            <p style="font-size:0.75rem; color:var(--text3); margin-top:6px;">
-              Com sua própria chave, o modo de resposta fica <b>100% livre</b> (sem filtros de matéria).
-              Seus dados ficam apenas no seu navegador.
-            </p>
-          </div>
-        </div>
+          <div id="aiAdvancedLockSection" class="ai-settings-section" style="border-top:1px solid var(--border-light); padding-top:16px;">
+            <div id="aiAdvancedToggleBtn" class="ai-advanced-toggle" onclick="showAdvancedPasswordInput()">
+              <div class="ai-advanced-title"><span>⚡</span><span>Configurações Avançadas</span></div>
+              <span id="aiAdvancedLockIcon">🔒</span>
+            </div>
 
-        <div style="margin-top:24px; display:flex; gap:10px;">
-          <button class="btn btn-secondary" style="flex:1" onclick="closeAISettings()">Cancelar</button>
-          <button class="btn btn-primary" style="flex:1" onclick="saveAIAdvancedSettings()">Salvar</button>
+            <div id="aiAdvancedPasswordRow" style="display:none; gap:8px; margin-top:12px;">
+              <input type="password" id="aiAdvancedPwd" class="form-input" placeholder="Senha..." style="flex:1;"
+                onkeydown="if(event.key==='Enter')tryUnlockAdvanced()">
+              <button class="btn btn-secondary" onclick="tryUnlockAdvanced()">Entrar</button>
+            </div>
+            <p id="aiAdvancedPwdError" class="ai-settings-hint" style="color:#dc2626; display:none;">Senha incorreta.</p>
+          </div>
+
+          <div id="aiAdvancedContent" style="display:none; margin-top:12px;">
+            <div class="ai-settings-section">
+              <label class="ai-settings-label" for="aiModelSelect">Modelo de IA</label>
+              <select id="aiModelSelect" class="form-input" style="width:100%;" onchange="toggleCustomModelField()">
+                <option value="google/gemma-4-26b-a4b-it">Gemma 4 26B (padrão)</option>
+                <option value="nvidia/nemotron-3-super-120b-a12b:free">Nemotron 3 Super</option>
+                <option value="custom">Personalizado</option>
+              </select>
+              <p class="ai-settings-hint">Troque o modelo usado nas respostas.</p>
+            </div>
+            <div class="ai-settings-section" id="aiCustomModelContainer" style="display:none;">
+              <label class="ai-settings-label" for="aiCustomModel">ID do Modelo Personalizado</label>
+              <input type="text" id="aiCustomModel" class="form-input" placeholder="Ex: openai/gpt-4o" style="width:100%; box-sizing:border-box;">
+              <p class="ai-settings-hint">Digite o ID do modelo (ex: anthropic/claude-3-opus).</p>
+            </div>
+            <div class="ai-settings-section">
+              <label class="ai-settings-label" for="aiCustomApiKey">Chave API Própria</label>
+              <input type="password" id="aiCustomApiKey" class="form-input" placeholder="sk-or-v1-..." autocomplete="off"
+                style="width:100%; box-sizing:border-box;">
+              <p class="ai-settings-hint">
+                Com sua própria chave, o modo de resposta fica <b>100% livre</b> (sem filtros de matéria).
+                Seus dados ficam apenas no seu navegador.
+              </p>
+            </div>
+          </div>
+
+          <div class="ai-settings-actions">
+            <button class="btn btn-secondary" style="flex:1" onclick="closeAISettings()">Cancelar</button>
+            <button class="btn btn-primary" style="flex:1" onclick="saveAIAdvancedSettings()">Salvar</button>
+          </div>
         </div>
       </div>
     </div>
@@ -6438,13 +7186,9 @@
 
   <!-- ══════════ MODAL CALCULADORA ══════════ -->
   <!-- ══════════ SIDEBAR UTILITÁRIOS ══════════ -->
-  <!-- Desktop: side tab -->
   <button class="sidebar-toggle-btn" id="sidebarToggleBtn" onclick="toggleSidebar()" aria-label="Abrir Utilitários">
-    🧰
-  </button>
-  <!-- Mobile: bottom-left FAB -->
-  <button class="sidebar-mobile-fab" id="sidebarMobileFab" onclick="toggleSidebar()" aria-label="Abrir Utilitários">
-    🧰 <span>Utilitários</span>
+    <span class="sidebar-toggle-icon" aria-hidden="true">🧰</span>
+    <span class="sidebar-toggle-label">Utilitários</span>
   </button>
 
   <div class="sidebar" id="utilsSidebar">

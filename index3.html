@@ -816,6 +816,54 @@
       border: 1px solid rgba(148, 163, 184, 0.2);
     }
 
+    .prova-escolha-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .prova-escolha-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      border-left: 4px solid var(--prova-color, var(--primary));
+      background: #fff;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+      box-shadow: var(--shadow-card);
+    }
+
+    .prova-escolha-btn:hover {
+      background: var(--primary-light);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(79, 70, 229, 0.12);
+    }
+
+    .prova-escolha-emoji {
+      font-size: 1.45rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .prova-escolha-label {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    .prova-card--dual h3 {
+      font-size: 0.84rem;
+      line-height: 1.35;
+      white-space: normal;
+    }
+
     @keyframes pulse-today {
 
       0%,
@@ -3157,19 +3205,15 @@
     </div>
   </div>
 
-  <!-- ══════════ MODAL ESCOLHA MATÉRIA ══════════ -->
-  <div class="modal-overlay" id="escolhaMateriaModal" style="display:none">
-    <div class="modal-box" style="text-align: center;">
-      <h2>📚 Escolha a Matéria</h2>
-      <p class="modal-sub" style="margin-bottom: 24px;">Qual matéria você deseja estudar?</p>
-      <div style="display: flex; gap: 12px; margin-bottom: 12px;">
-        <button class="btn btn-primary" onclick="window.location.href='content/historia.html'"
-          style="background: #FF9F1C; flex: 1;">História</button>
-        <button class="btn btn-primary" onclick="window.location.href='content/redacao.html'"
-          style="background: #9B59B6; flex: 1;">Redação</button>
+  <!-- ══════════ MODAL ESCOLHA DE PROVA (mesmo dia) ══════════ -->
+  <div class="modal-overlay" id="provaEscolhaModal" style="display:none">
+    <div class="modal-box">
+      <h2 id="provaEscolhaTitle">📚 Qual prova você quer revisar?</h2>
+      <p class="modal-sub" id="provaEscolhaSub">Escolha a matéria para abrir o resumo.</p>
+      <div class="prova-escolha-list" id="provaEscolhaList"></div>
+      <div class="modal-actions" style="margin-top:16px">
+        <button class="btn btn-secondary" onclick="closeModal('provaEscolhaModal')" style="width:100%">Cancelar</button>
       </div>
-      <button class="btn btn-secondary" onclick="closeModal('escolhaMateriaModal')"
-        style="width: 100%;">Cancelar</button>
     </div>
   </div>
 
@@ -3688,140 +3732,284 @@
     const provasRaw = [
       {
         "id": 0,
-        "materia": "Filosofia",
-        "emoji": "🧠",
-        "dia": "17",
-        "mes": "Abr",
-        "dateISO": "2026-04-17",
-        "trimestre": "2º Bimestre",
-        "link": "content/filosofia.html",
-        "conteudo": ["Resumo e quiz na página dedicada."],
-        "resumo": "",
-        "quiz": []
+        "materia": "História",
+        "emoji": "📜",
+        "dia": "22",
+        "mes": "Jun",
+        "dateISO": "2026-06-22",
+        "trimestre": "2º Trimestre",
+        "link": "content/historia.html",
+        "conteudo": ["Conteúdo a preencher"],
+        "resumo": "Resumo a preencher.",
+        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
       },
       {
         "id": 1,
-        "materia": "Arte",
-        "emoji": "🎨",
-        "dia": "24",
-        "mes": "Abr",
-        "dateISO": "2026-04-24",
-        "trimestre": "2º Bimestre",
-        "conteudo": ["Conteúdo a preencher"],
-        "resumo": "Resumo a preencher.",
-        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
-      },
-      {
-        "id": 2,
-        "materia": "Matemática",
-        "emoji": "➕",
-        "dia": "27",
-        "mes": "Abr",
-        "dateISO": "2026-04-27",
-        "trimestre": "2º Bimestre",
-        "link": "content/matematica.html",
-        "conteudo": ["Conteúdo a preencher"],
-        "resumo": "Resumo a preencher.",
-        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
-      },
-      {
-        "id": 3,
         "materia": "Português",
         "emoji": "📖",
-        "dia": "28",
-        "mes": "Abr",
-        "dateISO": "2026-04-28",
-        "trimestre": "2º Bimestre",
+        "dia": "23",
+        "mes": "Jun",
+        "dateISO": "2026-06-23",
+        "trimestre": "2º Trimestre",
         "link": "content/portugues.html",
         "conteudo": ["Conteúdo a preencher"],
         "resumo": "Resumo a preencher.",
         "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
       },
       {
-        "id": 4,
-        "materia": "Física",
-        "emoji": "⚛️",
-        "dia": "29",
-        "mes": "Abr",
-        "dateISO": "2026-04-29",
-        "trimestre": "2º Bimestre",
-        "link": "content/fisica.html",
-        "conteudo": ["Conteúdo a preencher"],
-        "resumo": "Resumo a preencher.",
-        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
-      },
-      {
-        "id": 5,
-        "materia": "Biologia",
-        "emoji": "🧬",
-        "dia": "30",
-        "mes": "Abr",
-        "dateISO": "2026-04-30",
-        "trimestre": "2º Bimestre",
-        "link": "content/biologia.html",
-        "conteudo": ["Resumo e quiz na página dedicada."],
-        "resumo": "",
-        "quiz": []
-      },
-      {
-        "id": 6,
-        "materia": "Redação e História",
-        "emoji": "✍️",
-        "dia": "4",
-        "mes": "Mai",
-        "dateISO": "2026-05-04",
-        "trimestre": "2º Bimestre",
-        "conteudo": ["Conteúdo a preencher"],
-        "resumo": "Resumo a preencher.",
-        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
-      },
-      {
-        "id": 7,
-        "materia": "Geografia",
-        "emoji": "🌍",
-        "dia": "5",
-        "mes": "Mai",
-        "dateISO": "2026-05-05",
-        "trimestre": "2º Bimestre",
-        "link": "content/geografia.html",
-        "conteudo": ["Conteúdo a preencher"],
-        "resumo": "Resumo a preencher.",
-        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
-      },
-      {
-        "id": 8,
+        "id": 2,
         "materia": "Literatura",
         "emoji": "📚",
-        "dia": "6",
-        "mes": "Mai",
-        "dateISO": "2026-05-06",
-        "trimestre": "2º Bimestre",
+        "dia": "24",
+        "mes": "Jun",
+        "dateISO": "2026-06-24",
+        "trimestre": "2º Trimestre",
         "link": "content/literatura.html",
         "conteudo": ["Conteúdo a preencher"],
         "resumo": "Resumo a preencher.",
         "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
       },
       {
-        "id": 9,
+        "id": 3,
+        "materia": "Biologia",
+        "emoji": "🧬",
+        "dia": "25",
+        "mes": "Jun",
+        "dateISO": "2026-06-25",
+        "trimestre": "2º Trimestre",
+        "link": "content/biologia.html",
+        "conteudo": ["Conteúdo a preencher"],
+        "resumo": "Resumo a preencher.",
+        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
+      },
+      {
+        "id": 4,
+        "materia": "Matemática",
+        "emoji": "➕",
+        "dia": "26",
+        "mes": "Jun",
+        "dateISO": "2026-06-26",
+        "trimestre": "2º Trimestre",
+        "link": "content/matematica.html",
+        "conteudo": ["Conteúdo a preencher"],
+        "resumo": "Resumo a preencher.",
+        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
+      },
+      {
+        "id": 5,
+        "materia": "Redação",
+        "emoji": "✍️",
+        "dia": "29",
+        "mes": "Jun",
+        "dateISO": "2026-06-29",
+        "trimestre": "2º Trimestre",
+        "link": "content/redacao.html",
+        "conteudo": ["Conteúdo a preencher"],
+        "resumo": "Resumo a preencher.",
+        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
+      },
+      {
+        "id": 6,
+        "materia": "Geografia",
+        "emoji": "🌍",
+        "dia": "30",
+        "mes": "Jun",
+        "dateISO": "2026-06-30",
+        "trimestre": "2º Trimestre",
+        "link": "content/geografia.html",
+        "conteudo": ["Conteúdo a preencher"],
+        "resumo": "Resumo a preencher.",
+        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
+      },
+      {
+        "id": 7,
+        "materia": "Física",
+        "emoji": "⚛️",
+        "dia": "1",
+        "mes": "Jul",
+        "dateISO": "2026-07-01",
+        "trimestre": "2º Trimestre",
+        "link": "content/fisica.html",
+        "conteudo": ["Conteúdo a preencher"],
+        "resumo": "Resumo a preencher.",
+        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
+      },
+      {
+        "id": 8,
         "materia": "Inglês",
         "emoji": "🌎",
-        "dia": "7",
-        "mes": "Mai",
-        "dateISO": "2026-05-07",
-        "trimestre": "2º Bimestre",
+        "dia": "2",
+        "mes": "Jul",
+        "dateISO": "2026-07-02",
+        "trimestre": "2º Trimestre",
         "link": "content/ingles.html",
         "conteudo": ["Conteúdo a preencher"],
         "resumo": "Resumo a preencher.",
         "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
       },
       {
-        "id": 10,
+        "id": 9,
         "materia": "Química",
         "emoji": "🧪",
-        "dia": "8",
-        "mes": "Mai",
-        "dateISO": "2026-05-08",
-        "trimestre": "2º Bimestre",
+        "dia": "3",
+        "mes": "Jul",
+        "dateISO": "2026-07-03",
+        "trimestre": "2º Trimestre",
+        "link": "content/quimica.html",
+        "conteudo": ["Conteúdo a preencher"],
+        "resumo": "Resumo a preencher.",
+        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
+      },
+      {
+        "id": 10,
+        "materia": "Matemática",
+        "emoji": "➕",
+        "dia": "10",
+        "mes": "Ago",
+        "dateISO": "2026-08-10",
+        "trimestre": "2º Trimestre",
+        "link": "content/matematica.html",
+        "conteudo": ["Conteúdo a preencher"],
+        "resumo": "Resumo a preencher.",
+        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
+      },
+      {
+        "id": 11,
+        "materia": "Português",
+        "emoji": "📖",
+        "dia": "11",
+        "mes": "Ago",
+        "dateISO": "2026-08-11",
+        "trimestre": "2º Trimestre",
+        "link": "content/portugues.html",
+        "conteudo": ["Conteúdo a preencher"],
+        "resumo": "Resumo a preencher.",
+        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
+      },
+      {
+        "id": 12,
+        "materia": "Inglês",
+        "emoji": "🌎",
+        "dia": "12",
+        "mes": "Ago",
+        "dateISO": "2026-08-12",
+        "trimestre": "2º Trimestre",
+        "link": "content/ingles.html",
+        "conteudo": ["Conteúdo a preencher"],
+        "resumo": "Resumo a preencher.",
+        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
+      },
+      {
+        "id": 19,
+        "materia": "Literatura",
+        "emoji": "📚",
+        "dia": "12",
+        "mes": "Ago",
+        "dateISO": "2026-08-12",
+        "trimestre": "2º Trimestre",
+        "link": "content/literatura.html",
+        "conteudo": ["Conteúdo a preencher"],
+        "resumo": "Resumo a preencher.",
+        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
+      },
+      {
+        "id": 13,
+        "materia": "Arte",
+        "emoji": "🎨",
+        "dia": "13",
+        "mes": "Ago",
+        "dateISO": "2026-08-13",
+        "trimestre": "2º Trimestre",
+        "conteudo": ["Conteúdo a preencher"],
+        "resumo": "Resumo a preencher.",
+        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
+      },
+      {
+        "id": 20,
+        "materia": "Geografia",
+        "emoji": "🌍",
+        "dia": "13",
+        "mes": "Ago",
+        "dateISO": "2026-08-13",
+        "trimestre": "2º Trimestre",
+        "link": "content/geografia.html",
+        "conteudo": ["Conteúdo a preencher"],
+        "resumo": "Resumo a preencher.",
+        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
+      },
+      {
+        "id": 14,
+        "materia": "Filosofia",
+        "emoji": "🧠",
+        "dia": "14",
+        "mes": "Ago",
+        "dateISO": "2026-08-14",
+        "trimestre": "2º Trimestre",
+        "link": "content/filosofia.html",
+        "conteudo": ["Conteúdo a preencher"],
+        "resumo": "Resumo a preencher.",
+        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
+      },
+      {
+        "id": 15,
+        "materia": "História",
+        "emoji": "📜",
+        "dia": "17",
+        "mes": "Ago",
+        "dateISO": "2026-08-17",
+        "trimestre": "2º Trimestre",
+        "link": "content/historia.html",
+        "conteudo": ["Conteúdo a preencher"],
+        "resumo": "Resumo a preencher.",
+        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
+      },
+      {
+        "id": 21,
+        "materia": "Redação",
+        "emoji": "✍️",
+        "dia": "17",
+        "mes": "Ago",
+        "dateISO": "2026-08-17",
+        "trimestre": "2º Trimestre",
+        "link": "content/redacao.html",
+        "conteudo": ["Conteúdo a preencher"],
+        "resumo": "Resumo a preencher.",
+        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
+      },
+      {
+        "id": 16,
+        "materia": "Biologia",
+        "emoji": "🧬",
+        "dia": "18",
+        "mes": "Ago",
+        "dateISO": "2026-08-18",
+        "trimestre": "2º Trimestre",
+        "link": "content/biologia.html",
+        "conteudo": ["Conteúdo a preencher"],
+        "resumo": "Resumo a preencher.",
+        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
+      },
+      {
+        "id": 17,
+        "materia": "Física",
+        "emoji": "⚛️",
+        "dia": "26",
+        "mes": "Ago",
+        "dateISO": "2026-08-26",
+        "trimestre": "2º Trimestre",
+        "link": "content/fisica.html",
+        "conteudo": ["Conteúdo a preencher"],
+        "resumo": "Resumo a preencher.",
+        "quiz": [{ "q": "Questão de exemplo", "opts": ["A", "B", "C", "D"], "correct": 0 }]
+      },
+      {
+        "id": 18,
+        "materia": "Química",
+        "emoji": "🧪",
+        "dia": "28",
+        "mes": "Ago",
+        "dateISO": "2026-08-28",
+        "trimestre": "2º Trimestre",
         "link": "content/quimica.html",
         "conteudo": ["Conteúdo a preencher"],
         "resumo": "Resumo a preencher.",
@@ -3860,7 +4048,7 @@
     /* ===DATA_END=== */
 
     const LS_KEY = 'galileu_data';
-    const DATA_VERSION = 13;
+    const DATA_VERSION = 16;
 
     function saveToStorage() {
       const deveresStatus = {};
@@ -4111,25 +4299,104 @@
       strip.innerHTML = html;
     }
 
-    function getProvaTemplate(p) {
-      const st = provaStatus(p);
+    function getProvaGroupTemplate(group) {
+      const p = group[0];
+      const st = provaGroupStatus(group);
       const chipClass = { passed: 'chip-passed', today: 'chip-today', tomorrow: 'chip-tomorrow', soon: 'chip-soon', ok: 'chip-ok' }[st];
-      const chipLabel = { passed: 'Passou', today: 'HOJE!', tomorrow: 'Amanhã', soon: 'Em breve', ok: 'OK' }[st];
+      const chipLabel = group.length > 1
+        ? `${group.length} provas`
+        : { passed: 'Passou', today: 'HOJE!', tomorrow: 'Amanhã', soon: 'Em breve', ok: 'OK' }[st];
       const dateBg = { passed: 'rgba(148,163,184,0.08)', today: 'rgba(245,158,11,0.08)', tomorrow: 'rgba(234,88,12,0.06)', soon: 'rgba(236,72,153,0.06)', ok: 'rgba(16,185,129,0.06)' }[st];
       const dateColor = { passed: '#94A3B8', today: '#B45309', tomorrow: '#C2410C', soon: '#EC4899', ok: '#059669' }[st];
+      const dual = group.length > 1;
+      const title = dual
+        ? group.map(g => `${g.emoji} ${escHtml(g.materia)}`).join(' · ')
+        : `${p.emoji} ${escHtml(p.materia)}`;
+      const click = dual ? `openProvaDia('${provaDateKey(p)}')` : `openProva(${p.id})`;
 
       return `
-    <div class="prova-card status-${st}" onclick="openProva(${p.id})">
+    <div class="prova-card status-${st}${dual ? ' prova-card--dual' : ''}" onclick="${click}">
       <div class="prova-date-box" style="background:${dateBg}; border-color:transparent">
         <div class="prova-day" style="color:${dateColor}">${p.dia}</div>
         <div class="prova-month" style="color:${dateColor}">${p.mes}</div>
       </div>
       <div class="prova-info">
-        <h3>${p.emoji} ${p.materia}</h3>
+        <h3>${title}</h3>
         <p>${p.trimestre || p.bimestre || '1º Trimestre'}</p>
       </div>
       <div class="prova-chip ${chipClass}">${chipLabel}</div>
     </div>`;
+    }
+
+    function provasNoMesmoDia(p) {
+      const key = provaDateKey(p);
+      return provas.filter(x => provaDateKey(x) === key);
+    }
+
+    function provaGroupStatus(group) {
+      const priority = ['today', 'tomorrow', 'soon', 'ok', 'passed'];
+      for (const st of priority) {
+        if (group.some(x => provaStatus(x) === st)) return st;
+      }
+      return 'ok';
+    }
+
+    function groupProvasByDate(list) {
+      const order = [];
+      const map = new Map();
+      list.forEach(p => {
+        const k = provaDateKey(p);
+        if (!map.has(k)) {
+          map.set(k, []);
+          order.push(k);
+        }
+        map.get(k).push(p);
+      });
+      return order.map(k => map.get(k));
+    }
+
+    function navigateToProvaResumo(p) {
+      if (!p) return;
+      closeModal('provaEscolhaModal');
+      if (p.link) {
+        window.location.href = p.link;
+        return;
+      }
+      showToast('Conteúdo ainda não foi adicionado');
+    }
+
+    function pickProvaResumo(id) {
+      navigateToProvaResumo(provas.find(x => x.id === id));
+    }
+
+    function showProvaEscolhaModal(dayProvas) {
+      const modal = document.getElementById('provaEscolhaModal');
+      const listEl = document.getElementById('provaEscolhaList');
+      const subEl = document.getElementById('provaEscolhaSub');
+      if (!modal || !listEl || !dayProvas.length) return;
+      const p0 = dayProvas[0];
+      subEl.textContent = `${dayProvas.length} provas no dia ${p0.dia} de ${p0.mes} — escolha uma para abrir o resumo.`;
+      listEl.innerHTML = dayProvas.map(p => {
+        const color = subColors[p.materia] || '#4F46E5';
+        return `<button type="button" class="prova-escolha-btn" style="--prova-color:${color}" onclick="pickProvaResumo(${p.id})">
+          <span class="prova-escolha-emoji" aria-hidden="true">${p.emoji}</span>
+          <span class="prova-escolha-label">${escHtml(p.materia)}</span>
+        </button>`;
+      }).join('');
+      openModal('provaEscolhaModal');
+    }
+
+    function openProvaDia(dateKey) {
+      const dayProvas = provas.filter(p => provaDateKey(p) === dateKey);
+      if (dayProvas.length > 1) {
+        showProvaEscolhaModal(dayProvas);
+        return;
+      }
+      if (dayProvas.length === 1) navigateToProvaResumo(dayProvas[0]);
+    }
+
+    function getProvaTemplate(p) {
+      return getProvaGroupTemplate([p]);
     }
 
     function renderHorarioProvas() {
@@ -4142,22 +4409,23 @@
       let html = '';
 
       const monthMap = {};
-      upcoming.forEach(p => {
-        if (!monthMap[p.mes]) monthMap[p.mes] = [];
-        monthMap[p.mes].push(p);
+      groupProvasByDate(upcoming).forEach(group => {
+        const mes = group[0].mes;
+        if (!monthMap[mes]) monthMap[mes] = [];
+        monthMap[mes].push(group);
       });
 
-      Object.entries(monthMap).forEach(([mes, list]) => {
+      Object.entries(monthMap).forEach(([mes, groups]) => {
         html += `<div class="prova-month-group">
           <div class="prova-month-label">${mes}</div>
-          <div class="prova-grid">${list.map(getProvaTemplate).join('')}</div>
+          <div class="prova-grid">${groups.map(getProvaGroupTemplate).join('')}</div>
         </div>`;
       });
 
       if (passed.length > 0) {
         html += `<div class="prova-month-group">
           <div class="prova-month-label" style="opacity:0.5">Já realizadas</div>
-          <div class="prova-grid">${passed.map(getProvaTemplate).join('')}</div>
+          <div class="prova-grid">${groupProvasByDate(passed).map(getProvaGroupTemplate).join('')}</div>
         </div>`;
       }
 
@@ -4181,16 +4449,16 @@
 
       // Group upcoming by month
       const monthMap = {};
-      upcoming.forEach(p => {
-        const key = p.mes;
-        if (!monthMap[key]) monthMap[key] = [];
-        monthMap[key].push(p);
+      groupProvasByDate(upcoming).forEach(group => {
+        const mes = group[0].mes;
+        if (!monthMap[mes]) monthMap[mes] = [];
+        monthMap[mes].push(group);
       });
 
-      Object.entries(monthMap).forEach(([mes, list]) => {
+      Object.entries(monthMap).forEach(([mes, groups]) => {
         html += `<div class="prova-month-group">
           <div class="prova-month-label">${mes}</div>
-          <div class="prova-grid">${list.map(getProvaTemplate).join('')}</div>
+          <div class="prova-grid">${groups.map(getProvaGroupTemplate).join('')}</div>
         </div>`;
       });
 
@@ -4198,7 +4466,7 @@
       if (passed.length > 0) {
         html += `<div class="prova-month-group">
           <div class="prova-month-label" style="opacity:0.5">Já realizadas</div>
-          <div class="prova-grid">${passed.map(getProvaTemplate).join('')}</div>
+          <div class="prova-grid">${groupProvasByDate(passed).map(getProvaGroupTemplate).join('')}</div>
         </div>`;
       }
 
@@ -4212,17 +4480,12 @@
     function openProva(id) {
       selectedProva = provas.find(p => p.id === id);
       if (!selectedProva) return;
-
-      if (selectedProva.materia === "Redação e História") {
-        openModal('escolhaMateriaModal');
+      const dayProvas = provasNoMesmoDia(selectedProva);
+      if (dayProvas.length > 1) {
+        showProvaEscolhaModal(dayProvas);
         return;
       }
-
-      if (selectedProva.link) {
-        window.location.href = selectedProva.link;
-        return;
-      }
-      showToast('Conteúdo ainda não foi adicionado');
+      navigateToProvaResumo(selectedProva);
     }
 
     function selectTab(btn, name) {
@@ -4710,7 +4973,7 @@ let avisos = ${JSON.stringify(avisos, null, 2)};
     }
 
     function closeAllModals() {
-      ['loginModal', 'avisoModal', 'deverModal', 'deverDetailModal', 'quizModal', 'conteudoModal', 'scheduleModal', 'escolhaMateriaModal'].forEach(id => {
+      ['loginModal', 'avisoModal', 'deverModal', 'deverDetailModal', 'quizModal', 'conteudoModal', 'scheduleModal', 'provaEscolhaModal'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.style.display = 'none';
       });
