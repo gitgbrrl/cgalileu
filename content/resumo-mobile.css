@@ -39,8 +39,18 @@ body {
 
   .page-header-body {
     min-width: 0;
-    overflow-wrap: anywhere;
-    word-break: break-word;
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+
+  .page-title,
+  .page-lede,
+  .hero-stat,
+  .hero-stat__lbl,
+  .hero-stat__val,
+  .toc-chips a {
+    overflow-wrap: normal;
+    word-break: normal;
   }
 
   .layout-wide {
@@ -65,15 +75,25 @@ body {
   article.topic {
     min-width: 0;
     max-width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
+    overflow-x: clip;
+    overflow-y: visible;
     box-sizing: border-box;
   }
 
   .topic-inner {
     min-width: 0;
-    overflow-wrap: anywhere;
-    word-break: break-word;
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+
+  .topic-inner p,
+  .topic-inner li,
+  .topic-inner h2,
+  .topic-inner h3,
+  .topic-inner h4 {
+    overflow-wrap: break-word;
+    word-break: normal;
+    hyphens: none;
   }
 
   .topic-head {
@@ -113,13 +133,20 @@ body {
   }
 
   .q-text {
-    overflow-wrap: anywhere;
-    word-break: break-word;
+    overflow-wrap: break-word;
+    word-break: normal;
   }
 
   .option-label {
     min-width: 0;
     box-sizing: border-box;
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+
+  .option-label span {
+    overflow-wrap: break-word;
+    word-break: normal;
   }
 
   /* Matemática: modal fullscreen overlay */

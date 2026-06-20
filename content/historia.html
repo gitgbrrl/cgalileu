@@ -10,7 +10,7 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-    <title>Resumo de História · Colégio Galileu</title>
+    <title>Crise de 1929 e Nazifascismo · Colégio Galileu</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
 
@@ -690,6 +690,14 @@ body {
 
     transition: border-color 0.2s, color 0.2s;
 
+    white-space: normal;
+
+    text-align: center;
+
+    line-height: 1.35;
+
+    max-width: 100%;
+
 }
 
 
@@ -1082,17 +1090,103 @@ article.topic.topic--gold .topic-icon {
 
 
 
-.topic-head-meta h2 {
+/* --- Layout quiz largura total --- */
 
-    margin-bottom: 0;
+@media (min-width: 1000px) {
 
-    padding-bottom: 0.65rem;
+    #exercicios-section {
+
+        grid-column: 1 / -1;
+
+    }
 
 }
 
 
 
-/* VisualizaÃ§Ã£o 3 poderes */
+article.topic h4 {
+
+    font-family: var(--font-display);
+
+    font-weight: 700;
+
+    font-size: 0.98rem;
+
+    color: var(--accent-dark);
+
+    margin: 1.15rem 0 0.35rem;
+
+}
+
+
+
+#resumao-decorar h3:first-of-type {
+
+    margin-top: 0.35rem;
+
+}
+
+
+
+#resumao-decorar p {
+
+    padding: 0.7rem 0.9rem;
+
+    border-radius: var(--r-sm);
+
+    background: color-mix(in srgb, var(--accent-soft) 50%, #fff);
+
+    border: 1px solid color-mix(in srgb, var(--accent) 14%, var(--border));
+
+    line-height: 1.55;
+
+}
+
+
+
+@media (max-width: 640px) {
+
+    .page-header-body {
+
+        padding: 1.15rem 1rem 1.25rem;
+
+    }
+
+    .hero-stats {
+
+        gap: 0.45rem;
+
+    }
+
+    .hero-stat {
+
+        padding: 0.55rem 0.65rem;
+
+    }
+
+    .topic-icon {
+
+        width: 48px;
+
+        height: 48px;
+
+        border-radius: 14px;
+
+    }
+
+    .topic-icon svg {
+
+        width: 24px;
+
+        height: 24px;
+
+    }
+
+}
+
+
+
+/* Visualização 3 poderes */
 
 .viz-powers {
 
@@ -1459,6 +1553,18 @@ article.topic h2 {
     padding-bottom: 0.75rem;
 
     border-bottom: 1px solid var(--border);
+
+}
+
+
+
+article.topic .topic-head-meta h2 {
+
+    margin-bottom: 0;
+
+    padding-bottom: 0;
+
+    border-bottom: none;
 
 }
 
@@ -1843,6 +1949,18 @@ article.topic li::marker {
     font-size: 0.98rem;
 
     line-height: 1.45;
+
+    min-width: 0;
+
+}
+
+
+
+.option-label span {
+
+    flex: 1;
+
+    min-width: 0;
 
 }
 
@@ -2752,6 +2870,226 @@ article.topic th {
 
         }
 
+
+
+/* === História · leitura mobile e desktop === */
+
+article.topic {
+
+    box-sizing: border-box;
+
+    width: 100%;
+
+    max-width: 100%;
+
+}
+
+
+
+.articles-flow {
+
+    width: 100%;
+
+    min-width: 0;
+
+}
+
+
+
+#exercicios-section {
+
+    width: 100%;
+
+    min-width: 0;
+
+    box-sizing: border-box;
+
+}
+
+
+
+@media (max-width: 899.98px) {
+
+    .page-lede {
+
+        max-width: none;
+
+    }
+
+    .layout-wide {
+
+        gap: 1rem;
+
+        padding-bottom: 3rem;
+
+    }
+
+    article.topic {
+
+        padding: 1.15rem 1rem 1.2rem;
+
+        margin-bottom: 0.85rem;
+
+    }
+
+    article.topic::before {
+
+        top: 1.15rem;
+
+        bottom: 1.2rem;
+
+    }
+
+    .topic-inner {
+
+        padding-left: 0.75rem;
+
+    }
+
+    .topic-head {
+
+        flex-direction: row;
+
+        align-items: flex-start;
+
+        gap: 0.65rem;
+
+    }
+
+    .topic-head-meta {
+
+        flex: 1;
+
+        min-width: 0;
+
+    }
+
+    .topic-head-meta h2 {
+
+        font-size: clamp(1.12rem, 4.2vw, 1.35rem);
+
+        line-height: 1.3;
+
+    }
+
+    article.topic h3 {
+
+        display: block;
+
+        position: relative;
+
+        padding-left: 0.9rem;
+
+        font-size: 1.05rem;
+
+        line-height: 1.35;
+
+    }
+
+    article.topic h3::before {
+
+        position: absolute;
+
+        left: 0;
+
+        top: 0.48em;
+
+        margin-top: 0;
+
+    }
+
+    article.topic h4 {
+
+        font-size: 0.95rem;
+
+        line-height: 1.35;
+
+    }
+
+    article.topic p,
+
+    article.topic li {
+
+        font-size: 0.98rem;
+
+        line-height: 1.65;
+
+    }
+
+    #resumao-decorar p {
+
+        padding: 0.65rem 0.75rem;
+
+    }
+
+    .sidebar-visual__card {
+
+        padding: 1rem;
+
+    }
+
+    .kw-chip {
+
+        font-size: 0.72rem;
+
+        padding: 0.32rem 0.55rem;
+
+        white-space: normal;
+
+        text-align: center;
+
+    }
+
+    .header-actions .btn-secondary {
+
+        width: 100%;
+
+        justify-content: center;
+
+        text-align: center;
+
+    }
+
+    #questions-container {
+
+        display: flex !important;
+
+        flex-direction: column;
+
+        gap: 0.85rem;
+
+    }
+
+    #questions-container .question-card {
+
+        margin-bottom: 0;
+
+    }
+
+    .options-grid {
+
+        gap: 0.5rem;
+
+    }
+
+}
+
+
+
+@media (min-width: 900px) and (max-width: 1099px) {
+
+    #questions-container {
+
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 1rem;
+
+    }
+
+}
+
 </style>
 
     <link rel="stylesheet" href="resumo-mobile.css">
@@ -2845,11 +3183,9 @@ article.topic th {
 
                 <p class="eyebrow">Colégio Galileu · História</p>
 
-                <h1 class="page-title">Resumo de História</h1>
+                <h1 class="page-title">Crise de 1929 e Nazifascismo</h1>
 
-                <p class="page-lede">República Velha (1889–1930): da República da Espada ao coronelismo e à luta da
-
-                    população negra no pós-abolição.</p>
+                <p class="page-lede">A maior crise do capitalismo no século XX, a ascensão do fascismo e do nazismo, e os impactos no Brasil e no mundo.</p>
 
                 <div class="hero-stats" aria-label="Dados rápidos do período">
 
@@ -2859,19 +3195,15 @@ article.topic th {
 
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
 
-                                stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18"
-
-                                    rx="2" ry="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2"
-
-                                    x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /></svg>
+                                stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
 
                         </div>
 
                         <div>
 
-                            <div class="hero-stat__lbl">Início — fim</div>
+                            <div class="hero-stat__lbl">Crise</div>
 
-                            <div class="hero-stat__val">1889 → 1930</div>
+                            <div class="hero-stat__val">1929</div>
 
                         </div>
 
@@ -2883,17 +3215,15 @@ article.topic th {
 
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
 
-                                stroke-linecap="round"><circle cx="12" cy="12" r="10" /><path
-
-                                    d="M12 6v6l4 2" /></svg>
+                                stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
 
                         </div>
 
                         <div>
 
-                            <div class="hero-stat__lbl">Duração</div>
+                            <div class="hero-stat__lbl">Hitler no poder</div>
 
-                            <div class="hero-stat__val">~41 anos</div>
+                            <div class="hero-stat__val">1933</div>
 
                         </div>
 
@@ -2905,15 +3235,15 @@ article.topic th {
 
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
 
-                                stroke-linecap="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" /></svg>
+                                stroke-linecap="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
 
                         </div>
 
                         <div>
 
-                            <div class="hero-stat__lbl">Momentos-chave</div>
+                            <div class="hero-stat__lbl">2ª Guerra Mundial</div>
 
-                            <div class="hero-stat__val">3 fases</div>
+                            <div class="hero-stat__val">1939</div>
 
                         </div>
 
@@ -2925,15 +3255,15 @@ article.topic th {
 
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
 
-                                stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /></svg>
+                                stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
 
                         </div>
 
                         <div>
 
-                            <div class="hero-stat__lbl">Carta principal</div>
+                            <div class="hero-stat__lbl">Quiz</div>
 
-                            <div class="hero-stat__val">Const. 1891</div>
+                            <div class="hero-stat__val">10 questões</div>
 
                         </div>
 
@@ -2949,7 +3279,7 @@ article.topic th {
 
                     </button>
 
-                    <a class="btn-secondary" href="#intro">Começar a leitura</a>
+                    <a class="btn-secondary" href="#crise-1929">Começar a leitura</a>
 
                     <button type="button" class="btn-secondary btn-hl-reset" id="hl-clear-page" title="Apaga todos os grifos salvos neste resumo">
 
@@ -2965,15 +3295,19 @@ article.topic th {
 
                     <div class="toc-chips">
 
-                        <a href="#intro">Introdução</a>
+                        <a href="#crise-1929">Crise de 1929</a>
 
-                        <a href="#republica-espada">República da Espada</a>
+                        <a href="#consequencias-crise">Consequências</a>
 
-                        <a href="#oligarquias">Oligarquias</a>
+                        <a href="#ascensao-nazifascismo">Nazifascismo</a>
 
-                        <a href="#pos-abolicao">Pós-abolição</a>
+                        <a href="#caracteristicas-nazifascismo">Características</a>
 
-                        <a href="#complementar">Vídeo</a>
+                        <a href="#crise-e-autoritarismo">Crise e democracia</a>
+
+                        <a href="#consequencias-historicas">Legado histórico</a>
+
+                        <a href="#resumao-decorar">Resumão</a>
 
                         <a href="#exercicios-section">Quiz</a>
 
@@ -3005,7 +3339,7 @@ article.topic th {
 
                 </svg>
 
-                <p class="page-header-visual__caption">República Velha: leituras, pactos políticos e cidadania restrita</p>
+                <p class="page-header-visual__caption">Crise econômica, fascismo, nazismo e transformações no Brasil</p>
 
             </div>
 
@@ -3039,21 +3373,19 @@ article.topic th {
 
                     <div class="mini-resumo__grp">
 
-                        <span class="mini-resumo__label">Período &amp; marcos</span>
+                        <span class="mini-resumo__label">Marcos</span>
 
                         <div class="kw-cloud">
 
-                            <a href="#intro" class="kw-chip">República Velha</a>
+                            <a href="#crise-1929" class="kw-chip">Crise 1929</a>
 
-                            <span class="kw-chip">1889–1930</span>
+                            <span class="kw-chip">Bolsa NY</span>
 
-                            <span class="kw-chip">Proclamação</span>
+                            <span class="kw-chip">Mussolini 1922</span>
 
-                            <span class="kw-chip">Golpe civil-militar</span>
+                            <span class="kw-chip">Hitler 1933</span>
 
-                            <span class="kw-chip">Lei Áurea (1888)</span>
-
-                            <span class="kw-chip">Const. 1891</span>
+                            <span class="kw-chip">2ª GM 1939</span>
 
                         </div>
 
@@ -3061,17 +3393,19 @@ article.topic th {
 
                     <div class="mini-resumo__grp">
 
-                        <span class="mini-resumo__label">Ideário &amp; símbolos</span>
+                        <span class="mini-resumo__label">Ideias-chave</span>
 
                         <div class="kw-cloud">
 
-                            <a href="#intro" class="kw-chip">Tiradentes</a>
+                            <a href="#caracteristicas-nazifascismo" class="kw-chip">Autoritarismo</a>
 
-                            <span class="kw-chip">Identidade nacional</span>
+                            <span class="kw-chip">Holocausto</span>
 
-                            <span class="kw-chip">“Ordem e Progresso”</span>
+                            <span class="kw-chip">New Deal</span>
 
-                            <span class="kw-chip">Positivismo</span>
+                            <a href="#consequencias-historicas" class="kw-chip">Revolução de 1930</a>
+
+                            <span class="kw-chip">Estado Novo</span>
 
                         </div>
 
@@ -3079,67 +3413,13 @@ article.topic th {
 
                     <div class="mini-resumo__grp">
 
-                        <span class="mini-resumo__label">Espada · 1889–1894</span>
+                        <span class="mini-resumo__label">Estudar rápido</span>
 
                         <div class="kw-cloud">
 
-                            <a href="#republica-espada" class="kw-chip">República da Espada</a>
+                            <a href="#resumao-decorar" class="kw-chip">Resumão</a>
 
-                            <span class="kw-chip">Deodoro da Fonseca</span>
-
-                            <span class="kw-chip">Floriano Peixoto</span>
-
-                            <span class="kw-chip">Autoritarismo</span>
-
-                            <span class="kw-chip">EUA no lugar da Inglaterra</span>
-
-                        </div>
-
-                    </div>
-
-                    <div class="mini-resumo__grp">
-
-                        <span class="mini-resumo__label">Oligarquias &amp; voto</span>
-
-                        <div class="kw-cloud">
-
-                            <a href="#oligarquias" class="kw-chip">Café-com-leite</a>
-
-                            <span class="kw-chip">SP × MG · PRP/PRM</span>
-
-                            <span class="kw-chip">Convênio de Taubaté</span>
-
-                            <span class="kw-chip">Coronelismo</span>
-
-                            <span class="kw-chip">Voto de cabresto</span>
-
-                            <span class="kw-chip">Curral eleitoral</span>
-
-                            <span class="kw-chip">Voto aberto · censitário</span>
-
-                            <span class="kw-chip">3 poderes</span>
-
-                            <span class="kw-chip">Estado laico</span>
-
-                        </div>
-
-                    </div>
-
-                    <div class="mini-resumo__grp">
-
-                        <span class="mini-resumo__label">Pós-abolição</span>
-
-                        <div class="kw-cloud">
-
-                            <a href="#pos-abolicao" class="kw-chip">Sem integração formal</a>
-
-                            <span class="kw-chip">Favelização</span>
-
-                            <span class="kw-chip">Branqueamento</span>
-
-                            <span class="kw-chip">Imigração europeia</span>
-
-                            <span class="kw-chip">Vadiagem (crime)</span>
+                            <a href="#exercicios-section" class="kw-chip">Quiz</a>
 
                         </div>
 
@@ -3157,7 +3437,8 @@ article.topic th {
 
 
 
-        <article class="topic" id="intro">
+        
+        <article class="topic" id="crise-1929">
 
             <div class="topic-inner">
 
@@ -3173,59 +3454,63 @@ article.topic th {
 
                     <div class="topic-head-meta">
 
-                        <span class="topic-tag">🕰️ O início</span>
+                        <span class="topic-tag">📉 1. Crise econômica</span>
 
-                        <h2>Uma introdução à República Velha</h2>
+                        <h2>O que foi a Crise de 1929?</h2>
 
                     </div>
 
                 </div>
 
-                <p>O documento em questão aborda a República Velha no Brasil, período que se estende da Proclamação em
 
-                    <strong>1889</strong> até a Revolução de <strong>1930</strong> (que colocou Getúlio Vargas no poder).
 
-                    O período marca o fim do Império (D. Pedro II) após um golpe civil-militar liderado por Marechal
-
-                    Deodoro da Fonseca.
-
-                </p>
-
-                <p>Ele explora a organização política da época, o forte papel das oligarquias rurais, a situação da
-
-                    população negra pós-abolição, as características da primeira Constituição republicana e as práticas
-
-                    eleitorais frequentemente fraudulentas daquele período, onde o Brasil ainda era um país essencialmente
-
-                    agrário e pouco urbanizado/industrializado.</p>
+                <p>A Crise de 1929 foi a maior crise econômica do capitalismo no século XX. Começou nos Estados Unidos com a quebra da Bolsa de Valores de Nova York, em outubro de 1929, e rapidamente afetou praticamente todo o mundo.</p>
 
 
 
-                <h3>Construção da identidade nacional na República</h3>
+                <h3>Principais causas</h3>
+
+
+
+                <h4>Especulação financeira</h4>
+
+                <p>Durante os anos 1920, muitas pessoas compravam ações acreditando que seus preços continuariam subindo indefinidamente.</p>
+
+
+
+                <h4>Crédito fácil</h4>
+
+                <p>Os bancos emprestavam dinheiro com facilidade, permitindo que investidores comprassem ações mesmo sem possuir recursos próprios.</p>
+
+
+
+                <h4>Superprodução</h4>
+
+                <p>As fábricas e fazendas produziam mais do que a população conseguia consumir.</p>
+
+                <p><strong>Resultado:</strong></p>
 
                 <ul>
 
-                    <li>Após a proclamação, o Brasil deixou de ter as feições do Imperador como símbolo. Houve um enorme
+                    <li>excesso de produtos;</li>
 
-                        esforço para <strong>construir uma identidade nacional</strong> que legitimasse o novo regime
+                    <li>queda dos preços;</li>
 
-                        perante o povo.</li>
-
-                    <li>Os republicanos buscaram criar novos símbolos (como a Bandeira Nacional com o lema positivista
-
-                        "Ordem e Progresso"), imagens e rituais que diferenciassem a República da Monarquia, destacando
-
-                        as vantagens de modernização do novo sistema.</li>
-
-                    <li>Uma das figuras centrais resgatadas nesse processo foi <strong>Tiradentes</strong>. O mártir da
-
-                        Inconfidência Mineira (que lutou contra o domínio português) foi transformado no grande herói da
-
-                        República. Pinturas da época retratavam Tiradentes com feições muito semelhantes às de Jesus
-
-                        Cristo, buscando gerar comoção, martírio e forte apelo popular.</li>
+                    <li>redução dos lucros das empresas.</li>
 
                 </ul>
+
+
+
+                <h4>Quebra da Bolsa de Valores</h4>
+
+                <p>Quando os investidores perderam a confiança no mercado, começaram a vender suas ações em massa, provocando o colapso da bolsa.</p>
+
+
+
+                <h4>Interdependência econômica</h4>
+
+                <p>Como as economias já estavam conectadas, a crise se espalhou rapidamente para diversos países.</p>
 
             </div>
 
@@ -3233,7 +3518,7 @@ article.topic th {
 
 
 
-        <article class="topic" id="republica-espada">
+        <article class="topic" id="consequencias-crise">
 
             <div class="topic-inner">
 
@@ -3243,63 +3528,71 @@ article.topic th {
 
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
 
-                            stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
+                            stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
 
                     </div>
 
                     <div class="topic-head-meta">
 
-                        <span class="topic-tag">⚔️ Fase militar (1889–1894)</span>
+                        <span class="topic-tag">🌍 2. Efeitos globais</span>
 
-                        <h2>República da Espada e a influência militar</h2>
+                        <h2>Consequências da Crise de 1929</h2>
 
                     </div>
 
                 </div>
 
-                <p>O período inicial da República Velha ficou conhecido como <strong>República da Espada</strong> devido à
 
-                    forte presença, influência e liderança de militares de alta patente na presidência do país.</p>
+
+                <h3>No mundo</h3>
 
                 <ul>
 
-                    <li>O novo modelo de governo foi inicialmente liderado por marechais do exército:
+                    <li>Falência de bancos.</li>
 
-                        <strong>Deodoro da Fonseca</strong> (1º presidente) e <strong>Floriano Peixoto</strong> (conhecido
+                    <li>Fechamento de empresas.</li>
 
-                        como Marechal de Ferro por reprimir duramente as revoltas).</li>
+                    <li>Queda do comércio internacional.</li>
 
-                    <li>Embora não fosse oficialmente declarada como uma ditadura militar, os militares exerceram poder
+                    <li>Aumento do desemprego.</li>
 
-                        repressivo e grande influência na política da época, chegando a fechar o Congresso Nacional em
+                    <li>Instabilidade política.</li>
 
-                        momentos de crise política (Revolta da Armada).</li>
+                </ul>
 
-                    <li>Na diplomacia, o Brasil <strong>se aproximou dos Estados Unidos</strong> (adotando o modelo
+                <p>Nos Estados Unidos, o desemprego chegou próximo de <strong>25% em 1933</strong>.</p>
 
-                        federativo e o nome "Estados Unidos do Brasil") e se afastou da influência econômica
+                <p>Além disso:</p>
 
-                        predominante que a Inglaterra mantinha durante o Império.</li>
+                <ul>
+
+                    <li>vários países adotaram medidas protecionistas;</li>
+
+                    <li>houve desvalorização de moedas;</li>
+
+                    <li>aumentou a tensão social.</li>
 
                 </ul>
 
 
 
-                <div class="callout callout--note">
+                <h3>No Brasil</h3>
 
-                    <strong>Autoritarismo e (falta de) participação popular</strong><br>
+                <p>O Brasil dependia muito da exportação de café. Com a crise:</p>
 
-                    O governo de Deodoro da Fonseca e Floriano Peixoto foi marcado por um avanço do autoritarismo. Isso se
+                <ul>
 
-                    deu em parte devido à baixíssima participação popular na consolidação do regime. A Proclamação da
+                    <li>as exportações diminuíram;</li>
 
-                    República foi, na prática, um movimento de elite e do exército; o povo assistiu a tudo sem protagonismo.
+                    <li>o preço do café caiu;</li>
 
-                    O poder político do Congresso Nacional, muitas vezes, foi sufocado por medidas impositivas dos
+                    <li>os produtores rurais perderam dinheiro;</li>
 
-                    presidentes.
+                    <li>as oligarquias ficaram enfraquecidas.</li>
 
-                </div>
+                </ul>
+
+                <p>Por outro lado, a crise incentivou a industrialização brasileira, pois ficou mais difícil importar produtos estrangeiros. Esse processo ficou conhecido como <strong>Substituição de Importações</strong>: o Brasil passou a produzir internamente produtos que antes comprava de outros países.</p>
 
             </div>
 
@@ -3307,7 +3600,7 @@ article.topic th {
 
 
 
-        <article class="topic" id="oligarquias">
+        <article class="topic" id="ascensao-nazifascismo">
 
             <div class="topic-inner">
 
@@ -3317,49 +3610,15 @@ article.topic th {
 
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
 
-                            stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2" /><line x1="3"
-
-                                y1="9" x2="21" y2="9" /><line x1="9" y1="21" x2="9" y2="9" /></svg>
+                            stroke-linecap="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
 
                     </div>
 
                     <div class="topic-head-meta">
 
-                        <span class="topic-tag">☕ Fase civil (1894–1930)</span>
+                        <span class="topic-tag">⚠️ 3. Regimes autoritários</span>
 
-                        <h2>República das oligarquias e fraudes eleitorais</h2>
-
-                    </div>
-
-                </div>
-
-                <p>A maior parte da República Velha é conhecida como <strong>“República das Oligarquias”</strong>. Uma
-
-                    oligarquia é o governo de poucos — neste caso, a aristocracia rural e os grandes fazendeiros de café
-
-                    que dominaram a máquina pública para garantir seus próprios interesses econômicos (como no Convênio
-
-                    de Taubaté, em que o governo comprava o excedente do café para não desvalorizar o produto).</p>
-
-
-
-                <div class="viz-flow" role="img" aria-label="Esquema: São Paulo negocia alternância com Minas Gerais em torno da presidência, com outros estados influentes">
-
-                    <div class="viz-flow__row">
-
-                        <span class="viz-flow__box">SP · café · PRP</span>
-
-                        <span class="viz-flow__arrow" aria-hidden="true">⇄</span>
-
-                        <span class="viz-flow__box">MG · leite · PRM</span>
-
-                        <span class="viz-flow__arrow" aria-hidden="true">+</span>
-
-                        <span class="viz-flow__box">RS, RJ, BA, PE…</span>
-
-                        <span class="viz-flow__arrow" aria-hidden="true">→</span>
-
-                        <span class="viz-flow__box">Planalto federal</span>
+                        <h2>Ascensão do Nazifascismo</h2>
 
                     </div>
 
@@ -3367,159 +3626,23 @@ article.topic th {
 
 
 
-                <div class="grid-2">
+                <p>A crise econômica criou um ambiente favorável para o surgimento de governos autoritários. Muitas pessoas estavam desempregadas, desesperadas e insatisfeitas com os governos democráticos. Líderes que prometiam ordem, emprego e grandeza nacional ganharam apoio popular.</p>
 
-                    <div class="panel">
 
-                        <h4>Política do café-com-leite</h4>
 
-                        <p>Foi a aliança que marcou a alternância no governo federal entre as elites de
+                <h3>Fascismo Italiano</h3>
 
-                            <strong>São Paulo</strong> (maior produtor de café, PRP) e <strong>Minas Gerais</strong>
+                <p><strong>Líder:</strong> Benito Mussolini — chegou ao poder em <strong>1922</strong>.</p>
 
-                            (maior colégio eleitoral e produtor de laticínios, PRM).</p>
+                <p>Defendia nacionalismo, autoritarismo, militarismo e combate aos opositores. O fascismo serviu de inspiração para outros movimentos autoritários.</p>
 
-                        <p><em>Obs:</em> Essa política <strong>não controlava o poder de forma exclusiva</strong>.
 
-                            Estados como Rio Grande do Sul, Rio de Janeiro, Bahia e Pernambuco possuíam economias
 
-                            regionais fortes e exerciam grande influência política.</p>
+                <h3>Nazismo Alemão</h3>
 
-                    </div>
+                <p><strong>Líder:</strong> Adolf Hitler — chegou ao poder em <strong>1933</strong>.</p>
 
-                    <div class="panel">
-
-                        <h4>Coronelismo e voto de cabresto</h4>
-
-                        <p>Os “coronéis” eram os grandes latifundiários e chefes políticos locais. Eles exerciam o
-
-                            controle total sobre sua região (o chamado curral eleitoral).</p>
-
-                        <p>Através do <strong>voto de cabresto</strong>, obrigavam eleitores a votarem nos candidatos
-
-                            escolhidos, com coerção (ameaças, jagunços) ou troca de favores. Eleições eram abertamente
-
-                            fraudadas.</p>
-
-                    </div>
-
-                </div>
-
-
-
-                <h3>A Constituição de 1891</h3>
-
-                <p>A primeira Constituição republicana do Brasil consolidou o novo regime com as seguintes características
-
-                    essenciais:</p>
-
-
-
-                <div class="viz-powers" aria-label="Três poderes da República após o fim do Poder Moderador">
-
-                    <div class="viz-power">
-
-                        <div class="viz-power__ic">
-
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4" /></svg>
-
-                        </div>
-
-                        <p class="viz-power__name">Executivo</p>
-
-                        <p class="viz-power__hint">Presidente liderando a administração federal</p>
-
-                    </div>
-
-                    <div class="viz-power">
-
-                        <div class="viz-power__ic">
-
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
-
-                        </div>
-
-                        <p class="viz-power__name">Legislativo</p>
-
-                        <p class="viz-power__hint">Parlamento elabora votos e fiscaliza</p>
-
-                    </div>
-
-                    <div class="viz-power">
-
-                        <div class="viz-power__ic">
-
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3" /><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4" /></svg>
-
-                        </div>
-
-                        <p class="viz-power__name">Judiciário</p>
-
-                        <p class="viz-power__hint">Interpreta leis; fim ao Poder Moderador</p>
-
-                    </div>
-
-                </div>
-
-
-
-                <ul>
-
-                    <li><strong>República federativa e presidencialista:</strong> o país dividido em estados com grande
-
-                        autonomia, o que favoreceu os coronéis regionais.</li>
-
-                    <li><strong>Três poderes:</strong> divisão entre Executivo, Legislativo e Judiciário, abolindo o Poder
-
-                        Moderador do Imperador.</li>
-
-                    <li><strong>Estado laico:</strong> separação entre Igreja Católica e Estado; registro civil para
-
-                        nascimentos e casamentos.</li>
-
-                    <li><strong>Sistema eleitoral restrito:</strong> voto <strong>aberto</strong>, apenas homens com mais
-
-                        de 21 anos e alfabetizados. Analfabetos, mulheres, mendigos etc. ficaram de fora.</li>
-
-                </ul>
-
-
-
-                <div class="viz-chips" aria-label="Quem ficava excluído do voto em 1891">
-
-                    <span class="viz-chip">
-
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /></svg>
-
-                        Voto aberto · sem sigilo na urna
-
-                    </span>
-
-                    <span class="viz-chip">
-
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-
-                        Mulheres fora das urnas
-
-                    </span>
-
-                    <span class="viz-chip">
-
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-
-                        Exige alfabetização
-
-                    </span>
-
-                    <span class="viz-chip">
-
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
-
-                        Analfabetos excluídos
-
-                    </span>
-
-                </div>
+                <p>Aproveitou a crise econômica, o desemprego e a insatisfação após a Primeira Guerra Mundial. Prometia recuperar a economia, fortalecer a Alemanha e restaurar o orgulho nacional.</p>
 
             </div>
 
@@ -3527,7 +3650,7 @@ article.topic th {
 
 
 
-        <article class="topic topic--gold" id="pos-abolicao">
+        <article class="topic" id="caracteristicas-nazifascismo">
 
             <div class="topic-inner">
 
@@ -3535,47 +3658,71 @@ article.topic th {
 
                     <div class="topic-icon" aria-hidden="true">
 
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+
+                            stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
 
                     </div>
 
                     <div class="topic-head-meta">
 
-                        <span class="topic-tag topic-tag--inverse">✊ Pós-abolição</span>
+                        <span class="topic-tag">📋 4. Ideologia</span>
 
-                        <h2>Situação da população negra pós-abolição</h2>
+                        <h2>Características do Nazifascismo</h2>
 
                     </div>
 
                 </div>
 
-                <p>A situação da população negra durante a República Velha foi marcada por desafios socioeconômicos e
 
-                    políticos dramáticos. A Lei Áurea de 1888 encerrou legalmente a escravidão, mas o Estado republicano
 
-                    que surgiu em seguida <strong>não garantiu políticas de integração, terra, moradia ou educação</strong>
+                <h3>Autoritarismo</h3>
 
-                    aos recém-libertos.</p>
+                <p>O líder concentra o poder. Não há valorização da democracia.</p>
 
-                <ul>
 
-                    <li><strong>Marginalização e favelização:</strong> sem amparo e sem trabalho assalariado digno nas
 
-                        cidades, grande parte da população negra foi para encostas e áreas precárias, processo ligado à
+                <h3>Culto ao líder</h3>
 
-                        formação de favelas (ex.: Rio pós-Canudos).</li>
+                <p>O governante é apresentado como alguém quase infalível — Mussolini na Itália e Hitler na Alemanha.</p>
 
-                    <li><strong>Branqueamento da população:</strong> teorias racistas do século XIX embasaram políticas que
 
-                        estimularam a imigração europeia para o trabalho no café e nas indústrias, relegando trabalhadores
 
-                        negros à margem do mercado formal.</li>
+                <h3>Nacionalismo extremo</h3>
 
-                    <li><strong>“Vadiagem” criminalizada:</strong> práticas culturais afro-brasileiras foram alvo da
+                <p>A nação é considerada superior e mais importante que os indivíduos.</p>
 
-                        repressão legal; a ausência de emprego formal podia levar à prisão por vadiagem.</li>
 
-                </ul>
+
+                <h3>Militarismo</h3>
+
+                <p>Valorização das forças armadas e da guerra.</p>
+
+
+
+                <h3>Controle da economia</h3>
+
+                <p>O Estado intervém fortemente na economia.</p>
+
+
+
+                <h3>Censura</h3>
+
+                <p>Controle dos meios de comunicação e proibição de críticas ao governo.</p>
+
+
+
+                <h3>Repressão</h3>
+
+                <p>Perseguição de opositores políticos, com uso de polícia política e violência.</p>
+
+
+
+                <h3>Racismo e Antissemitismo</h3>
+
+                <p>Característica marcante do nazismo. Os nazistas acreditavam na superioridade da chamada "raça ariana".</p>
+
+                <p><strong>Consequência:</strong> o <strong>Holocausto</strong> — genocídio de aproximadamente 6 milhões de judeus durante a Segunda Guerra Mundial.</p>
 
             </div>
 
@@ -3583,7 +3730,7 @@ article.topic th {
 
 
 
-        <article class="topic topic--gold" id="complementar">
+        <article class="topic" id="crise-e-autoritarismo">
 
             <div class="topic-inner">
 
@@ -3591,33 +3738,169 @@ article.topic th {
 
                     <div class="topic-icon" aria-hidden="true">
 
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon fill="currentColor" points="10 8 16 12 10 16 10 8"/></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+
+                            stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
 
                     </div>
 
                     <div class="topic-head-meta">
 
-                        <span class="topic-tag">📺 Material complementar</span>
+                        <span class="topic-tag">🔗 5 e 6. Relações</span>
 
-                        <h2>Vídeo recomendado</h2>
+                        <h2>Crise, Nazifascismo e Democracia</h2>
 
                     </div>
 
                 </div>
 
-                <p><strong>Indicação da professora:</strong>
 
-                    <a class="link-youtube" href="https://www.youtube.com/watch?v=Vw4HGHDWMjs" target="_blank"
 
-                        rel="noopener noreferrer">assistir no YouTube</a>
+                <h3>Como a Crise ajudou o Nazifascismo?</h3>
 
-                </p>
+                <p>A crise provocou pobreza, desemprego, medo e insegurança. Muitas pessoas passaram a apoiar líderes que prometiam soluções rápidas.</p>
 
-                <p>Assista para complementar os estudos sobre a República Velha e fixar o conteúdo para a prova.</p>
+                <ul>
+
+                    <li>Elites econômicas temiam o comunismo.</li>
+
+                    <li>Setores conservadores apoiaram regimes autoritários.</li>
+
+                    <li>A propaganda foi usada para convencer a população.</li>
+
+                </ul>
+
+
+
+                <h3>A Crise sempre leva ao autoritarismo?</h3>
+
+                <p><strong>Não.</strong> Alguns países responderam à crise fortalecendo a democracia.</p>
+
+                <p><strong>Exemplo: New Deal (Estados Unidos)</strong> — programa criado pelo presidente Franklin Roosevelt com objetivos de gerar empregos, estimular a economia e reduzir os impactos da crise. Isso mostra que o autoritarismo não era inevitável.</p>
 
             </div>
 
         </article>
+
+
+
+        <article class="topic" id="consequencias-historicas">
+
+            <div class="topic-inner">
+
+                <div class="topic-head">
+
+                    <div class="topic-icon" aria-hidden="true">
+
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+
+                            stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+
+                    </div>
+
+                    <div class="topic-head-meta">
+
+                        <span class="topic-tag">📜 7. Legado</span>
+
+                        <h2>Consequências Históricas</h2>
+
+                    </div>
+
+                </div>
+
+
+
+                <h3>Segunda Guerra Mundial</h3>
+
+                <p>A expansão do nazismo e do fascismo contribuiu diretamente para o início da guerra em <strong>1939</strong>.</p>
+
+
+
+                <h3>Holocausto</h3>
+
+                <p>O racismo nazista levou ao extermínio sistemático de milhões de pessoas.</p>
+
+
+
+                <h3>Criação de organismos internacionais</h3>
+
+                <p>Após a guerra, surgiram instituições voltadas à proteção dos direitos humanos.</p>
+
+
+
+                <h3>Impactos no Brasil</h3>
+
+                <p>A crise ajudou a provocar a <strong>Revolução de 1930</strong>, movimento que levou Getúlio Vargas ao poder.</p>
+
+                <p><strong>Estado Novo (1937–1945)</strong> — período de governo autoritário de Vargas, com centralização do poder, fortalecimento do Estado, legislação trabalhista (CLT) e inspiração em modelos autoritários europeus.</p>
+
+            </div>
+
+        </article>
+
+
+
+        <article class="topic" id="resumao-decorar">
+
+            <div class="topic-inner">
+
+                <div class="topic-head">
+
+                    <div class="topic-icon" aria-hidden="true">
+
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+
+                            stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+
+                    </div>
+
+                    <div class="topic-head-meta">
+
+                        <span class="topic-tag">✨ Resumão</span>
+
+                        <h2>Resumão para decorar</h2>
+
+                    </div>
+
+                </div>
+
+
+
+                <h3>Crise de 1929</h3>
+
+                <p><strong>Causas:</strong> especulação financeira; crédito fácil; superprodução; quebra da Bolsa de Nova York.</p>
+
+                <p><strong>Consequências:</strong> desemprego; falências; queda do comércio; crise mundial.</p>
+
+
+
+                <h3>Fascismo</h3>
+
+                <p>Mussolini · Itália · 1922.</p>
+
+                <p><strong>Características:</strong> autoritarismo; nacionalismo; militarismo; censura.</p>
+
+
+
+                <h3>Nazismo</h3>
+
+                <p>Hitler · Alemanha · 1933.</p>
+
+                <p><strong>Características:</strong> autoritarismo; nacionalismo extremo; racismo; antissemitismo; Holocausto.</p>
+
+
+
+                <h3>Brasil</h3>
+
+                <p>Queda das exportações de café; industrialização; Revolução de 1930; Getúlio Vargas; Estado Novo.</p>
+
+            </div>
+
+        </article>
+
+
+
+        </div>
 
 
 
@@ -3625,9 +3908,9 @@ article.topic th {
 
             <div class="quiz-head">
 
-                <h2>Quiz: República Velha</h2>
+                <h2>Quiz: Crise de 1929 e Nazifascismo</h2>
 
-                <p>10 questões (objetivas e discursivas) com base no resumo acima.</p>
+                <p>10 questões sobre enredo histórico — 8 objetivas e 2 discursivas. Finalize para ver o gabarito.</p>
 
             </div>
 
@@ -3660,10 +3943,6 @@ article.topic th {
             </div>
 
         </section>
-
-
-
-        </div>
 
 
 
@@ -5011,23 +5290,23 @@ article.topic th {
 
                 type: 'mcq',
 
-                q: "1. A Proclamação da República, ocorrida em 15 de novembro de 1889, pôs fim à Monarquia no Brasil. Qual foi o principal grupo responsável pela liderança desse golpe que derrubou D. Pedro II?",
+                q: "O que desencadeou a Crise de 1929?",
 
                 options: [
 
-                    "Trabalhadores urbanos e sindicatos emergentes.",
+                    "Início da Segunda Guerra Mundial",
 
-                    "Militares do exército brasileiro, aliados a parcelas da elite.",
+                    "Quebra da Bolsa de Valores de Nova York",
 
-                    "A população escravizada recém-liberta, exigindo direitos.",
+                    "Revolução Russa",
 
-                    "Os integrantes da Igreja Católica que queriam a separação do Estado."
+                    "Criação da ONU"
 
                 ],
 
                 answer: 1,
 
-                rationale: "O movimento que instaurou a República foi um golpe civil-militar, liderado com grande protagonismo pelo Exército, culminando na presidência do Marechal Deodoro da Fonseca."
+                rationale: "A crise começou nos EUA com o colapso da Bolsa de Nova York em outubro de 1929."
 
             },
 
@@ -5035,95 +5314,23 @@ article.topic th {
 
                 type: 'mcq',
 
-                q: "2. Após a proclamação, o Brasil precisava de um herói para consolidar a identidade da República. A figura histórica escolhida, retratada em pinturas com feições de mártir, foi:",
+                q: "Qual foi uma das principais causas da Crise de 1929?",
 
                 options: [
 
-                    "Dom Pedro I",
+                    "Escassez de produção",
 
-                    "Zumbi dos Palmares",
+                    "Superprodução industrial e agrícola",
 
-                    "Tiradentes",
+                    "Falta de trabalhadores",
 
-                    "Floriano Peixoto"
-
-                ],
-
-                answer: 2,
-
-                rationale: "Tiradentes, mártir da Inconfidência Mineira, foi resgatado e transformado no grande símbolo cívico e herói da República, sendo suas pinturas frequentemente associadas à imagem de Cristo para gerar apelo popular."
-
-            },
-
-            {
-
-                type: 'mcq',
-
-                q: "3. O período que engloba os dois primeiros governos da República (Deodoro da Fonseca e Floriano Peixoto) ficou historicamente conhecido como:",
-
-                options: [
-
-                    "República das Oligarquias",
-
-                    "República do Café com Leite",
-
-                    "Estado Novo",
-
-                    "República da Espada"
-
-                ],
-
-                answer: 3,
-
-                rationale: "Essa fase inicial foi chamada de República da Espada devido ao comando de marechais do exército e ao uso de força militar e autoritarismo para consolidar o regime e abafar revoltas."
-
-            },
-
-            {
-
-                type: 'mcq',
-
-                q: "4. A Constituição de 1891 estabeleceu as regras do jogo eleitoral na Primeira República. Segundo o documento, quem detinha o direito ao voto?",
-
-                options: [
-
-                    "Todos os brasileiros maiores de 18 anos, incluindo mulheres e analfabetos.",
-
-                    "Apenas os militares de alta patente e grandes proprietários de terras.",
-
-                    "Homens maiores de 21 anos e alfabetizados, excluindo mulheres, mendigos e analfabetos.",
-
-                    "Apenas membros do Partido Republicano Paulista e Mineiro."
-
-                ],
-
-                answer: 2,
-
-                rationale: "A Constituição de 1891 determinou o sufrágio para homens maiores de 21 anos e alfabetizados. Como a maioria da população brasileira da época era analfabeta, o voto era um privilégio altamente excludente."
-
-            },
-
-            {
-
-                type: 'mcq',
-
-                q: "5. A famosa política do 'Café com Leite' consistia em uma aliança para alternância no poder federal entre as oligarquias de dois estados. Quais eram esses estados?",
-
-                options: [
-
-                    "São Paulo e Rio Grande do Sul",
-
-                    "Minas Gerais e São Paulo",
-
-                    "Rio de Janeiro e Bahia",
-
-                    "Minas Gerais e Rio de Janeiro"
+                    "Crescimento da agricultura familiar"
 
                 ],
 
                 answer: 1,
 
-                rationale: "A política do Café com Leite consistia no predomínio e aliança entre o Partido Republicano Paulista (SP, maior produtor de café) e o Partido Republicano Mineiro (MG, maior colégio eleitoral e produtos agropecuários/laticínios)."
+                rationale: "Fábricas e fazendas produziam mais do que a população conseguia consumir."
 
             },
 
@@ -5131,71 +5338,143 @@ article.topic th {
 
                 type: 'mcq',
 
-                q: "6. Apesar do predomínio de SP e MG na política do Café com Leite, o resumo aponta que esse controle não era absoluto. Qual das alternativas abaixo está correta sobre a influência de outros estados?",
+                q: "Qual líder esteve associado ao fascismo italiano?",
 
                 options: [
 
-                    "Estados como Rio Grande do Sul, Rio de Janeiro e Bahia tinham influência quase nula e apenas obedeciam a SP e MG.",
+                    "Stalin",
 
-                    "O Rio Grande do Sul e o Nordeste (BA e PE) também possuíam forte importância política e exerciam influência no cenário republicano.",
+                    "Roosevelt",
 
-                    "O Nordeste era a principal potência econômica do país, dominando o ciclo da borracha em substituição ao café.",
+                    "Mussolini",
 
-                    "Minas Gerais e São Paulo criaram uma lei para proibir outros estados de lançarem candidatos à presidência."
+                    "Churchill"
+
+                ],
+
+                answer: 2,
+
+                rationale: "Benito Mussolini chegou ao poder na Itália em 1922."
+
+            },
+
+            {
+
+                type: 'mcq',
+
+                q: "Em que país surgiu o nazismo?",
+
+                options: [
+
+                    "Itália",
+
+                    "França",
+
+                    "Alemanha",
+
+                    "Japão"
+
+                ],
+
+                answer: 2,
+
+                rationale: "O nazismo se consolidou na Alemanha com Adolf Hitler."
+
+            },
+
+            {
+
+                type: 'mcq',
+
+                q: "Em que ano Adolf Hitler chegou ao poder?",
+
+                options: [
+
+                    "1918",
+
+                    "1922",
+
+                    "1933",
+
+                    "1945"
+
+                ],
+
+                answer: 2,
+
+                rationale: "Hitler assumiu o poder na Alemanha em 1933."
+
+            },
+
+            {
+
+                type: 'mcq',
+
+                q: "Qual característica era comum ao fascismo e ao nazismo?",
+
+                options: [
+
+                    "Democracia direta",
+
+                    "Liberdade total de imprensa",
+
+                    "Autoritarismo",
+
+                    "Socialismo"
+
+                ],
+
+                answer: 2,
+
+                rationale: "Ambos concentravam poder no líder e rejeitavam a democracia liberal."
+
+            },
+
+            {
+
+                type: 'mcq',
+
+                q: "O que foi o Holocausto?",
+
+                options: [
+
+                    "Crise econômica dos EUA",
+
+                    "Movimento operário",
+
+                    "Genocídio promovido pelo regime nazista",
+
+                    "Revolução Alemã"
+
+                ],
+
+                answer: 2,
+
+                rationale: "O Holocausto foi o extermínio sistemático de cerca de 6 milhões de judeus."
+
+            },
+
+            {
+
+                type: 'mcq',
+
+                q: "Qual foi um efeito da crise no Brasil?",
+
+                options: [
+
+                    "Crescimento das exportações de café",
+
+                    "Industrialização por substituição de importações",
+
+                    "Fim da indústria nacional",
+
+                    "Aumento da dependência de importações"
 
                 ],
 
                 answer: 1,
 
-                rationale: "O resumo destaca que, apesar do acordo entre SP e MG ser forte, estados como Rio Grande do Sul, Rio de Janeiro, Bahia e Pernambuco mantinham importância vital nas negociações políticas da época."
-
-            },
-
-            {
-
-                type: 'mcq',
-
-                q: "7. Qual era o nome dado à prática onde os 'chefes políticos locais' obrigavam, muitas vezes sob ameaça física ou por meio de troca de favores (como remédios e calçados), a população a votar nos candidatos escolhidos por eles?",
-
-                options: [
-
-                    "Voto Secreto",
-
-                    "Voto Censitário",
-
-                    "Voto de Cabresto",
-
-                    "Política de Valorização do Café"
-
-                ],
-
-                answer: 2,
-
-                rationale: "O 'Voto de Cabresto' era o mecanismo de manipulação do eleitor exercido pelos coronéis em seus 'currais eleitorais'. Como o voto na época era aberto (o eleitor precisava dizer/mostrar em quem ia votar), a fraude e a intimidação eram fáceis."
-
-            },
-
-            {
-
-                type: 'mcq',
-
-                q: "8. A Lei Áurea de 1888 encerrou o regime escravocrata. Qual foi a atitude do governo durante a República Velha em relação à população negra recém-liberta?",
-
-                options: [
-
-                    "O governo criou grandes planos de distribuição de terras férteis no sudeste para garantir a sobrevivência das famílias negras.",
-
-                    "O Estado implementou cotas no mercado de trabalho e forte investimento nas escolas públicas para promover a integração socioeconômica.",
-
-                    "Não houve integração; a população negra foi marginalizada, empurrada para habitações precárias (favelização) e o Estado estimulou a imigração europeia para suprir o trabalho nas fazendas.",
-
-                    "A Constituição de 1891 criou um ministério exclusivo para indenizar financeiramente as pessoas que sofreram com a escravidão."
-
-                ],
-
-                answer: 2,
-
-                rationale: "Não houve políticas de inserção social pós-abolição. Os negros recém-libertos foram marginalizados do mercado de trabalho, substituídos pelos imigrantes europeus (fruto da ideologia de branqueamento) e empurrados para as encostas dos morros e periferias."
+                rationale: "Com menos importações, o Brasil passou a produzir internamente diversos bens."
 
             },
 
@@ -5203,13 +5482,13 @@ article.topic th {
 
                 type: 'open',
 
-                q: "9. (Discursiva) Explique com suas palavras o que foi a fase conhecida como 'República da Espada' e justifique esse nome.",
+                q: "Explique como a Crise de 1929 contribuiu para a ascensão do nazismo na Alemanha.",
 
-                keywords: ["deodoro", "floriano", "militares", "marechais", "exército", "autoritarismo", "força", "repressão"],
+                keywords: ["crise", "desemprego", "pobreza", "hitler", "alemanha", "medo", "insatisfação", "propaganda"],
 
                 minMatch: 2,
 
-                rationale: "A 'República da Espada' (1889-1894) foi o período inicial do regime, caracterizado por governos liderados por militares de alta patente do Exército (os Marechais Deodoro da Fonseca e Floriano Peixoto), marcado pelo autoritarismo e forte influência e força das forças armadas sobre a política nacional."
+                rationale: "A crise gerou desemprego, pobreza e medo; Hitler prometeu ordem, emprego e recuperação nacional, ganhando apoio em meio à insatisfação com a democracia."
 
             },
 
@@ -5217,13 +5496,13 @@ article.topic th {
 
                 type: 'open',
 
-                q: "10. (Discursiva) Na Constituição de 1891, foi oficializado o princípio de 'Estado Laico'. O que isso significou na prática para o Brasil?",
+                q: "Cite três características do nazifascismo e explique por que elas eram contrárias aos princípios democráticos.",
 
-                keywords: ["separação", "igreja", "estado", "católica", "religião", "registro civil", "casamento"],
+                keywords: ["autoritarismo", "censura", "repressão", "racismo", "antissemitismo", "democracia", "liberdade", "oposição"],
 
                 minMatch: 2,
 
-                rationale: "O Estado Laico significou a separação oficial entre o Governo (Estado) e a religião (Igreja Católica). O Brasil deixou de ter uma religião oficial imposta. Com isso, o governo assumiu funções que antes eram da Igreja, como os casamentos e o registro civil de nascimentos e óbitos."
+                rationale: "Autoritarismo, censura e repressão (ou racismo/antissemitismo) concentram poder, silenciam críticas e violam direitos — o oposto da participação, liberdade e pluralismo democráticos."
 
             }
 
@@ -5495,7 +5774,7 @@ article.topic th {
 
             if (percentage >= 80) {
 
-                resultMsg.innerText = "Excelente — você domina a República Velha!";
+                resultMsg.innerText = "Excelente — você domina Crise de 1929 e Nazifascismo!";
 
                 scoreCircle.style.borderColor = "var(--success)";
 
