@@ -10,6 +10,15 @@ body {
   overflow-x: clip;
 }
 
+/* Conteúdo em coluna única (sem mini resumo lateral) */
+.layout-wide {
+  grid-template-columns: 1fr !important;
+}
+
+aside.sidebar-visual {
+  display: none !important;
+}
+
 @media (max-width: 899.98px) {
   :root {
     --shell-max: min(1280px, calc(100vw - 40px));

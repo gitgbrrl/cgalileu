@@ -18,8 +18,6 @@
 
   <!-- Carrega a configuração local (Chaves de API) protegida no gitignore -->
   <script src="config.js"></script>
-  <!-- Markdown Support -->
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
   <style>
     :root {
@@ -991,138 +989,325 @@
       color: var(--accent);
     }
 
-    /* ── DEVER ── */
-    /* ── DEVERES REDESIGN ── */
-    #deverPendentes,
-    #deverConcluidos {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, 240px);
-      gap: 8px;
-      margin-top: 12px;
-      justify-content: flex-start;
-    }
-
-    .dever-item {
-      aspect-ratio: 1 / 1;
-      border-radius: 12px;
-      padding: 12px;
+    /* ── ATIVIDADES (deveres) ── */
+    .dever-board {
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      gap: 1.5rem;
+      max-width: 720px;
+    }
+
+    .dever-group-head {
+      display: flex;
       align-items: center;
-      gap: 16px;
-      color: #fff;
-      text-decoration: none;
-      position: relative;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .dever-group-title {
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .dever-group-count {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--text3);
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 0.2rem 0.55rem;
+      min-width: 1.5rem;
+      text-align: center;
+    }
+
+    .dever-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    @media (min-width: 640px) {
+      .dever-list {
+        gap: 0.75rem;
+      }
+    }
+
+    .dever-card {
+      --dever-accent: var(--primary);
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 0.75rem;
+      width: 100%;
+      padding: 0.85rem 0.9rem 0.85rem 0;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-solid);
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
       overflow: hidden;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-      transition: all 0.2s ease;
-      background: var(--surface);
-      color: white;
+      position: relative;
     }
 
-    .dever-item:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.12);
-    }
-
-    .dever-item::before,
-    .dever-item::after {
+    .dever-card::before {
       content: '';
       position: absolute;
-      background: rgba(255, 255, 255, 0.15);
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--dever-accent);
+      border-radius: 4px 0 0 4px;
+    }
+
+    .dever-card:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-elevated);
+      border-color: color-mix(in srgb, var(--dever-accent) 22%, var(--border-strong));
+    }
+
+    .dever-card:active {
+      transform: translateY(0);
+    }
+
+    .dever-card.is-done {
+      opacity: 0.72;
+    }
+
+    .dever-card__check {
+      flex-shrink: 0;
+      width: 2.25rem;
+      height: 2.25rem;
+      margin-left: 0.85rem;
       border-radius: 50%;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .dever-item::before {
-      width: 120px;
-      height: 120px;
-      top: -40px;
-      left: -30px;
-    }
-
-    .dever-item::after {
-      width: 80px;
-      height: 80px;
-      bottom: -30px;
-      right: -20px;
-      background: rgba(255, 255, 255, 0.1);
-    }
-
-    .dever-item.done {
-      filter: grayscale(100%);
-      opacity: 0.6;
-      transform: scale(0.95);
-      box-shadow: none;
-    }
-
-    .dever-item-subject {
-      font-size: 1.8rem;
+      border: 2px solid color-mix(in srgb, var(--dever-accent) 45%, var(--border-strong));
+      background: var(--surface-solid);
+      color: var(--dever-accent);
+      font-size: 1rem;
       font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: -0.5px;
-      line-height: 1.1;
-      z-index: 2;
-      word-break: break-word;
-      padding: 0 10px;
-      text-align: center;
-      width: 100%;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
-    .dever-item-check {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.35);
-      border: 2px solid white;
+    .dever-card__check.is-checked {
+      background: var(--dever-accent);
+      border-color: var(--dever-accent);
+      color: #fff;
+    }
+
+    .dever-card__body {
+      min-width: 0;
+    }
+
+    .dever-card__top {
       display: flex;
       align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      z-index: 5;
-      font-size: 22px;
-      font-weight: 900;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+      flex-wrap: wrap;
     }
 
-    .dever-item-check.checked {
-      background: #fff;
-      color: #333;
-    }
-
-    .dever-item-body {
-      position: absolute;
-      bottom: 20px;
-      left: 0;
-      right: 0;
-      z-index: 2;
-      display: flex;
-      justify-content: center;
-    }
-
-    .dever-item-date {
-      font-size: 1.1rem;
+    .dever-card__tag {
+      font-size: 0.68rem;
       font-weight: 800;
-      opacity: 0.9;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--dever-accent);
     }
 
-    /* Modal de detalhes customizado */
+    .dever-card__date {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text3);
+      white-space: nowrap;
+    }
+
+    .dever-card__title {
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .dever-card__ref {
+      margin: 0.25rem 0 0;
+      font-size: 0.82rem;
+      line-height: 1.4;
+      color: var(--text3);
+    }
+
+    .dever-card__chev {
+      font-size: 1.35rem;
+      line-height: 1;
+      color: var(--text3);
+      padding-right: 0.15rem;
+    }
+
+    .dever-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 2rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--border-strong);
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .dever-empty__icon {
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .dever-empty p {
+      margin: 0;
+      color: var(--text3);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    /* Modal detalhe atividade */
+    #deverDetailModal.modal-overlay {
+      align-items: flex-end;
+      padding: 0;
+    }
+
+    @media (min-width: 640px) {
+      #deverDetailModal.modal-overlay {
+        align-items: center;
+        padding: 20px;
+      }
+    }
+
     .dever-detail-card {
-      background: var(--bg);
-      border-radius: 32px;
-      width: 95%;
-      max-width: 550px;
-      max-height: 90vh;
+      background: var(--surface-solid);
+      border-radius: 20px 20px 0 0;
+      width: 100%;
+      max-width: 560px;
+      max-height: min(92vh, 780px);
       overflow-y: auto;
-      padding: 40px 32px 32px;
+      overscroll-behavior: contain;
+      padding: 1.25rem 1.1rem max(1.25rem, env(safe-area-inset-bottom));
       position: relative;
-      animation: modalSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+      animation: modalSlideUp 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 -8px 40px rgba(15, 23, 42, 0.18);
+      -webkit-overflow-scrolling: touch;
+    }
+
+    @media (min-width: 640px) {
+      .dever-detail-card {
+        border-radius: 20px;
+        padding: 1.5rem 1.35rem 1.35rem;
+        box-shadow: 0 25px 60px rgba(15, 23, 42, 0.22);
+      }
+    }
+
+    @keyframes modalSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .dever-detail-hero {
+      --dever-accent: var(--primary);
+      padding-bottom: 0.85rem;
+      margin-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .dever-detail-hero__tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--dever-accent);
+      margin-bottom: 0.45rem;
+    }
+
+    .dever-detail-hero__title {
+      font-family: 'Nunito', sans-serif;
+      font-size: clamp(1.25rem, 4.5vw, 1.55rem);
+      font-weight: 900;
+      line-height: 1.25;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .dever-detail-hero__ref {
+      margin: 0.45rem 0 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text3);
+    }
+
+    .dever-detail-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .dever-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text2);
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+    }
+
+    .dever-chip--pend {
+      color: #b45309;
+      background: rgba(245, 158, 11, 0.1);
+      border-color: rgba(245, 158, 11, 0.22);
+    }
+
+    .dever-chip--done {
+      color: #047857;
+      background: rgba(16, 185, 129, 0.1);
+      border-color: rgba(16, 185, 129, 0.22);
+    }
+
+    .dever-detail-toggle {
+      width: 100%;
+      margin-bottom: 1.1rem;
+      padding: 0.72rem 1rem;
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .dever-detail-toggle:hover {
+      background: var(--primary-light);
+      border-color: rgba(79, 70, 229, 0.2);
     }
 
     .modal-close {
@@ -1150,59 +1335,28 @@
       border-color: #ef4444;
     }
 
-    .dever-detail-header {
-      margin-bottom: 24px;
-      border-bottom: 1px solid var(--border-strong);
-      padding-bottom: 20px;
-    }
-
-    .dever-detail-subject {
-      display: inline-block;
-      padding: 6px 14px;
-      border-radius: 10px;
-      font-weight: 800;
-      font-size: 0.75rem;
-      color: white;
-      margin-bottom: 16px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    .dever-detail-title {
-      font-size: 1.6rem;
-      font-weight: 800;
-      color: var(--text);
-      line-height: 1.2;
-    }
-
-    .dever-detail-info {
-      display: flex;
-      gap: 16px;
-      margin-bottom: 24px;
-      color: var(--text2);
-      font-size: 0.9rem;
-    }
-
     .dever-detail-section {
-      margin-bottom: 24px;
+      margin-bottom: 1.15rem;
     }
 
     .dever-detail-section h5 {
-      font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-bottom: 0.55rem;
+      color: var(--text3);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 0.35rem;
     }
 
     .dever-detail-desc {
-      background: var(--surface);
-      padding: 16px;
-      border-radius: 16px;
-      font-size: 0.95rem;
-      line-height: 1.6;
+      background: var(--bg);
+      padding: 0.85rem 0.95rem;
+      border-radius: var(--radius-xs);
+      font-size: 0.92rem;
+      line-height: 1.55;
       color: var(--text2);
       border: 1px solid var(--border-strong);
     }
@@ -1282,7 +1436,8 @@
       transition: opacity 0.2s;
     }
 
-    .dever-item:hover .dever-item-admin-actions {
+    .dever-item:hover .dever-item-admin-actions,
+    .dever-card:hover .dever-item-admin-actions {
       opacity: 1;
     }
 
@@ -1908,6 +2063,96 @@
       font-size: 1rem;
       font-weight: 900;
       color: var(--primary);
+    }
+
+    .gabarito-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: min(58vh, 520px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      padding-right: 2px;
+    }
+
+    .gabarito-card {
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .gabarito-card__head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      background: none;
+      padding: 0;
+      position: static;
+      box-shadow: none;
+    }
+
+    .gabarito-card__num {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--text3);
+      flex-shrink: 0;
+      min-width: 1.75rem;
+    }
+
+    .gabarito-card__ans {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .gabarito-card__letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 30px;
+      padding: 0 9px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 900;
+      flex-shrink: 0;
+      letter-spacing: 0.02em;
+      background: var(--surface-solid);
+      border: 2px solid var(--gab-accent, var(--text));
+      color: var(--gab-accent, var(--text));
+    }
+
+    .gabarito-card__text {
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--text);
+    }
+
+    .gabarito-card__text--solo {
+      color: var(--text);
+    }
+
+    .gabarito-card__why {
+      margin: 0;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: var(--text2);
+    }
+
+    .dever-detail-ref {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text2);
+      margin-bottom: 8px;
     }
 
     /* ── IMAGE VIEWER MODAL ── */
@@ -3659,7 +3904,7 @@
 
       .schedule-table,
       .prova-card,
-      .dever-item,
+      .dever-card,
       .aviso-item,
       .content-card,
       .quiz-q,
@@ -4895,15 +5140,24 @@
     <div class="page-header">
       <div class="page-header-text">
         <div class="page-title">📚 Atividades</div>
-        <div class="page-sub">Deveres e trabalhos · Clique para ver detalhes</div>
+        <div class="page-sub">Deveres e trabalhos · toque para ver detalhes e gabarito</div>
       </div>
     </div>
-    <div class="section">
-      <div class="section-title">Pendentes</div>
-      <div id="deverPendentes"></div>
-
-      <div class="section-title" style="margin-top:18px">Concluídos</div>
-      <div id="deverConcluidos"></div>
+    <div class="dever-board section">
+      <section class="dever-group" aria-labelledby="deverPendentesLabel">
+        <div class="dever-group-head">
+          <h3 class="dever-group-title" id="deverPendentesLabel">Pendentes</h3>
+          <span class="dever-group-count" id="deverPendentesCount">0</span>
+        </div>
+        <div class="dever-list" id="deverPendentes"></div>
+      </section>
+      <section class="dever-group dever-group--done" id="deverConcluidosGroup" aria-labelledby="deverConcluidosLabel" hidden>
+        <div class="dever-group-head">
+          <h3 class="dever-group-title" id="deverConcluidosLabel">Concluídos</h3>
+          <span class="dever-group-count" id="deverConcluidosCount">0</span>
+        </div>
+        <div class="dever-list" id="deverConcluidos"></div>
+      </section>
     </div>
   </div>
 
@@ -5377,13 +5631,24 @@
 
     let deveres = [
       {
-        id: 102,
-        materia: 'Matemática',
-        desc: 'Exercícios: Teorema de Tales e Semelhança de Triângulos',
-        entrega: '13/05',
+        id: 103,
+        materia: 'Biologia',
+        desc: 'Testando',
+        ref: 'Páginas 36 a 39',
+        entrega: '25/06',
         done: false,
-        respostas: `![Gabarito](img/gabarito.png)`,
-        fotos: ['img/1.png', 'img/2.png', 'img/3.png', 'img/4.png', 'img/5.png', 'img/6.png', 'img/7.png', 'img/8.png']
+        gabarito: [
+          ['01', 'B — Codominância', 'O heterozigoto apresenta simultaneamente pelos brancos e avermelhados.'],
+          ['02', 'D — Fatores ambientais influenciam a expressão fenotípica', 'A mudança ocorreu devido à alimentação, um fator ambiental.'],
+          ['03', 'C — VV, Vv, vv', 'C é verde (vv). A × C gerou 100% amarelas → A = VV. B × C gerou 50% amarelas e 50% verdes → B = Vv.'],
+          ['04', 'E — 1/6', 'Cruzamento Kk × Kk → 1/4 morre (KK), 2/3 sobreviventes amarelos (Kk) e 1/3 marrons (kk). Fêmea marrom = 1/3 × 1/2 = 1/6.'],
+          ['05', 'A — Apenas I:1, II:1 e II:5 são heterozigotos', 'Como há descendentes não afetados, o pai afetado (I:1) deve ser heterozigoto. Os filhos afetados também.'],
+          ['06', 'E — Herança de genes mutados de um dos pais ou de ambos', 'Doenças hereditárias resultam da transmissão de genes mutados.'],
+          ['07', 'D — 1 AA : 2 Aa : 1 aa', 'Proporção fenotípica 3:1 indica cruzamento Aa × Aa.'],
+          ['08', 'D — 2/3', 'MM morre antes da idade adulta. Entre os sobreviventes restam 2 MN e 1 NN; logo, 2/3 são anêmicos (MN).'],
+          ['09', 'D — 67%', 'O heredograma indica herança recessiva. Os pais de 10 são heterozigotos (Aa × Aa). Sabendo que 10 é normal, sua chance de ser portador é 2/3 ≈ 67%.'],
+          ['10', 'D — Os genes localizados no mesmo cromossomo tendem a ser herdados juntos', 'A 2ª Lei de Mendel não se aplica completamente a genes ligados no mesmo cromossomo.']
+        ]
       }
     ];
 
@@ -5985,45 +6250,105 @@
     }
 
     // ── DEVERES ──
+    function renderDeverItem(d) {
+      const accent = subColors[d.materia] || '#64748B';
+      return `
+        <article class="dever-card ${d.done ? 'is-done' : ''}" style="--dever-accent:${accent}"
+                 role="button" tabindex="0"
+                 onclick="openDeverDetail(${d.id})"
+                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDeverDetail(${d.id})}">
+          <button type="button" class="dever-card__check ${d.done ? 'is-checked' : ''}"
+                  aria-label="${d.done ? 'Marcar como pendente' : 'Marcar como concluído'}"
+                  onclick="event.stopPropagation(); toggleDever(${d.id})">${d.done ? '✓' : ''}</button>
+          <div class="dever-card__body">
+            <div class="dever-card__top">
+              <span class="dever-card__tag">${escHtml(d.materia)}</span>
+              <time class="dever-card__date">${escHtml(d.entrega)}</time>
+            </div>
+            <h4 class="dever-card__title">${escHtml(d.desc)}</h4>
+            ${d.ref ? `<p class="dever-card__ref">${escHtml(d.ref)}</p>` : ''}
+          </div>
+          <span class="dever-card__chev" aria-hidden="true">›</span>
+        </article>
+      `;
+    }
+
     function renderDeveres() {
       const pend = document.getElementById('deverPendentes');
       const conc = document.getElementById('deverConcluidos');
-
-      const renderItem = (d) => {
-        const baseColor = subColors[d.materia] || '#888';
-        // Gerar 3 cores para o gradiente (base, mais clara/vibrante, mais escura)
-        const c1 = baseColor;
-        const c2 = baseColor + 'CC'; // 80% opacidade
-        const c3 = baseColor + '99'; // 60% opacidade
-
-        return `
-          <div class="dever-item ${d.done ? 'done' : ''}" 
-               style="background: linear-gradient(135deg, ${c1} 0%, ${c2} 50%, ${c3} 100%)" 
-               onclick="openDeverDetail(${d.id})">
-            
-            <div class="dever-item-check ${d.done ? 'checked' : ''}" 
-                 onclick="event.stopPropagation(); toggleDever(${d.id})">
-              ${d.done ? '✓' : ''}
-            </div>
-
-            <span class="dever-item-subject">${escHtml(d.materia)}</span>
-            
-            <div class="dever-item-body">
-              <div class="dever-item-date">📅 ${escHtml(d.entrega)}</div>
-            </div>
-          </div>
-        `;
-      };
+      const doneGroup = document.getElementById('deverConcluidosGroup');
+      const pendCount = document.getElementById('deverPendentesCount');
+      const concCount = document.getElementById('deverConcluidosCount');
 
       const pendentes = deveres.filter(d => !d.done);
+      const concluidos = deveres.filter(d => d.done);
+
+      if (pendCount) pendCount.textContent = String(pendentes.length);
+      if (concCount) concCount.textContent = String(concluidos.length);
+
       if (pendentes.length === 0) {
-        pend.innerHTML = `<div class="empty" style="grid-column: 1/-1"><div class="icon">🎉</div><p>Nenhum dever pendente!</p></div>`;
+        pend.innerHTML = `<div class="dever-empty"><span class="dever-empty__icon">🎉</span><p>Nenhuma atividade pendente</p></div>`;
       } else {
-        pend.innerHTML = pendentes.map(renderItem).join('');
+        pend.innerHTML = pendentes.map(renderDeverItem).join('');
       }
 
-      const concluidos = deveres.filter(d => d.done);
-      conc.innerHTML = concluidos.map(renderItem).join('') || '';
+      if (concluidos.length === 0) {
+        conc.innerHTML = '';
+        if (doneGroup) doneGroup.hidden = true;
+      } else {
+        if (doneGroup) doneGroup.hidden = false;
+        conc.innerHTML = concluidos.map(renderDeverItem).join('');
+      }
+    }
+
+    function toggleDeverFromDetail(id) {
+      toggleDever(id);
+      openDeverDetail(id);
+    }
+
+    function formatGabaritoAnswer(answerText, accent) {
+      var m = String(answerText).match(/^([A-E])\s*[—–-]\s*(.+)$/);
+      if (m) {
+        return `<span class="gabarito-card__letter" style="--gab-accent:${accent}">${escHtml(m[1])}</span><span class="gabarito-card__text">${escHtml(m[2])}</span>`;
+      }
+      return `<span class="gabarito-card__text gabarito-card__text--solo">${escHtml(answerText)}</span>`;
+    }
+
+    function renderDeverGabarito(d) {
+      if (Array.isArray(d.gabarito) && d.gabarito.length) {
+        var accent = subColors[d.materia] || '#4F46E5';
+        return `<div class="gabarito-cards">${d.gabarito.map(function (item) {
+          return `<article class="gabarito-card">
+            <div class="gabarito-card__head">
+              <span class="gabarito-card__num">${escHtml(item[0])}.</span>
+              <span class="gabarito-card__ans">${formatGabaritoAnswer(item[1], accent)}</span>
+            </div>
+            <p class="gabarito-card__why">${escHtml(item[2])}</p>
+          </article>`;
+        }).join('')}</div>`;
+      }
+
+      if (!d.respostas) return '';
+
+      if (d.materia === 'Matemática' || d.respostas.includes('![')) {
+        return `<div class="expandable-content" style="max-height: none; mask-image: none; -webkit-mask-image: none;">
+          ${d.respostas.includes('![') ?
+            d.respostas.replace(/!\[.*?\]\((.*?)\)/g, '<img src="$1" alt="Gabarito" onclick="openImageViewer(\'$1\')" style="cursor: zoom-in;">') :
+            d.respostas.split(';').map(item => `<div>${item}</div>`).join('')}
+        </div>`;
+      }
+
+      return `<div class="respostas-grid">
+        ${d.respostas.split(';').map(item => {
+          const parts = item.trim().split(')');
+          const num = parts.length > 1 ? parts[0].trim() : '?';
+          const val = parts.length > 1 ? parts[1].trim() : item.trim();
+          return `<div class="res-block">
+            <span class="res-num">${escHtml(num)}</span>
+            <span class="res-val">${escHtml(val)}</span>
+          </div>`;
+        }).join('')}
+      </div>`;
     }
 
     function openDeverDetail(id) {
@@ -6034,52 +6359,39 @@
       const container = document.getElementById('deverDetailContent');
 
       container.innerHTML = `
-        <button class="modal-close" onclick="closeModal('deverDetailModal')">✕</button>
-        
-        <div class="dever-detail-header">
-          <div class="dever-detail-subject" style="background:${color}">${escHtml(d.materia)}</div>
-          <h3 class="dever-detail-title">${escHtml(d.desc)}</h3>
+        <button class="modal-close" onclick="closeModal('deverDetailModal')" aria-label="Fechar">✕</button>
+
+        <div class="dever-detail-hero" style="--dever-accent:${color}">
+          <span class="dever-detail-hero__tag">${escHtml(d.materia)}</span>
+          <h3 class="dever-detail-hero__title">${escHtml(d.desc)}</h3>
+          ${d.ref ? `<p class="dever-detail-hero__ref">${escHtml(d.ref)}</p>` : ''}
         </div>
 
-        <div class="dever-detail-info">
-          <span>📅 Entrega: <strong>${escHtml(d.entrega)}</strong></span>
-          <span>Status: <strong>${d.done ? 'Concluído' : 'Pendente'}</strong></span>
+        <div class="dever-detail-meta">
+          <span class="dever-chip">📅 ${escHtml(d.entrega)}</span>
+          <span class="dever-chip dever-chip--${d.done ? 'done' : 'pend'}">${d.done ? 'Concluído' : 'Pendente'}</span>
         </div>
 
+        <button type="button" class="dever-detail-toggle" onclick="toggleDeverFromDetail(${d.id})">
+          ${d.done ? '↩ Marcar como pendente' : '✓ Marcar como concluído'}
+        </button>
+
+        ${d.ref ? '' : `
         <div class="dever-detail-section">
-          <h5>📝 Descrição</h5>
+          <h5>Descrição</h5>
           <div class="dever-detail-desc">${escHtml(d.desc)}</div>
         </div>
+        `}
 
-        ${d.respostas ? `
+        ${(Array.isArray(d.gabarito) && d.gabarito.length) || d.respostas ? `
           <div class="dever-detail-section">
-            <h5>✅ Gabarito</h5>
-            ${d.materia === 'Química' ? `
+            <h5>Gabarito</h5>
+            ${d.materia === 'Química' && d.respostas ? `
               <p style="font-size: 0.8rem; color: #ef4444; font-weight: 800; margin-bottom: 12px;">
                 ⚠️ A ordem das perguntas pode mudar, por isso é importante ver as fotos!
               </p>
             ` : ''}
-            ${(d.materia === 'Matemática' || d.respostas.includes('![')) ? `
-              <div class="expandable-content" style="max-height: none; mask-image: none; -webkit-mask-image: none;">
-                ${d.respostas.includes('![') ?
-              d.respostas.replace(/!\[.*?\]\((.*?)\)/g, '<img src="$1" alt="Gabarito" onclick="openImageViewer(\'$1\')" style="cursor: zoom-in;">') :
-              d.respostas.split(';').map(item => `<div>${item}</div>`).join('')}
-              </div>
-            ` : `
-              <div class="respostas-grid">
-                ${d.respostas.split(';').map(item => {
-                const parts = item.trim().split(')');
-                const num = parts.length > 1 ? parts[0].trim() : '?';
-                const val = parts.length > 1 ? parts[1].trim() : item.trim();
-                return `
-                  <div class="res-block">
-                    <span class="res-num">${escHtml(num)}</span>
-                    <span class="res-val">${escHtml(val)}</span>
-                  </div>
-                `;
-              }).join('')}
-              </div>
-            `}
+            ${renderDeverGabarito(d)}
           </div>
         ` : ''}
 
@@ -6319,10 +6631,21 @@
     setDate();
     renderSchedule(0);
     renderCalStrip();
-    renderHorarioProvas();
-    renderProvaList();
-    renderDeveres();
-    renderAvisos();
+
+    function runWhenIdle(fn, timeout) {
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(fn, { timeout: timeout || 2000 });
+      } else {
+        setTimeout(fn, 1);
+      }
+    }
+
+    runWhenIdle(function () {
+      renderHorarioProvas();
+      renderProvaList();
+      renderDeveres();
+      renderAvisos();
+    }, 2500);
 
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
@@ -6336,6 +6659,28 @@
     });
 
     // ── GALILEU AI LOGIC ──
+    let markedReady = null;
+    function loadMarked() {
+      if (window.marked) return Promise.resolve(window.marked);
+      if (!markedReady) {
+        markedReady = new Promise(function (resolve, reject) {
+          var s = document.createElement('script');
+          s.src = 'https://cdn.jsdelivr.net/npm/marked/marked.min.js';
+          s.async = true;
+          s.onload = function () { resolve(window.marked); };
+          s.onerror = reject;
+          document.head.appendChild(s);
+        });
+      }
+      return markedReady;
+    }
+
+    function renderBotMarkdown(el, text) {
+      loadMarked().then(function (marked) {
+        try { el.innerHTML = marked.parse(text); } catch (e) { el.textContent = text; }
+      }).catch(function () { el.textContent = text; });
+    }
+
     const AI_CONFIG_KEY = 'galileu_ai_config';
     const AI_CHATS_KEY = 'galileu_ai_chats';
     const OPENROUTER_KEY = window.CONFIG?.OPENROUTER_KEY || '';
@@ -6451,7 +6796,7 @@
         const div = document.createElement('div');
         div.className = `ai-msg ${msg.role === 'user' ? 'user' : 'bot'}`;
         if (msg.role === 'bot') {
-          div.innerHTML = marked.parse(msg.content);
+          renderBotMarkdown(div, msg.content);
         } else {
           div.textContent = msg.content;
         }
@@ -6735,7 +7080,7 @@
       div.className = `ai-msg ${side}`;
 
       if (side === 'bot') {
-        try { div.innerHTML = marked.parse(text); } catch (e) { div.textContent = text; }
+        renderBotMarkdown(div, text);
       } else {
         div.textContent = text;
       }

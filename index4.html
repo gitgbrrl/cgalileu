@@ -1910,6 +1910,96 @@
       color: var(--primary);
     }
 
+    .gabarito-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: min(58vh, 520px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      padding-right: 2px;
+    }
+
+    .gabarito-card {
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .gabarito-card__head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      background: none;
+      padding: 0;
+      position: static;
+      box-shadow: none;
+    }
+
+    .gabarito-card__num {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--text3);
+      flex-shrink: 0;
+      min-width: 1.75rem;
+    }
+
+    .gabarito-card__ans {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .gabarito-card__letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 30px;
+      padding: 0 9px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 900;
+      flex-shrink: 0;
+      letter-spacing: 0.02em;
+      background: var(--surface-solid);
+      border: 2px solid var(--gab-accent, var(--text));
+      color: var(--gab-accent, var(--text));
+    }
+
+    .gabarito-card__text {
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--text);
+    }
+
+    .gabarito-card__text--solo {
+      color: var(--text);
+    }
+
+    .gabarito-card__why {
+      margin: 0;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: var(--text2);
+    }
+
+    .dever-detail-ref {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text2);
+      margin-bottom: 8px;
+    }
+
     /* ── IMAGE VIEWER MODAL ── */
     .image-viewer-overlay {
       position: fixed;
@@ -5375,13 +5465,24 @@
 
     let deveres = [
       {
-        id: 102,
-        materia: 'Matemática',
-        desc: 'Exercícios: Teorema de Tales e Semelhança de Triângulos',
-        entrega: '13/05',
+        id: 103,
+        materia: 'Biologia',
+        desc: 'Testando',
+        ref: 'Páginas 36 a 39',
+        entrega: '25/06',
         done: false,
-        respostas: `![Gabarito](img/gabarito.png)`,
-        fotos: ['img/1.png', 'img/2.png', 'img/3.png', 'img/4.png', 'img/5.png', 'img/6.png', 'img/7.png', 'img/8.png']
+        gabarito: [
+          ['01', 'B — Codominância', 'O heterozigoto apresenta simultaneamente pelos brancos e avermelhados.'],
+          ['02', 'D — Fatores ambientais influenciam a expressão fenotípica', 'A mudança ocorreu devido à alimentação, um fator ambiental.'],
+          ['03', 'C — VV, Vv, vv', 'C é verde (vv). A × C gerou 100% amarelas → A = VV. B × C gerou 50% amarelas e 50% verdes → B = Vv.'],
+          ['04', 'E — 1/6', 'Cruzamento Kk × Kk → 1/4 morre (KK), 2/3 sobreviventes amarelos (Kk) e 1/3 marrons (kk). Fêmea marrom = 1/3 × 1/2 = 1/6.'],
+          ['05', 'A — Apenas I:1, II:1 e II:5 são heterozigotos', 'Como há descendentes não afetados, o pai afetado (I:1) deve ser heterozigoto. Os filhos afetados também.'],
+          ['06', 'E — Herança de genes mutados de um dos pais ou de ambos', 'Doenças hereditárias resultam da transmissão de genes mutados.'],
+          ['07', 'D — 1 AA : 2 Aa : 1 aa', 'Proporção fenotípica 3:1 indica cruzamento Aa × Aa.'],
+          ['08', 'D — 2/3', 'MM morre antes da idade adulta. Entre os sobreviventes restam 2 MN e 1 NN; logo, 2/3 são anêmicos (MN).'],
+          ['09', 'D — 67%', 'O heredograma indica herança recessiva. Os pais de 10 são heterozigotos (Aa × Aa). Sabendo que 10 é normal, sua chance de ser portador é 2/3 ≈ 67%.'],
+          ['10', 'D — Os genes localizados no mesmo cromossomo tendem a ser herdados juntos', 'A 2ª Lei de Mendel não se aplica completamente a genes ligados no mesmo cromossomo.']
+        ]
       }
     ];
 
@@ -6025,6 +6126,51 @@
       conc.innerHTML = concluidos.map(renderItem).join('') || '';
     }
 
+    function formatGabaritoAnswer(answerText, accent) {
+      var m = String(answerText).match(/^([A-E])\s*[—–-]\s*(.+)$/);
+      if (m) {
+        return `<span class="gabarito-card__letter" style="--gab-accent:${accent}">${escHtml(m[1])}</span><span class="gabarito-card__text">${escHtml(m[2])}</span>`;
+      }
+      return `<span class="gabarito-card__text gabarito-card__text--solo">${escHtml(answerText)}</span>`;
+    }
+
+    function renderDeverGabarito(d) {
+      if (Array.isArray(d.gabarito) && d.gabarito.length) {
+        var accent = subColors[d.materia] || '#4F46E5';
+        return `<div class="gabarito-cards">${d.gabarito.map(function (item) {
+          return `<article class="gabarito-card">
+            <div class="gabarito-card__head">
+              <span class="gabarito-card__num">${escHtml(item[0])}.</span>
+              <span class="gabarito-card__ans">${formatGabaritoAnswer(item[1], accent)}</span>
+            </div>
+            <p class="gabarito-card__why">${escHtml(item[2])}</p>
+          </article>`;
+        }).join('')}</div>`;
+      }
+
+      if (!d.respostas) return '';
+
+      if (d.materia === 'Matemática' || d.respostas.includes('![')) {
+        return `<div class="expandable-content" style="max-height: none; mask-image: none; -webkit-mask-image: none;">
+          ${d.respostas.includes('![') ?
+            d.respostas.replace(/!\[.*?\]\((.*?)\)/g, '<img src="$1" alt="Gabarito" onclick="openImageViewer(\'$1\')" style="cursor: zoom-in;">') :
+            d.respostas.split(';').map(item => `<div>${item}</div>`).join('')}
+        </div>`;
+      }
+
+      return `<div class="respostas-grid">
+        ${d.respostas.split(';').map(item => {
+          const parts = item.trim().split(')');
+          const num = parts.length > 1 ? parts[0].trim() : '?';
+          const val = parts.length > 1 ? parts[1].trim() : item.trim();
+          return `<div class="res-block">
+            <span class="res-num">${escHtml(num)}</span>
+            <span class="res-val">${escHtml(val)}</span>
+          </div>`;
+        }).join('')}
+      </div>`;
+    }
+
     function openDeverDetail(id) {
       const d = deveres.find(x => x.id === id);
       if (!d) return;
@@ -6047,38 +6193,18 @@
 
         <div class="dever-detail-section">
           <h5>📝 Descrição</h5>
-          <div class="dever-detail-desc">${escHtml(d.desc)}</div>
+          <div class="dever-detail-desc">${d.ref ? `<div class="dever-detail-ref">📖 ${escHtml(d.ref)}</div>` : ''}${escHtml(d.desc)}</div>
         </div>
 
-        ${d.respostas ? `
+        ${(Array.isArray(d.gabarito) && d.gabarito.length) || d.respostas ? `
           <div class="dever-detail-section">
             <h5>✅ Gabarito</h5>
-            ${d.materia === 'Química' ? `
+            ${d.materia === 'Química' && d.respostas ? `
               <p style="font-size: 0.8rem; color: #ef4444; font-weight: 800; margin-bottom: 12px;">
                 ⚠️ A ordem das perguntas pode mudar, por isso é importante ver as fotos!
               </p>
             ` : ''}
-            ${(d.materia === 'Matemática' || d.respostas.includes('![')) ? `
-              <div class="expandable-content" style="max-height: none; mask-image: none; -webkit-mask-image: none;">
-                ${d.respostas.includes('![') ?
-              d.respostas.replace(/!\[.*?\]\((.*?)\)/g, '<img src="$1" alt="Gabarito" onclick="openImageViewer(\'$1\')" style="cursor: zoom-in;">') :
-              d.respostas.split(';').map(item => `<div>${item}</div>`).join('')}
-              </div>
-            ` : `
-              <div class="respostas-grid">
-                ${d.respostas.split(';').map(item => {
-                const parts = item.trim().split(')');
-                const num = parts.length > 1 ? parts[0].trim() : '?';
-                const val = parts.length > 1 ? parts[1].trim() : item.trim();
-                return `
-                  <div class="res-block">
-                    <span class="res-num">${escHtml(num)}</span>
-                    <span class="res-val">${escHtml(val)}</span>
-                  </div>
-                `;
-              }).join('')}
-              </div>
-            `}
+            ${renderDeverGabarito(d)}
           </div>
         ` : ''}
 
