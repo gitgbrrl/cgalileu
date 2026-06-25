@@ -148,7 +148,7 @@
 
         matematica: {
 
-            caption: 'Álgebra: produtos notáveis, fatoração e exercícios.',
+            caption: 'Equações do 2º grau: Bhaskara, Girard e contas para treinar.',
 
             glyph:
 
