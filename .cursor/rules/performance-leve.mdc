@@ -1,0 +1,20 @@
+---
+description: Novas funcionalidades devem ser leves, rápidas e sem mudar o design
+alwaysApply: true
+---
+
+# Performance e leveza (Colégio Galileu)
+
+Sempre que adicionar ou atualizar conteúdo, funcionalidades, atividades, quizzes, resumos ou dados no site:
+
+- **Preserve o design visual** — mesma aparência, cores, tipografia e layout; otimize só por baixo do capô.
+- **Priorize velocidade** — especialmente em mobile; evite trabalho pesado na carga inicial.
+- **Prefira implementação leve:**
+  - Dados compactos (arrays/objetos simples), não blocos enormes inline duplicados
+  - Assets compartilhados e cacheáveis (`resumo-shell.css`, `resumo-hl.js`, etc.)
+  - Renderização adiada (`IntersectionObserver`, `requestIdleCallback`) para quiz, listas longas e secções abaixo da dobra
+  - Fontes e scripts de terceiros só quando necessários (ex.: `marked` só ao abrir o AI)
+  - Sem imagens pesadas sem compressão; sem bibliotecas extras se HTML/CSS/JS nativo bastar
+- **Evite:** parse de JS/CSS gigante repetido em cada página, centenas de nós DOM no boot, markdown/libs só para gabarito simples, `defer` em helpers usados por scripts inline síncronos no body.
+
+Antes de entregar, perguntar: *“Isso deixa a página mais pesada na abertura?”* Se sim, adiar, externalizar ou compactar.
