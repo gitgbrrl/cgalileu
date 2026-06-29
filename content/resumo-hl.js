@@ -112,7 +112,7 @@
 
         fisica: {
 
-            caption: 'Física: grandezas, leis e fenômenos essenciais.',
+            caption: 'Luz: espectro, fenômenos, cores RGB/CMYK e quiz.',
 
             glyph:
 

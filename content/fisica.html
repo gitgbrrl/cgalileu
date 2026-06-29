@@ -1,15 +1,9 @@
 <!DOCTYPE html>
-
 <html lang="pt-BR" data-header-art="fisica">
-
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-
-    <title>Física | Resumo e Quiz · Colégio Galileu</title>
-
+    <title>Física | Resumão Luz · Colégio Galileu</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style"
@@ -19,928 +13,532 @@
         <link rel="stylesheet"
             href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&family=Outfit:wght@400;600&display=swap">
     </noscript>
-<link rel="stylesheet" href="resumo-shell.css">
+    <link rel="stylesheet" href="resumo-shell.css">
     <style>
-/* === Tema da página === */
-
-:root {
-
+        :root {
             --accent: #0369a1;
-
             --accent-dark: #075985;
-
             --accent-soft: rgba(3, 105, 161, 0.1);
-
             --gold: #ea580c;
-
             --gold-soft: rgba(234, 88, 12, 0.12);
-
         }
-</style>
-
+        article.topic table { font-size: 0.95rem; }
+    </style>
     <link rel="stylesheet" href="resumo-mobile.css">
     <script src="resumo-perf.js"></script>
 </head>
-
 <body>
-
-
-
     <div class="back-wrap">
-
         <a href="../index.html" class="back-link" aria-label="Voltar ao Colégio Galileu">
-
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-
-                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
-
-                aria-hidden="true">
-
+                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M15 18l-6-6 6-6" />
-
             </svg>
-
             <span>Galileu</span>
-
         </a>
-
     </div>
-
-
-
-
 
     <div id="hl-toolbar" class="hl-toolbar" role="dialog" aria-label="Grifar texto" aria-hidden="true">
-
         <span class="hl-toolbar-label">Cor do grifo</span>
-
         <div class="hl-swatches" role="group" aria-label="Cores rápidas">
-
-            <button type="button" class="hl-swatch" data-color="#fff59d" style="background:#fff59d" title="Amarelo"
-
-                aria-label="Amarelo" aria-checked="true"></button>
-
-            <button type="button" class="hl-swatch" data-color="#c8e6c9" style="background:#c8e6c9" title="Verde"
-
-                aria-label="Verde salvia"></button>
-
-            <button type="button" class="hl-swatch" data-color="#bbdefb" style="background:#bbdefb" title="Azul"
-
-                aria-label="Azul claro"></button>
-
-            <button type="button" class="hl-swatch" data-color="#ffcdd2" style="background:#ffcdd2" title="Rosa"
-
-                aria-label="Rosa"></button>
-
-            <button type="button" class="hl-swatch" data-color="#ffe0b2" style="background:#ffe0b2" title="Pêssego"
-
-                aria-label="Pêssego"></button>
-
-            <button type="button" class="hl-swatch" data-color="#e1bee7" style="background:#e1bee7" title="Lilás"
-
-                aria-label="Lilás"></button>
-
+            <button type="button" class="hl-swatch" data-color="#fff59d" style="background:#fff59d" title="Amarelo" aria-label="Amarelo" aria-checked="true"></button>
+            <button type="button" class="hl-swatch" data-color="#c8e6c9" style="background:#c8e6c9" title="Verde" aria-label="Verde salvia"></button>
+            <button type="button" class="hl-swatch" data-color="#bbdefb" style="background:#bbdefb" title="Azul" aria-label="Azul claro"></button>
+            <button type="button" class="hl-swatch" data-color="#ffcdd2" style="background:#ffcdd2" title="Rosa" aria-label="Rosa"></button>
+            <button type="button" class="hl-swatch" data-color="#ffe0b2" style="background:#ffe0b2" title="Pêssego" aria-label="Pêssego"></button>
+            <button type="button" class="hl-swatch" data-color="#e1bee7" style="background:#e1bee7" title="Lilás" aria-label="Lilás"></button>
             <label class="visually-hidden" for="hl-color-custom">Cor personalizada</label>
-
             <input type="color" id="hl-color-custom" class="hl-color-custom" value="#fff59d" title="Personalizada">
-
         </div>
-
         <div class="hl-toolbar-actions">
-
             <button type="button" class="hl-btn hl-btn--primary" id="hl-apply">Grifar seleção</button>
-
             <button type="button" class="hl-btn hl-btn--danger" id="hl-remove" title="Remover grifo deste trecho">Remover</button>
-
             <button type="button" class="hl-toolbar-close" id="hl-close" aria-label="Fechar">&times;</button>
-
         </div>
-
     </div>
 
-
-
     <header class="page-header">
-
         <div class="page-header-inner">
-
             <div class="page-header-stripe" aria-hidden="true"></div>
-
             <div class="page-header-body">
-
                 <p class="eyebrow">Colégio Galileu · Física</p>
-
-                <h1 class="page-title">Resumo de Física</h1>
-
-                <p class="page-lede">Aprenda o roteiro perfeito para interpretar as questões de Notação Científica e as
-
-            conversões que salvam vidas na hora da prova.</p>
-
+                <h1 class="page-title">Resumão — Luz</h1>
+                <p class="page-lede">Espectro eletromagnético, fontes, materiais, propagação, eclipses, fenômenos da luz, cores RGB/CMYK — revisão completa para a prova.</p>
                 <div class="hero-stats" aria-label="Dados rápidos">
-
                     <div class="hero-stat">
-
                         <div class="hero-stat__icon" aria-hidden="true">
-
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-
                         </div>
-
-                        <div><div class="hero-stat__lbl">Organização</div><div class="hero-stat__val">Por seções</div></div>
-
+                        <div><div class="hero-stat__lbl">Tema</div><div class="hero-stat__val">Luz</div></div>
                     </div>
-
                     <div class="hero-stat">
-
                         <div class="hero-stat__icon" aria-hidden="true">
-
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-
                         </div>
-
-                        <div><div class="hero-stat__lbl">Quiz</div><div class="hero-stat__val">Ao final</div></div>
-
+                        <div><div class="hero-stat__lbl">Quiz</div><div class="hero-stat__val">8 obj. + 2 disc.</div></div>
                     </div>
-
                     <div class="hero-stat">
-
                         <div class="hero-stat__icon" aria-hidden="true">
-
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83"/><circle cx="12" cy="12" r="3"/></svg>
-
                         </div>
-
                         <div><div class="hero-stat__lbl">Grifos</div><div class="hero-stat__val">Seleção segura</div></div>
-
                     </div>
-
                 </div>
-
                 <div class="header-actions">
-
-                    <button type="button" class="btn-primary" onclick="document.getElementById('exercicios-section').scrollIntoView();">
-
-                        Ir para o quiz
-
-                    </button>
-
-                    <button type="button" class="btn-secondary btn-hl-reset" id="hl-clear-page" title="Apaga todos os grifos salvos neste resumo">
-
-                        Limpar grifos
-
-                    </button>
-
+                    <button type="button" class="btn-primary" onclick="document.getElementById('exercicios-section').scrollIntoView();">Ir para o quiz</button>
+                    <button type="button" class="btn-secondary btn-hl-reset" id="hl-clear-page" title="Apaga todos os grifos salvos neste resumo">Limpar grifos</button>
                 </div>
-
                 <nav class="toc" aria-label="Nesta página">
-
                     <p class="toc-label">Nesta página</p>
-
                     <div class="toc-chips">
-
-                        <a href="#1-o-guia-definitivo-da-notacao-cientifica">1. O Guia Definitivo da Notação Científica</a>
-
-                        <a href="#2-o-trio-da-velocidade">2. O Trio da Velocidade</a>
-
-                        <a href="#3-conversoes-salva-vidas-e-a-regra-d-p-f-c">3. Conversões "Salva-Vidas" e a Regra D-P-F-C</a>
-
-                        <a href="#4-massa-peso-e-densidade">4. Massa, Peso e Densidade</a>
-
+                        <a href="#o-que-e-luz">Luz</a>
+                        <a href="#espectro-eletromagnetico">Espectro</a>
+                        <a href="#fontes-de-luz">Fontes</a>
+                        <a href="#tipos-materiais">Materiais</a>
+                        <a href="#propagacao-retilinea">Propagação</a>
+                        <a href="#sombra-penumbra">Sombra</a>
+                        <a href="#camera-escura">Câmara escura</a>
+                        <a href="#eclipses">Eclipse</a>
+                        <a href="#independencia-reversibilidade">Raios</a>
+                        <a href="#fenomenos-luz">Fenômenos</a>
+                        <a href="#como-enxergamos-cores">Cores</a>
+                        <a href="#rgb-cmyk">RGB / CMYK</a>
+                        <a href="#resumao-decora-isso">Resumão</a>
                         <a href="#exercicios-section">Quiz</a>
-
                     </div>
-
                 </nav>
-
             </div>
-
             <div class="page-header-visual"></div>
-
         </div>
-
     </header>
 
-
-
     <main class="layout-wide">
-
         <div class="articles-flow" id="hl-root">
-
-
-
-
-
-        <!-- TEORIA 1 -->
-
-                <article class="topic" id="1-o-guia-definitivo-da-notacao-cientifica">
-
+<article class="topic" id="o-que-e-luz">
             <div class="topic-inner">
-
                 <div class="topic-head">
-
-                    <div class="topic-icon" aria-hidden="true">
-
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-
-                            stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
-
-                    </div>
-
+                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
                     <div class="topic-head-meta">
-
-                        <span class="topic-tag">Matemática Básica</span>
-
-                        <h2>1. O Guia Definitivo da Notação Científica</h2>
-
+                        <span class="topic-tag">💡 Luz</span>
+                        <h2>O que é a luz?</h2>
                     </div>
-
                 </div>
-
-
-
-<p>Muitas questões de astronomia e cinemática falham aqui. O segredo na divisão (ou multiplicação) é tratar
-
-                os "números da frente" e as "potências de 10" como se estivessem em salas diferentes.</p>
-
-
-
-            <h3>A Regra de Ouro da Divisão:</h3>
-
-            <ol>
-
-                <li>Divida os números normais.</li>
-
-                <li>Mantenha a base 10.</li>
-
-                <li><strong>Subtraia</strong> o expoente de baixo do expoente de cima.</li>
-
-            </ol>
-
-
-
-            <div class="step-box">
-
-                <h4>Exemplo Clássico (Expoente Positivo)</h4>
-
-                <p>Dividir a distância (8,4 &middot; 10<sup>13</sup> km) pelo tempo (2,1 &middot; 10<sup>4</sup> h).</p>
-
-                <p>
-
-                    1. Números: 8,4 &divide; 2,1 = <strong>4</strong> <br>
-
-                    2. Potências: 10<sup>13</sup> &divide; 10<sup>4</sup> = 10<sup>(13 - 4)</sup> =
-
-                    <strong>10<sup>9</sup></strong> <br>
-
-                    3. Resultado Final: <strong>4 &middot; 10<sup>9</sup> km/h</strong>
-
-                </p>
-
+                
+                <p>A <strong>luz</strong> é uma forma de energia que permite enxergarmos os objetos.</p>
+                <p>Ela faz parte do <strong>espectro eletromagnético</strong> e pode se propagar no vácuo (não precisa de um meio material).</p>
             </div>
-
-
-
-            <div class="step-box" style="border-left-color: var(--error); background-color: #fee2e2;">
-
-                <h4 style="color: #991b1b;">O Cuidado! (Quando o de baixo é maior)</h4>
-
-                <p>Dividir (2 &middot; 10<sup>5</sup>) por (5 &middot; 10<sup>8</sup>).</p>
-
-                <p>
-
-                    1. Números: 2 &divide; 5 = <strong>0,4</strong> <br>
-
-                    2. Potências: 10<sup>(5 - 8)</sup> = <strong>10<sup>-3</sup></strong> <br>
-
-                    3. Ajuste: 0,4 &middot; 10<sup>-3</sup> &rarr; Andamos a vírgula para a direita (diminui 1 no
-
-                    expoente).<br>
-
-                    4. Resultado Correto: <strong>4 &middot; 10<sup>-4</sup></strong>
-
-                </p>
-
-            </div>
-
-            </div>
-
         </article>
 
-
-
-        <!-- TEORIA 2 -->
-
-                <article class="topic" id="2-o-trio-da-velocidade">
-
+<article class="topic" id="espectro-eletromagnetico">
             <div class="topic-inner">
-
                 <div class="topic-head">
-
-                    <div class="topic-icon" aria-hidden="true">
-
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-
-                            stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
-
-                    </div>
-
+                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
                     <div class="topic-head-meta">
-
-                        <span class="topic-tag">Cinemática</span>
-
-                        <h2>2. O Trio da Velocidade</h2>
-
+                        <span class="topic-tag">🌈 Espectro</span>
+                        <h2>Espectro Eletromagnético</h2>
                     </div>
-
                 </div>
-
-
-
-<p>Você não precisa de três fórmulas. Você só precisa de uma e saber "girar" ela dependendo do que a questão
-
-                pede.</p>
-
-
-
-            <table>
-
-                <tr>
-
-                    <th>O que você quer?</th>
-
-                    <th>Fórmula</th>
-
-                    <th>Como ler mentalmente</th>
-
-                </tr>
-
-                <tr>
-
-                    <td><strong>Velocidade (v)</strong></td>
-
-                    <td style="font-family: monospace; font-size: 1.1rem; font-weight: bold;">v = &Delta;s / &Delta;t
-
-                    </td>
-
-                    <td>Distância dividida pelo tempo.</td>
-
-                </tr>
-
-                <tr>
-
-                    <td><strong>Tempo (&Delta;t)</strong></td>
-
-                    <td style="font-family: monospace; font-size: 1.1rem; font-weight: bold;">&Delta;t = &Delta;s / v
-
-                    </td>
-
-                    <td>Distância dividida pela velocidade.</td>
-
-                </tr>
-
-                <tr>
-
-                    <td><strong>Distância (&Delta;s)</strong></td>
-
-                    <td style="font-family: monospace; font-size: 1.1rem; font-weight: bold;">&Delta;s = v &middot;
-
-                        &Delta;t</td>
-
-                    <td>Velocidade multiplicada pelo tempo.</td>
-
-                </tr>
-
-            </table>
-
-
-
-            <div class="tip-box">
-
-                <h4>Exemplo Prático:</h4>
-
-                <p>Quanto tempo a luz do Sol (v = 300.000 km/s) leva para chegar na Terra (150.000.000 km)?</p>
-
-                <p>&Delta;t = (1,5 &middot; 10<sup>8</sup>) &divide; (3 &middot; 10<sup>5</sup>)<br>
-
-                    Resultado: 0,5 &middot; 10<sup>3</sup> = <strong>500 segundos</strong> (cerca de 8 minutos).</p>
-
+                
+                <p>É o conjunto de todas as ondas eletromagnéticas. A luz visível é apenas uma pequena parte desse espectro.</p>
+                <p><strong>Ordem (menor → maior frequência):</strong></p>
+                <ul>
+                    <li>Ondas de rádio</li>
+                    <li>Micro-ondas</li>
+                    <li>Infravermelho</li>
+                    <li><strong>Luz visível</strong></li>
+                    <li>Ultravioleta (UV)</li>
+                    <li>Raios X</li>
+                    <li>Raios Gama</li>
+                </ul>
+                <blockquote><p><strong>Importante:</strong> O ser humano enxerga apenas a luz visível.</p></blockquote>
             </div>
-
-            </div>
-
         </article>
 
-
-
-        <!-- TEORIA 3 -->
-
-                <article class="topic" id="3-conversoes-salva-vidas-e-a-regra-d-p-f-c">
-
+<article class="topic" id="fontes-de-luz">
             <div class="topic-inner">
-
                 <div class="topic-head">
-
-                    <div class="topic-icon" aria-hidden="true">
-
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-
-                            stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
-
-                    </div>
-
+                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
                     <div class="topic-head-meta">
-
-                        <span class="topic-tag">Metodologia</span>
-
-                        <h2>3. Conversões "Salva-Vidas" e a Regra D-P-F-C</h2>
-
+                        <span class="topic-tag">💡 Fontes</span>
+                        <h2>Fontes de Luz</h2>
                     </div>
-
                 </div>
-
-
-
-<p>Muitas vezes o problema te dá km/h, mas a gravidade está em m/s². Você <strong>precisa</strong> igualar
-
-                as unidades antes de resolver!</p>
-
-
-
-            <ul>
-
-                <li>De <strong>km/h</strong> para <strong>m/s</strong>: Divida por 3,6</li>
-
-                <li>De <strong>m/s</strong> para <strong>km/h</strong>: Multiplique por 3,6</li>
-
-                <li><strong>1 UA (Unidade Astronômica)</strong>: 1,5 &middot; 10<sup>8</sup> km</li>
-
-                <li><strong>1 Ano-Luz</strong>: 9,5 &middot; 10<sup>12</sup> km</li>
-
-            </ul>
-
-
-
-            <h3>O Roteiro Mental (D-P-F-C)</h3>
-
-            <p>Sempre que ler um problema longo, desenhe esse esquema na folha:</p>
-
-
-
-            <div class="dpfc-grid">
-
-                <div class="dpfc-box">
-
-                    <h4>D</h4>
-
-                    <strong>DADOS</strong><br>O que o texto deu? <br><span style="color:var(--text-light)">Ex: m = 10, g
-
-                        = 10</span>
-
-                </div>
-
-                <div class="dpfc-box">
-
-                    <h4>P</h4>
-
-                    <strong>PERGUNTA</strong><br>O que ele quer? <br><span style="color:var(--text-light)">Ex:
-
-                        Peso?</span>
-
-                </div>
-
-                <div class="dpfc-box">
-
-                    <h4>F</h4>
-
-                    <strong>FÓRMULA</strong><br>Qual se encaixa? <br><span style="color:var(--text-light)">Ex: P = m
-
-                        &middot; g</span>
-
-                </div>
-
-                <div class="dpfc-box">
-
-                    <h4>C</h4>
-
-                    <strong>CÁLCULO</strong><br>Substitua e resolva a conta!
-
-                </div>
-
+                
+                <h3>Fonte Primária</h3>
+                <p>Produz sua própria luz.</p>
+                <p><strong>Exemplos:</strong> Sol, lâmpada, fogo, estrelas.</p>
+                <h3>Fonte Secundária</h3>
+                <p>Não produz luz; apenas <strong>reflete</strong> a luz recebida.</p>
+                <p><strong>Exemplos:</strong> Lua, planetas, espelho, livro.</p>
             </div>
-
-            </div>
-
         </article>
 
-
-
-        <!-- TEORIA 4 -->
-
-                <article class="topic" id="4-massa-peso-e-densidade">
-
+<article class="topic" id="tipos-materiais">
             <div class="topic-inner">
-
                 <div class="topic-head">
-
-                    <div class="topic-icon" aria-hidden="true">
-
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-
-                            stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
-
-                    </div>
-
+                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
                     <div class="topic-head-meta">
-
-                        <span class="topic-tag">Dinâmica e Hidrostática</span>
-
-                        <h2>4. Massa, Peso e Densidade</h2>
-
+                        <span class="topic-tag">🚪 Materiais</span>
+                        <h2>Tipos de Materiais</h2>
                     </div>
-
                 </div>
-
-
-
-<h3>Massa vs. Peso (Cuidado com a Pegadinha)</h3>
-
-            <p>A <strong>Massa (m)</strong> é a quantidade de matéria. Ela <strong>NUNCA MUDA</strong>. Se você tem 80kg
-
-                na Terra, terá 80kg em Marte.</p>
-
-            <p>O <strong>Peso (P)</strong> é a força da gravidade puxando a massa. Esse sim muda de planeta para
-
-                planeta!</p>
-
-            <div class="formula-box">P = m &middot; g</div>
-
-            <p><em>Exemplo: Astronauta de 80kg viaja para Marte (g = 3,7 m/s²). O Peso dele lá será P = 80 &middot; 3,7
-
-                    = <strong>296 N</strong>. (Mas a massa continua 80kg!)</em></p>
-
-
-
-            <h3>Densidade e Volume</h3>
-
-            <p>A densidade (d) relaciona a massa (m) de um objeto com o espaço que ele ocupa (Volume - V).</p>
-
-            <div class="formula-box">d = m / V</div>
-
-            <p><em>Exemplo: Satélite de 500 kg com densidade de 5.000 kg/m³. Qual o Volume? <br>V = m / d &rarr; V = 500
-
-                    / 5.000 = <strong>0,1 m³</strong>.</em></p>
-
-
-
-            <div class="step-box" style="border-left-color: var(--primary); background-color: var(--primary-light);">
-
-                <h4 style="color: var(--primary-dark);">Dica de Prova: O "Corta Zeros"</h4>
-
-                <p>Em divisões difíceis como 38.400 &divide; 240, corte os zeros correspondentes para facilitar: 3.840
-
-                    &divide; 24.</p>
-
+                
+                <h3>Transparente</h3>
+                <p>Permite a passagem quase total da luz. <strong>Exemplos:</strong> vidro limpo, água.</p>
+                <h3>Translúcido</h3>
+                <p>Permite a passagem parcial da luz. <strong>Exemplos:</strong> vidro fosco, papel vegetal.</p>
+                <h3>Opaco</h3>
+                <p>Não permite a passagem da luz. <strong>Exemplos:</strong> madeira, parede, metal.</p>
             </div>
-
-            </div>
-
         </article>
 
+<article class="topic" id="propagacao-retilinea">
+            <div class="topic-inner">
+                <div class="topic-head">
+                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+                    <div class="topic-head-meta">
+                        <span class="topic-tag">➡️ Propagação</span>
+                        <h2>Propagação Retilínea da Luz</h2>
+                    </div>
+                </div>
+                
+                <p>A luz se propaga em <strong>linha reta</strong> em meios transparentes e homogêneos.</p>
+                <p>Essa propriedade explica:</p>
+                <ul>
+                    <li>sombras</li>
+                    <li>penumbras</li>
+                    <li>eclipses</li>
+                    <li>câmera escura</li>
+                </ul>
+            </div>
+        </article>
 
+<article class="topic" id="sombra-penumbra">
+            <div class="topic-inner">
+                <div class="topic-head">
+                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+                    <div class="topic-head-meta">
+                        <span class="topic-tag">🌑 Sombra</span>
+                        <h2>Sombra e Penumbra</h2>
+                    </div>
+                </div>
+                
+                <h3>Sombra</h3>
+                <p>Região onde <strong>não chega luz</strong>. Forma-se atrás de um objeto opaco.</p>
+                <h3>Penumbra</h3>
+                <p>Região parcialmente iluminada. Recebe apenas parte da luz.</p>
+            </div>
+        </article>
 
-        <!-- EXERCISES SECTION -->
+<article class="topic" id="camera-escura">
+            <div class="topic-inner">
+                <div class="topic-head">
+                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+                    <div class="topic-head-meta">
+                        <span class="topic-tag">📸 Câmera</span>
+                        <h2>Câmara Escura</h2>
+                    </div>
+                </div>
+                
+                <p>Caixa com um pequeno furo. A luz entra pelo furo e forma uma imagem <strong>invertida</strong>.</p>
+                <p><strong>Importante:</strong> funciona por causa da propagação retilínea da luz.</p>
+            </div>
+        </article>
+
+<article class="topic" id="eclipses">
+            <div class="topic-inner">
+                <div class="topic-head">
+                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+                    <div class="topic-head-meta">
+                        <span class="topic-tag">🌞 Eclipse</span>
+                        <h2>Eclipse</h2>
+                    </div>
+                </div>
+                
+                <h3>Eclipse Solar</h3>
+                <p>A Lua fica entre o Sol e a Terra → a sombra da Lua atinge a Terra.</p>
+                <h3>Eclipse Lunar</h3>
+                <p>A Terra fica entre o Sol e a Lua → a sombra da Terra atinge a Lua.</p>
+            </div>
+        </article>
+
+<article class="topic" id="independencia-reversibilidade">
+            <div class="topic-inner">
+                <div class="topic-head">
+                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+                    <div class="topic-head-meta">
+                        <span class="topic-tag">↔️ Raios</span>
+                        <h2>Independência e Reversibilidade dos Raios</h2>
+                    </div>
+                </div>
+                
+                <h3>Independência dos Raios Luminosos</h3>
+                <p>Os raios de luz podem se cruzar sem alterar suas trajetórias.</p>
+                <p><strong>Exemplo:</strong> os faróis de dois carros se cruzam, mas continuam seguindo normalmente.</p>
+                <h3>Reversibilidade dos Raios Luminosos</h3>
+                <p>O caminho percorrido pela luz pode ser feito no sentido contrário.</p>
+                <p><strong>Exemplo:</strong> você vê uma pessoa pelo espelho e ela também consegue ver você.</p>
+            </div>
+        </article>
+
+<article class="topic" id="fenomenos-luz">
+            <div class="topic-inner">
+                <div class="topic-head">
+                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+                    <div class="topic-head-meta">
+                        <span class="topic-tag">✨ Fenômenos</span>
+                        <h2>Fenômenos da Luz</h2>
+                    </div>
+                </div>
+                
+                <h3>Reflexão</h3>
+                <p>A luz bate em uma superfície e volta. <strong>Exemplos:</strong> espelho, água calma.</p>
+                <h3>Refração</h3>
+                <p>A luz muda de direção ao passar de um meio para outro. <strong>Exemplos:</strong> lápis dentro da água parece torto; piscina parece mais rasa.</p>
+                <h3>Absorção</h3>
+                <p>O objeto absorve parte ou toda a luz. Quanto mais luz absorvida, menos luz é refletida.</p>
+            </div>
+        </article>
+
+<article class="topic" id="como-enxergamos-cores">
+            <div class="topic-inner">
+                <div class="topic-head">
+                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+                    <div class="topic-head-meta">
+                        <span class="topic-tag">👀 Cores</span>
+                        <h2>Como enxergamos as cores?</h2>
+                    </div>
+                </div>
+                
+                <p>A luz branca possui todas as cores. Quando ela atinge um objeto, algumas cores são absorvidas, uma cor é refletida e a cor refletida chega aos nossos olhos.</p>
+                <div class="callout callout--note"><p><strong>Exemplo — maçã vermelha:</strong> absorve todas as outras cores, reflete apenas o vermelho — por isso enxergamos vermelho.</p></div>
+                <h3>Objeto Branco</h3>
+                <p>Reflete praticamente todas as cores.</p>
+                <h3>Objeto Preto</h3>
+                <p>Absorve praticamente todas as cores. Não reflete luz.</p>
+            </div>
+        </article>
+
+<article class="topic" id="rgb-cmyk">
+            <div class="topic-inner">
+                <div class="topic-head">
+                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+                    <div class="topic-head-meta">
+                        <span class="topic-tag">🌈 RGB / CMYK</span>
+                        <h2>Cores Primárias da Luz (RGB) e Pigmentos (CMYK)</h2>
+                    </div>
+                </div>
+                
+                <h3>RGB — telas (TV, celular, computador)</h3>
+                <ul>
+                    <li>🔴 Vermelho (Red)</li>
+                    <li>🟢 Verde (Green)</li>
+                    <li>🔵 Azul (Blue)</li>
+                </ul>
+                <p>Misturadas em intensidade máxima → formam a luz branca.</p>
+                <h3>CMYK — impressoras e tintas</h3>
+                <ul>
+                    <li>C = Ciano</li>
+                    <li>M = Magenta</li>
+                    <li>Y = Yellow (Amarelo)</li>
+                    <li>K = Black (Preto)</li>
+                </ul>
+                <p>Misturando pigmentos → quanto mais mistura, mais escura fica a cor.</p>
+                <h3>Diferença entre RGB e CMYK</h3>
+                <div style="overflow-x:auto">
+                <table>
+                    <thead><tr><th>RGB</th><th>CMYK</th></tr></thead>
+                    <tbody>
+                        <tr><td>Luz</td><td>Pigmento</td></tr>
+                        <tr><td>Telas</td><td>Impressoras</td></tr>
+                        <tr><td>Mistura → Branco</td><td>Mistura → Preto</td></tr>
+                    </tbody>
+                </table>
+                </div>
+            </div>
+        </article>
+
+<article class="topic topic--gold" id="resumao-decora-isso">
+            <div class="topic-inner">
+                <div class="topic-head">
+                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+                    <div class="topic-head-meta">
+                        <span class="topic-tag topic-tag--inverse">🎯 Resumão</span>
+                        <h2 style="color:white;border-bottom-color:rgba(255,255,255,0.2)">Resumão (decora isso)</h2>
+                    </div>
+                </div>
+                
+                <ul style="font-size:1.05rem;font-weight:600">
+                    <li><strong>Luz</strong> = energia que permite enxergar.</li>
+                    <li><strong>Espectro eletromagnético:</strong> luz visível é apenas uma pequena parte.</li>
+                    <li><strong>Fonte primária</strong> = produz luz. <strong>Secundária</strong> = reflete luz.</li>
+                    <li><strong>Transparente</strong> = passa quase toda luz. <strong>Translúcido</strong> = passa parte. <strong>Opaco</strong> = não passa.</li>
+                    <li><strong>Luz se propaga em linha reta.</strong></li>
+                    <li><strong>Sombra</strong> = sem luz. <strong>Penumbra</strong> = parte da luz.</li>
+                    <li><strong>Câmara escura</strong> = imagem invertida.</li>
+                    <li><strong>Eclipse solar</strong> = Lua entre Sol e Terra. <strong>Lunar</strong> = Terra entre Sol e Lua.</li>
+                    <li><strong>Independência</strong> = raios se cruzam sem interferir. <strong>Reversibilidade</strong> = caminho inverso.</li>
+                    <li><strong>Reflexão</strong> = volta. <strong>Refração</strong> = muda de direção. <strong>Absorção</strong> = luz absorvida.</li>
+                    <li>Vemos a cor que o objeto <strong>reflete</strong>. Branco reflete todas; preto absorve todas.</li>
+                    <li><strong>RGB</strong> = Vermelho, Verde e Azul (luz). <strong>CMYK</strong> = Ciano, Magenta, Amarelo e Preto (pigmentos).</li>
+                </ul>
+            </div>
+        </article>
 
         <section id="exercicios-section">
-
-            <div class="quiz-head"><h2>Quiz de revisão</h2><p>Finalize para ver o gabarito.</p></div>
-
-            <div style="display:none;text-align:center">
-
-                <h2 style="border: none; margin-bottom: 0;">Treinamento: 20 Questões de Prova</h2>
-
-                <p>Pegue papel e caneta! As questões abaixo exigem cálculo, conversão e cuidado com as pegadinhas
-
-                    teóricas abordadas no resumo.</p>
-
-            </div>
-
-
-
+            <div class="quiz-head"><h2>Quiz — Física (Luz)</h2><p>8 questões objetivas e 2 discursivas. Finalize para ver o gabarito comentado.</p></div>
             <form id="quiz-form">
-
-                <div id="questions-container">
-
-                    <!-- Injetado via Javascript -->
-
-                </div>
-
-                <button type="button" class="btn-submit" onclick="submitQuiz()">Finalizar Treinamento</button>
-
+                <div id="questions-container"></div>
+                <button type="button" class="btn-submit" id="btn-finalizar" onclick="submitQuiz()">Finalizar Quiz e Ver Pontuação</button>
             </form>
-
-
-
             <div id="result-container">
-
                 <div class="score-circle" id="score-circle">0%</div>
-
                 <h3 class="result-message" id="result-message">Mensagem</h3>
-
-                <p id="result-details" style="color: var(--text-light); font-size: 1.1rem; margin-bottom: 2rem;">Você
-
-                    acertou X de 20 questões.</p>
-
-                <button type="button" class="btn-jump" onclick="location.reload()">Refazer o Treino</button>
-
+                <p id="result-details" style="color: var(--text-light); font-size: 1.1rem; margin-bottom: 0.5rem;">Você acertou X de 8 questões objetivas.</p>
+                <p id="open-details" style="font-weight: 600; color: var(--primary-dark); margin-bottom: 2rem;"></p>
+                <button type="button" class="btn-jump" onclick="location.reload()" style="background-color: var(--primary); color: white;">Refazer o Quiz</button>
             </div>
-
         </section>
-
-
-
-    
-
         </div>
-
     </main>
 
-
-
     <script src="resumo-hl.js" defer></script>
-
-
-
-<script>
-
-        // Array com 20 questões abordando Notação Científica, Velocidade, DPFC, PesoxMassa e Densidade.
-
-        const questionsData = [
-
-            // --- NOTAÇÃO CIENTÍFICA ---
-
-            { q: "A distância entre duas galáxias é 8,4 &middot; 10<sup>13</sup> km e uma nave viaja a 2,1 &middot; 10<sup>4</sup> km/h. Quanto tempo leva a viagem?", options: ["4 &middot; 10<sup>17</sup> horas", "4 &middot; 10<sup>9</sup> horas", "6,3 &middot; 10<sup>9</sup> horas", "4 &middot; 10<sup>-9</sup> horas"], answer: 1 },
-
-            { q: "Resolva a divisão com cuidado: (2 &middot; 10<sup>5</sup>) &divide; (5 &middot; 10<sup>8</sup>). Qual é o resultado correto ajustado na notação científica?", options: ["0,4 &middot; 10<sup>3</sup>", "4 &middot; 10<sup>-3</sup>", "4 &middot; 10<sup>-4</sup>", "2,5 &middot; 10<sup>-3</sup>"], answer: 2 },
-
-            { q: "Em uma multiplicação de notação científica: (3 &middot; 10<sup>8</sup>) &times; (2 &middot; 10<sup>5</sup>). Qual é a regra e o resultado?", options: ["Multiplica-se os números e somam-se os expoentes. Resulta em 6 &middot; 10<sup>13</sup>", "Multiplica-se os números e multiplicam-se os expoentes. Resulta em 6 &middot; 10<sup>40</sup>", "Soma-se os números e somam-se os expoentes. Resulta em 5 &middot; 10<sup>13</sup>", "Multiplica-se os números e subtrai-se os expoentes. Resulta em 6 &middot; 10<sup>3</sup>"], answer: 0 },
-
-            { q: "A luz viaja a 3 &middot; 10<sup>5</sup> km/s. O Sol está a 1,5 &middot; 10<sup>8</sup> km da Terra. Utilizando a fórmula &Delta;t = &Delta;s / v, qual o tempo de viagem da luz?", options: ["0,5 &middot; 10<sup>13</sup> segundos", "5 &middot; 10<sup>3</sup> segundos", "500 segundos", "50 segundos"], answer: 2 },
-
-            { q: "Se o seu cálculo deu 0,05 &middot; 10<sup>6</sup> e você precisa colocar na notação científica padrão (um número entre 1 e 9 antes da vírgula), como fica?", options: ["5 &middot; 10<sup>8</sup>", "5 &middot; 10<sup>4</sup>", "5 &middot; 10<sup>6</sup>", "0,5 &middot; 10<sup>5</sup>"], answer: 1 },
-
-
-
-            // --- CINEMÁTICA E CONVERSÕES ---
-
-            { q: "Um carro de fórmula 1 atinge uma velocidade de 360 km/h na reta principal. Qual é essa velocidade em metros por segundo (m/s)?", options: ["1000 m/s", "3600 m/s", "100 m/s", "10 m/s"], answer: 2 },
-
-            { q: "Um trem viaja a uma velocidade constante de 20 m/s. Qual a distância que ele percorre em 10 segundos?", options: ["200 metros", "2 metros", "0,5 metros", "2000 metros"], answer: 0 },
-
-            { q: "O planeta B está a uma distância de 2 UA (Unidades Astronômicas) da Terra. Sabendo que 1 UA = 1,5 &middot; 10<sup>8</sup> km, qual a distância em km?", options: ["3 &middot; 10<sup>16</sup> km", "3 &middot; 10<sup>8</sup> km", "1,5 &middot; 10<sup>16</sup> km", "3,5 &middot; 10<sup>8</sup> km"], answer: 1 },
-
-            { q: "Se um drone percorre uma distância de 4 &middot; 10<sup>5</sup> metros em 2 &middot; 10<sup>2</sup> segundos. Qual a sua velocidade?", options: ["2 &middot; 10<sup>7</sup> m/s", "8 &middot; 10<sup>10</sup> m/s", "2 &middot; 10<sup>3</sup> m/s", "2 &middot; 10<sup>2,5</sup> m/s"], answer: 2 },
-
-            { q: "Você tem a velocidade em km/h e precisa jogar na fórmula da gravidade que está em m/s². Qual a regra de conversão?", options: ["Dividir o km/h por 3,6", "Multiplicar o km/h por 3,6", "Dividir por 10", "Apenas trocar a letra, o número continua o mesmo"], answer: 0 },
-
-
-
-            // --- MASSA VS PESO ---
-
-            { q: "PEGADINHA! Um astronauta tem massa de 90 kg na Terra (g = 10 m/s²). Ele viaja para a Lua, onde a gravidade é 1,6 m/s². Qual a MASSA do astronauta na Lua?", options: ["144 kg", "90 kg", "14,4 kg", "900 kg"], answer: 1 },
-
-            { q: "Qual é o PESO do astronauta da questão anterior quando ele estava na Terra (g = 10 m/s²)?", options: ["90 N", "9 N", "900 N", "9000 N"], answer: 2 },
-
-            { q: "E qual será o PESO desse mesmo astronauta (m=90kg) na superfície da Lua (g = 1,6 m/s²)?", options: ["144 N", "90 N", "56,25 N", "1440 N"], answer: 0 },
-
-            { q: "Um robô em Marte (g = 3,7 m/s²) registrou na balança um Peso de 370 N. Qual é a massa desse robô?", options: ["100 kg", "37 kg", "1369 kg", "10 kg"], answer: 0 },
-
-            { q: "O conceito de Peso e Massa costuma confundir. Assinale a alternativa correta:", options: ["O peso é a quantidade de matéria, e a massa é a força da gravidade.", "A massa depende da gravidade do planeta, o peso é imutável.", "A massa é a quantidade de matéria (imutável), e o peso é uma força que muda dependendo da gravidade.", "Ambos são medidos em Newtons (N) e significam a mesma coisa."], answer: 2 },
-
-
-
-            // --- DENSIDADE, VOLUME E MÉTODO ---
-
-            { q: "Um bloco de ferro tem 200 kg de massa e ocupa um volume de 2 m³. Qual é a sua densidade (d = m / V)?", options: ["400 kg/m³", "100 kg/m³", "0,01 kg/m³", "202 kg/m³"], answer: 1 },
-
-            { q: "Um satélite pesando 500 kg foi construído com material cuja densidade é 5.000 kg/m³. Qual o Volume ocupado (V = m / d)?", options: ["10 m³", "0,1 m³", "2.500.000 m³", "250 m³"], answer: 1 },
-
-            { q: "Uma caixa d'água tem o volume de 3 m³. Se a densidade da água é de 1000 kg/m³, qual a massa de água dentro da caixa completamente cheia?", options: ["333,3 kg", "0,003 kg", "3000 kg", "300 kg"], answer: 2 },
-
-            { q: "Um pequeno objeto tem massa de 2 kg e ocupa um volume de 0,5 m³. A sua densidade é de:", options: ["1 kg/m³", "4 kg/m³", "0,25 kg/m³", "2,5 kg/m³"], answer: 1 },
-
-            { q: "Ao aplicar a metodologia de resolução 'D-P-F-C' ensinada no resumo, qual é a primeira coisa que você deve fazer ao ler um problema de física?", options: ["Tentar adivinhar a fórmula olhando para as alternativas.", "Realizar o Cálculo (C) imediatamente com os dois primeiros números que vir.", "Escrever a Pergunta (P) e tentar responder de cabeça.", "Anotar os Dados (D), ou seja, separar e escrever os números e unidades que o texto forneceu."], answer: 3 }
-
-        ];
-
-
-
+    <script>
+        const questionsData = [{"type":"mcq","q":"A luz é:","options":["a) Um tipo de matéria.","b) Uma forma de energia.","c) Um gás.","d) Um líquido."],"answer":1,"rationale":"A luz é uma forma de energia eletromagnética, não matéria."},{"type":"mcq","q":"Qual é uma fonte de luz secundária?","options":["a) Sol","b) Estrela","c) Lua","d) Lâmpada"],"answer":2,"rationale":"A Lua não produz luz própria — reflete a luz do Sol."},{"type":"mcq","q":"Um material translúcido:","options":["a) Não deixa passar luz.","b) Deixa passar toda a luz.","c) Deixa passar parte da luz.","d) Produz luz."],"answer":2,"rationale":"Materiais translúcidos (vidro fosco, papel vegetal) deixam passar apenas parte da luz."},{"type":"mcq","q":"A propagação retilínea da luz explica:","options":["a) O som.","b) Sombras e eclipses.","c) Gravidade.","d) Magnetismo."],"answer":1,"rationale":"A luz em linha reta forma sombras, penumbras, eclipses e a câmara escura."},{"type":"mcq","q":"Quando a luz muda de direção ao passar de um meio para outro ocorre:","options":["a) Reflexão.","b) Refração.","c) Absorção.","d) Difração."],"answer":1,"rationale":"Refração = mudança de direção da luz ao mudar de meio (ex.: lápis na água)."},{"type":"mcq","q":"Um objeto vermelho é visto dessa cor porque:","options":["a) Absorve a cor vermelha.","b) Reflete a cor vermelha e absorve as demais.","c) Produz luz vermelha.","d) Reflete todas as cores."],"answer":1,"rationale":"Objetos coloridos refletem a cor que vemos e absorvem as outras."},{"type":"mcq","q":"As cores primárias da luz são:","options":["a) Vermelho, Amarelo e Azul.","b) Vermelho, Verde e Azul.","c) Ciano, Magenta e Amarelo.","d) Azul, Preto e Branco."],"answer":1,"rationale":"RGB = Red (vermelho), Green (verde) e Blue (azul) — usadas em telas."},{"type":"mcq","q":"Qual alternativa está correta sobre o eclipse solar?","options":["a) A Terra fica entre o Sol e a Lua.","b) A Lua fica entre o Sol e a Terra.","c) O Sol fica entre a Terra e a Lua.","d) Não envolve sombras."],"answer":1,"rationale":"No eclipse solar, a Lua se posiciona entre o Sol e a Terra, projetando sombra na Terra."},{"type":"open","q":"Explique a diferença entre <strong>reflexão, refração e absorção</strong>, dando um exemplo de cada.","keywords":["reflex","refr","absorv","espelho","agua","meio","direc","exemplo"],"minMatch":3,"rationale":"<strong>Reflexão:</strong> a luz retorna (espelho). <strong>Refração:</strong> a luz muda de direção ao passar de um meio para outro (lápis na água). <strong>Absorção:</strong> o objeto absorve a luz (camiseta preta absorve quase toda a luz)."},{"type":"open","q":"Explique por que enxergamos uma folha verde e uma camiseta preta, relacionando sua resposta com a <strong>reflexão e a absorção</strong> da luz.","keywords":["verde","reflet","absorv","preta","folha","cores","branca","luz"],"minMatch":3,"rationale":"A folha verde absorve quase todas as cores da luz branca e <strong>reflete apenas o verde</strong>, que chega aos nossos olhos. A camiseta preta <strong>absorve praticamente todas as cores</strong> e quase não reflete luz, por isso a enxergamos preta."}];
         const container = document.getElementById('questions-container');
 
+        function selectOption(qIndex, optIndex) {
+            if (document.getElementById('btn-finalizar').style.display === 'none') return;
+            for (let i = 0; i < 4; i++) {
+                const lbl = document.getElementById(`label-${qIndex}-${i}`);
+                if (lbl) lbl.classList.remove('selected');
+            }
+            const selected = document.getElementById(`label-${qIndex}-${optIndex}`);
+            if (selected) selected.classList.add('selected');
+        }
 
-
-        // Renderizar Questões
+        function validateOpenAnswer(userText, keywords, minMatch) {
+            if (!userText || userText.trim().length < 5) return false;
+            const normalize = str => str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            const normalizedText = normalize(userText);
+            let matches = 0;
+            keywords.forEach(kw => { if (normalizedText.includes(normalize(kw))) matches++; });
+            return matches >= minMatch;
+        }
 
         (window.galileuWhenQuizVisible || function (fn) { fn(); })(function () {
-questionsData.forEach((q, index) => {
-
-            const card = document.createElement('div');
-
-            card.className = 'question-card';
-
-            card.id = `qcard-${index}`;
-
-
-
-            let optionsHtml = q.options.map((opt, i) => `
-
-                <label class="option-label" id="label-${index}-${i}">
-
-                    <input type="radio" class="option-input" name="q${index}" value="${i}" onchange="selectOption(${index}, ${i})">
-
-                    <span>${opt}</span>
-
-                </label>
-
-            `).join('');
-
-
-
-            card.innerHTML = `
-
-                <span class="q-number">Questão ${index + 1} de 20</span>
-
-                <div class="q-text">${q.q}</div>
-
-                <div class="options-grid">${optionsHtml}</div>
-
-            `;
-
-            container.appendChild(card);
-
+            questionsData.forEach((q, index) => {
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                card.id = `qcard-${index}`;
+                if (q.type === 'mcq') {
+                    const optionsHtml = q.options.map((opt, i) => `
+                        <label class="option-label" id="label-${index}-${i}">
+                            <input type="radio" class="option-input" name="q${index}" value="${i}" onchange="selectOption(${index}, ${i})">
+                            <span>${opt}</span>
+                        </label>
+                    `).join('');
+                    card.innerHTML = `
+                        <span class="q-number">Questão ${index + 1} (Objetiva)</span>
+                        <div class="q-text">${q.q}</div>
+                        <div class="options-grid">${optionsHtml}</div>
+                    `;
+                } else {
+                    card.innerHTML = `
+                        <span class="q-number" style="color: var(--secondary)">Questão ${index + 1} (Discursiva)</span>
+                        <div class="q-text">${q.q}</div>
+                        <textarea class="open-textarea" id="open-input-${index}" placeholder="Digite sua resposta..."></textarea>
+                        <div class="open-feedback" id="open-feedback-${index}"></div>
+                    `;
+                }
+                container.appendChild(card);
+            });
         });
-});// Função de seleção visual para radio buttons
-
-        function selectOption(qIndex, optIndex) {
-
-            for (let i = 0; i < 4; i++) {
-
-                const label = document.getElementById(`label-${qIndex}-${i}`);
-
-                if (label) label.classList.remove('selected');
-
-            }
-
-            document.getElementById(`label-${qIndex}-${optIndex}`).classList.add('selected');
-
-        }
-
-
-
-        // Submeter Quiz
 
         function submitQuiz() {
-
-            let score = 0;
-
-            const total = 20;
-
-
-
+            let closedScore = 0, openScore = 0, totalClosed = 0, totalOpen = 0;
             questionsData.forEach((q, index) => {
-
                 const card = document.getElementById(`qcard-${index}`);
-
-                const radios = document.getElementsByName(`q${index}`);
-
-                let selectedValue = -1;
-
-
-
-                for (let i = 0; i < radios.length; i++) {
-
-                    if (radios[i].checked) { selectedValue = parseInt(radios[i].value); break; }
-
-                }
-
-
-
-                // Limpar classes antigas
-
-                for (let i = 0; i < 4; i++) {
-
-                    const lbl = document.getElementById(`label-${index}-${i}`);
-
-                    if (lbl) lbl.classList.remove('selected', 'correct', 'wrong');
-
-                }
-
-
-
-                // Avaliar e Pintar
-
-                if (selectedValue !== -1) {
-
-                    if (selectedValue === q.answer) {
-
-                        score++;
-
-                        document.getElementById(`label-${index}-${selectedValue}`).classList.add('correct');
-
-                        card.style.borderColor = 'var(--success)';
-
-                    } else {
-
-                        document.getElementById(`label-${index}-${selectedValue}`).classList.add('wrong');
-
-                        document.getElementById(`label-${index}-${q.answer}`).classList.add('correct');
-
-                        card.style.borderColor = 'var(--error)';
-
+                if (q.type === 'mcq') {
+                    totalClosed++;
+                    const radios = document.getElementsByName(`q${index}`);
+                    let selectedValue = -1;
+                    for (let i = 0; i < radios.length; i++) {
+                        if (radios[i].checked) { selectedValue = parseInt(radios[i].value, 10); break; }
                     }
-
+                    for (let i = 0; i < radios.length; i++) radios[i].disabled = true;
+                    for (let i = 0; i < 4; i++) {
+                        const lbl = document.getElementById(`label-${index}-${i}`);
+                        if (lbl) lbl.classList.remove('selected', 'correct', 'wrong');
+                    }
+                    if (selectedValue !== -1) {
+                        if (selectedValue === q.answer) {
+                            closedScore++;
+                            document.getElementById(`label-${index}-${selectedValue}`).classList.add('correct');
+                            card.style.borderColor = 'var(--success)';
+                        } else {
+                            document.getElementById(`label-${index}-${selectedValue}`).classList.add('wrong');
+                            document.getElementById(`label-${index}-${q.answer}`).classList.add('correct');
+                            card.style.borderColor = 'var(--error)';
+                        }
+                    } else {
+                        document.getElementById(`label-${index}-${q.answer}`).classList.add('correct');
+                        card.style.borderColor = 'var(--error)';
+                    }
+                    let rationaleDiv = document.getElementById(`rationale-${index}`);
+                    if (!rationaleDiv) {
+                        rationaleDiv = document.createElement('div');
+                        rationaleDiv.id = `rationale-${index}`;
+                        rationaleDiv.className = 'rationale-box';
+                        card.appendChild(rationaleDiv);
+                    }
+                    rationaleDiv.innerHTML = `<strong>Gabarito:</strong> ${q.rationale}`;
+                    rationaleDiv.style.display = 'block';
                 } else {
-
-                    document.getElementById(`label-${index}-${q.answer}`).classList.add('correct');
-
-                    card.style.borderColor = 'var(--error)';
-
+                    totalOpen++;
+                    const userInput = document.getElementById(`open-input-${index}`);
+                    const feedbackDiv = document.getElementById(`open-feedback-${index}`);
+                    const isCoherent = validateOpenAnswer(userInput.value, q.keywords, q.minMatch);
+                    userInput.disabled = true;
+                    feedbackDiv.classList.remove('coherent', 'incoherent');
+                    if (isCoherent) {
+                        openScore++;
+                        feedbackDiv.innerHTML = '✔️ <strong>Resposta coerente!</strong><br><br><strong>Gabarito esperado:</strong> ' + q.rationale;
+                        feedbackDiv.classList.add('coherent');
+                        card.style.borderColor = 'var(--success)';
+                    } else {
+                        feedbackDiv.innerHTML = '❌ <strong>Resposta incompleta.</strong><br><br><strong>Gabarito esperado:</strong> ' + q.rationale;
+                        feedbackDiv.classList.add('incoherent');
+                        card.style.borderColor = 'var(--error)';
+                    }
                 }
-
             });
-
-
-
-            // Mostrar Resultados
-
-            const percentage = Math.round((score / total) * 100);
-
+            const percentage = Math.round((closedScore / totalClosed) * 100);
             const resultContainer = document.getElementById('result-container');
-
             const scoreCircle = document.getElementById('score-circle');
-
             const resultMsg = document.getElementById('result-message');
-
             const resultDetails = document.getElementById('result-details');
-
-
-
+            const openDetails = document.getElementById('open-details');
             scoreCircle.innerText = `${percentage}%`;
-
-
-
-            // Correção da variável CSS que estava gerando o SyntaxError
-
-            if (percentage >= 80) {
-
-                resultMsg.innerText = "Nível Físico Espacial! 🚀";
-
-                scoreCircle.style.borderColor = "var(--success)";
-
-                scoreCircle.style.color = "var(--success)";
-
+            if (percentage >= 85) {
+                resultMsg.innerText = 'Excelente! Você domina o tema Luz! 💡';
+                scoreCircle.style.borderColor = 'var(--success)';
+                scoreCircle.style.color = 'var(--success)';
             } else if (percentage >= 60) {
-
-                resultMsg.innerText = "Muito Bom! Apenas ajustes nos cálculos.";
-
-                scoreCircle.style.borderColor = "var(--secondary)";
-
-                scoreCircle.style.color = "var(--secondary)";
-
+                resultMsg.innerText = 'Muito bom! Leia os gabaritos para ajustar os detalhes.';
+                scoreCircle.style.borderColor = 'var(--secondary)';
+                scoreCircle.style.color = 'var(--secondary)';
             } else {
-
-                resultMsg.innerText = "Use a técnica DPFC e tente de novo!";
-
-                scoreCircle.style.borderColor = "var(--error)";
-
-                scoreCircle.style.color = "var(--error)";
-
+                resultMsg.innerText = 'Revise o resumão e tente de novo!';
+                scoreCircle.style.borderColor = 'var(--error)';
+                scoreCircle.style.color = 'var(--error)';
             }
-
-
-
-            resultDetails.innerHTML = `Você acertou <strong>${score}</strong> de ${total} questões.`;
-
-
-
-            document.querySelector('.btn-submit').style.display = 'none';
-
+            resultDetails.innerHTML = `Você acertou <strong>${closedScore}</strong> de ${totalClosed} questões objetivas.`;
+            openDetails.innerHTML = `Suas respostas discursivas tiveram coerência em <strong>${openScore} de ${totalOpen}</strong> questões.`;
+            document.getElementById('btn-finalizar').style.display = 'none';
             resultContainer.style.display = 'block';
-
-
-
-            setTimeout(() => {
-
-                resultContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
-
-            }, 100);
-
+            setTimeout(() => resultContainer.scrollIntoView({ behavior: 'smooth', block: 'center' }), 100);
         }
-
     </script>
-
-
-
 </body>
-
 </html>
-
