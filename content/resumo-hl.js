@@ -86,7 +86,7 @@
 
         geografia: {
 
-            caption: 'Espaço geográfico: território, sociedade e escalas.',
+            caption: 'Europa: regiões, climas, UE, Brexit e população envelhecida.',
 
             glyph:
 

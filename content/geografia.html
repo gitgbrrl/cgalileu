@@ -1,15 +1,9 @@
 <!DOCTYPE html>
-
 <html lang="pt-BR" data-header-art="geografia">
-
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-
-    <title>Resumo de Geografia · Colégio Galileu</title>
-
+    <title>Geografia | Resumo Europa · Colégio Galileu</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style"
@@ -19,1516 +13,706 @@
         <link rel="stylesheet"
             href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&family=Outfit:wght@400;600&display=swap">
     </noscript>
-<link rel="stylesheet" href="resumo-shell.css">
+    <link rel="stylesheet" href="resumo-shell.css">
     <style>
-/* === Tema da página === */
-
-:root {
-
+        :root {
             --accent: #0d9488;
-
             --accent-dark: #0f766e;
-
             --accent-soft: rgba(13, 148, 136, 0.11);
-
             --gold: #d97706;
-
             --gold-soft: rgba(245, 158, 11, 0.14);
-
         }
-</style>
-
+        article.topic table { font-size: 0.92rem; }
+        @media (max-width: 768px) { article.topic table { font-size: 0.82rem; } }
+    </style>
     <link rel="stylesheet" href="resumo-mobile.css">
     <script src="resumo-perf.js"></script>
 </head>
-
 <body>
-
-
-
     <div class="back-wrap">
-
         <a href="../index.html" class="back-link" aria-label="Voltar ao Colégio Galileu">
-
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-
-                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
-
-                aria-hidden="true">
-
+                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M15 18l-6-6 6-6" />
-
             </svg>
-
             <span>Galileu</span>
-
         </a>
-
     </div>
-
-
-
-
 
     <div id="hl-toolbar" class="hl-toolbar" role="dialog" aria-label="Grifar texto" aria-hidden="true">
-
         <span class="hl-toolbar-label">Cor do grifo</span>
-
         <div class="hl-swatches" role="group" aria-label="Cores rápidas">
-
-            <button type="button" class="hl-swatch" data-color="#fff59d" style="background:#fff59d" title="Amarelo"
-
-                aria-label="Amarelo" aria-checked="true"></button>
-
-            <button type="button" class="hl-swatch" data-color="#c8e6c9" style="background:#c8e6c9" title="Verde"
-
-                aria-label="Verde salvia"></button>
-
-            <button type="button" class="hl-swatch" data-color="#bbdefb" style="background:#bbdefb" title="Azul"
-
-                aria-label="Azul claro"></button>
-
-            <button type="button" class="hl-swatch" data-color="#ffcdd2" style="background:#ffcdd2" title="Rosa"
-
-                aria-label="Rosa"></button>
-
-            <button type="button" class="hl-swatch" data-color="#ffe0b2" style="background:#ffe0b2" title="Pêssego"
-
-                aria-label="Pêssego"></button>
-
-            <button type="button" class="hl-swatch" data-color="#e1bee7" style="background:#e1bee7" title="Lilás"
-
-                aria-label="Lilás"></button>
-
+            <button type="button" class="hl-swatch" data-color="#fff59d" style="background:#fff59d" title="Amarelo" aria-label="Amarelo" aria-checked="true"></button>
+            <button type="button" class="hl-swatch" data-color="#c8e6c9" style="background:#c8e6c9" title="Verde" aria-label="Verde salvia"></button>
+            <button type="button" class="hl-swatch" data-color="#bbdefb" style="background:#bbdefb" title="Azul" aria-label="Azul claro"></button>
+            <button type="button" class="hl-swatch" data-color="#ffcdd2" style="background:#ffcdd2" title="Rosa" aria-label="Rosa"></button>
+            <button type="button" class="hl-swatch" data-color="#ffe0b2" style="background:#ffe0b2" title="Pêssego" aria-label="Pêssego"></button>
+            <button type="button" class="hl-swatch" data-color="#e1bee7" style="background:#e1bee7" title="Lilás" aria-label="Lilás"></button>
             <label class="visually-hidden" for="hl-color-custom">Cor personalizada</label>
-
             <input type="color" id="hl-color-custom" class="hl-color-custom" value="#fff59d" title="Personalizada">
-
         </div>
-
         <div class="hl-toolbar-actions">
-
             <button type="button" class="hl-btn hl-btn--primary" id="hl-apply">Grifar seleção</button>
-
             <button type="button" class="hl-btn hl-btn--danger" id="hl-remove" title="Remover grifo deste trecho">Remover</button>
-
             <button type="button" class="hl-toolbar-close" id="hl-close" aria-label="Fechar">&times;</button>
-
         </div>
-
     </div>
 
-
-
     <header class="page-header">
-
         <div class="page-header-inner">
-
             <div class="page-header-stripe" aria-hidden="true"></div>
-
             <div class="page-header-body">
-
                 <p class="eyebrow">Colégio Galileu · Geografia</p>
-
-                <h1 class="page-title">Resumo de Geografia</h1>
-
-                <p class="page-lede">Globalização, Revoluções Industriais, Migrações, Recursos Naturais e a Geopolítica do Petróleo.</p>
-
+                <h1 class="page-title">Resumo — Europa</h1>
+                <p class="page-lede">Regiões, climas, vegetação, população, UE, Brexit, indústria e climograma — revisão completa do continente europeu.</p>
                 <div class="hero-stats" aria-label="Dados rápidos">
-
                     <div class="hero-stat">
-
                         <div class="hero-stat__icon" aria-hidden="true">
-
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-
                         </div>
-
-                        <div><div class="hero-stat__lbl">Organização</div><div class="hero-stat__val">Por seções</div></div>
-
+                        <div><div class="hero-stat__lbl">Tema</div><div class="hero-stat__val">Europa</div></div>
                     </div>
-
                     <div class="hero-stat">
-
                         <div class="hero-stat__icon" aria-hidden="true">
-
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-
                         </div>
-
-                        <div><div class="hero-stat__lbl">Quiz</div><div class="hero-stat__val">Ao final</div></div>
-
+                        <div><div class="hero-stat__lbl">Simulado</div><div class="hero-stat__val">8 obj. + 2 disc.</div></div>
                     </div>
-
                     <div class="hero-stat">
-
                         <div class="hero-stat__icon" aria-hidden="true">
-
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83"/><circle cx="12" cy="12" r="3"/></svg>
-
                         </div>
-
                         <div><div class="hero-stat__lbl">Grifos</div><div class="hero-stat__val">Seleção segura</div></div>
-
                     </div>
-
                 </div>
-
                 <div class="header-actions">
-
-                    <button type="button" class="btn-primary" onclick="document.getElementById('exercicios-section').scrollIntoView();">
-
-                        Ir para o quiz
-
-                    </button>
-
-                    <button type="button" class="btn-secondary btn-hl-reset" id="hl-clear-page" title="Apaga todos os grifos salvos neste resumo">
-
-                        Limpar grifos
-
-                    </button>
-
+                    <button type="button" class="btn-primary" onclick="document.getElementById('exercicios-section').scrollIntoView();">Ir para o simulado</button>
+                    <button type="button" class="btn-secondary btn-hl-reset" id="hl-clear-page" title="Apaga todos os grifos salvos neste resumo">Limpar grifos</button>
                 </div>
-
                 <nav class="toc" aria-label="Nesta página">
-
                     <p class="toc-label">Nesta página</p>
-
                     <div class="toc-chips">
-
-                        <a href="#globalizacao">Globalização</a>
-
-                        <a href="#revolucoes-industriais">Revoluções Industriais</a>
-
-                        <a href="#imigrantes-e-cidades-globais">Imigrantes e Cidades Globais</a>
-
-                        <a href="#recursos-naturais-e-petroleo">Recursos Naturais e Petróleo</a>
-
-                        <a href="#resumao-final-decora-isso">⚠️ RESUMÃO FINAL (decora isso!)</a>
-
-                        <a href="#exercicios-section">Quiz</a>
-
+                        <a href="#europa-geral">Europa</a>
+                        <a href="#regioes-europa">Regiões</a>
+                        <a href="#climas-europa">Climas</a>
+                        <a href="#vegetacoes-europa">Vegetações</a>
+                        <a href="#relevo-europa">Relevo</a>
+                        <a href="#hidrografia-europa">Hidrografia</a>
+                        <a href="#agricultura-europa">Agricultura</a>
+                        <a href="#envelhecimento-populacao">Envelhecimento</a>
+                        <a href="#migracao-europa">Migração</a>
+                        <a href="#uniao-europeia">União Europeia</a>
+                        <a href="#brexit">Brexit</a>
+                        <a href="#industria-europa">Indústria</a>
+                        <a href="#infraestrutura-transportes">Infraestrutura</a>
+                        <a href="#climograma">Climograma</a>
+                        <a href="#resumao-decora-isso">Resumão</a>
+                        <a href="#exercicios-section">Simulado</a>
                     </div>
-
                 </nav>
-
             </div>
-
             <div class="page-header-visual"></div>
-
         </div>
-
     </header>
 
-
-
     <main class="layout-wide">
-
         <div class="articles-flow" id="hl-root">
-
-
-
-
-
-        <!-- TEORIA 1: Globalização -->
-
-                <article class="topic" id="globalizacao">
-
+<article class="topic" id="europa-geral">
             <div class="topic-inner">
-
                 <div class="topic-head">
-
-                    <div class="topic-icon" aria-hidden="true">
-
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-
-                            stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
-
-                    </div>
-
+                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
                     <div class="topic-head-meta">
-
-                        <span class="topic-tag">🌐 Integração Mundial</span>
-
-                        <h2>Globalização</h2>
-
+                        <span class="topic-tag">🌍 Geral</span>
+                        <h2>Europa</h2>
                     </div>
-
                 </div>
-
-
-
-<p><strong>Resumo:</strong> É a integração mundial nas áreas da economia, cultura e tecnologia.</p>
-
-            <p><strong>Como acontece:</strong> Por meio da internet, do comércio internacional e do transporte rápido.
-
-            </p>
-
-
-
-            <h3>Características Principais:</h3>
-
-            <ul>
-
-                <li>Fluxo constante de <strong>mercadorias, pessoas e informações</strong>.</li>
-
-                <li>Presença forte de empresas <strong>multinacionais</strong>.</li>
-
-                <li>Cultura global compartilhada (filmes, músicas, marcas famosas).</li>
-
-            </ul>
-
-
-
-            <div class="grid-2">
-
-                <div class="step-box" style="border-left-color: var(--success); background-color: #d1fae5;">
-
-                    <h4 style="color: #065f46;">Pontos Positivos:</h4>
-
-                    <p>Fácil acesso à tecnologia de ponta e a produtos variados do mundo todo.</p>
-
-                </div>
-
-                <div class="step-box" style="border-left-color: var(--error); background-color: #fee2e2;">
-
-                    <h4 style="color: #991b1b;">Pontos Negativos:</h4>
-
-                    <p>Aumento da desigualdade social e perda de elementos da cultura local tradicional.</p>
-
-                </div>
-
-            </div>
-
-
-
-            <div class="info-box" style="border-color: var(--secondary);">
-
-                <strong>O QUE MAIS CAI:</strong> A globalização <strong>NÃO</strong> é igual para todos. Trata-se de um
-
-                processo excludente que beneficia muito mais os países ricos do que os países pobres.
-
-            </div>
-
-            </div>
-
-        </article>
-
-
-
-        <!-- TEORIA 2: Revoluções Industriais -->
-
-                <article class="topic" id="revolucoes-industriais">
-
-            <div class="topic-inner">
-
-                <div class="topic-head">
-
-                    <div class="topic-icon" aria-hidden="true">
-
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-
-                            stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
-
-                    </div>
-
-                    <div class="topic-head-meta">
-
-                        <span class="topic-tag">🏭 Fases da Indústria</span>
-
-                        <h2>Revoluções Industriais</h2>
-
-                    </div>
-
-                </div>
-
-
-
-<div class="grid-2">
-
-                <div class="rev-box">
-
-                    <h4>1ª Revolução Industrial</h4>
-
-                    <p><strong>Onde:</strong> Inglaterra</p>
-
-                    <p><strong>Energia:</strong> Carvão</p>
-
-                    <p><strong>Invenção:</strong> Máquina a vapor</p>
-
-                    <p><strong>Impacto:</strong> Início do surgimento das fábricas.</p>
-
-                </div>
-
-                <div class="rev-box">
-
-                    <h4>2ª Revolução Industrial</h4>
-
-                    <p><strong>Energia:</strong> Petróleo e eletricidade</p>
-
-                    <p><strong>Destaque:</strong> Produção em massa (linha de montagem)</p>
-
-                    <p><strong>Exemplo:</strong> Indústria de automóveis (Fordismo).</p>
-
-                </div>
-
-                <div class="rev-box">
-
-                    <h4>3ª Revolução Industrial</h4>
-
-                    <p><strong>Nome:</strong> Técnico-científica</p>
-
-                    <p><strong>Energia:</strong> Eletrônica, informática</p>
-
-                    <p><strong>Destaque:</strong> Computadores, internet, telecomunicações.</p>
-
-                </div>
-
-                <div class="rev-box">
-
-                    <h4>4ª Revolução Industrial</h4>
-
-                    <p><strong>Nome:</strong> Indústria 4.0</p>
-
-                    <p><strong>Destaque:</strong> Inteligência Artificial (IA), robótica, automação</p>
-
-                    <p><strong>Impacto:</strong> Menos trabalho manual, mais alta tecnologia.</p>
-
-                </div>
-
-            </div>
-
-            </div>
-
-        </article>
-
-
-
-        <!-- TEORIA 3: Migrações e Cidades -->
-
-                <article class="topic" id="imigrantes-e-cidades-globais">
-
-            <div class="topic-inner">
-
-                <div class="topic-head">
-
-                    <div class="topic-icon" aria-hidden="true">
-
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-
-                            stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
-
-                    </div>
-
-                    <div class="topic-head-meta">
-
-                        <span class="topic-tag">🧳 Fluxos Populacionais</span>
-
-                        <h2>Imigrantes e Cidades Globais</h2>
-
-                    </div>
-
-                </div>
-
-
-
-<p><strong>Imigração:</strong> É a entrada de pessoas em outro país para estabelecer residência.</p>
-
-
-
-            <h3>Rotas comuns e Motivos:</h3>
-
-            <ul>
-
-                <li><strong>América Latina &rarr; EUA</strong></li>
-
-                <li><strong>África e Oriente Médio &rarr; Europa</strong></li>
-
-            </ul>
-
-            <p><strong>Motivos principais:</strong> Econômicos (busca por emprego), fugas de guerras civis e crises
-
-                estruturais profundas.</p>
-
-
-
-            <h3>Ligação com Cidades Globais:</h3>
-
-            <p>As <strong>cidades globais</strong> (como Nova York, Londres, Tóquio) são os grandes centros importantes
-
-                da economia do mundo.</p>
-
-            <ul>
-
-                <li>Elas são centros de comando da economia global, por isso, recebem muitos imigrantes atraídos pelas
-
-                    oportunidades.</li>
-
-                <li><strong>Problemas gerados:</strong> Aumento da desigualdade urbana e casos de xenofobia (preconceito
-
-                    contra estrangeiros).</li>
-
-            </ul>
-
-            <div class="info-box">
-
-                <strong>O QUE CAI:</strong> A prova sempre exige que você ligue a <strong>migração à
-
-                    globalização</strong>. A facilidade de transporte e a desigualdade global são os motores dessas
-
-                migrações em massa.
-
-            </div>
-
-            </div>
-
-        </article>
-
-
-
-        <!-- TEORIA 4: Recursos Naturais e Petróleo -->
-
-                <article class="topic" id="recursos-naturais-e-petroleo">
-
-            <div class="topic-inner">
-
-                <div class="topic-head">
-
-                    <div class="topic-icon" aria-hidden="true">
-
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-
-                            stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
-
-                    </div>
-
-                    <div class="topic-head-meta">
-
-                        <span class="topic-tag">🌱 Geopolítica e Meio Ambiente</span>
-
-                        <h2>Recursos Naturais e Petróleo</h2>
-
-                    </div>
-
-                </div>
-
-
-
-<p><strong>Recursos naturais:</strong> São os elementos da natureza usados pelo ser humano para
-
-                sobrevivência e desenvolvimento.</p>
-
-
-
-            <div class="grid-2">
-
-                <div class="step-box">
-
-                    <h4>Tipos e Exploração</h4>
-
-                    <ul style="margin-bottom: 0;">
-
-                        <li><strong>Renováveis:</strong> água, vento, energia solar.</li>
-
-                        <li><strong>Não renováveis:</strong> petróleo, carvão mineral.</li>
-
-                        <li><strong>Exploração:</strong> Pode gerar grande riqueza, mas frequentemente causa
-
-                            <strong>impactos ambientais</strong> severos (poluição, desmatamento).</li>
-
-                    </ul>
-
-                </div>
-
-                <div class="step-box">
-
-                    <h4>Proteção Ambiental</h4>
-
-                    <ul style="margin-bottom: 0;">
-
-                        <li><strong>Sustentabilidade:</strong> Utilizar recursos hoje de forma consciente, sem acabar
-
-                            com eles para as futuras gerações.</li>
-
-                        <li>Necessidade de leis ambientais rigorosas e transição para <strong>energias limpas</strong>.
-
-                        </li>
-
-                    </ul>
-
-                </div>
-
-            </div>
-
-
-
-            <h3>🛢️ Foco no Petróleo</h3>
-
-            <ul>
-
-                <li><strong>O que é:</strong> Combustível fóssil (não renovável).</li>
-
-                <li><strong>Uso:</strong> Gasolina, diesel, plásticos, indústria química.</li>
-
-                <li><strong>Importância:</strong> É a base fundamental da economia mundial moderna.</li>
-
-                <li><strong>Problemas ambientais:</strong> Causa poluição do ar e derramamentos, sendo um dos maiores
-
-                    vilões das mudanças climáticas.</li>
-
-                <li><strong>Geopolítica:</strong> Os países produtores (como os do Oriente Médio) têm enorme poder de
-
-                    barganha. Isso gera constantes <strong>conflitos internacionais e guerras</strong> por controle do
-
-                    petróleo.</li>
-
-            </ul>
-
-            <div class="info-box" style="border-color: var(--secondary);">
-
-                <strong>O QUE CAI:</strong> A cobrança em provas foca no paradoxo do petróleo: nossa forte
-
-                <strong>dependência mundial econômica</strong> contra os graves <strong>impactos ambientais</strong> que
-
-                ele causa.
-
-            </div>
-
-            </div>
-
-        </article>
-
-
-
-        <!-- TEORIA 5: DICAS FINAIS -->
-
-                <article class="topic topic--gold" id="resumao-final-decora-isso">
-
-            <div class="topic-inner">
-
-                <div class="topic-head">
-
-                    <div class="topic-icon" aria-hidden="true">
-
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-
-                            stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
-
-                    </div>
-
-                    <div class="topic-head-meta">
-
-                        <span class="topic-tag">Estudo</span>
-
-                        <h2 style="color: white; border-bottom-color: rgba(255,255,255,0.2);">⚠️ RESUMÃO FINAL (decora isso!)</h2>
-
-                    </div>
-
-                </div>
-
-
-
-<ul style="font-size: 1.1rem; font-weight: 600;">
-
-                <li><strong>Globalização</strong> = integração mundial (porém, altamente desigual).</li>
-
-                <li><strong>Revoluções:</strong> 1ª = vapor | 2ª = petróleo + eletricidade | 3ª = tecnologia | 4ª =
-
-                    IA/automação.</li>
-
-                <li><strong>Migração</strong> = busca por melhores condições, indo sempre em direção às cidades globais.
-
-                </li>
-
-                <li><strong>Recursos naturais</strong> = o constante embate entre uso predatório vs preservação
-
-                    sustentável.</li>
-
-                <li><strong>Petróleo</strong> = material essencial + altamente poluente + pivô de conflitos
-
-                    geopolíticos.</li>
-
-            </ul>
-
-
-
-            <h2 style="color: var(--secondary); margin-top: 2rem; border-bottom: none; font-size: 1.5rem;">🎯 DICAS DE
-
-                PROVA:</h2>
-
-            <div style="background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 0.75rem;">
-
-                <ul style="margin-bottom: 0; font-weight: 600;">
-
-                    <li>Sempre relacione <strong>globalização + tecnologia + economia</strong>.</li>
-
-                    <li>Saiba a <strong>ordem exata das revoluções</strong>.</li>
-
-                    <li>Entenda que a <strong>migração tem causa</strong> estrutural (não é um movimento aleatório).
-
-                    </li>
-
-                    <li>Nas questões discursivas, destaque sempre os <strong>impactos ambientais</strong>.</li>
-
-                    <li>Petróleo nas provas é sinônimo de: <strong>economia + problema ambiental grave</strong>.</li>
-
+                
+                <ul>
+                    <li>2º menor continente do mundo.</li>
+                    <li>Localizada no <strong>Hemisfério Norte</strong>.</li>
+                    <li>Cerca de <strong>50 países</strong>.</li>
+                    <li>Alto <strong>IDH</strong>, economia desenvolvida, forte indústria e tecnologia.</li>
                 </ul>
-
             </div>
-
-            </div>
-
         </article>
 
+<article class="topic" id="regioes-europa">
+            <div class="topic-inner">
+                <div class="topic-head">
+                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+                    <div class="topic-head-meta">
+                        <span class="topic-tag">🗺️ Regiões</span>
+                        <h2>Regiões da Europa</h2>
+                    </div>
+                </div>
+                
+                <div style="overflow-x:auto">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Região</th>
+                            <th>Características</th>
+                            <th>Clima</th>
+                            <th>Relevo</th>
+                            <th>Hidrografia</th>
+                            <th>Vegetação</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Setentrional (Norte)</strong></td>
+                            <td>Alta qualidade de vida, pouca população</td>
+                            <td>Polar, Subpolar e Temperado Frio</td>
+                            <td>Montanhas e fiordes</td>
+                            <td>Lagos, rios curtos e fiordes</td>
+                            <td>Tundra e Taiga</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ocidental (Oeste)</strong></td>
+                            <td>Mais industrializada e rica</td>
+                            <td>Temperado Oceânico</td>
+                            <td>Planícies e colinas</td>
+                            <td>Reno e Sena</td>
+                            <td>Floresta Temperada</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Oriental (Leste)</strong></td>
+                            <td>Agricultura, mineração e economia em crescimento</td>
+                            <td>Temperado Continental</td>
+                            <td>Grandes planícies</td>
+                            <td>Volga e Danúbio</td>
+                            <td>Estepes e Florestas</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Meridional (Sul)</strong></td>
+                            <td>Turismo e agricultura mediterrânea</td>
+                            <td>Mediterrâneo</td>
+                            <td>Montanhas e planaltos</td>
+                            <td>Mar Mediterrâneo e rios menores</td>
+                            <td>Vegetação Mediterrânea</td>
+                        </tr>
+                    </tbody>
+                </table>
+                </div>
+            </div>
+        </article>
 
+<article class="topic" id="climas-europa">
+            <div class="topic-inner">
+                <div class="topic-head">
+                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+                    <div class="topic-head-meta">
+                        <span class="topic-tag">🌦️ Clima</span>
+                        <h2>Climas</h2>
+                    </div>
+                </div>
+                
+                <ul>
+                    <li><strong>Polar:</strong> muito frio o ano todo.</li>
+                    <li><strong>Subpolar:</strong> frio intenso.</li>
+                    <li><strong>Temperado Oceânico:</strong> chuva frequente, verão ameno e inverno suave.</li>
+                    <li><strong>Temperado Continental:</strong> verão quente e inverno rigoroso.</li>
+                    <li><strong>Mediterrâneo:</strong> verão quente e seco, inverno chuvoso.</li>
+                </ul>
+            </div>
+        </article>
 
-        <!-- ================= EXERCISES SECTION ================= -->
+<article class="topic" id="vegetacoes-europa">
+            <div class="topic-inner">
+                <div class="topic-head">
+                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+                    <div class="topic-head-meta">
+                        <span class="topic-tag">🌳 Vegetação</span>
+                        <h2>Vegetações</h2>
+                    </div>
+                </div>
+                
+                <ul>
+                    <li><strong>Tundra:</strong> musgos e líquens → clima polar.</li>
+                    <li><strong>Taiga:</strong> coníferas → clima frio.</li>
+                    <li><strong>Floresta Temperada:</strong> folhas largas → clima temperado.</li>
+                    <li><strong>Estepe:</strong> gramíneas → clima continental.</li>
+                    <li><strong>Vegetação Mediterrânea:</strong> oliveiras e arbustos → clima mediterrâneo.</li>
+                </ul>
+            </div>
+        </article>
+
+<article class="topic" id="relevo-europa">
+            <div class="topic-inner">
+                <div class="topic-head">
+                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+                    <div class="topic-head-meta">
+                        <span class="topic-tag">⛰️ Relevo</span>
+                        <h2>Relevo</h2>
+                    </div>
+                </div>
+                
+                <ul>
+                    <li>Planícies, planaltos e montanhas.</li>
+                    <li>Destaques: <strong>Alpes</strong>, <strong>Pireneus</strong> e <strong>Cárpatos</strong>.</li>
+                </ul>
+            </div>
+        </article>
+
+<article class="topic" id="hidrografia-europa">
+            <div class="topic-inner">
+                <div class="topic-head">
+                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+                    <div class="topic-head-meta">
+                        <span class="topic-tag">💧 Hidrografia</span>
+                        <h2>Hidrografia</h2>
+                    </div>
+                </div>
+                
+                <p>Principais rios: <strong>Reno</strong>, <strong>Danúbio</strong>, <strong>Sena</strong> e <strong>Volga</strong>.</p>
+                <p><strong>Funções:</strong> transporte, energia, irrigação e abastecimento.</p>
+            </div>
+        </article>
+
+<article class="topic" id="agricultura-europa">
+            <div class="topic-inner">
+                <div class="topic-head">
+                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+                    <div class="topic-head-meta">
+                        <span class="topic-tag">🚜 Agricultura</span>
+                        <h2>Agricultura</h2>
+                    </div>
+                </div>
+                
+                <ul>
+                    <li>Moderna, mecanizada e produtiva.</li>
+                    <li>Principais produtos: trigo, uva, batata e azeitona.</li>
+                </ul>
+            </div>
+        </article>
+
+<article class="topic" id="envelhecimento-populacao">
+            <div class="topic-inner">
+                <div class="topic-head">
+                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+                    <div class="topic-head-meta">
+                        <span class="topic-tag">👴 População</span>
+                        <h2>Envelhecimento da População</h2>
+                    </div>
+                </div>
+                
+                <p><strong>Causas:</strong> baixa natalidade e alta expectativa de vida.</p>
+                <p><strong>Consequências:</strong> menos jovens, falta de mão de obra e maior gasto com aposentadorias.</p>
+                <h3>Pirâmide Etária</h3>
+                <ul>
+                    <li>Base estreita = poucos nascimentos.</li>
+                    <li>Topo largo = muitos idosos.</li>
+                </ul>
+            </div>
+        </article>
+
+<article class="topic" id="migracao-europa">
+            <div class="topic-inner">
+                <div class="topic-head">
+                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+                    <div class="topic-head-meta">
+                        <span class="topic-tag">🌎 Migração</span>
+                        <h2>Migração</h2>
+                    </div>
+                </div>
+                
+                <p><strong>Motivos:</strong> emprego, segurança e qualidade de vida.</p>
+                <p><strong>Origem:</strong> África, Oriente Médio, Ásia e América Latina.</p>
+                <p><strong>Problemas:</strong> xenofobia e integração cultural.</p>
+            </div>
+        </article>
+
+<article class="topic" id="uniao-europeia">
+            <div class="topic-inner">
+                <div class="topic-head">
+                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+                    <div class="topic-head-meta">
+                        <span class="topic-tag">🇪🇺 Política</span>
+                        <h2>União Europeia (UE)</h2>
+                    </div>
+                </div>
+                
+                <p>Bloco econômico que promove livre circulação, comércio e cooperação.</p>
+                <blockquote><p>Nem todos os países europeus fazem parte da UE.</p></blockquote>
+            </div>
+        </article>
+
+<article class="topic" id="brexit">
+            <div class="topic-inner">
+                <div class="topic-head">
+                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+                    <div class="topic-head-meta">
+                        <span class="topic-tag">🇬🇧 Política</span>
+                        <h2>Brexit</h2>
+                    </div>
+                </div>
+                
+                <p>Saída do <strong>Reino Unido</strong> da UE (<strong>2020</strong>).</p>
+                <p><strong>Consequências:</strong> mudanças no comércio, fronteiras e circulação de pessoas.</p>
+            </div>
+        </article>
+
+<article class="topic" id="industria-europa">
+            <div class="topic-inner">
+                <div class="topic-head">
+                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+                    <div class="topic-head-meta">
+                        <span class="topic-tag">🏭 Economia</span>
+                        <h2>Indústria</h2>
+                    </div>
+                </div>
+                
+                <p>Setores: automóveis, química, tecnologia, farmacêutica e máquinas.</p>
+                <p>Destaque: <strong>Alemanha</strong>, <strong>França</strong> e <strong>Itália</strong>.</p>
+            </div>
+        </article>
+
+<article class="topic" id="infraestrutura-transportes">
+            <div class="topic-inner">
+                <div class="topic-head">
+                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+                    <div class="topic-head-meta">
+                        <span class="topic-tag">🚄 Infraestrutura</span>
+                        <h2>Infraestrutura e Transportes</h2>
+                    </div>
+                </div>
+                
+                <ul>
+                    <li><strong>Portos:</strong> Rotterdam e Hamburgo.</li>
+                    <li><strong>Ferrovias:</strong> TGV e Eurostar.</li>
+                    <li>Aeroportos modernos.</li>
+                    <li>Rodovias integradas.</li>
+                </ul>
+            </div>
+        </article>
+
+<article class="topic" id="climograma">
+            <div class="topic-inner">
+                <div class="topic-head">
+                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+                    <div class="topic-head-meta">
+                        <span class="topic-tag">📈 Climograma</span>
+                        <h2>Como analisar um Climograma</h2>
+                    </div>
+                </div>
+                
+                <ul>
+                    <li><strong>Linha = Temperatura</strong></li>
+                    <li><strong>Barras = Chuva</strong></li>
+                </ul>
+                <h3>Identificação rápida</h3>
+                <ul>
+                    <li>Chuva o ano todo → Temperado Oceânico.</li>
+                    <li>Verão seco → Mediterrâneo.</li>
+                    <li>Muito frio → Polar.</li>
+                    <li>Grande amplitude térmica → Continental.</li>
+                </ul>
+            </div>
+        </article>
+
+<article class="topic topic--gold" id="resumao-decora-isso">
+            <div class="topic-inner">
+                <div class="topic-head">
+                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+                    <div class="topic-head-meta">
+                        <span class="topic-tag topic-tag--inverse">🎯 Resumão</span>
+                        <h2 style="color:white;border-bottom-color:rgba(255,255,255,0.2)">Resumão (decora isso)</h2>
+                    </div>
+                </div>
+                
+                <ul style="font-size:1.05rem;font-weight:600">
+                    <li><strong>Setentrional</strong> = Norte = frio, tundra, taiga e fiordes.</li>
+                    <li><strong>Ocidental</strong> = Oeste = indústria forte e clima oceânico.</li>
+                    <li><strong>Oriental</strong> = Leste = agricultura, planícies e clima continental.</li>
+                    <li><strong>Meridional</strong> = Sul = turismo e clima mediterrâneo.</li>
+                    <li><strong>Agricultura</strong> = moderna e mecanizada.</li>
+                    <li><strong>Europa</strong> = população envelhecida.</li>
+                    <li><strong>UE</strong> = bloco econômico europeu.</li>
+                    <li><strong>Brexit</strong> = Reino Unido saiu da UE (2020).</li>
+                    <li><strong>Indústria e infraestrutura</strong> = muito desenvolvidas.</li>
+                    <li><strong>Climograma:</strong> linha = temperatura | barras = chuva.</li>
+                </ul>
+            </div>
+        </article>
 
         <section id="exercicios-section">
-
-            <div class="quiz-head"><h2>Quiz de revisão</h2><p>Finalize para ver o gabarito.</p></div>
-
-            <div style="display:none;text-align:center">
-
-                <h2 style="border: none; margin-bottom: 0;">Quiz: Geografia 9º Ano</h2>
-
-                <p>Nível prova (com pegadinhas). Ao responder, confira o gabarito comentado exclusivo abaixo de cada
-
-                    questão para entender o porquê da resposta correta!</p>
-
-            </div>
-
-
-
+            <div class="quiz-head"><h2>Simulado — Europa</h2><p>8 questões objetivas e 2 discursivas. Finalize para ver o gabarito comentado.</p></div>
             <form id="quiz-form">
-
-                <div id="questions-container">
-
-                    <!-- Injetado via Javascript -->
-
-                </div>
-
-                <button type="button" class="btn-submit" id="btn-finalizar" onclick="submitQuiz()">Finalizar Quiz e Ver
-
-                    Pontuação</button>
-
+                <div id="questions-container"></div>
+                <button type="button" class="btn-submit" id="btn-finalizar" onclick="submitQuiz()">Finalizar Simulado e Ver Pontuação</button>
             </form>
-
-
-
             <div id="result-container">
-
                 <div class="score-circle" id="score-circle">0%</div>
-
                 <h3 class="result-message" id="result-message">Mensagem</h3>
-
-                <p id="result-details" style="color: var(--text-light); font-size: 1.1rem; margin-bottom: 2rem;">Você
-
-                    acertou X de 23 questões.</p>
-
-                <button type="button" class="btn-jump" onclick="location.reload()"
-
-                    style="background-color: var(--primary); color: white;">Refazer o Simulado</button>
-
+                <p id="result-details" style="color: var(--text-light); font-size: 1.1rem; margin-bottom: 0.5rem;">Você acertou X de 8 questões objetivas.</p>
+                <p id="open-details" style="font-weight: 600; color: var(--primary-dark); margin-bottom: 2rem;"></p>
+                <button type="button" class="btn-jump" onclick="location.reload()" style="background-color: var(--primary); color: white;">Refazer o Simulado</button>
             </div>
-
         </section>
-
-
-
-    
-
         </div>
-
     </main>
 
-
-
     <script src="resumo-hl.js" defer></script>
-
-
-
-<script>
-
-        // --- BASE DE DADOS: 23 QUESTÕES (20 Base + 3 Extras) ---
-
+    <script>
+        // --- SIMULADO: 8 objetivas + 2 discursivas — Europa ---
         const questionsData = [
-
             {
-
-                q: "1. Sobre globalização, assinale a correta:",
-
+                type: 'mcq',
+                q: 'A Europa Setentrional (Norte) é caracterizada principalmente por:',
                 options: [
-
-                    "a) Ocorre de forma igual em todos os países",
-
-                    "b) Diminui as desigualdades sociais",
-
-                    "c) Intensifica a circulação de mercadorias e informações",
-
-                    "d) Acaba com culturas locais"
-
+                    'a) Clima mediterrâneo e turismo.',
+                    'b) Clima frio, fiordes e vegetação de taiga.',
+                    'c) Grandes desertos e clima árido.',
+                    'd) Predomínio de agricultura tropical.'
                 ],
-
-                answer: 2, // c
-
-                rationale: "A globalização é o processo de integração mundial que facilita e acelera drasticamente o fluxo de bens, pessoas e dados tecnológicos através de fronteiras."
-
+                answer: 1,
+                rationale: 'O Norte europeu tem clima frio (polar/subpolar), relevo com fiordes e vegetação de tundra e taiga.'
             },
-
             {
-
-                q: "2. Uma crítica comum à globalização é:",
-
+                type: 'mcq',
+                q: 'A Europa Ocidental se destaca por:',
                 options: [
-
-                    "a) Falta de tecnologia",
-
-                    "b) Aumento das desigualdades",
-
-                    "c) Diminuição do comércio",
-
-                    "d) Isolamento entre países"
-
+                    'a) Economia baseada apenas na agricultura.',
+                    'b) Grande desenvolvimento industrial e tecnológico.',
+                    'c) Clima polar durante todo o ano.',
+                    'd) Baixa qualidade de vida.'
                 ],
-
-                answer: 1, // b
-
-                rationale: "Embora integre o mundo, a globalização não beneficia a todos de forma igual, favorecendo intensamente os países ricos e acentuando a desigualdade."
-
+                answer: 1,
+                rationale: 'A Europa Ocidental é a região mais industrializada e rica do continente, com alta qualidade de vida.'
             },
-
             {
-
-                q: "3. A 1ª Revolução Industrial teve como principal fonte de energia:",
-
+                type: 'mcq',
+                q: 'A vegetação típica da Europa Meridional é:',
                 options: [
-
-                    "a) Petróleo",
-
-                    "b) Eletricidade",
-
-                    "c) Carvão",
-
-                    "d) Energia nuclear"
-
+                    'a) Taiga.',
+                    'b) Tundra.',
+                    'c) Vegetação mediterrânea.',
+                    'd) Estepe.'
                 ],
-
-                answer: 2, // c
-
-                rationale: "A Primeira Revolução Industrial (que começou na Inglaterra) teve como base energética principal o carvão mineral, utilizado para alimentar as inovações como a máquina a vapor."
-
+                answer: 2,
+                rationale: 'O Sul europeu tem clima mediterrâneo, com oliveiras, arbustos e vegetação mediterrânea.'
             },
-
             {
-
-                q: "4. A produção em massa (linha de montagem) se destaca em qual fase?",
-
+                type: 'mcq',
+                q: 'Qual alternativa representa corretamente um climograma de clima mediterrâneo?',
                 options: [
-
-                    "a) 1ª Revolução",
-
-                    "b) 2ª Revolução",
-
-                    "c) 3ª Revolução",
-
-                    "d) 4ª Revolução"
-
+                    'a) Chuvas durante todo o ano e temperaturas baixas.',
+                    'b) Verão quente e seco, inverno chuvoso.',
+                    'c) Muito frio durante o ano inteiro.',
+                    'd) Grande quantidade de neve o ano todo.'
                 ],
-
-                answer: 1, // b
-
-                rationale: "A Segunda Revolução Industrial introduziu o fordismo (linha de montagem) impulsionado pelo uso do petróleo e da eletricidade, permitindo a produção de bens em grande escala."
-
+                answer: 1,
+                rationale: 'No clima mediterrâneo, o verão é quente e seco e o inverno é chuvoso — padrão visível no climograma.'
             },
-
             {
-
-                q: "5. A 3ª Revolução Industrial está associada principalmente a:",
-
+                type: 'mcq',
+                q: 'Sobre a União Europeia (UE), assinale a correta:',
                 options: [
-
-                    "a) Máquina a vapor",
-
-                    "b) Robôs industriais simples",
-
-                    "c) Informática e eletrônica",
-
-                    "d) Agricultura"
-
+                    'a) Todos os países da Europa fazem parte da UE.',
+                    'b) É um bloco econômico que facilita o comércio e a circulação de pessoas.',
+                    'c) Foi criada apenas para proteger o meio ambiente.',
+                    'd) Não possui moeda própria em nenhum país.'
                 ],
-
-                answer: 2, // c
-
-                rationale: "Conhecida como Revolução Técnico-Científica, a 3ª fase é fortemente marcada pelo avanço dos microcomputadores, internet, biotecnologia e eletrônica geral."
-
+                answer: 1,
+                rationale: 'A UE é um bloco de cooperação econômica e política, mas nem todos os países europeus fazem parte dela.'
             },
-
             {
-
-                q: "6. A 4ª Revolução Industrial tem como característica:",
-
+                type: 'mcq',
+                q: 'O envelhecimento da população europeia ocorre principalmente devido:',
                 options: [
-
-                    "a) Uso exclusivo de carvão",
-
-                    "b) Automação e inteligência artificial",
-
-                    "c) Produção artesanal",
-
-                    "d) Redução da tecnologia"
-
+                    'a) À alta taxa de natalidade.',
+                    'b) À baixa expectativa de vida.',
+                    'c) À baixa natalidade e alta expectativa de vida.',
+                    'd) Ao aumento da população infantil.'
                 ],
-
-                answer: 1, // b
-
-                rationale: "A Indústria 4.0 foca na conectividade total (Internet das Coisas - IoT), inteligência artificial (IA) e substituição extrema do trabalho manual pela automação avançada."
-
+                answer: 2,
+                rationale: 'Poucos nascimentos (base estreita na pirâmide) e maior longevidade (topo largo) envelhecem a população europeia.'
             },
-
             {
-
-                q: "7. Sobre migração, assinale a correta:",
-
+                type: 'mcq',
+                q: 'Sobre o Brexit, marque a alternativa correta:',
                 options: [
-
-                    "a) Ocorre apenas por motivos turísticos",
-
-                    "b) Não tem relação com economia",
-
-                    "c) Está ligada a fatores como trabalho e conflitos",
-
-                    "d) Acontece só entre países ricos"
-
+                    'a) Foi a entrada do Reino Unido na União Europeia.',
+                    'b) Foi a saída do Reino Unido da União Europeia.',
+                    'c) Foi a criação do euro.',
+                    'd) Foi a união política entre Reino Unido e França.'
                 ],
-
-                answer: 2, // c
-
-                rationale: "A grande maioria dos fluxos migratórios contemporâneos ocorre de forma forçada ou econômica, com pessoas fugindo de guerras, crises ou buscando melhores salários."
-
+                answer: 1,
+                rationale: 'Brexit = saída do Reino Unido da UE, oficializada em 2020.'
             },
-
             {
-
-                q: "8. As cidades globais se caracterizam por:",
-
+                type: 'mcq',
+                q: '<strong>(Pegadinha)</strong> Observe as afirmações:<br><br>I. A Europa possui uma infraestrutura de transportes muito desenvolvida.<br>II. Todos os países europeus utilizam o euro.<br>III. A Europa recebe muitos imigrantes em busca de melhores condições de vida.<br><br>Assinale a alternativa correta:',
                 options: [
-
-                    "a) Baixa influência econômica",
-
-                    "b) Isolamento internacional",
-
-                    "c) Forte conexão com a economia mundial",
-
-                    "d) Pouca população"
-
+                    'a) Apenas I.',
+                    'b) Apenas II.',
+                    'c) Apenas I e III.',
+                    'd) I, II e III.'
                 ],
-
-                answer: 2, // c
-
-                rationale: "Cidades globais (como Nova York, Londres, Tóquio) são centros vitais de comando e poder financeiro, altamente conectados às bolsas de valores e rotas comerciais do globo."
-
+                answer: 2,
+                rationale: 'I e III estão corretas. A afirmação II é falsa: nem todos os países europeus usam o euro nem fazem parte da UE (ex.: Reino Unido, Noruega e Suíça).'
             },
-
             {
-
-                q: "9. Uma rota migratória comum é:",
-
-                options: [
-
-                    "a) Europa → África (em massa)",
-
-                    "b) América Latina → EUA",
-
-                    "c) EUA → países pobres (em massa)",
-
-                    "d) Japão → África (em massa)"
-
-                ],
-
-                answer: 1, // b
-
-                rationale: "Uma das principais rotas migratórias por motivos econômicos do mundo atual parte de países da América Latina (muitas vezes via México) em direção aos Estados Unidos."
-
+                type: 'open',
+                q: 'Explique <strong>como analisar um climograma</strong> e diga o que representam <strong>a linha e as barras</strong>.',
+                keywords: ['temperatura', 'linha', 'barras', 'chuva', 'precipita', 'clima', 'ano', 'varia'],
+                minMatch: 2,
+                rationale: 'A linha representa a temperatura. As barras representam a precipitação (chuva). Para identificar o clima, observa-se a variação da temperatura e a distribuição das chuvas ao longo do ano.'
             },
-
             {
-
-                q: "10. Recursos naturais não renováveis são:",
-
-                options: [
-
-                    "a) Água e vento",
-
-                    "b) Energia solar",
-
-                    "c) Petróleo e carvão",
-
-                    "d) Florestas"
-
-                ],
-
-                answer: 2, // c
-
-                rationale: "Recursos não renováveis, como os combustíveis fósseis (petróleo, carvão, gás natural), levam milhões de anos para se formar e irão se esgotar com o consumo contínuo."
-
-            },
-
-            {
-
-                q: "11. O uso excessivo de recursos naturais pode causar:",
-
-                options: [
-
-                    "a) Sustentabilidade",
-
-                    "b) Preservação ambiental",
-
-                    "c) Impactos ambientais",
-
-                    "d) Crescimento infinito"
-
-                ],
-
-                answer: 2, // c
-
-                rationale: "A exploração descontrolada e predatória da natureza gera graves passivos, como desmatamento em massa, poluição de rios, esgotamento do solo e perda de biodiversidade."
-
-            },
-
-            {
-
-                q: "12. Sustentabilidade significa:",
-
-                options: [
-
-                    "a) Explorar ao máximo",
-
-                    "b) Usar sem pensar no futuro",
-
-                    "c) Utilizar preservando para futuras gerações",
-
-                    "d) Parar toda exploração"
-
-                ],
-
-                answer: 2, // c
-
-                rationale: "O conceito central de desenvolvimento sustentável é exatamente suprir as necessidades da geração atual sem comprometer a capacidade das gerações futuras de suprirem as delas."
-
-            },
-
-            {
-
-                q: "13. Sobre o petróleo, assinale a correta:",
-
-                options: [
-
-                    "a) É renovável",
-
-                    "b) Não causa impactos ambientais",
-
-                    "c) É base da economia mundial",
-
-                    "d) Não tem importância política"
-
-                ],
-
-                answer: 2, // c
-
-                rationale: "Apesar da crescente busca por fontes limpas, o petróleo e a ampla cadeia de seus derivados ainda são a principal base energética e matriz econômica do mundo moderno."
-
-            },
-
-            {
-
-                q: "14. Um problema do uso do petróleo é:",
-
-                options: [
-
-                    "a) Falta de energia",
-
-                    "b) Poluição e mudanças climáticas",
-
-                    "c) Redução da indústria",
-
-                    "d) Falta de produtos"
-
-                ],
-
-                answer: 1, // b
-
-                rationale: "A extração, o refino e, sobretudo, a queima de derivados de petróleo liberam grandes quantidades de CO2 (gás de efeito estufa), agravando criticamente o aquecimento global."
-
-            },
-
-            {
-
-                q: "15. A importância geopolítica do petróleo está ligada a:",
-
-                options: [
-
-                    "a) Falta de uso",
-
-                    "b) Conflitos e poder entre países",
-
-                    "c) Baixo valor econômico",
-
-                    "d) Uso apenas doméstico"
-
-                ],
-
-                answer: 1, // b
-
-                rationale: "Por ser vital para o funcionamento de qualquer nação, países ricos em petróleo possuem enorme poder de barganha, o que torna a disputa por esse recurso alvo de constantes tensões internacionais."
-
-            },
-
-            {
-
-                q: "16. A globalização é intensificada principalmente por:",
-
-                options: [
-
-                    "a) Isolamento",
-
-                    "b) Avanços tecnológicos",
-
-                    "c) Falta de transporte",
-
-                    "d) Agricultura"
-
-                ],
-
-                answer: 1, // b
-
-                rationale: "A invenção e melhoria de meios de transporte (aviação comercial, navios cargueiros gigantes) e de telecomunicações encurtaram as distâncias no tempo e no espaço, acelerando a globalização."
-
-            },
-
-            {
-
-                q: "17. A relação entre globalização e migração é:",
-
-                options: [
-
-                    "a) Não existe",
-
-                    "b) Migração diminui com globalização",
-
-                    "c) Globalização facilita fluxos migratórios",
-
-                    "d) Migração impede globalização"
-
-                ],
-
-                answer: 2, // c
-
-                rationale: "Ao popularizar o acesso à informação sobre qualidade de vida em outros países e baratear parcialmente os custos de transporte, a globalização estimula e facilita os fluxos migratórios."
-
-            },
-
-            {
-
-                q: "18. Qual alternativa apresenta um recurso renovável?",
-
-                options: [
-
-                    "a) Petróleo",
-
-                    "b) Carvão",
-
-                    "c) Vento",
-
-                    "d) Gás natural"
-
-                ],
-
-                answer: 2, // c
-
-                rationale: "A força dos ventos (energia eólica) é uma fonte inesgotável em escala de tempo humana, sendo classificada como um recurso limpo e totalmente renovável."
-
-            },
-
-            {
-
-                q: "19. A 2ª Revolução Industrial trouxe:",
-
-                options: [
-
-                    "a) Internet",
-
-                    "b) Máquina a vapor",
-
-                    "c) Eletricidade e petróleo",
-
-                    "d) Inteligência artificial"
-
-                ],
-
-                answer: 2, // c
-
-                rationale: "Foi nesse período (virada do séc. XIX para o XX) que motores a combustão interna (petróleo) e a iluminação/maquinário baseados na eletricidade transformaram as cidades e indústrias."
-
-            },
-
-            {
-
-                q: "20. A principal diferença da 4ª Revolução Industrial é:",
-
-                options: [
-
-                    "a) Uso de madeira",
-
-                    "b) Automação avançada e IA",
-
-                    "c) Trabalho manual predominante",
-
-                    "d) Fim das máquinas"
-
-                ],
-
-                answer: 1, // b
-
-                rationale: "A 4ª Revolução (Indústria 4.0) não apenas usa máquinas, mas sim 'máquinas inteligentes', capazes de aprender padrões, analisar dados e tomar decisões autônomas nas linhas de produção."
-
-            },
-
-            {
-
-                q: "21. (EXTRA) Sobre a globalização, assinale a alternativa mais correta:",
-
-                options: [
-
-                    "a) Elimina totalmente as diferenças culturais entre países",
-
-                    "b) Ocorre de forma homogênea em todos os territórios",
-
-                    "c) Intensifica fluxos globais, mas mantém e até amplia desigualdades",
-
-                    "d) Impede a atuação de empresas multinacionais"
-
-                ],
-
-                answer: 2, // c
-
-                rationale: "A globalização é assimétrica e excludente. Ela conecta o mundo financeiramente, mas marginaliza regiões sem infraestrutura tecnológica, aumentando o abismo entre os países centrais e periféricos."
-
-            },
-
-            {
-
-                q: "22. (EXTRA) Um país altamente inserido na globalização, mas com grande desigualdade social interna, demonstra que:",
-
-                options: [
-
-                    "a) A globalização resolve automaticamente problemas sociais",
-
-                    "b) O desenvolvimento econômico garante igualdade social",
-
-                    "c) A globalização pode concentrar riqueza e gerar exclusão",
-
-                    "d) Países globalizados não possuem problemas internos"
-
-                ],
-
-                answer: 2, // c
-
-                rationale: "A simples inserção de um país nas rotas comerciais do mercado global não garante a justa distribuição dessa riqueza. Na maioria das vezes, o lucro concentra-se nas mãos das elites locais e empresas multinacionais."
-
-            },
-
-            {
-
-                q: "23. (EXTRA) Sobre o petróleo no contexto global, assinale a correta:",
-
-                options: [
-
-                    "a) Sua importância diminuiu totalmente com a tecnologia atual",
-
-                    "b) É um recurso renovável com baixo impacto ambiental",
-
-                    "c) Sua distribuição desigual no planeta influencia relações de poder entre países",
-
-                    "d) Não possui relação com conflitos internacionais"
-
-                ],
-
-                answer: 2, // c
-
-                rationale: "Como as reservas geológicas de petróleo não estão espalhadas de modo igual (uma enorme fatia fica no Oriente Médio, por exemplo), isso cria dependência econômica severa, o que é utilizado como 'arma' política e força motriz de conflitos globais."
-
+                type: 'open',
+                q: 'Compare as quatro regiões da Europa (<strong>Setentrional, Ocidental, Oriental e Meridional</strong>), destacando <strong>uma característica principal, o clima e uma atividade econômica</strong> de cada uma.',
+                keywords: ['setentrional', 'ocidental', 'oriental', 'meridional', 'clima', 'taiga', 'industrial', 'agricultura', 'turismo', 'mediterr'],
+                minMatch: 3,
+                rationale: '<strong>Setentrional:</strong> clima frio; taiga/tundra; pesca, petróleo e energia hidrelétrica. <strong>Ocidental:</strong> clima temperado oceânico; forte industrialização e tecnologia. <strong>Oriental:</strong> clima temperado continental; agricultura e mineração. <strong>Meridional:</strong> clima mediterrâneo; turismo e agricultura mediterrânea (uva, oliveira).'
             }
-
         ];
-
-
 
         const container = document.getElementById('questions-container');
 
+        function selectOption(qIndex, optIndex) {
+            if (document.getElementById('btn-finalizar').style.display === 'none') return;
+            for (let i = 0; i < 4; i++) {
+                const lbl = document.getElementById(`label-${qIndex}-${i}`);
+                if (lbl) lbl.classList.remove('selected');
+            }
+            const selected = document.getElementById(`label-${qIndex}-${optIndex}`);
+            if (selected) selected.classList.add('selected');
+        }
 
-
-        // Renderizar Questões Dinamicamente
+        function validateOpenAnswer(userText, keywords, minMatch) {
+            if (!userText || userText.trim().length < 5) return false;
+            const normalize = str => str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            const normalizedText = normalize(userText);
+            let matches = 0;
+            keywords.forEach(kw => {
+                if (normalizedText.includes(normalize(kw))) matches++;
+            });
+            return matches >= minMatch;
+        }
 
         (window.galileuWhenQuizVisible || function (fn) { fn(); })(function () {
-questionsData.forEach((q, index) => {
+            questionsData.forEach((q, index) => {
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                card.id = `qcard-${index}`;
 
-            const card = document.createElement('div');
-
-            card.className = 'question-card';
-
-            card.id = `qcard-${index}`;
-
-
-
-            let qPrefix = index >= 20 ? `<span class="q-number" style="color: var(--secondary)">Questão Extra ${index + 1} (Pegadinha)</span>` : `<span class="q-number">Questão ${index + 1} de 20</span>`;
-
-
-
-            let optionsHtml = q.options.map((opt, i) => `
-
-                <label class="option-label" id="label-${index}-${i}">
-
-                    <input type="radio" class="option-input" name="q${index}" value="${i}" onchange="selectOption(${index}, ${i})">
-
-                    <span>${opt}</span>
-
-                </label>
-
-            `).join('');
-
-
-
-            card.innerHTML = `
-
-                ${qPrefix}
-
-                <div class="q-text">${q.q}</div>
-
-                <div class="options-grid">${optionsHtml}</div>
-
-            `;
-
-            container.appendChild(card);
-
+                if (q.type === 'mcq') {
+                    const optionsHtml = q.options.map((opt, i) => `
+                        <label class="option-label" id="label-${index}-${i}">
+                            <input type="radio" class="option-input" name="q${index}" value="${i}" onchange="selectOption(${index}, ${i})">
+                            <span>${opt}</span>
+                        </label>
+                    `).join('');
+                    const label = index === 7 ? 'Questão 8 (Pegadinha)' : `Questão ${index + 1} (Objetiva)`;
+                    card.innerHTML = `
+                        <span class="q-number">${label}</span>
+                        <div class="q-text">${q.q}</div>
+                        <div class="options-grid">${optionsHtml}</div>
+                    `;
+                } else {
+                    card.innerHTML = `
+                        <span class="q-number" style="color: var(--secondary)">Questão ${index + 1} (Discursiva)</span>
+                        <div class="q-text">${q.q}</div>
+                        <textarea class="open-textarea" id="open-input-${index}" placeholder="Digite sua resposta..."></textarea>
+                        <div class="open-feedback" id="open-feedback-${index}"></div>
+                    `;
+                }
+                container.appendChild(card);
+            });
         });
-});// Função de seleção visual para radio buttons
-
-        function selectOption(qIndex, optIndex) {
-
-            // Previne alteração se o botão de finalizar já sumiu (quiz enviado)
-
-            if (document.getElementById('btn-finalizar').style.display === 'none') return;
-
-
-
-            for (let i = 0; i < 4; i++) {
-
-                const label = document.getElementById(`label-${qIndex}-${i}`);
-
-                if (label) label.classList.remove('selected');
-
-            }
-
-            document.getElementById(`label-${qIndex}-${optIndex}`).classList.add('selected');
-
-        }
-
-
-
-        // Função de Envio do Quiz
 
         function submitQuiz() {
-
-            let score = 0;
-
-            const total = questionsData.length;
-
-
+            let closedScore = 0;
+            let openScore = 0;
+            let totalClosed = 0;
+            let totalOpen = 0;
 
             questionsData.forEach((q, index) => {
-
                 const card = document.getElementById(`qcard-${index}`);
 
-                const radios = document.getElementsByName(`q${index}`);
-
-                let selectedValue = -1;
-
-
-
-                for (let i = 0; i < radios.length; i++) {
-
-
-
-
-
-                    if (radios[i].checked) { selectedValue = parseInt(radios[i].value, 10); break; }
-
-
-
-
-
-                }
-
-
-
-
-
-                for (let i = 0; i < radios.length; i++) {
-
-
-
-
-
-                    radios[i].disabled = true;
-
-
-
-
-
-                }
-
-
-
-                // Limpa marcações anteriores
-
-                for (let i = 0; i < 4; i++) {
-
-                    const lbl = document.getElementById(`label-${index}-${i}`);
-
-                    if (lbl) lbl.classList.remove('selected', 'correct', 'wrong');
-
-                }
-
-
-
-                // Pinta certas e erradas
-
-                if (selectedValue !== -1) {
-
-                    if (selectedValue === q.answer) {
-
-                        score++;
-
-                        document.getElementById(`label-${index}-${selectedValue}`).classList.add('correct');
-
-                        card.style.borderColor = 'var(--success)';
-
-                    } else {
-
-                        document.getElementById(`label-${index}-${selectedValue}`).classList.add('wrong');
-
-                        document.getElementById(`label-${index}-${q.answer}`).classList.add('correct');
-
-                        card.style.borderColor = 'var(--error)';
-
+                if (q.type === 'mcq') {
+                    totalClosed++;
+                    const radios = document.getElementsByName(`q${index}`);
+                    let selectedValue = -1;
+                    for (let i = 0; i < radios.length; i++) {
+                        if (radios[i].checked) { selectedValue = parseInt(radios[i].value, 10); break; }
                     }
-
+                    for (let i = 0; i < radios.length; i++) radios[i].disabled = true;
+                    for (let i = 0; i < 4; i++) {
+                        const lbl = document.getElementById(`label-${index}-${i}`);
+                        if (lbl) lbl.classList.remove('selected', 'correct', 'wrong');
+                    }
+                    if (selectedValue !== -1) {
+                        if (selectedValue === q.answer) {
+                            closedScore++;
+                            document.getElementById(`label-${index}-${selectedValue}`).classList.add('correct');
+                            card.style.borderColor = 'var(--success)';
+                        } else {
+                            document.getElementById(`label-${index}-${selectedValue}`).classList.add('wrong');
+                            document.getElementById(`label-${index}-${q.answer}`).classList.add('correct');
+                            card.style.borderColor = 'var(--error)';
+                        }
+                    } else {
+                        document.getElementById(`label-${index}-${q.answer}`).classList.add('correct');
+                        card.style.borderColor = 'var(--error)';
+                    }
+                    let rationaleDiv = document.getElementById(`rationale-${index}`);
+                    if (!rationaleDiv) {
+                        rationaleDiv = document.createElement('div');
+                        rationaleDiv.id = `rationale-${index}`;
+                        rationaleDiv.className = 'rationale-box';
+                        card.appendChild(rationaleDiv);
+                    }
+                    rationaleDiv.innerHTML = `<strong>Gabarito:</strong> ${q.rationale}`;
+                    rationaleDiv.style.display = 'block';
                 } else {
-
-                    document.getElementById(`label-${index}-${q.answer}`).classList.add('correct');
-
-                    card.style.borderColor = 'var(--error)';
-
+                    totalOpen++;
+                    const userInput = document.getElementById(`open-input-${index}`);
+                    const feedbackDiv = document.getElementById(`open-feedback-${index}`);
+                    const isCoherent = validateOpenAnswer(userInput.value, q.keywords, q.minMatch);
+                    userInput.disabled = true;
+                    feedbackDiv.classList.remove('coherent', 'incoherent');
+                    if (isCoherent) {
+                        openScore++;
+                        feedbackDiv.innerHTML = '✔️ <strong>Resposta coerente!</strong><br><br><strong>Gabarito esperado:</strong> ' + q.rationale;
+                        feedbackDiv.classList.add('coherent');
+                        card.style.borderColor = 'var(--success)';
+                    } else {
+                        feedbackDiv.innerHTML = '❌ <strong>Resposta incompleta.</strong><br>Revise os conceitos-chave do resumo.<br><br><strong>Gabarito esperado:</strong> ' + q.rationale;
+                        feedbackDiv.classList.add('incoherent');
+                        card.style.borderColor = 'var(--error)';
+                    }
                 }
-
-
-
-                // Mostrar Gabarito Comentado (Rationale)
-
-                let rationaleDiv = document.getElementById(`rationale-${index}`);
-
-                if (!rationaleDiv) {
-
-                    rationaleDiv = document.createElement('div');
-
-                    rationaleDiv.id = `rationale-${index}`;
-
-                    rationaleDiv.className = 'rationale-box';
-
-                    card.appendChild(rationaleDiv);
-
-                }
-
-                rationaleDiv.innerHTML = `<strong>Gabarito Comentado:</strong> ${q.rationale}`;
-
-                rationaleDiv.style.display = 'block';
-
             });
 
-
-
-            // Apresentação dos Resultados
-
-            const percentage = Math.round((score / total) * 100);
-
+            const percentage = Math.round((closedScore / totalClosed) * 100);
             const resultContainer = document.getElementById('result-container');
-
             const scoreCircle = document.getElementById('score-circle');
-
             const resultMsg = document.getElementById('result-message');
-
             const resultDetails = document.getElementById('result-details');
-
-
+            const openDetails = document.getElementById('open-details');
 
             scoreCircle.innerText = `${percentage}%`;
-
-
-
             if (percentage >= 85) {
-
-                resultMsg.innerText = "Excelente! Um verdadeiro cidadão global! 🌍";
-
-                scoreCircle.style.borderColor = "var(--success)";
-
-                scoreCircle.style.color = "var(--success)";
-
+                resultMsg.innerText = 'Excelente! Domínio total da Europa! 🌍';
+                scoreCircle.style.borderColor = 'var(--success)';
+                scoreCircle.style.color = 'var(--success)';
             } else if (percentage >= 60) {
-
-                resultMsg.innerText = "Muito bom! Preste atenção nos detalhes das revoluções industriais.";
-
-                scoreCircle.style.borderColor = "var(--secondary)";
-
-                scoreCircle.style.color = "var(--secondary)";
-
+                resultMsg.innerText = 'Muito bom! Leia os gabaritos para ajustar os detalhes.';
+                scoreCircle.style.borderColor = 'var(--secondary)';
+                scoreCircle.style.color = 'var(--secondary)';
             } else {
-
-                resultMsg.innerText = "Revisão necessária! Leia os gabaritos atentamente para entender seus erros.";
-
-                scoreCircle.style.borderColor = "var(--error)";
-
-                scoreCircle.style.color = "var(--error)";
-
+                resultMsg.innerText = 'Revise o resumão e tente de novo!';
+                scoreCircle.style.borderColor = 'var(--error)';
+                scoreCircle.style.color = 'var(--error)';
             }
-
-
-
-            resultDetails.innerHTML = `Você acertou <strong>${score}</strong> de ${total} questões.`;
-
-
-
+            resultDetails.innerHTML = `Você acertou <strong>${closedScore}</strong> de ${totalClosed} questões objetivas.`;
+            openDetails.innerHTML = `Suas respostas discursivas tiveram coerência em <strong>${openScore} de ${totalOpen}</strong> questões.`;
             document.getElementById('btn-finalizar').style.display = 'none';
-
             resultContainer.style.display = 'block';
-
-
-
-            // Rola a tela suavemente até o resultado final
-
-            setTimeout(() => {
-
-                resultContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
-
-            }, 100);
-
+            setTimeout(() => resultContainer.scrollIntoView({ behavior: 'smooth', block: 'center' }), 100);
         }
-
     </script>
-
-
-
 </body>
-
 </html>
-
