@@ -15,6 +15,7 @@
     <link rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&family=Outfit:wght@400;600&display=swap">
   </noscript>
+  <link rel="stylesheet" href="animations.css">
 
   <!-- Carrega a configuração local (Chaves de API) protegida no gitignore -->
   <script src="config.js"></script>
@@ -290,6 +291,89 @@
       font-weight: 600;
       color: var(--text2);
       backdrop-filter: blur(10px);
+    }
+
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px 8px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass);
+      color: var(--text);
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition), background var(--transition);
+    }
+
+    .hero-chip-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .hero-chip-icon svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .hero-chip--ai {
+      border-color: rgba(8, 145, 178, 0.22);
+    }
+
+    .hero-chip--ai .hero-chip-icon {
+      background: rgba(8, 145, 178, 0.14);
+      color: #0891B2;
+    }
+
+    .hero-chip--ai:hover,
+    .hero-chip--ai.is-active {
+      background: rgba(8, 145, 178, 0.1);
+      border-color: rgba(8, 145, 178, 0.35);
+      box-shadow: 0 4px 16px rgba(8, 145, 178, 0.12);
+    }
+
+    .hero-chip--ai.is-active {
+      color: #0E7490;
+    }
+
+    .hero-chip--utils {
+      border-color: rgba(124, 58, 237, 0.22);
+    }
+
+    .hero-chip--utils .hero-chip-icon {
+      background: rgba(124, 58, 237, 0.14);
+      color: #7C3AED;
+    }
+
+    .hero-chip--utils:hover,
+    .hero-chip--utils.is-active {
+      background: rgba(124, 58, 237, 0.1);
+      border-color: rgba(124, 58, 237, 0.35);
+      box-shadow: 0 4px 16px rgba(124, 58, 237, 0.12);
+    }
+
+    .hero-chip--utils.is-active {
+      color: #6D28D9;
+    }
+
+    .hero-chip:active {
+      transform: scale(0.97);
     }
 
     .cards-grid {
@@ -2786,121 +2870,12 @@
       resize: vertical;
     }
 
-    /* ── GALILEU AI + DOCK ── */
-    .quick-dock {
-      display: none;
-      position: fixed;
-      left: 50%;
-      bottom: calc(10px + env(safe-area-inset-bottom, 0px));
-      transform: translateX(-50%);
-      z-index: 200;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(148, 163, 184, 0.32);
-      border-radius: 999px;
-      padding: 4px;
-      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.14);
-      gap: 4px;
-      align-items: center;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-
-    .quick-dock-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      min-width: 68px;
-      padding: 7px 11px;
-      border: none;
-      border-radius: 999px;
-      background: transparent;
-      cursor: pointer;
-      font-family: 'Nunito', sans-serif;
-      transition: background 0.18s ease, transform 0.18s ease;
-    }
-
-    .quick-dock-btn:active {
-      transform: scale(0.96);
-    }
-
-    .quick-dock-icon {
-      font-size: 1.1rem;
-      line-height: 1;
-    }
-
-    .quick-dock-label {
-      font-size: 0.6rem;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      color: var(--text2);
-      line-height: 1.1;
-    }
-
-    .quick-dock-btn--utils:hover,
-    .quick-dock-btn--utils.is-active {
-      background: rgba(109, 40, 217, 0.12);
-    }
-
-    .quick-dock-btn--utils.is-active .quick-dock-label {
-      color: #6D28D9;
-    }
-
-    .quick-dock-btn--ai:hover,
-    .quick-dock-btn--ai.is-active {
-      background: rgba(8, 145, 178, 0.12);
-    }
-
-    .quick-dock-btn--ai.is-active .quick-dock-label {
-      color: #0891B2;
-    }
-
-    body.ai-chat-open .quick-dock,
-    body.sidebar-open .quick-dock {
-      opacity: 0;
-      pointer-events: none;
-      transform: translateX(-50%) translateY(10px);
-    }
-
-    .ai-fab {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      z-index: 200;
-      background: linear-gradient(135deg, #0891B2 0%, #1D4ED8 100%);
-      color: #fff;
-      border: none;
-      border-radius: 999px;
-      padding: 10px 16px;
-      font-family: 'Nunito', sans-serif;
-      font-weight: 800;
-      font-size: 0.88rem;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(29, 78, 216, 0.28);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .ai-fab-icon {
-      font-size: 1.05rem;
-      line-height: 1;
-    }
-
-    .ai-fab:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(29, 78, 216, 0.35);
-    }
-
     /* ── CHAT WINDOW ── */
     .ai-chat-window {
       --ai-chat-width: min(420px, calc(100vw - 32px));
       --ai-chat-height: min(640px, calc(100dvh - 112px));
       position: fixed;
-      bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+      bottom: calc(24px + env(safe-area-inset-bottom, 0px));
       right: max(16px, env(safe-area-inset-right, 0px));
       width: var(--ai-chat-width);
       height: var(--ai-chat-height);
@@ -3160,6 +3135,41 @@
       line-height: 1.55;
     }
 
+    .ai-empty-title {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: var(--text);
+      margin: 0 0 8px;
+    }
+
+    .ai-suggest-chips {
+      display: none;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 18px;
+      max-width: 340px;
+    }
+
+    .ai-suggest-chip {
+      border: 1px solid #E2E8F0;
+      background: #fff;
+      color: var(--text2);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .ai-suggest-chip:active {
+      background: #F1F5F9;
+      border-color: #CBD5E1;
+    }
+
     .ai-msg {
       max-width: min(88%, 320px);
       padding: 11px 14px;
@@ -3181,11 +3191,11 @@
 
     .ai-msg.bot {
       align-self: flex-start;
-      background: #fff;
+      background: linear-gradient(145deg, #EFF6FF 0%, #EEF2FF 55%, #F8FAFC 100%);
       color: var(--text);
-      border: 1px solid rgba(148, 163, 184, 0.28);
+      border: 1px solid rgba(67, 97, 238, 0.14);
       border-bottom-left-radius: 6px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 2px 14px rgba(67, 97, 238, 0.07);
     }
 
     .ai-msg p { margin-bottom: 8px; }
@@ -3828,7 +3838,7 @@
       }
 
       .toast {
-        bottom: 88px;
+        bottom: 32px;
       }
     }
 
@@ -4011,40 +4021,6 @@
     }
 
     /* ── SIDEBAR E DICIONÁRIO ── */
-    .sidebar-toggle-btn {
-      position: fixed;
-      bottom: 24px;
-      left: 24px;
-      z-index: 200;
-      background: linear-gradient(135deg, #6D28D9 0%, #9333EA 100%);
-      color: #fff;
-      border: none;
-      border-radius: 999px;
-      padding: 10px 16px;
-      box-shadow: 0 8px 24px rgba(109, 40, 217, 0.28);
-      font-family: 'Nunito', sans-serif;
-      font-weight: 800;
-      font-size: 0.88rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .sidebar-toggle-icon {
-      font-size: 1.05rem;
-      line-height: 1;
-    }
-
-    .sidebar-toggle-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(109, 40, 217, 0.35);
-    }
-
-    .sidebar-mobile-fab {
-      display: none;
-    }
 
     .sidebar {
       position: fixed;
@@ -4228,17 +4204,8 @@
     }
 
     @media (max-width: 899px) {
-      .sidebar-toggle-btn,
-      .ai-fab {
-        display: none !important;
-      }
-
-      .quick-dock {
-        display: flex;
-      }
-
-      .view.active {
-        padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px));
+      body:not([data-current-view="home"]) .view.active {
+        padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
       }
 
       body.ai-chat-open {
@@ -4246,7 +4213,7 @@
       }
 
       .toast {
-        bottom: calc(70px + env(safe-area-inset-bottom, 0px));
+        bottom: calc(84px + env(safe-area-inset-bottom, 0px));
       }
 
       .sidebar {
@@ -4363,101 +4330,233 @@
         display: none;
       }
 
+      /* ── Galileu AI: tela cheia no celular (estilo app de IA) ── */
+      @keyframes ai-mobile-in {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
       .ai-chat-window {
         --ai-chat-width: 100%;
-        --ai-chat-height: min(78dvh, 680px);
-        top: auto;
+        --ai-chat-height: 100dvh;
+        inset: 0;
+        top: 0;
         bottom: 0;
         left: 0;
         right: 0;
         width: 100%;
-        max-height: var(--ai-chat-height);
-        height: var(--ai-chat-height);
-        border-radius: 20px 20px 0 0;
-        box-shadow: 0 -16px 48px rgba(15, 23, 42, 0.18);
+        height: 100dvh;
+        max-height: 100dvh;
+        border-radius: 0;
+        box-shadow: none;
+        z-index: 1100;
+        animation: ai-mobile-in 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       }
 
       .ai-chat-sheet-handle {
-        display: block;
+        display: none !important;
       }
 
       .ai-chat-header {
-        padding: 10px 14px 12px;
+        background: #fff;
+        color: var(--text);
+        border-bottom: 1px solid var(--border-strong);
+        padding: max(8px, env(safe-area-inset-top, 0px)) 14px 12px;
+      }
+
+      .ai-chat-brand {
+        gap: 12px;
       }
 
       .ai-chat-avatar {
-        width: 36px;
-        height: 36px;
-        border-radius: 12px;
-        font-size: 1rem;
+        width: 40px;
+        height: 40px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #4361EE 0%, #0891B2 100%);
+        border: none;
+        color: #fff;
+        font-size: 1.1rem;
+        box-shadow: 0 4px 14px rgba(67, 97, 238, 0.25);
       }
 
       .ai-chat-title-wrap h3 {
-        font-size: 0.9rem;
+        font-size: 1rem;
+        color: var(--text);
       }
 
       .ai-chat-subtitle {
-        font-size: 0.68rem;
+        font-size: 0.72rem;
+        color: var(--text3);
+        opacity: 1;
       }
 
       .ai-header-btn {
-        width: 32px;
-        height: 32px;
-        font-size: 14px;
-        border-radius: 9px;
+        width: 36px;
+        height: 36px;
+        border-radius: 12px;
+        background: #F8FAFC;
+        border: 1px solid #E2E8F0;
+        color: var(--text2);
+        font-size: 15px;
+      }
+
+      .ai-chat-body {
+        background: #fff;
       }
 
       .ai-chat-tabs {
-        padding: 6px 10px;
+        padding: 8px 12px;
+        background: #FAFBFC;
+        border-bottom: 1px solid var(--border-strong);
       }
 
       .ai-chat-tab {
-        padding: 5px 9px;
-        font-size: 0.7rem;
-        max-width: 130px;
+        background: #fff;
+        border: 1px solid #E2E8F0;
+      }
+
+      .ai-chat-tab.active {
+        background: #EEF2FF;
+        border-color: #C7D2FE;
+        color: #4338CA;
       }
 
       .ai-chat-messages {
-        padding: 12px 10px;
-        gap: 8px;
+        padding: 20px 16px 12px;
+        gap: 18px;
+        background: #fff;
+      }
+
+      .ai-chat-messages:has(.ai-empty-state),
+      .ai-chat-messages:has(.ai-welcome) {
+        justify-content: center;
+      }
+
+      .ai-empty-state,
+      .ai-welcome {
+        max-width: 340px;
+        padding: 24px 12px;
+      }
+
+      .ai-empty-icon,
+      .ai-welcome-icon {
+        width: 72px;
+        height: 72px;
+        border-radius: 22px;
+        background: linear-gradient(145deg, #4361EE 0%, #0891B2 100%);
+        display: grid;
+        place-items: center;
+        font-size: 2rem;
+        margin: 0 auto 16px;
+        box-shadow: 0 8px 24px rgba(67, 97, 238, 0.22);
+      }
+
+      .ai-empty-title,
+      .ai-welcome h4 {
+        font-size: 1.15rem;
+        margin-bottom: 8px;
+      }
+
+      .ai-suggest-chips {
+        display: flex;
       }
 
       .ai-msg {
-        font-size: 0.86rem;
-        padding: 10px 12px;
-        max-width: 92%;
+        font-size: 0.92rem;
+        line-height: 1.6;
+      }
+
+      .ai-msg.user {
+        align-self: flex-end;
+        max-width: 88%;
+        padding: 12px 16px;
+        border-radius: 22px 22px 6px 22px;
+        background: #4361EE;
+        box-shadow: none;
+      }
+
+      .ai-msg.bot {
+        align-self: stretch;
+        max-width: 100%;
+        padding: 14px 16px;
+        border-radius: 16px;
+        background: linear-gradient(145deg, #EFF6FF 0%, #EEF2FF 55%, #F4F6FB 100%);
+        border: 1px solid rgba(67, 97, 238, 0.12);
+        box-shadow: none;
+      }
+
+      .ai-chat-composer {
+        background: #fff;
+        border-top: 1px solid var(--border-strong);
+        box-shadow: 0 -4px 24px rgba(15, 23, 42, 0.04);
+      }
+
+      .ai-typing {
+        padding: 10px 16px 0;
       }
 
       .ai-chat-input-area {
-        padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
-      }
-
-      .ai-send-btn {
-        width: 40px;
-        height: 40px;
+        padding: 12px 14px calc(12px + env(safe-area-inset-bottom, 0px));
+        gap: 10px;
+        align-items: center;
       }
 
       .ai-chat-input {
-        min-height: 40px;
-        padding: 9px 12px;
+        min-height: 48px;
+        max-height: 120px;
+        padding: 12px 18px;
         font-size: 16px;
+        border-radius: 24px;
+        background: #F4F6FB;
+        border: 1.5px solid transparent;
+      }
+
+      .ai-chat-input:focus {
+        background: #fff;
+        border-color: #4361EE;
+        box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.12);
+      }
+
+      .ai-send-btn {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: #4361EE;
+        box-shadow: 0 4px 14px rgba(67, 97, 238, 0.28);
+      }
+
+      .ai-send-btn:hover {
+        background: #3B51D4;
+        box-shadow: 0 6px 18px rgba(67, 97, 238, 0.35);
       }
 
       .ai-welcome {
-        padding: 16px 12px;
+        padding: 20px 12px;
       }
 
       .ai-welcome-icon {
-        font-size: 30px;
+        font-size: 2rem;
       }
 
       .ai-welcome h4 {
-        font-size: 0.98rem;
+        font-size: 1.1rem;
       }
 
       .ai-settings-body {
-        padding: 14px;
-        padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+        padding: 16px;
+        padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .ai-settings-panel,
+      .ai-settings-header {
+        background: #fff;
       }
 
       .dict-search-form {
@@ -4840,9 +4939,23 @@
     <div class="home-hero">
       <p class="greeting">👋 Olá, estudante!</p>
       <h2>O que você<br>precisa hoje?</h2>
+      <div class="hero-chips">
+        <button type="button" class="hero-chip hero-chip--ai" id="heroChipAi" onclick="openAIChat()" aria-label="Galileu AI">
+          <span class="hero-chip-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.4 5.2L19 10l-5.6 1.4L12 17l-1.4-5.6L5 10l5.6-1.8z"/><path d="M5 3v3M3.5 4.5h3M19 18v3M17.5 19.5h3"/></svg>
+          </span>
+          Galileu AI
+        </button>
+        <button type="button" class="hero-chip hero-chip--utils" id="heroChipUtils" onclick="toggleSidebar()" aria-label="Utilitários">
+          <span class="hero-chip-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          </span>
+          Utilitários
+        </button>
+      </div>
       <div class="date-badge">📅 <span id="currentDate">quinta-feira, 5 de março</span></div>
     </div>
-    <div class="cards-grid">
+    <div class="cards-grid anim-stagger">
       <div class="main-card card-horario" onclick="showView('horario')">
         <div class="card-icon">🕐</div>
         <div class="card-label">Horários</div>
@@ -5722,10 +5835,40 @@
     let selectedProva = null;
     let resumoEditMode = false;
 
+    function motionAllowed() {
+      return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }
+
+    function playViewMotion(viewEl) {
+      if (!viewEl || !motionAllowed()) return;
+      viewEl.classList.remove('anim-play');
+      void viewEl.offsetWidth;
+      viewEl.classList.add('anim-play');
+    }
+
+    function playScheduleMotion() {
+      const tbl = document.getElementById('scheduleTable');
+      if (!tbl || !motionAllowed()) return;
+      tbl.classList.remove('anim-play');
+      void tbl.offsetWidth;
+      tbl.classList.add('anim-play');
+    }
+
+    function playProvaGridMotion(root) {
+      if (!root || !motionAllowed()) return;
+      root.querySelectorAll('.prova-grid').forEach(function (grid) {
+        grid.classList.remove('anim-play');
+        void grid.offsetWidth;
+        grid.classList.add('anim-play');
+      });
+    }
+
     function showView(name) {
       window.scrollTo(0, 0);
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      document.getElementById('view-' + name).classList.add('active');
+      const view = document.getElementById('view-' + name);
+      view.classList.add('active');
+      document.body.dataset.currentView = name;
       viewStack.push(name);
 
       if (name === 'horario') {
@@ -5733,6 +5876,10 @@
         const dayIdx = (d >= 1 && d <= 5) ? d - 1 : 0;
         selectDay(null, dayIdx);
       }
+
+      playViewMotion(view);
+      if (name === 'provas') playProvaGridMotion(view);
+      if (name === 'horario') playProvaGridMotion(view);
 
       document.getElementById('backBtn').classList.add('visible');
       document.getElementById('headerSub').textContent = {
@@ -5749,7 +5896,15 @@
       viewStack.pop();
       const prev = viewStack[viewStack.length - 1];
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      document.getElementById('view-' + prev).classList.add('active');
+      const view = document.getElementById('view-' + prev);
+      view.classList.add('active');
+      document.body.dataset.currentView = prev;
+      playViewMotion(view);
+      if (prev === 'provas') playProvaGridMotion(view);
+      if (prev === 'horario') {
+        playProvaGridMotion(view);
+        playScheduleMotion();
+      }
       if (viewStack.length <= 1) {
         document.getElementById('backBtn').classList.remove('visible');
         document.getElementById('headerSub').textContent = 'Meu espaço escolar';
@@ -5852,6 +6007,7 @@
       }
       currentDay = idx;
       renderSchedule(idx);
+      playScheduleMotion();
     }
 
     function openScheduleModal(dayIdx, slotIdx, time, currentSub) {
@@ -6691,6 +6847,8 @@
 
     // Default label for the AI
     document.addEventListener('DOMContentLoaded', () => {
+      document.body.dataset.currentView = 'home';
+      playViewMotion(document.getElementById('view-home'));
       const badge = document.getElementById('aiModelBadge');
       if (badge) {
         badge.textContent = 'TESTE';
@@ -6725,9 +6883,23 @@
 
     function getAIEmptyStateHTML() {
       return `<div class="ai-empty-state">
-        <div class="ai-empty-icon">📚</div>
-        <p>Pergunte sobre matérias, provas ou atividades do Colégio Galileu.</p>
+        <div class="ai-empty-icon" aria-hidden="true">✨</div>
+        <h4 class="ai-empty-title">Olá! Sou o Galileu AI</h4>
+        <p>Tire dúvidas sobre matérias, provas e atividades do Colégio Galileu.</p>
+        <div class="ai-suggest-chips">
+          <button type="button" class="ai-suggest-chip" onclick="fillAIPrompt('Como organizar meus estudos para a prova?')">Organizar estudos</button>
+          <button type="button" class="ai-suggest-chip" onclick="fillAIPrompt('Explique um tema de forma simples para revisão.')">Revisão rápida</button>
+          <button type="button" class="ai-suggest-chip" onclick="fillAIPrompt('Me dê dicas para responder questões dissertativas.')">Dicas de prova</button>
+        </div>
       </div>`;
+    }
+
+    function fillAIPrompt(text) {
+      const input = document.getElementById('aiChatInput');
+      if (!input) return;
+      input.value = text;
+      resizeAIChatInput(input);
+      input.focus();
     }
 
     function renderAIChatTabs() {
@@ -6807,7 +6979,7 @@
 
     function openAIChat() {
       document.body.classList.add('ai-chat-open');
-      document.getElementById('quickDockAi')?.classList.add('is-active');
+      document.getElementById('heroChipAi')?.classList.add('is-active');
       document.getElementById('aiChatWindow').style.display = 'flex';
       if (aiChats.length === 0) {
         newAIChat();
@@ -6824,7 +6996,7 @@
     function closeAIChat() {
       document.getElementById('aiChatWindow').style.display = 'none';
       document.body.classList.remove('ai-chat-open');
-      document.getElementById('quickDockAi')?.classList.remove('is-active');
+      document.getElementById('heroChipAi')?.classList.remove('is-active');
     }
 
     function newAIChat() {
@@ -7235,12 +7407,12 @@
         sidebar.classList.remove('open');
         overlay.classList.remove('active');
         document.body.classList.remove('sidebar-open');
-        document.getElementById('quickDockUtils')?.classList.remove('is-active');
+        document.getElementById('heroChipUtils')?.classList.remove('is-active');
       } else {
         sidebar.classList.add('open');
         overlay.classList.add('active');
         document.body.classList.add('sidebar-open');
-        document.getElementById('quickDockUtils')?.classList.add('is-active');
+        document.getElementById('heroChipUtils')?.classList.add('is-active');
         openSidebarView('home');
       }
     }
@@ -7398,23 +7570,6 @@
     <div class="image-viewer-hint">Clique na imagem para dar zoom</div>
   </div>
 
-  <!-- ══════════ GALILEU AI ══════════ -->
-  <nav class="quick-dock" id="quickDock" aria-label="Atalhos rápidos">
-    <button type="button" class="quick-dock-btn quick-dock-btn--utils" id="quickDockUtils" onclick="toggleSidebar()" aria-label="Utilitários">
-      <span class="quick-dock-icon" aria-hidden="true">🧰</span>
-      <span class="quick-dock-label">Utilitários</span>
-    </button>
-    <button type="button" class="quick-dock-btn quick-dock-btn--ai" id="quickDockAi" onclick="openAIChat()" aria-label="Galileu AI">
-      <span class="quick-dock-icon" aria-hidden="true">✨</span>
-      <span class="quick-dock-label">Galileu AI</span>
-    </button>
-  </nav>
-
-  <button class="ai-fab" onclick="openAIChat()" aria-label="Galileu AI">
-    <span class="ai-fab-icon" aria-hidden="true">✨</span>
-    <span class="ai-fab-label">Galileu AI</span>
-  </button>
-
   <div class="ai-chat-window" id="aiChatWindow" role="dialog" aria-label="Galileu AI">
     <div class="ai-chat-sheet-handle" aria-hidden="true"></div>
     <div class="ai-chat-header">
@@ -7436,12 +7591,7 @@
     <div class="ai-chat-body">
       <div id="aiChatMain" class="ai-chat-main">
         <div class="ai-chat-tabs" id="aiChatTabs"></div>
-        <div class="ai-chat-messages" id="aiChatMessages">
-          <div class="ai-empty-state">
-            <div class="ai-empty-icon">📚</div>
-            <p>Pergunte sobre matérias, provas ou atividades do Colégio Galileu.</p>
-          </div>
-        </div>
+        <div class="ai-chat-messages" id="aiChatMessages"></div>
         <div class="ai-chat-composer">
           <div class="ai-typing" id="aiTyping">
             <span class="ai-typing-dots" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -7531,11 +7681,6 @@
 
   <!-- ══════════ MODAL CALCULADORA ══════════ -->
   <!-- ══════════ SIDEBAR UTILITÁRIOS ══════════ -->
-  <button class="sidebar-toggle-btn" id="sidebarToggleBtn" onclick="toggleSidebar()" aria-label="Abrir Utilitários">
-    <span class="sidebar-toggle-icon" aria-hidden="true">🧰</span>
-    <span class="sidebar-toggle-label">Utilitários</span>
-  </button>
-
   <div class="sidebar" id="utilsSidebar">
     <div class="sidebar-resizer" id="sidebarResizer"></div>
     <div class="sidebar-header">
