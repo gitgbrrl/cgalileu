@@ -1,0 +1,129 @@
+/* =====================================================================
+   Colégio Galileu — Frequência (presença por matéria)
+   ===================================================================== */
+
+.frequencia-page {
+    max-width: 900px;
+}
+
+.freq-list {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 12px 22px 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.freq-row {
+    display: grid;
+    grid-template-columns: minmax(150px, 1.1fr) minmax(90px, 1.4fr) 64px 52px auto;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 4px;
+    border-bottom: 1px solid var(--gray-med);
+}
+
+.freq-row:last-of-type {
+    border-bottom: none;
+}
+
+.freq-row__subject {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.freq-row__emoji {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 17px;
+    background: var(--gray-light);
+    flex-shrink: 0;
+}
+
+.freq-row__name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.freq-row__bar {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--gray-med);
+    overflow: hidden;
+}
+
+.freq-row__bar-fill {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--status-realizada);
+    transition: width .4s ease;
+}
+
+.freq-row--atencao .freq-row__bar-fill {
+    background: var(--status-hoje);
+}
+
+.freq-row--critica .freq-row__bar-fill {
+    background: var(--status-breve);
+}
+
+.freq-row__count {
+    font-size: 13px;
+    color: var(--text-sec);
+    white-space: nowrap;
+}
+
+.freq-row__percent {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    text-align: right;
+}
+
+.freq-row__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    color: var(--white);
+    background: var(--status-realizada);
+    white-space: nowrap;
+}
+
+.freq-row--atencao .freq-row__badge {
+    background: var(--status-hoje);
+}
+
+.freq-row--critica .freq-row__badge {
+    background: var(--status-breve);
+}
+
+@media (max-width: 640px) {
+    .freq-row {
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+            "subject badge"
+            "bar bar"
+            "count percent";
+        row-gap: 8px;
+    }
+
+    .freq-row__subject { grid-area: subject; }
+    .freq-row__badge { grid-area: badge; justify-self: end; }
+    .freq-row__bar { grid-area: bar; }
+    .freq-row__count { grid-area: count; }
+    .freq-row__percent { grid-area: percent; justify-self: end; }
+}

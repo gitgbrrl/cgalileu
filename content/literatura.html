@@ -1,957 +1,123 @@
 <!DOCTYPE html>
-
-<html lang="pt-BR" data-header-art="literatura">
-
+<html lang="pt-BR" data-subject="literatura">
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-
-    <title>Ficha Literária | O Diário de Anne Frank em Quadrinhos · Colégio Galileu</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style"
-        href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&family=Outfit:wght@400;600&display=swap"
-        onload="this.onload=null;this.rel='stylesheet'">
-    <noscript>
-        <link rel="stylesheet"
-            href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&family=Outfit:wght@400;600&display=swap">
-    </noscript>
-<link rel="stylesheet" href="resumo-shell.css">
-    <style>
-/* === Tema da página === */
-
-:root {
-
-            --accent: #be185d;
-
-            --accent-dark: #9d174d;
-
-            --accent-soft: rgba(190, 24, 93, 0.1);
-
-            --gold: #b45309;
-
-            --gold-soft: rgba(180, 83, 9, 0.12);
-
-        }
-</style>
-
-    <link rel="stylesheet" href="resumo-mobile.css">
-    <script src="resumo-perf.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Resumo — Literatura · Colégio Galileu</title>
+    <link rel="stylesheet" href="resumo-galileu.css">
 </head>
-
 <body>
-
-
-
-    <div class="back-wrap">
-
-        <a href="../index.html" class="back-link" aria-label="Voltar ao Colégio Galileu">
-
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-
-                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
-
-                aria-hidden="true">
-
-                <path d="M15 18l-6-6 6-6" />
-
-            </svg>
-
-            <span>Galileu</span>
-
-        </a>
-
-    </div>
-
-
-
-
-
-    <div id="hl-toolbar" class="hl-toolbar" role="dialog" aria-label="Grifar texto" aria-hidden="true">
-
-        <span class="hl-toolbar-label">Cor do grifo</span>
-
-        <div class="hl-swatches" role="group" aria-label="Cores rápidas">
-
-            <button type="button" class="hl-swatch" data-color="#fff59d" style="background:#fff59d" title="Amarelo"
-
-                aria-label="Amarelo" aria-checked="true"></button>
-
-            <button type="button" class="hl-swatch" data-color="#c8e6c9" style="background:#c8e6c9" title="Verde"
-
-                aria-label="Verde salvia"></button>
-
-            <button type="button" class="hl-swatch" data-color="#bbdefb" style="background:#bbdefb" title="Azul"
-
-                aria-label="Azul claro"></button>
-
-            <button type="button" class="hl-swatch" data-color="#ffcdd2" style="background:#ffcdd2" title="Rosa"
-
-                aria-label="Rosa"></button>
-
-            <button type="button" class="hl-swatch" data-color="#ffe0b2" style="background:#ffe0b2" title="Pêssego"
-
-                aria-label="Pêssego"></button>
-
-            <button type="button" class="hl-swatch" data-color="#e1bee7" style="background:#e1bee7" title="Lilás"
-
-                aria-label="Lilás"></button>
-
-            <label class="visually-hidden" for="hl-color-custom">Cor personalizada</label>
-
-            <input type="color" id="hl-color-custom" class="hl-color-custom" value="#fff59d" title="Personalizada">
-
-        </div>
-
-        <div class="hl-toolbar-actions">
-
-            <button type="button" class="hl-btn hl-btn--primary" id="hl-apply">Grifar seleção</button>
-
-            <button type="button" class="hl-btn hl-btn--danger" id="hl-remove" title="Remover grifo deste trecho">Remover</button>
-
-            <button type="button" class="hl-toolbar-close" id="hl-close" aria-label="Fechar">&times;</button>
-
-        </div>
-
-    </div>
-
-
-
-    <header class="page-header">
-
-        <div class="page-header-inner">
-
-            <div class="page-header-stripe" aria-hidden="true"></div>
-
-            <div class="page-header-body">
-
-                <p class="eyebrow">Colégio Galileu · Literatura</p>
-
-                <h1 class="page-title">Ficha Literária: O Diário de Anne Frank em Quadrinhos</h1>
-
-                <p class="page-lede">Testemunho visual sobre o Holocausto, a adolescência de Anne Frank e a vida clandestina no Anexo Secreto de Amsterdã.</p>
-
-                <div class="hero-stats" aria-label="Dados rápidos">
-
-                    <div class="hero-stat">
-
-                        <div class="hero-stat__icon" aria-hidden="true">
-
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-
-                        </div>
-
-                        <div><div class="hero-stat__lbl">Organização</div><div class="hero-stat__val">Por seções</div></div>
-
-                    </div>
-
-                    <div class="hero-stat">
-
-                        <div class="hero-stat__icon" aria-hidden="true">
-
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-
-                        </div>
-
-                        <div><div class="hero-stat__lbl">Quiz</div><div class="hero-stat__val">30 questões</div></div>
-
-                    </div>
-
-                    <div class="hero-stat">
-
-                        <div class="hero-stat__icon" aria-hidden="true">
-
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83"/><circle cx="12" cy="12" r="3"/></svg>
-
-                        </div>
-
-                        <div><div class="hero-stat__lbl">Grifos</div><div class="hero-stat__val">Seleção segura</div></div>
-
-                    </div>
-
+    <a class="resumo-back" href="../index.html" aria-label="Voltar ao Colégio Galileu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        <span>Galileu</span>
+    </a>
+
+    <header class="resumo-hero">
+        <div class="resumo-hero__card">
+            <div class="resumo-hero__content">
+                <p class="resumo-hero__eyebrow"><span class="resumo-hero__emoji">📚</span> Colégio Galileu · Literatura</p>
+                <h1 class="resumo-hero__title">Resumo — Movimentos literários</h1>
+                <p class="resumo-hero__sub">Autores, obras e contexto histórico dos principais movimentos.</p>
+                <div class="resumo-hero__meta">
+                    <span class="resumo-meta-chip"><strong>Tema:</strong> Movimentos literários</span>
+                    <span class="resumo-meta-chip"><strong>Trimestre:</strong> 2º Trimestre</span>
+                    <span class="resumo-meta-chip"><strong>Matéria:</strong> Literatura</span>
                 </div>
-
-                <div class="header-actions">
-
-                    <button type="button" class="btn-primary" onclick="document.getElementById('exercicios-section').scrollIntoView();">
-
-                        Ir para o quiz
-
-                    </button>
-
-                    <button type="button" class="btn-secondary btn-hl-reset" id="hl-clear-page" title="Apaga todos os grifos salvos neste resumo">
-
-                        Limpar grifos
-
-                    </button>
-
-                </div>
-
-                <nav class="toc" aria-label="Nesta página">
-
-                    <p class="toc-label">Nesta página</p>
-
-                    <div class="toc-chips">
-
-                        <a href="#dados-da-obra">Dados da Obra</a>
-
-                        <a href="#apresentacao-dos-personagens">Apresentação dos Personagens</a>
-
-                        <a href="#tempo-espaco-e-foco-narrativo">Tempo, Espaço e Foco Narrativo</a>
-
-                        <a href="#resumo-do-livro">Resumo do Livro</a>
-
-                        <a href="#apreciacao-e-contexto-historico">Apreciação e Contexto Histórico</a>
-
-                        <a href="#exercicios-section">Quiz</a>
-
-                    </div>
-
-                </nav>
-
             </div>
-
-            <div class="page-header-visual"></div>
-
         </div>
-
     </header>
 
+    <div class="resumo-layout">
+        <nav class="resumo-nav" aria-label="Nesta página">
+            <p class="resumo-nav__label">Nesta página</p>
+            <ul class="resumo-nav__list">
+                        <li><a href="#introducao">Visão geral</a></li>
+                        <li><a href="#conceitos">Ideias principais</a></li>
+                        <li><a href="#topicos">Conteúdos da prova</a></li>
+                        <li><a href="#resumao">Revisão rápida</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+            </ul>
+        </nav>
 
-
-    <main class="layout-wide">
-
-        <div class="articles-flow" id="hl-root">
-
-
-
-
-
-
-        <!-- DADOS DA OBRA -->
-
-                <article class="topic" id="dados-da-obra">
-
-            <div class="topic-inner">
-
-                <div class="topic-head">
-
-                    <div class="topic-icon" aria-hidden="true">
-
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-
-                            stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
-
+        <div class="resumo-content">
+                <article class="resumo-section" id="introducao">
+                    <header class="resumo-section__head">
+                        <div class="resumo-section__icon" aria-hidden="true">📋</div>
+                        <div>
+                            <span class="resumo-section__tag">Introdução</span>
+                            <h2 class="resumo-section__title">Visão geral</h2>
+                        </div>
+                    </header>
+                    <div class="resumo-section__body">
+                        <div class="resumo-placeholder">
+                            <div class="resumo-placeholder__icon">📝</div>
+                            <p>Conteúdo em breve — adicione textos, listas e tabelas aqui.</p>
+                        </div>
                     </div>
+                </article>
 
-                    <div class="topic-head-meta">
-
-                        <span class="topic-tag">📖 1. Ficha Técnica</span>
-
-                        <h2>Dados da Obra</h2>
-
+                <article class="resumo-section" id="conceitos">
+                    <header class="resumo-section__head">
+                        <div class="resumo-section__icon" aria-hidden="true">💡</div>
+                        <div>
+                            <span class="resumo-section__tag">Conceitos</span>
+                            <h2 class="resumo-section__title">Ideias principais</h2>
+                        </div>
+                    </header>
+                    <div class="resumo-section__body">
+                        <div class="resumo-placeholder">
+                            <div class="resumo-placeholder__icon">📝</div>
+                            <p>Conteúdo em breve — adicione textos, listas e tabelas aqui.</p>
+                        </div>
                     </div>
+                </article>
 
-                </div>
-
-
-
-<p><strong>Título:</strong> O Diário de Anne Frank em Quadrinhos</p>
-
-            <p><strong>Autor/Adaptadores:</strong> Texto original de Anne Frank, com adaptação de roteiro gráfico por Ari Folman e ilustrações de David Polonsky.</p>
-
-            <p><strong>Editora, Edição e Ano de Publicação:</strong> Editora Record, 1ª edição, Rio de Janeiro / São Paulo, 2017.</p>
-
-            </div>
-
-        </article>
-
-
-
-        <!-- PERSONAGENS -->
-
-                <article class="topic" id="apresentacao-dos-personagens">
-
-            <div class="topic-inner">
-
-                <div class="topic-head">
-
-                    <div class="topic-icon" aria-hidden="true">
-
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-
-                            stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
-
+                <article class="resumo-section" id="topicos">
+                    <header class="resumo-section__head">
+                        <div class="resumo-section__icon" aria-hidden="true">📌</div>
+                        <div>
+                            <span class="resumo-section__tag">Tópicos</span>
+                            <h2 class="resumo-section__title">Conteúdos da prova</h2>
+                        </div>
+                    </header>
+                    <div class="resumo-section__body">
+                        <div class="resumo-placeholder">
+                            <div class="resumo-placeholder__icon">📝</div>
+                            <p>Conteúdo em breve — adicione textos, listas e tabelas aqui.</p>
+                        </div>
                     </div>
+                </article>
 
-                    <div class="topic-head-meta">
-
-                        <span class="topic-tag">🎭 2. Personagens</span>
-
-                        <h2>Apresentação dos Personagens</h2>
-
+                <article class="resumo-section" id="resumao">
+                    <header class="resumo-section__head">
+                        <div class="resumo-section__icon" aria-hidden="true">⚡</div>
+                        <div>
+                            <span class="resumo-section__tag">Resumão</span>
+                            <h2 class="resumo-section__title">Revisão rápida</h2>
+                        </div>
+                    </header>
+                    <div class="resumo-section__body">
+                        <div class="resumo-placeholder">
+                            <div class="resumo-placeholder__icon">📝</div>
+                            <p>Conteúdo em breve — adicione textos, listas e tabelas aqui.</p>
+                        </div>
                     </div>
+                </article>
 
+            <section class="resumo-quiz" id="quiz">
+                <div class="resumo-quiz__icon" aria-hidden="true">✅</div>
+                <h2 class="resumo-quiz__title">Quiz de revisão</h2>
+                <p class="resumo-quiz__sub">Exercícios e questões para testar o que você estudou neste resumo.</p>
+                <div class="resumo-placeholder">
+                    <div class="resumo-placeholder__icon">🚧</div>
+                    <p>Quiz em breve — adicione questões objetivas e discursivas aqui.</p>
                 </div>
-
-
-
-<div class="char-grid">
-
-                <div class="char-box">
-
-                    <h4>Anne Frank</h4>
-
-                    <p>Protagonista e narradora. Personagem redonda: evolui de menina vaidosa e popular para jovem autoconsciente, poética e perspicaz durante o isolamento.</p>
-
-                    <span class="allegory">Narradora · Kitty</span>
-
-                </div>
-
-                <div class="char-box">
-
-                    <h4>Otto Frank ("Pim")</h4>
-
-                    <p>Pai de Anne. Pilar emocional da protagonista — bondoso, paciente e modesto. Líder pacificador do esconderijo.</p>
-
-                    <span class="allegory">Personagem redonda/plana</span>
-
-                </div>
-
-                <div class="char-box">
-
-                    <h4>Edith Frank</h4>
-
-                    <p>Mãe de Anne. Relação inicialmente fria e cheia de atritos; mais tarde Anne tenta compreender o seu lado.</p>
-
-                    <span class="allegory">Personagem plana</span>
-
-                </div>
-
-                <div class="char-box">
-
-                    <h4>Margot Frank</h4>
-
-                    <p>Irmã mais velha (três anos). Retratada como a filha "perfeita", inteligente e obediente — constante referência que magoa Anne.</p>
-
-                    <span class="allegory">Personagem plana</span>
-
-                </div>
-
-                <div class="char-box">
-
-                    <h4>Peter van Daan (van Pels)</h4>
-
-                    <p>Jovem de 16 anos no esconderijo. Inicialmente tímido e hipocondríaco; torna-se o primeiro amor e confidente de Anne.</p>
-
-                    <span class="allegory">Personagem redonda</span>
-
-                </div>
-
-                <div class="char-box">
-
-                    <h4>Auguste van Daan ("Madame")</h4>
-
-                    <p>Mãe de Peter. Vaidosa e intrometida; Anne descreve-a sarcasticamente como "diva do inferno".</p>
-
-                    <span class="allegory">Personagem plana</span>
-
-                </div>
-
-                <div class="char-box">
-
-                    <h4>Hermann van Daan</h4>
-
-                    <p>Pai de Peter, especialista em temperos e embutidos. Envolve-se em discussões sobre comida e finanças.</p>
-
-                    <span class="allegory">Personagem plana</span>
-
-                </div>
-
-                <div class="char-box">
-
-                    <h4>Albert Dussel (Fritz Pfeffer)</h4>
-
-                    <p>Dentista que se junta mais tarde ao grupo e divide o quarto com Anne. Egoísta, irritante e rígido.</p>
-
-                    <span class="allegory">Personagem plana</span>
-
-                </div>
-
-                <div class="char-box">
-
-                    <h4>Os Ajudantes</h4>
-
-                    <p>Miep Gies, Jan Gies, Jo Kleiman, Victor Kugler, Bep Voskuijl e Johan Voskuijl — funcionários leais que arriscam a vida para trazer comida, notícias e apoio.</p>
-
-                    <span class="allegory">Personagens planos · heróis reais</span>
-
-                </div>
-
-            </div>
-
-            </div>
-
-        </article>
-
-
-
-        <!-- TEMPO, ESPAÇO E FOCO -->
-
-                <article class="topic" id="tempo-espaco-e-foco-narrativo">
-
-            <div class="topic-inner">
-
-                <div class="topic-head">
-
-                    <div class="topic-icon" aria-hidden="true">
-
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-
-                            stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
-
-                    </div>
-
-                    <div class="topic-head-meta">
-
-                        <span class="topic-tag">📍 3. Estrutura Narrativa</span>
-
-                        <h2>Tempo, Espaço e Foco Narrativo</h2>
-
-                    </div>
-
-                </div>
-
-
-
-<h3>Tempo</h3>
-
-            <p>Cronológico e linear, durante os anos mais tensos da Segunda Guerra Mundial — o esconderijo de 1942 a 1944, com posfácio até 1945 e o pós-guerra.</p>
-
-            <div class="quote">"Sexta-feira, 12 de junho - Sábado, 20 de junho de 1942"</div>
-
-
-
-            <h3>Espaço</h3>
-
-            <p>Amsterdã, Holanda. A maior parte da ação passa no Anexo Secreto, nos fundos do edifício comercial da empresa Opekta — claustrofóbico e fechado.</p>
-
-            <div class="quote">"Uma escada muito íngreme... Depois uma estante de livros que se desloca para fora e leva ao... Anexo Secreto!"</div>
-
-
-
-            <h3>Foco Narrativo</h3>
-
-            <p>Primeira pessoa (narrador-personagem). Anne conta a história em formato epistolar, desabafando com a amiga imaginária Kitty — o diário.</p>
-
-            <div class="quote">"Querida Kitty, espero poder contar tudo a você, como nunca pude contar a ninguém, e espero que você seja uma grande fonte de conforto e ajuda."</div>
-
-            </div>
-
-        </article>
-
-
-
-        <!-- RESUMO -->
-
-                <article class="topic" id="resumo-do-livro">
-
-            <div class="topic-inner">
-
-                <div class="topic-head">
-
-                    <div class="topic-icon" aria-hidden="true">
-
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-
-                            stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
-
-                    </div>
-
-                    <div class="topic-head-meta">
-
-                        <span class="topic-tag">📚 4. Enredo</span>
-
-                        <h2>Resumo do Livro</h2>
-
-                    </div>
-
-                </div>
-
-
-
-<div class="resumo-toggle-wrap">
-
-                <p class="resumo-toggle-label">Escolha a versão do resumo</p>
-
-                <div class="resumo-toggle-bar" role="tablist" aria-label="Versão do resumo">
-
-                    <button type="button" class="resumo-toggle-btn is-active" id="btn-resumo-geral" role="tab" aria-selected="true" aria-controls="resumo-geral" onclick="showResumo('geral')">
-
-                        <span class="resumo-toggle-btn__icon" aria-hidden="true">📄</span>
-
-                        Resumo Geral
-
-                    </button>
-
-                    <button type="button" class="resumo-toggle-btn" id="btn-resumo-completo" role="tab" aria-selected="false" aria-controls="resumo-completo" onclick="showResumo('completo')">
-
-                        <span class="resumo-toggle-btn__icon" aria-hidden="true">📚</span>
-
-                        Resumo Completo
-
-                        <span class="resumo-toggle-btn__badge">9 partes</span>
-
-                    </button>
-
-                </div>
-
-            </div>
-
-
-
-            <div class="resumo-panel is-visible" id="resumo-geral" role="tabpanel">
-
-                <p>Aos 13 anos, a jovem judia alemã Anne Frank vive com a família em Amsterdã, na Holanda, para onde fugiram tentando escapar à ascensão do Nazismo na Alemanha. Contudo, a Alemanha invade a Holanda e começa a aplicar leis severas e humilhantes contra a população judaica, restringindo a liberdade de andar na rua, de transporte ou de frequentar espaços públicos. A situação atinge um limite crítico quando Margot, a irmã mais velha de Anne, recebe uma convocação oficial da SS para ser enviada para um campo de trabalhos forçados.</p>
-
-                <p>Diante do perigo iminente de morte, a família Frank inicia um plano de fuga previamente preparado por Otto Frank: esconderem-se numa secção secreta nos fundos do edifício da sua empresa, acessível apenas por trás de uma estante de livros móvel. Pouco depois, juntam-se a eles a família van Daan (três pessoas) e o dentista Albert Dussel, totalizando oito moradores confinados num espaço minúsculo e sem privacidade. Com o auxílio vital de um grupo de funcionários corajosos que lhes fornecem mantimentos e notícias do exterior, os moradores do Anexo Secreto enfrentam mais de dois anos de isolamento absoluto, fome severa, racionamento e o pavor constante dos bombardeamentos noturnos.</p>
-
-                <p>Nesse ambiente tenso, Anne usa o seu diário (Kitty) para registar não só o medo da guerra e as notícias terríveis sobre o extermínio de judeus, mas também as brigas diárias dos adultos, as transformações do seu próprio corpo na puberdade, as suas crises depressivas e o nascimento de um terno romance com Peter van Daan. A narrativa escrita por Anne cessa abruptamente em agosto de 1944, quando o esconderijo é delatado e invadido pela Gestapo. O grupo é capturado e enviado para campos de concentração, onde quase todos perdem a vida devido às terríveis condições, restando apenas o pai, Otto Frank, como sobrevivente para partilhar o diário da filha com o mundo.</p>
-
-            </div>
-
-
-
-            <div class="resumo-panel resumo-panel--parts" id="resumo-completo" role="tabpanel" hidden>
-
-                <div class="chapter-box">
-
-                    <h4>Parte 1: Junho de 1942 (O Início e a Vida em Liberdade)</h4>
-
-                    <p>Anne comemora o 13º aniversário e ganha o diário de capa xadrez, a quem batiza de Kitty. Descreve a vida escolar, as amigas e os rapazes que a admiravam, mas confessa sentir-se secretamente sozinha. A família fugiu da Alemanha para a Holanda em 1933; com a invasão alemã, impõem-se leis draconianas — proibição de bicicletas, bondes, parques e circulação após o anoitecer.</p>
-
-                </div>
-
-                <div class="chapter-box">
-
-                    <h4>Parte 2: Julho de 1942 (A Fuga Urgente e a Entrada no Anexo)</h4>
-
-                    <p>Margot recebe convocação da SS para campo de trabalhos forçados na Alemanha. Otto Frank antecipa o plano de fuga: a família veste várias camadas de roupa, deixa bilhete falso sugerindo fuga para a Suíça e, sob chuva, entra no Anexo Secreto atrás da estante de livros móvel.</p>
-
-                </div>
-
-                <div class="chapter-box">
-
-                    <h4>Parte 3: Julho a Setembro de 1942 (Os van Daan e a Rotina de Silêncio)</h4>
-
-                    <p>A família van Daan junta-se aos Frank. Anne apelida a Sra. van Daan de "diva do inferno" e nota que Peter é tímido e hipocondríaco. Durante o horário de trabalho no armazém, todos mantêm "silêncio mortal"; à noite ganham liberdade para banho partilhado e jantar ouvindo a BBC.</p>
-
-                </div>
-
-                <div class="chapter-box">
-
-                    <h4>Parte 4: Outubro a Novembro de 1942 (Horrores do Exterior e Novo Morador)</h4>
-
-                    <p>Miep Gies traz notícias de judeus deportados para Westerbork e câmaras de gás. Chega o dentista Albert Dussel, que divide quarto com Anne. O grupo estoca 130 kg de feijão no sótão; um saco rebenta e causa pânico de bombardeamento.</p>
-
-                </div>
-
-                <div class="chapter-box">
-
-                    <h4>Parte 5: Dezembro de 1942 a Março de 1943 (Conflitos e Medo Noturno)</h4>
-
-                    <p>O convívio degrada-se: van Daan faz salsichas com carne do mercado negro; Dussel acende luzes de madrugada. Anne usa uma "máscara" de alegria. Bombardeios britânicos intensificam-se e ela rasteja de pavor para a cama do pai.</p>
-
-                </div>
-
-                <div class="chapter-box">
-
-                    <h4>Parte 6: Abril a Julho de 1943 (Protetores Doentes e Ladrões)</h4>
-
-                    <p>Kleiman, Bep e o Sr. Voskuijl adoecem gravemente; Voskuijl tem cancro avançado. Rádios civis são confiscados. Ladrões invadem o armazém e o grupo fica paralisado em silêncio absoluto. Anne descobre miopia, mas teme sair à rua para consulta.</p>
-
-                </div>
-
-                <div class="chapter-box">
-
-                    <h4>Parte 7: Agosto a Outubro de 1943 (Crise Financeira e Paranoia)</h4>
-
-                    <p>Capitulação da Itália traz esperança, mas os van Daan ficam falidos e brigam para vender roupas. O funcionário van Maaren faz perguntas suspeitas. Anne toma valeriana, afasta-se emocionalmente da mãe e de Margot.</p>
-
-                </div>
-
-                <div class="chapter-box">
-
-                    <h4>Parte 8: Novembro de 1943 a Janeiro de 1944 (Gripe, Puberdade e Peter)</h4>
-
-                    <p>Anne sonha com a amiga Hanneli implorando por salvação. Após gripe, relê o diário, amadurece e contém a língua. Encara a puberdade e aproxima-se de Peter, reparando pela primeira vez nos seus olhos.</p>
-
-                </div>
-
-                <div class="chapter-box">
-
-                    <h4>Parte 9: Posfácio (A Invasão da Gestapo e o Fim Trágico)</h4>
-
-                    <p>Em 4 de agosto de 1944, após denúncia anónima, Karl Silberbauer e polícias invadem o Anexo. O grupo vai para Westerbork e depois Auschwitz; quase todos morrem. Anne e Margot morrem de tifo em Bergen-Belsen em 1945. Otto Frank sobrevive, recupera o diário guardado por Miep Gies e publica-o.</p>
-
-                </div>
-
-            </div>
-
-            </div>
-
-        </article>
-
-
-
-        <!-- ANÁLISE -->
-
-                <article class="topic" id="apreciacao-e-contexto-historico">
-
-            <div class="topic-inner">
-
-                <div class="topic-head">
-
-                    <div class="topic-icon" aria-hidden="true">
-
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-
-                            stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
-
-                    </div>
-
-                    <div class="topic-head-meta">
-
-                        <span class="topic-tag">💡 5 e 6. Análise Crítica</span>
-
-                        <h2>Apreciação e Contexto Histórico</h2>
-
-                    </div>
-
-                </div>
-
-
-
-<h3>5. Apreciação (Mensagem e Crítica)</h3>
-
-            <p>Esta adaptação em banda desenhada traz uma abordagem visualmente poderosa e sensível de um dos relatos mais importantes da humanidade. O livro critica abertamente a brutalidade da guerra e o preconceito cego. Os autores balanceiam a tragédia histórica com o humor ácido, o sarcasmo e a imaginação de Anne — sonhos e cenários fantásticos ilustram depressão e fome. É um testemunho essencial sobre resiliência humana e a importância de manter a voz ativa mesmo sob opressão terrível.</p>
-
-
-
-            <h3>6. Relação com o Conteúdo Histórico</h3>
-
-            <p>O livro está ligado ao <strong>Holocausto</strong> e à <strong>Segunda Guerra Mundial (1939-1945)</strong>, ilustrando o regime totalitário nazista liderado por Adolf Hitler. Retrata o antissemitismo e a segregação racial (proibição de judeus em transportes públicos e estrela amarela), a resistência civil e o mercado negro de alimentos, e o horror dos campos de triagem e extermínio — Westerbork, Auschwitz e Bergen-Belsen — para onde os moradores foram deportados após a traição em 1944.</p>
-
-            <p>A edição em quadrinhos organiza a narrativa por <strong>períodos de datas</strong>, não por capítulos numerados tradicionais, agrupando os principais acontecimentos da vida de Anne e do Anexo Secreto.</p>
-
-            </div>
-
-        </article>
-
-
-
-
-
-        <!-- QUIZ -->
-
-        <section id="exercicios-section">
-
-            <div class="quiz-head"><h2>Quiz de revisão</h2><p>30 questões sobre enredo, personagens, locais e contexto histórico de Anne Frank — finalize para ver o gabarito.</p></div>
-
-            <div style="display:none;text-align:center">
-
-                <h2 style="border: none; margin-bottom: 0;">Quiz de Revisão 🧠</h2>
-
-                <p>Teste seus conhecimentos sobre o enredo, as motivações dos personagens e as reviravoltas da trama.
-
-                </p>
-
-            </div>
-
-            <form id="quiz-form">
-
-                <div id="questions-container"></div>
-
-                <button type="button" class="btn-submit" onclick="submitQuiz()">Finalizar e Ver Pontuação</button>
-
-            </form>
-
-            <div id="result-container">
-
-                <div class="score-circle" id="score-circle">0%</div>
-
-                <h3 id="result-message">Mensagem</h3>
-
-                <p id="result-details"></p>
-
-                <p id="open-details" style="font-weight: 700; color: var(--primary-dark); margin-top: 1rem;"></p>
-
-                <button type="button" class="btn-jump" onclick="location.reload()"
-
-                    style="background: var(--secondary); color: white; margin-top: 2rem;">Recomeçar 🔄</button>
-
-            </div>
-
-        </section>
-
-
-
-    
-
+            </section>
         </div>
-
-    </main>
-
-
-
-    <script src="resumo-hl.js" defer></script>
-
-
-
-<script>
-
-
-        // --- Alternar resumo geral / completo ---
-
-        function showResumo(mode) {
-
-            const geral = document.getElementById('resumo-geral');
-
-            const completo = document.getElementById('resumo-completo');
-
-            const btnGeral = document.getElementById('btn-resumo-geral');
-
-            const btnCompleto = document.getElementById('btn-resumo-completo');
-
-            const isCompleto = mode === 'completo';
-
-            geral.hidden = isCompleto;
-
-            completo.hidden = !isCompleto;
-
-            btnGeral.classList.toggle('is-active', !isCompleto);
-
-            btnCompleto.classList.toggle('is-active', isCompleto);
-
-            btnGeral.setAttribute('aria-selected', !isCompleto);
-
-            btnCompleto.setAttribute('aria-selected', isCompleto);
-
-        }
-
-
-
-
-        // --- QUIZ DATA: 30 QUESTÕES (24 Fechadas, 6 Abertas) — enredo e história ---
-
-        const questionsData = [
-
-            { type: 'mcq', q: "Com quantos anos Anne Frank ganha o diário de capa xadrez?", options: ["11 anos", "12 anos", "13 anos", "15 anos"], answer: 2, rationale: "No 13º aniversário, em junho de 1942, ela batiza o diário de Kitty." },
-
-            { type: 'mcq', q: "Como Anne chama o diário a quem escreve cartas?", options: ["Margot", "Kitty", "Pim", "Hanneli"], answer: 1, rationale: "Kitty é a amiga imaginária destinatária das entradas do diário." },
-
-            { type: 'mcq', q: "Qual apelido carinhoso Anne usa para o pai Otto Frank?", options: ["Madame", "Pim", "Dussel", "Major"], answer: 1, rationale: "Otto é o pilar emocional de Anne e aparece no diário como Pim." },
-
-            { type: 'mcq', q: "Para onde a família Frank fugiu da Alemanha em 1933?", options: ["França", "Suíça", "Holanda (Amsterdã)", "Polónia"], answer: 2, rationale: "Buscavam escapar à ascensão do nazismo, instalando-se em Amsterdã." },
-
-            { type: 'mcq', q: "O que motiva a fuga urgente para o Anexo Secreto em julho de 1942?", options: ["Bombardeio da casa", "Convocação da SS para Margot", "Perda da empresa Opekta", "Doença grave de Otto"], answer: 1, rationale: "A convocação de Margot para trabalhos forçados torna o esconderijo imediato." },
-
-            { type: 'mcq', q: "Como a família entra no Anexo Secreto?", options: ["Por porta na rua", "Atrás de uma estante de livros móvel", "Por túnel no porão", "Pela chaminé"], answer: 1, rationale: "A entrada fica oculta nos fundos do edifício comercial, atrás da estante." },
-
-            { type: 'mcq', q: "Que pista falsa deixaram ao fugir para enganar os nazistas?", options: ["Que tinham ido para a Suíça", "Que tinham ido para a Inglaterra", "Que tinham sido deportados", "Que tinham mudado de nome"], answer: 0, rationale: "Deixaram a casa desarrumada e um bilhete sugerindo fuga para a Suíça." },
-
-            { type: 'mcq', q: "Quantas pessoas vivem no Anexo após a chegada de Albert Dussel?", options: ["Seis", "Sete", "Oito", "Dez"], answer: 2, rationale: "Dois Frank, três van Daan e Dussel totalizam oito moradores confinados." },
-
-            { type: 'mcq', q: "Como Anne descreve sarcasticamente a Sra. van Daan?", options: ["Anjo da paz", "Diva do inferno", "Rainha do Anexo", "Mãe exemplar"], answer: 1, rationale: "Anne usa humor ácido para as reclamações e futilidades de Auguste van Daan." },
-
-            { type: 'mcq', q: "Durante o horário de trabalho no armazém, os escondidos devem manter:", options: ["Conversas baixas", "Silêncio mortal", "Rádio ligado", "Estudos em voz alta"], answer: 1, rationale: "Qualquer barulho poderia denunciá-los aos operários no andar de baixo." },
-
-            { type: 'mcq', q: "Quem passa a dividir o quarto com Anne após outubro de 1942?", options: ["Margot", "Peter", "Albert Dussel", "Edith Frank"], answer: 2, rationale: "O dentista Dussel (Fritz Pfeffer) tira a privacidade de Anne no quarto." },
-
-            { type: 'mcq', q: "Que notícias terríveis Miep Gies traz do exterior sobre os judeus?", options: ["Fuga em massa para a Suíça", "Deportação para Westerbork e câmaras de gás", "Libertação imediata de Amsterdã", "Fim da guerra na Holanda"], answer: 1, rationale: "Miep relata vizinhos levados em comboios de gado para triagem e morte." },
-
-            { type: 'mcq', q: "Onde se passa a maior parte da história narrada por Anne?", options: ["Berlim", "Anexo Secreto em Amsterdã", "Campo de Auschwitz", "Bergen-Belsen"], answer: 1, rationale: "O claustrofóbico Anexo, nos fundos da Opekta, concentra quase toda a ação." },
-
-            { type: 'mcq', q: "Qual jovem torna-se o primeiro amor e confidente de Anne?", options: ["Albert Dussel", "Peter van Daan", "Victor Kugler", "Jan Gies"], answer: 1, rationale: "Peter deixa de ser apenas tímido e hipocondríaco e aproxima-se de Anne." },
-
-            { type: 'mcq', q: "O que provoca grande pânico no Anexo por causa de barulho no sótão?", options: ["Queda de saco de feijão", "Explosão do rádio", "Grito de Peter", "Queda da estante"], answer: 0, rationale: "Um dos sacos de 130 kg de feijão rebenta e desce a escada fazendo estrondo." },
-
-            { type: 'mcq', q: "Por que Anne não vai ao oftalmologista apesar de estar míope?", options: ["Não gosta de óculos", "Teme ser descoberta ao sair à rua", "Dussel proíbe", "Margot já foi consultada"], answer: 1, rationale: "Sair clandestinamente representaria risco mortal de denúncia aos nazistas." },
-
-            { type: 'mcq', q: "O que Anne usa para esconder o sofrimento diante dos adultos?", options: ["Para de escrever", "Uma máscara de alegria", "Isola-se de Peter", "Deixa o Anexo"], answer: 1, rationale: "Críticas e acusações a levam a disfarçar tristeza com aparente alegria." },
-
-            { type: 'mcq', q: "Em que data a Gestapo invade o Anexo Secreto?", options: ["12 de junho de 1942", "4 de agosto de 1944", "1 de setembro de 1939", "8 de maio de 1945"], answer: 1, rationale: "Após denúncia anónima, polícias e SS invadem o esconderijo em 4/8/1944." },
-
-            { type: 'mcq', q: "Para qual campo o grupo é deportado após Westerbork?", options: ["Dachau", "Auschwitz", "Treblinka", "Bergen-Belsen (direto)"], answer: 1, rationale: "Após triagem em Westerbork, são enviados ao campo de extermínio de Auschwitz." },
-
-            { type: 'mcq', q: "Como morre o Sr. van Daan, segundo o desfecho narrado?", options: ["De tifo no inverno", "Na câmara de gás", "De fome em Auschwitz", "Durante a fuga"], answer: 1, rationale: "O posfácio relata a morte de Hermann van Daan na câmara de gás." },
-
-            { type: 'mcq', q: "Onde Anne e Margot morrem no inverno de 1945?", options: ["Auschwitz", "Westerbork", "Bergen-Belsen", "Amsterdã"], answer: 2, rationale: "As irmãs morrem de tifo em Bergen-Belsen, pouco antes da libertação." },
-
-            { type: 'mcq', q: "Quem é o único dos oito moradores do Anexo a sobreviver?", options: ["Anne Frank", "Peter van Daan", "Otto Frank", "Edith Frank"], answer: 2, rationale: "Otto regressa a Amsterdã, recupera o diário guardado por Miep e publica-o." },
-
-            { type: 'mcq', q: "Quem guarda o diário de Anne após a captura do grupo?", options: ["Margot Frank", "Miep Gies", "Karl Silberbauer", "Edith Frank"], answer: 1, rationale: "Miep Gies, uma das protetoras, preserva o manuscrito para o pai." },
-
-            { type: 'mcq', q: "A história de Anne insere-se historicamente no contexto de:", options: ["Revolução Francesa", "Holocausto e Segunda Guerra Mundial", "Guerra Fria", "Primeira Guerra Mundial"], answer: 1, rationale: "Perseguição nazista, esconderijo clandestino e deportação fazem parte do genocídio judeu." },
-
-            { type: 'open', q: "Descreva as leis e restrições impostas aos judeus na Holanda antes do esconderijo.", keywords: ["bicicleta", "bonde", "parque", "noite", "rua", "transporte", "público", "nazismo", "invasão"], minMatch: 2, rationale: "Após a invasão alemã, judeus perdem liberdade de movimento: proibição de bicicletas, bondes, parques e circulação noturna." },
-
-            { type: 'open', q: "Explique a rotina de silêncio no Anexo e por que ela era vital para a sobrevivência.", keywords: ["armazém", "operários", "silêncio", "trabalho", "descobrir", "sussurrar", "torneira", "banho"], minMatch: 2, rationale: "Durante o expediente, qualquer ruído poderia alertar funcionários; por isso sussurram e evitam usar torneiras ou casa de banho." },
-
-            { type: 'open', q: "Qual é o papel de Miep Gies e dos outros ajudantes na vida do Anexo?", keywords: ["comida", "notícias", "risco", "coragem", "apoio", "Miep", "mantimentos", "exterior"], minMatch: 2, rationale: "Arriscam a vida para levar comida, informação e apoio, sustentando o esconderijo por mais de dois anos." },
-
-            { type: 'open', q: "Relacione a captura de agosto de 1944 com o destino dos moradores nos campos.", keywords: ["Gestapo", "Westerbork", "Auschwitz", "Bergen-Belsen", "deportação", "tifo", "gás", "Holocausto"], minMatch: 2, rationale: "Após a invasão, o grupo é deportado: triagem, extermínio e mortes por fome, gás e tifo ilustram o genocídio." },
-
-            { type: 'open', q: "Como Anne amadurece emocionalmente durante o isolamento no Anexo?", keywords: ["diário", "mãe", "Peter", "puberdade", "máscara", "relê", "amadurece", "autoconsciência"], minMatch: 2, rationale: "Anne relê entradas antigas, controla conflitos, encara a puberdade e torna-se mais reflexiva e autoconsciente." },
-
-            { type: 'open', q: "Analise a relação conflituosa entre Anne e a mãe Edith no convívio fechado do esconderijo.", keywords: ["fria", "atrito", "crítica", "máscara", "distância", "impertinente", "adultos", "compreensão"], minMatch: 2, rationale: "Anne sente rejeição e rotulação; tenta compreender Edith, mas mantém distância e busca autonomia emocional." }
-
-        ];
-
-
-
-        const qContainer = document.getElementById('questions-container');
-
-        (window.galileuWhenQuizVisible || function (fn) { fn(); })(function () {
-questionsData.forEach((q, idx) => {
-
-            const card = document.createElement('div');
-
-            card.className = 'question-card';
-
-            card.id = `qcard-${idx}`;
-
-            if (q.type === 'mcq') {
-
-                card.innerHTML = `<span class="q-number">Questão ${idx + 1} (Múltipla Escolha)</span><p class="q-text">${q.q}</p>
-
-                <div class="options-grid">${q.options.map((o, i) => `<label class="option-label" id="label-${idx}-${i}"><input type="radio" class="option-input" name="q${idx}" value="${i}" onchange="sel(${idx}, ${i})">${o}</label>`).join('')}</div>`;
-
-            } else {
-
-                card.innerHTML = `<span class="q-number" style="color: var(--primary-dark)">Questão ${idx + 1} (Discursiva)</span><p class="q-text">${q.q}</p>
-
-                <textarea class="open-textarea" id="open-${idx}" placeholder="Sua resposta fundamentada..."></textarea><div class="open-feedback" id="feed-${idx}"></div>`;
-
-            }
-
-            qContainer.appendChild(card);
-
-        });
-});
-
-
-
-        function sel(q, i) {
-
-            document.querySelectorAll(`[name="q${q}"]`).forEach(inp => inp.parentElement.classList.remove('selected'));
-
-            document.getElementById(`label-${q}-${i}`).classList.add('selected');
-
-        }
-
-
-
-        function validateOpen(userText, keywords, minMatch) {
-
-            if (!userText || userText.trim().length < 5) return false;
-
-            const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-
-            const text = norm(userText);
-
-            let m = 0;
-
-            keywords.forEach(k => { if (text.includes(norm(k))) m++; });
-
-            return m >= minMatch;
-
-        }
-
-
-
-        function submitQuiz() {
-
-            let correct = 0, openC = 0, tMcq = 0, tOpen = 0;
-
-            questionsData.forEach((q, idx) => {
-
-                if (q.type === 'mcq') {
-
-                    tMcq++;
-
-                    const sel = document.querySelector(`input[name="q${idx}"]:checked`);
-
-                    const ans = sel ? parseInt(sel.value) : -1;
-
-                    document.querySelectorAll(`#qcard-${idx} .option-label`).forEach(l => l.classList.remove('correct', 'wrong'));
-
-                    if (ans === q.answer) correct++;
-
-                    else if (ans !== -1) document.getElementById(`label-${idx}-${ans}`).classList.add('wrong');
-
-                    document.getElementById(`label-${idx}-${q.answer}`).classList.add('correct');
-
-
-
-                    let rat = document.getElementById(`rat-${idx}`);
-
-                    if (!rat) {
-
-                        rat = document.createElement('div');
-
-                        rat.id = `rat-${idx}`;
-
-                        rat.className = 'rationale-box';
-
-                        document.getElementById(`qcard-${idx}`).appendChild(rat);
-
-                    }
-
-                    rat.innerHTML = `<strong>Contexto Literário:</strong> ${q.rationale}`;
-
-                    rat.style.display = 'block';
-
-                } else {
-
-                    tOpen++;
-
-                    const text = document.getElementById(`open-${idx}`).value;
-
-                    const feedback = document.getElementById(`feed-${idx}`);
-
-                    const ok = validateOpen(text, q.keywords, q.minMatch);
-
-                    feedback.style.display = 'block';
-
-                    if (ok) { openC++; feedback.className = "open-feedback coherent"; feedback.innerHTML = "✔️ <strong>Resposta Coerente!</strong><br>" + q.rationale; }
-
-                    else { feedback.className = "open-feedback incoherent"; feedback.innerHTML = "❌ <strong>Análise Incompleta.</strong> Verifique os pontos centrais da obra no gabarito: <br>" + q.rationale; }
-
-                }
-
-            });
-
-            document.getElementById('result-container').style.display = 'block';
-
-            document.getElementById('score-circle').innerText = Math.round((correct / tMcq) * 100) + "%";
-
-            document.getElementById('result-details').innerText = `Acertos objetivos: ${correct} de ${tMcq}.`;
-
-            document.getElementById('open-details').innerText = `Respostas discursivas coerentes: ${openC} de ${tOpen}.`;
-
-            window.scrollTo({ top: document.getElementById('result-container').offsetTop, behavior: 'smooth' });
-
-        }
-
-    </script>
-
-
-
+    </div>
+
+    <footer class="resumo-footer">
+        <p>Colégio Galileu · Resumo de <strong>Literatura</strong> · <a href="../index.html">Voltar ao portal</a></p>
+    </footer>
 </body>
-
 </html>
-

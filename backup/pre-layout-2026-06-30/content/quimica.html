@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR" data-header-art="quimica">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <title>Química · Resumo de Estudo · Colégio Galileu</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style"
+        href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&family=Outfit:wght@400;600&display=swap"
+        onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+        <link rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&family=Outfit:wght@400;600&display=swap">
+    </noscript>
+<link rel="stylesheet" href="resumo-shell.css">
+    <style>
+/* === Tema da página === */
+
+:root {
+
+            --accent: #7c3aed;
+
+            --accent-dark: #5b21b6;
+
+            --accent-soft: rgba(124, 58, 237, 0.1);
+
+            --gold: #c026d3;
+
+            --gold-soft: rgba(192, 38, 211, 0.12);
+
+        }
+</style>
+
+    <link rel="stylesheet" href="resumo-mobile.css">
+    <script src="resumo-perf.js"></script>
+</head>
+
+<body>
+
+
+
+    <div class="back-wrap">
+
+        <a href="../index.html" class="back-link" aria-label="Voltar ao Colégio Galileu">
+
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+
+                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+
+                aria-hidden="true">
+
+                <path d="M15 18l-6-6 6-6" />
+
+            </svg>
+
+            <span>Galileu</span>
+
+        </a>
+
+    </div>
+
+
+
+
+
+    <div id="hl-toolbar" class="hl-toolbar" role="dialog" aria-label="Grifar texto" aria-hidden="true">
+
+        <span class="hl-toolbar-label">Cor do grifo</span>
+
+        <div class="hl-swatches" role="group" aria-label="Cores rápidas">
+
+            <button type="button" class="hl-swatch" data-color="#fff59d" style="background:#fff59d" title="Amarelo"
+
+                aria-label="Amarelo" aria-checked="true"></button>
+
+            <button type="button" class="hl-swatch" data-color="#c8e6c9" style="background:#c8e6c9" title="Verde"
+
+                aria-label="Verde salvia"></button>
+
+            <button type="button" class="hl-swatch" data-color="#bbdefb" style="background:#bbdefb" title="Azul"
+
+                aria-label="Azul claro"></button>
+
+            <button type="button" class="hl-swatch" data-color="#ffcdd2" style="background:#ffcdd2" title="Rosa"
+
+                aria-label="Rosa"></button>
+
+            <button type="button" class="hl-swatch" data-color="#ffe0b2" style="background:#ffe0b2" title="Pêssego"
+
+                aria-label="Pêssego"></button>
+
+            <button type="button" class="hl-swatch" data-color="#e1bee7" style="background:#e1bee7" title="Lilás"
+
+                aria-label="Lilás"></button>
+
+            <label class="visually-hidden" for="hl-color-custom">Cor personalizada</label>
+
+            <input type="color" id="hl-color-custom" class="hl-color-custom" value="#fff59d" title="Personalizada">
+
+        </div>
+
+        <div class="hl-toolbar-actions">
+
+            <button type="button" class="hl-btn hl-btn--primary" id="hl-apply">Grifar seleção</button>
+
+            <button type="button" class="hl-btn hl-btn--danger" id="hl-remove" title="Remover grifo deste trecho">Remover</button>
+
+            <button type="button" class="hl-toolbar-close" id="hl-close" aria-label="Fechar">&times;</button>
+
+        </div>
+
+    </div>
+
+
+
+    <header class="page-header">
+
+        <div class="page-header-inner">
+
+            <div class="page-header-stripe" aria-hidden="true"></div>
+
+            <div class="page-header-body">
+
+                <p class="eyebrow">Colégio Galileu · Química</p>
+
+                <h1 class="page-title">Estrutura Atômica</h1>
+
+                <p class="page-lede">Dos gregos ao modelo quântico · partículas subatômicas · semelhanças atômicas</p>
+
+                <div class="hero-stats" aria-label="Dados rápidos">
+
+                    <div class="hero-stat">
+
+                        <div class="hero-stat__icon" aria-hidden="true">
+
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+
+                        </div>
+
+                        <div><div class="hero-stat__lbl">Organização</div><div class="hero-stat__val">Por seções</div></div>
+
+                    </div>
+
+                    <div class="hero-stat">
+
+                        <div class="hero-stat__icon" aria-hidden="true">
+
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+
+                        </div>
+
+                        <div><div class="hero-stat__lbl">Quiz</div><div class="hero-stat__val">Ao final</div></div>
+
+                    </div>
+
+                    <div class="hero-stat">
+
+                        <div class="hero-stat__icon" aria-hidden="true">
+
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83"/><circle cx="12" cy="12" r="3"/></svg>
+
+                        </div>
+
+                        <div><div class="hero-stat__lbl">Grifos</div><div class="hero-stat__val">Seleção segura</div></div>
+
+                    </div>
+
+                </div>
+
+                <div class="header-actions">
+
+                    <button type="button" class="btn-primary" onclick="document.getElementById('exercicios-section').scrollIntoView();">
+
+                        Ir para o quiz
+
+                    </button>
+
+                    <button type="button" class="btn-secondary btn-hl-reset" id="hl-clear-page" title="Apaga todos os grifos salvos neste resumo">
+
+                        Limpar grifos
+
+                    </button>
+
+                </div>
+
+                <nav class="toc" aria-label="Nesta página">
+
+                    <p class="toc-label">Nesta página</p>
+
+                    <div class="toc-chips">
+
+                        <a href="#as-origens-do-pensamento-atomico">As Origens do Pensamento Atômico</a>
+
+                        <a href="#a-descoberta-da-eletricidade-e-do-nucleo">A Descoberta da Eletricidade e do Núcleo</a>
+
+                        <a href="#o-atomo-quantico-de-bohr">O Átomo Quântico de Bohr</a>
+
+                        <a href="#particulas-subatomicas-e-representacao">Partículas Subatômicas e Representação</a>
+
+                        <a href="#calculo-de-particulas-subatomicas">Cálculo de Partículas Subatômicas</a>
+
+                        <a href="#exercicios-section">Quiz</a>
+
+                    </div>
+
+                </nav>
+
+            </div>
+
+            <div class="page-header-visual"></div>
+
+        </div>
+
+    </header>
+
+
+
+    <main class="layout-wide">
+
+        <div class="articles-flow" id="hl-root">
+
+
+
+        <!-- Cards de conteúdo omitidos para brevidade, mas são exatamente os mesmos do HTML original fornecido -->
+
+        <!-- Parte 1 -->
+
+                <article class="topic" id="as-origens-do-pensamento-atomico">
+
+            <div class="topic-inner">
+
+                <div class="topic-head">
+
+                    <div class="topic-icon" aria-hidden="true">
+
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+
+                            stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
+
+                    </div>
+
+                    <div class="topic-head-meta">
+
+                        <span class="topic-tag">Parte 1</span>
+
+                        <h2>As Origens do Pensamento Atômico</h2>
+
+                    </div>
+
+                </div>
+
+
+
+<div class="topic">
+
+                <div class="topic-label">Tópico 01</div>
+
+                <h3><span class="dot"></span>Ideias gregas sobre a matéria</h3>
+
+                <div class="energy-compare">
+
+                    <div class="energy-card">
+
+                        <div class="energy-title">Demócrito <span class="energy-badge">460-370 a.C.</span></div>
+
+                        <div class="energy-desc">Matéria composta por partículas indivisíveis, os
+
+                            <strong>átomos</strong> ("não divisível"). Visão <strong>descontínua</strong>: átomos e
+
+                            vazio.
+
+                        </div>
+
+                    </div>
+
+                    <div class="energy-card">
+
+                        <div class="energy-title">Aristóteles <span class="energy-badge">384-322 a.C.</span></div>
+
+                        <div class="energy-desc">Tudo formado por quatro elementos (terra, água, ar, fogo). Matéria
+
+                            <strong>contínua</strong>, sem partículas fundamentais.
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="tip-box"><strong>Atenção:</strong> Essas ideias não são modelos científicos, pois não se
+
+                    baseavam em experimentação, apenas em reflexões filosóficas.</div>
+
+            </div>
+
+            <div class="topic">
+
+                <div class="topic-label">Tópico 02</div>
+
+                <h3><span class="dot"></span>O que é um modelo científico?</h3>
+
+                <div class="funcao-grid">
+
+                    <div class="funcao-card">
+
+                        <div class="funcao-icon">🔍</div>
+
+                        <div class="funcao-nome">Representação simplificada</div>
+
+                        <div class="funcao-desc">Visualiza o complexo, permitindo entender o invisível.</div>
+
+                    </div>
+
+                    <div class="funcao-card">
+
+                        <div class="funcao-icon">💡</div>
+
+                        <div class="funcao-nome">Explica fenômenos</div>
+
+                        <div class="funcao-desc">Conecta observações experimentais a uma estrutura lógica.</div>
+
+                    </div>
+
+                    <div class="funcao-card">
+
+                        <div class="funcao-icon">🔄</div>
+
+                        <div class="funcao-nome">Evolui com evidências</div>
+
+                        <div class="funcao-desc">Novos experimentos podem derrubar ou refinar o modelo vigente.</div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="topic">
+
+                <div class="topic-label">Tópico 03</div>
+
+                <h3><span class="dot"></span>Modelo de Dalton (1803)</h3>
+
+                <div class="flow-steps">
+
+                    <div class="flow-step">
+
+                        <div class="flow-num">1</div>
+
+                        <div class="flow-body">
+
+                            <div class="flow-title">Base experimental</div>
+
+                            <div class="flow-desc">Leis das reações químicas: Lavoisier (conservação da massa) e Proust
+
+                                (proporções definidas).</div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="flow-step">
+
+                        <div class="flow-num">2</div>
+
+                        <div class="flow-body">
+
+                            <div class="flow-title">Definição do átomo</div>
+
+                            <div class="flow-desc">Esfera maciça, indivisível e indestrutível, tipo "bola de bilhar".
+
+                                Átomos de um mesmo elemento têm massas iguais.</div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="flow-step">
+
+                        <div class="flow-num">3</div>
+
+                        <div class="flow-body">
+
+                            <div class="flow-title">Limitação</div>
+
+                            <div class="flow-desc">Não explicava fenômenos elétricos (ex.: pente que atrai papel), pois
+
+                                não considerava cargas nem divisão do átomo.</div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            </div>
+
+        </article>
+
+        <!-- Parte 2 -->
+
+                <article class="topic" id="a-descoberta-da-eletricidade-e-do-nucleo">
+
+            <div class="topic-inner">
+
+                <div class="topic-head">
+
+                    <div class="topic-icon" aria-hidden="true">
+
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+
+                            stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
+
+                    </div>
+
+                    <div class="topic-head-meta">
+
+                        <span class="topic-tag">Parte 2</span>
+
+                        <h2>A Descoberta da Eletricidade e do Núcleo</h2>
+
+                    </div>
+
+                </div>
+
+
+
+<div class="topic">
+
+                <div class="topic-label">Tópico 04</div>
+
+                <h3><span class="dot"></span>Modelo de Thomson (1898)</h3>
+
+                <div class="flow-steps">
+
+                    <div class="flow-step">
+
+                        <div class="flow-num">1</div>
+
+                        <div class="flow-body">
+
+                            <div class="flow-title">Experimento</div>
+
+                            <div class="flow-desc">Tubo de raios catódicos: feixe do cátodo (−) para o ânodo (+),
+
+                                fazendo girar um catavento → partículas com massa.</div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="flow-step">
+
+                        <div class="flow-num">2</div>
+
+                        <div class="flow-body">
+
+                            <div class="flow-title">Descoberta</div>
+
+                            <div class="flow-desc">O feixe era atraído por placas positivas e repelido por negativas:
+
+                                partículas negativas, os <strong>elétrons</strong>.</div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="flow-step">
+
+                        <div class="flow-num">3</div>
+
+                        <div class="flow-body">
+
+                            <div class="flow-title">Modelo do "Cupcake de passas"</div>
+
+                            <div class="flow-desc">Esfera de carga positiva com elétrons incrustados uniformemente.
+
+                                Explicava a eletrização por atrito (transferência de elétrons).</div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="tip-box"><strong>Analogia do morango:</strong> a polpa vermelha = esfera positiva; as
+
+                    pequenas sementes na superfície = elétrons incrustados.</div>
+
+            </div>
+
+            <div class="topic">
+
+                <div class="topic-label">Tópico 05</div>
+
+                <h3><span class="dot"></span>Radioatividade e descobertas precursoras</h3>
+
+                <div class="flow-steps">
+
+                    <div class="flow-step">
+
+                        <div class="flow-num">1</div>
+
+                        <div class="flow-body">
+
+                            <div class="flow-title">1895 – Raios X</div>
+
+                            <div class="flow-desc">Röntgen descobre radiação que atravessa materiais macios.</div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="flow-step">
+
+                        <div class="flow-num">2</div>
+
+                        <div class="flow-body">
+
+                            <div class="flow-title">1896 – Radioatividade</div>
+
+                            <div class="flow-desc">Becquerel observa que sais de urânio emitem radiação espontaneamente.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="flow-step">
+
+                        <div class="flow-num">3</div>
+
+                        <div class="flow-body">
+
+                            <div class="flow-title">1898 – Partículas alfa e beta</div>
+
+                            <div class="flow-desc">Rutherford classifica: alfa (positivas, pesadas), beta (negativas,
+
+                                leves).</div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="topic">
+
+                <div class="topic-label">Tópico 06</div>
+
+                <h3><span class="dot"></span>Modelo de Rutherford (1911)</h3>
+
+                <div class="flow-steps">
+
+                    <div class="flow-step">
+
+                        <div class="flow-num">1</div>
+
+                        <div class="flow-body">
+
+                            <div class="flow-title">Experimento da lâmina de ouro</div>
+
+                            <div class="flow-desc">Bombardeio de fina folha de ouro com partículas alfa.</div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="flow-step">
+
+                        <div class="flow-num">2</div>
+
+                        <div class="flow-body">
+
+                            <div class="flow-title">Resultados</div>
+
+                            <div class="flow-desc">Maioria atravessou sem desvio; algumas se desviaram; pouquíssimas
+
+                                ricochetearam.</div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="flow-step">
+
+                        <div class="flow-num">3</div>
+
+                        <div class="flow-body">
+
+                            <div class="flow-title">Conclusões</div>
+
+                            <div class="flow-desc">Núcleo pequeno, denso e positivo. Elétrons giram ao redor na
+
+                                eletrosfera. Átomo é majoritariamente espaço vazio.</div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="tip-box"><strong>Problema:</strong> pela física clássica, elétrons em movimento perderiam
+
+                    energia e cairiam no núcleo → átomo instável. Faltava explicar a estabilidade.</div>
+
+            </div>
+
+            </div>
+
+        </article>
+
+        <!-- Parte 3 -->
+
+                <article class="topic" id="o-atomo-quantico-de-bohr">
+
+            <div class="topic-inner">
+
+                <div class="topic-head">
+
+                    <div class="topic-icon" aria-hidden="true">
+
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+
+                            stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
+
+                    </div>
+
+                    <div class="topic-head-meta">
+
+                        <span class="topic-tag">Parte 3</span>
+
+                        <h2>O Átomo Quântico de Bohr</h2>
+
+                    </div>
+
+                </div>
+
+
+
+<div class="topic">
+
+                <div class="topic-label">Tópico 07</div>
+
+                <h3><span class="dot"></span>Modelo de Bohr (1913)</h3>
+
+                <div class="compare-table-wrapper" style="overflow-x: auto;">
+
+                    <table class="compare-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th></th>
+
+                                <th class="col-a">Rutherford</th>
+
+                                <th class="col-b">Bohr</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+
+                                <td>Estrutura</td>
+
+                                <td class="col-a">Núcleo positivo + elétrons em órbita</td>
+
+                                <td class="col-b">Núcleo positivo + níveis quantizados de energia</td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>Estabilidade</td>
+
+                                <td class="col-a">Não explicada (elétron cairia)</td>
+
+                                <td class="col-b">Órbitas estacionárias sem emissão de energia</td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>Emissão de luz</td>
+
+                                <td class="col-a">Não explicava espectros</td>
+
+                                <td class="col-b">Explica cores por transições eletrônicas</td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="flow-steps" style="margin-top:20px;">
+
+                    <div class="flow-step">
+
+                        <div class="flow-num">1</div>
+
+                        <div class="flow-body">
+
+                            <div class="flow-title">Níveis quantizados</div>
+
+                            <div class="flow-desc">Elétrons só ocupam órbitas com energias específicas (estados
+
+                                estacionários).</div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="flow-step">
+
+                        <div class="flow-num">2</div>
+
+                        <div class="flow-body">
+
+                            <div class="flow-title">Absorção de energia</div>
+
+                            <div class="flow-desc">Elétron salta para nível mais externo ao receber energia.</div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="flow-step">
+
+                        <div class="flow-num">3</div>
+
+                        <div class="flow-body">
+
+                            <div class="flow-title">Emissão de luz</div>
+
+                            <div class="flow-desc">Ao retornar, emite luz cuja cor corresponde à diferença de energia
+
+                                entre os níveis.</div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="topic">
+
+                <div class="topic-label">Tópico 08</div>
+
+                <h3><span class="dot"></span>Cores dos fogos de artifício</h3>
+
+                <div class="food-chips"><span class="food-chip">🔴 Lítio</span><span class="food-chip">🟡
+
+                        Sódio</span><span class="food-chip">🟠 Cálcio</span><span class="food-chip">🟢 Bário</span><span
+
+                        class="food-chip">🔵 Cobre</span><span class="food-chip">🟣 Potássio</span></div>
+
+                <p style="font-size:0.9rem;color:var(--txt3);margin-top:8px;">Cada elemento emite luz em comprimentos de
+
+                    onda específicos devido às transições eletrônicas.</p>
+
+            </div>
+
+            </div>
+
+        </article>
+
+        <!-- Parte 4 -->
+
+                <article class="topic" id="particulas-subatomicas-e-representacao">
+
+            <div class="topic-inner">
+
+                <div class="topic-head">
+
+                    <div class="topic-icon" aria-hidden="true">
+
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+
+                            stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
+
+                    </div>
+
+                    <div class="topic-head-meta">
+
+                        <span class="topic-tag">Parte 4</span>
+
+                        <h2>Partículas Subatômicas e Representação</h2>
+
+                    </div>
+
+                </div>
+
+
+
+<div class="topic">
+
+                <div class="topic-label">Tópico 09</div>
+
+                <h3><span class="dot"></span>Partículas subatômicas</h3>
+
+                <div style="overflow-x:auto;">
+
+                    <table class="compare-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Partícula</th>
+
+                                <th>Símbolo</th>
+
+                                <th>Carga</th>
+
+                                <th>Massa relativa</th>
+
+                                <th>Localização</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+
+                                <td><strong>Próton</strong></td>
+
+                                <td>p</td>
+
+                                <td>+1</td>
+
+                                <td>~1 u</td>
+
+                                <td>Núcleo</td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td><strong>Nêutron</strong></td>
+
+                                <td>n</td>
+
+                                <td>0</td>
+
+                                <td>~1 u</td>
+
+                                <td>Núcleo</td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td><strong>Elétron</strong></td>
+
+                                <td>e⁻</td>
+
+                                <td>-1</td>
+
+                                <td>~0 u</td>
+
+                                <td>Eletrosfera</td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="tip-box"><strong>Descoberta do nêutron:</strong> Chadwick (1932). Atua como "amortecedor" da
+
+                    repulsão entre prótons, garantindo estabilidade nuclear.</div>
+
+            </div>
+
+            <div class="topic">
+
+                <div class="topic-label">Tópico 10</div>
+
+                <h3><span class="dot"></span>Número atômico (Z), massa (A) e representação</h3>
+
+                <div class="base-pairs">
+
+                    <div class="base-pair">
+
+                        <div class="base A">Z</div><span class="base-arrow">= nº de prótons</span>
+
+                        <div class="base T">A</div><span class="base-arrow">= Z + N</span>
+
+                    </div>
+
+                </div>
+
+                <p style="margin-top:12px;">Representação genérica: <sup>A</sup><sub>Z</sub>X <sup>carga</sup>. Ex.:
+
+                    sódio neutro: <sup>23</sup><sub>11</sub>Na (11p, 12n, 11e⁻).</p>
+
+            </div>
+
+            <div class="topic">
+
+                <div class="topic-label">Tópico 11</div>
+
+                <h3><span class="dot"></span>Íons</h3>
+
+                <div class="energy-compare">
+
+                    <div class="energy-card">
+
+                        <div class="energy-title">Cátion <span class="energy-badge">+</span></div>
+
+                        <div class="energy-desc">Perde elétrons, carga positiva. Ex.:
+
+                            <sup>40</sup><sub>20</sub>Ca<sup>2+</sup> (20p, 20n, 18e⁻).
+
+                        </div>
+
+                    </div>
+
+                    <div class="energy-card">
+
+                        <div class="energy-title">Ânion <span class="energy-badge">−</span></div>
+
+                        <div class="energy-desc">Ganha elétrons, carga negativa. Ex.:
+
+                            <sup>14</sup><sub>7</sub>N<sup>3-</sup> (7p, 7n, 10e⁻).
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="topic">
+
+                <div class="topic-label">Tópico 12</div>
+
+                <h3><span class="dot"></span>Semelhanças atômicas</h3>
+
+                <div class="funcao-grid">
+
+                    <div class="funcao-card">
+
+                        <div class="funcao-icon">🧬</div>
+
+                        <div class="funcao-nome">Isótopos</div>
+
+                        <div class="funcao-desc">Mesmo Z, A diferente. Ex.: <sup>23</sup>Na e <sup>24</sup>Na.</div>
+
+                    </div>
+
+                    <div class="funcao-card">
+
+                        <div class="funcao-icon">⚖️</div>
+
+                        <div class="funcao-nome">Isóbaros</div>
+
+                        <div class="funcao-desc">Mesmo A, Z diferente. Ex.: <sup>23</sup>Na e <sup>23</sup>Mg.</div>
+
+                    </div>
+
+                    <div class="funcao-card">
+
+                        <div class="funcao-icon">🔄</div>
+
+                        <div class="funcao-nome">Isótonos</div>
+
+                        <div class="funcao-desc">Mesmo N (nº de nêutrons). Ex.: <sup>23</sup>Na (N=12) e <sup>24</sup>Mg
+
+                            (N=12).</div>
+
+                    </div>
+
+                    <div class="funcao-card">
+
+                        <div class="funcao-icon">⚡</div>
+
+                        <div class="funcao-nome">Isoeletrônicos</div>
+
+                        <div class="funcao-desc">Mesmo nº de elétrons. Ex.: Al<sup>3+</sup> e Ne (10e⁻).</div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            </div>
+
+        </article>
+
+        <!-- Parte 5 -->
+
+                <article class="topic" id="calculo-de-particulas-subatomicas">
+
+            <div class="topic-inner">
+
+                <div class="topic-head">
+
+                    <div class="topic-icon" aria-hidden="true">
+
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+
+                            stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
+
+                    </div>
+
+                    <div class="topic-head-meta">
+
+                        <span class="topic-tag">Parte 5</span>
+
+                        <h2>Cálculo de Partículas Subatômicas</h2>
+
+                    </div>
+
+                </div>
+
+
+
+<div class="topic">
+
+                <div class="topic-label">Tópico 13</div>
+
+                <h3><span class="dot"></span>Fórmulas e exemplos</h3>
+
+                <div class="flow-steps">
+
+                    <div class="flow-step">
+
+                        <div class="flow-num">1</div>
+
+                        <div class="flow-body">
+
+                            <div class="flow-title">Z = p⁺</div>
+
+                            <div class="flow-desc">Número atômico define o elemento.</div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="flow-step">
+
+                        <div class="flow-num">2</div>
+
+                        <div class="flow-body">
+
+                            <div class="flow-title">A = Z + N</div>
+
+                            <div class="flow-desc">Massa = prótons + nêutrons.</div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="flow-step">
+
+                        <div class="flow-num">3</div>
+
+                        <div class="flow-body">
+
+                            <div class="flow-title">Átomo neutro: e⁻ = p⁺</div>
+
+                            <div class="flow-desc">Cátion: e⁻ = p⁺ – carga. Ânion: e⁻ = p⁺ + |carga|.</div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div style="overflow-x:auto;margin-top:16px;">
+
+                    <table class="compare-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Exemplo</th>
+
+                                <th>Z</th>
+
+                                <th>A</th>
+
+                                <th>p⁺</th>
+
+                                <th>e⁻</th>
+
+                                <th>N</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+
+                                <td><sup>23</sup><sub>11</sub>Na</td>
+
+                                <td>11</td>
+
+                                <td>23</td>
+
+                                <td>11</td>
+
+                                <td>11</td>
+
+                                <td>12</td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td><sup>27</sup><sub>13</sub>Al<sup>3+</sup></td>
+
+                                <td>13</td>
+
+                                <td>27</td>
+
+                                <td>13</td>
+
+                                <td>10</td>
+
+                                <td>14</td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td><sup>32</sup><sub>16</sub>S<sup>2-</sup></td>
+
+                                <td>16</td>
+
+                                <td>32</td>
+
+                                <td>16</td>
+
+                                <td>18</td>
+
+                                <td>16</td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            </div>
+
+        </article>
+
+        <!-- Dicas finais -->
+
+        <article class="card card-dicas">
+
+            <span class="card-tag">Dicas para a prova</span>
+
+            <h2>🚀 Pontos essenciais</h2>
+
+            <ul>
+
+                <li>🔹 <strong>Evolução dos modelos:</strong> saiba a sequência Dalton → Thomson → Rutherford → Bohr e o
+
+                    que cada um resolveu.</li>
+
+                <li>🔹 <strong>Partículas subatômicas:</strong> decore cargas, massas e localização. Nêutron =
+
+                    estabilidade nuclear.</li>
+
+                <li>🔹 <strong>Semelhanças atômicas:</strong> não confunda isótopos (mesmo Z) com isóbaros (mesmo A).
+
+                    Pratique com pares.</li>
+
+                <li>🔹 <strong>Cálculo de íons:</strong> lembre-se que a carga altera apenas os elétrons, nunca os
+
+                    prótons ou nêutrons.</li>
+
+            </ul>
+
+            <div class="boa-sorte">✨ Boa sorte na avaliação! Você está preparado(a).</div>
+
+        </article>
+
+
+
+        <!-- Quiz -->
+
+        <section id="exercicios-section" class="quiz-container">
+
+            <div class="quiz-head"><h2>Quiz de revisão</h2><p>Finalize para ver o gabarito.</p></div>
+
+            <h2 style="font-family:'Playfair Display',serif;font-weight:700;font-size:1.8rem;margin-bottom:20px;">📝
+
+                Quiz de Revisão</h2>
+
+            <div id="quiz-questions"></div>
+
+            <button id="submit-quiz" class="submit-btn">Enviar Respostas</button>
+
+            <div id="quiz-result" style="display:none;text-align:center;">
+
+                <div class="result-circle" id="result-circle"></div>
+
+                <p id="result-message" style="font-weight:600;margin-top:12px;"></p>
+
+                <button onclick="location.reload()" class="submit-btn" style="margin-top:20px;">↺ Refazer o
+
+                    Quiz</button>
+
+            </div>
+
+        </section>
+
+    
+
+        </div>
+
+    </main>
+
+
+
+    <script src="resumo-hl.js" defer></script>
+
+
+
+<script>
+
+        (function () {
+
+            const questionsData = [{
+
+                type: 'mcq',
+
+                q: "Qual dos filósofos gregos defendia que a matéria era composta por partículas indivisíveis chamadas átomos?",
+
+                options: ["Aristóteles", "Demócrito", "Platão", "Sócrates"],
+
+                answer: 1,
+
+                rationale: "Demócrito criou o conceito de átomo indivisível (460-370 a.C.)."
+
+            }, {
+
+                type: 'mcq',
+
+                q: "O modelo atômico de Dalton descrevia o átomo como:",
+
+                options: ["Uma esfera positiva com elétrons incrustados",
+
+                    "Uma esfera maciça, indivisível e indestrutível",
+
+                    "Um núcleo pequeno circundado por elétrons em órbitas",
+
+                    "Uma região central neutra com prótons e elétrons"
+
+                ],
+
+                answer: 1,
+
+                rationale: "Dalton via o átomo como esfera maciça e indivisível, tipo 'bola de bilhar'."
+
+            }, {
+
+                type: 'mcq',
+
+                q: "Thomson utilizou em seus experimentos um dispositivo conhecido como:",
+
+                options: ["Câmara de nuvens", "Espectroscópio de prisma", "Tubo de raios catódicos",
+
+                    "Contador Geiger"
+
+                ],
+
+                answer: 2,
+
+                rationale: "Foi no tubo de raios catódicos que Thomson observou o desvio do feixe e descobriu o elétron."
+
+            }, {
+
+                type: 'mcq',
+
+                q: "No modelo do cupcake de passas” de Thomson, as passas representam:",
+
+                options: ["Os prótons", "Os nêutrons", "Os elétrons", "A carga positiva"],
+
+                answer: 2,
+
+                rationale: "As passas são os elétrons incrustados na massa positiva do pudim."
+
+            }, {
+
+                type: 'mcq',
+
+                q: "No experimento da lâmina de ouro, a maioria das partículas alfa atravessou sem desviar. Isso indicou que:",
+
+                options: ["O átomo é maciço", "O núcleo é muito grande", "O átomo é principalmente espaço vazio",
+
+                    "O ouro repele partículas alfa"
+
+                ],
+
+                answer: 2,
+
+                rationale: "A passagem sem desvio comprova a existência de vasto espaço vazio no átomo."
+
+            }, {
+
+                type: 'mcq',
+
+                q: "De acordo com o modelo de Bohr, quando um elétron absorve energia, ele:",
+
+                options: ["Cai para um nível de menor energia", "Emite luz visível", "Salta para um nível mais externo",
+
+                    "Fica parado no mesmo nível"
+
+                ],
+
+                answer: 2,
+
+                rationale: "O elétron salta para um nível de maior energia (excitação)."
+
+            }, {
+
+                type: 'mcq',
+
+                q: "Qual partícula subatômica possui carga positiva e está localizada no núcleo?",
+
+                options: ["Elétron", "Nêutron", "Próton", "Fóton"],
+
+                answer: 2,
+
+                rationale: "Próton tem carga +1 e fica no núcleo."
+
+            }, {
+
+                type: 'mcq',
+
+                q: "O número atômico (Z) de um elemento corresponde ao número de:",
+
+                options: ["Nêutrons", "Elétrons", "Prótons", "Prótons + nêutrons"],
+
+                answer: 2,
+
+                rationale: "Z = número de prótons, identidade do elemento químico."
+
+            }, {
+
+                type: 'mcq',
+
+                q: "Um átomo com 11 prótons, 12 nêutrons e 10 elétrons é:",
+
+                options: ["Um cátion", "Um ânion", "Um átomo neutro", "Um isótopo"],
+
+                answer: 0,
+
+                rationale: "Menos elétrons que prótons: carga +1 → cátion. Representa o Na⁺."
+
+            }, {
+
+                type: 'mcq',
+
+                q: "Os átomos de carbono‑12 e carbono‑14 são classificados como:",
+
+                options: ["Isóbaros", "Isótonos", "Isótopos", "Isoeletrônicos"],
+
+                answer: 2,
+
+                rationale: "Mesmo Z (6) e diferentes A (12 e 14) → isótopos."
+
+            }, {
+
+                type: 'mcq',
+
+                q: "Espécies que possuem o mesmo número de massa (A) mas diferentes números atômicos são chamadas de:",
+
+                options: ["Isótopos", "Isóbaros", "Isótonos", "Isoeletrônicas"],
+
+                answer: 1,
+
+                rationale: "Isóbaros: mesmo A, Z diferentes."
+
+            }, {
+
+                type: 'mcq',
+
+                q: "Qual modelo atômico explica a emissão de luz colorida pelos elementos nos fogos de artifício?",
+
+                options: ["Dalton", "Thomson", "Rutherford", "Bohr"],
+
+                answer: 3,
+
+                rationale: "Bohr explica as cores através das transições eletrônicas entre níveis quantizados."
+
+            }, {
+
+                type: 'open',
+
+                q: "Explique por que o modelo atômico de Dalton não conseguia explicar o fenômeno de um pente que, após passar pelo cabelo, atrai pequenos pedaços de papel. Em seguida, mostre como o modelo de Thomson resolveu essa questão.",
+
+                keywords: ["elétrons", "elétron", "cargas", "Thomson", "pudim", "passas", "transferência",
+
+                    "atrito", "eletrização", "negativos", "negativas"
+
+                ],
+
+                minMatch: 2,
+
+                rationale: "Dalton considerava o átomo indivisível e sem cargas internas, não explicando a transferência de elétrons. Thomson introduziu os elétrons como partículas negativas móveis, permitindo entender a eletrização por atrito: o pente ganha ou perde elétrons, gerando atração eletrostática."
+
+            }, {
+
+                type: 'open',
+
+                q: "Compare os modelos de Rutherford e Bohr, destacando a principal inovação introduzida por Bohr e de que forma essa inovação resolve o problema da estabilidade atômica e explica a emissão de luz pelos elementos.",
+
+                keywords: ["níveis", "quantizados", "estacionários", "energia", "Bohr", "Rutherford", "emissão",
+
+                    "luz", "espectro", "transições", "órbitas"
+
+                ],
+
+                minMatch: 2,
+
+                rationale: "Rutherford possuía núcleo positivo e elétrons ao redor, mas não explicava a estabilidade (elétron deveria cair). Bohr inovou com órbitas quantizadas estacionárias, onde os elétrons não emitem energia. A emissão de luz ocorre na transição entre níveis, explicando os espectros atômicos e as cores dos fogos."
+
+            }, {
+
+                type: 'open',
+
+                q: "Considere as espécies químicas: ²³₁₁Na, ²⁴₁₂Mg e ²⁴₁₁Na. Classifique os possíveis pares entre elas como isótopos, isóbaros ou isótonos, justificando cada classificação com base no número de prótons, nêutrons e massa.",
+
+                keywords: ["isótopos", "isóbaros", "isótonos", "Z", "A", "nêutrons", "prótons", "mesmo"],
+
+                minMatch: 2,
+
+                rationale: "²³Na e ²⁴Na: isótopos (mesmo Z=11, A diferente). ²³Na e ²⁴Mg: isóbaros (mesmo A=24, Z diferentes 11 e 12) e também isótonos (N=12 em ambos). ²⁴Mg e ²⁴Na: isóbaros (A=24)."
+
+            }];
+
+
+
+            function normalize(str) {
+
+                return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+            }
+
+
+
+            function checkOpenAnswer(qIdx) {
+
+                const question = questionsData[qIdx];
+
+                if (question.type !== 'open') return;
+
+                const textarea = document.querySelector(`textarea[data-q="${qIdx}"]`);
+
+                const rationaleDiv = document.getElementById(`rationale-${qIdx}`);
+
+                if (!textarea || !rationaleDiv) return;
+
+                const userAnswer = normalize(textarea.value);
+
+                const keywordsFound = question.keywords.filter(kw => userAnswer.includes(normalize(kw)))
+
+                    .length;
+
+                const isCorrect = keywordsFound >= question.minMatch;
+
+
+
+                if (isCorrect) {
+
+                    textarea.style.border = '2px solid #86efac';
+
+                    textarea.dataset.correct = 'true';
+
+                } else {
+
+                    textarea.style.border = '2px solid #fca5a5';
+
+                    textarea.dataset.correct = 'false';
+
+                }
+
+                rationaleDiv.classList.add('show');
+
+                return isCorrect;
+
+            }
+
+
+
+            function buildQuiz() {
+
+                const container = document.getElementById('quiz-questions');
+
+                let html = '';
+
+                questionsData.forEach((q, idx) => {
+
+                    if (q.type === 'mcq') {
+
+                        html += `
+
+                            <div class="quiz-question">
+
+                                <p><strong>${idx + 1}.</strong> ${q.q}</p>
+
+                                <div class="quiz-options">
+
+                                    ${q.options.map((opt, optIdx) => `
+
+                                        <div class="quiz-option" data-q="${idx}" data-opt="${optIdx}">${opt}</div>
+
+                                    `).join('')}
+
+                                </div>
+
+                                <div class="rationale" id="rationale-${idx}">💡 ${q.rationale}</div>
+
+                            </div>`;
+
+                    } else {
+
+                        html += `
+
+                            <div class="quiz-question">
+
+                                <p><strong>${idx + 1}.</strong> ${q.q}</p>
+
+                                <div class="open-answer-wrapper">
+
+                                    <textarea class="open-answer-input" data-q="${idx}" rows="3" placeholder="Digite sua resposta..."></textarea>
+
+                                </div>
+
+                                <div class="rationale" id="rationale-${idx}">💡 ${q.rationale}</div>
+
+                            </div>`;
+
+                    }
+
+                });
+
+                container.innerHTML = html;
+
+
+
+                // Event delegation para MCQ
+
+                container.addEventListener('click', function (e) {
+
+                    const option = e.target.closest('.quiz-option');
+
+                    if (!option) return;
+
+                    const qIdx = option.dataset.q;
+
+                    if (!qIdx) return;
+
+                    const siblings = container.querySelectorAll(`.quiz-option[data-q="${qIdx}"]`);
+
+                    siblings.forEach(s => s.classList.remove('selected'));
+
+                    option.classList.add('selected');
+
+                });
+
+            }
+
+
+
+            function evaluateQuiz() {
+
+                let score = 0;
+
+                const total = questionsData.length;
+
+
+
+                questionsData.forEach((q, idx) => {
+
+                    const rationaleDiv = document.getElementById(`rationale-${idx}`);
+
+                    if (rationaleDiv) rationaleDiv.classList.add('show');
+
+
+
+                    if (q.type === 'mcq') {
+
+                        const selected = document.querySelector(`.quiz-option[data-q="${idx}"].selected`);
+
+                        const correctOpt = document.querySelectorAll(`.quiz-option[data-q="${idx}"]`)[q
+
+                            .answer];
+
+                        if (selected) {
+
+                            if (parseInt(selected.dataset.opt) === q.answer) {
+
+                                selected.classList.add('correct');
+
+                                score++;
+
+                            } else {
+
+                                selected.classList.add('wrong');
+
+                            }
+
+                        }
+
+                        if (correctOpt) correctOpt.classList.add('correct');
+
+                        document.querySelectorAll(`.quiz-option[data-q="${idx}"]`).forEach(o => o.style
+
+                            .pointerEvents = 'none');
+
+                    } else {
+
+                        // For open questions, we run the check if not already verified
+
+                        const textarea = document.querySelector(`textarea[data-q="${idx}"]`);
+
+                        if (textarea) {
+
+                            // If not yet checked, run check now
+
+                            if (textarea.dataset.correct === undefined) {
+
+                                checkOpenAnswer(idx);
+
+                            }
+
+                            if (textarea.dataset.correct === 'true') {
+
+                                score++;
+
+                            }
+
+                            textarea.disabled = true;
+
+                        }
+
+                    }
+
+                });
+
+
+
+                const percent = Math.round((score / total) * 100);
+
+                document.getElementById('submit-quiz').style.display = 'none';
+
+                document.getElementById('quiz-result').style.display = 'block';
+
+                const circle = document.getElementById('result-circle');
+
+                circle.style.setProperty('--percent', `${percent}%`);
+
+                circle.textContent = `${percent}%`;
+
+                let message = '';
+
+                if (percent >= 80) message = '🎉 Excelente! Você domina a estrutura atômica!';
+
+                else if (percent >= 60) message = '👍 Bom trabalho! Revise alguns detalhes dos modelos.';
+
+                else message = '📚 Continue estudando! Volte aos cards e revise os tópicos principais.';
+
+                document.getElementById('result-message').textContent = message;
+
+            }
+
+
+
+            (window.galileuWhenQuizVisible || function (fn) { fn(); })(function () {
+
+                buildQuiz();
+
+                document.getElementById('submit-quiz').addEventListener('click', evaluateQuiz);
+
+            });
+
+        })();
+
+    </script>
+
+
+
+</body>
+
+</html>
+

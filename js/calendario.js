@@ -1,0 +1,285 @@
+/* =====================================================================
+   Colégio Galileu — Calendário interativo
+   ===================================================================== */
+(function () {
+    'use strict';
+
+    var MONTHS_PT = [
+        'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+        'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
+    ];
+
+    var FERIAS_START = new Date(2026, 6, 15);
+    var FERIAS_END = new Date(2026, 7, 3);
+    var VOLTA_AULAS = new Date(2026, 7, 3);
+
+    var EVENTS = [
+        // Provas já realizadas (Junho)
+        { date: '2026-06-22', type: 'prova', title: 'Prova de História', meta: '2º Trimestre · Realizada' },
+        { date: '2026-06-23', type: 'prova', title: 'Prova de Português', meta: '2º Trimestre · Realizada' },
+        { date: '2026-06-24', type: 'prova', title: 'Prova de Literatura', meta: '2º Trimestre · Realizada' },
+        { date: '2026-06-25', type: 'prova', title: 'Prova de Biologia', meta: '2º Trimestre · Realizada' },
+        { date: '2026-06-26', type: 'prova', title: 'Prova de Matemática', meta: '2º Trimestre · Realizada' },
+        { date: '2026-06-29', type: 'prova', title: 'Prova de Redação', meta: '2º Trimestre · Realizada' },
+        // Eventos escolares (Junho/Julho)
+        { date: '2026-06-20', type: 'evento', title: 'Festa Junina', meta: 'Evento escolar' },
+        { date: '2026-07-07', type: 'evento', title: 'Atividades Gingalileu', meta: 'Programação especial' },
+        { date: '2026-07-08', type: 'evento', title: 'Atividades Gingalileu', meta: 'Programação especial' },
+        { date: '2026-07-09', type: 'evento', title: 'Atividades Gingalileu', meta: 'Programação especial' },
+        { date: '2026-07-10', type: 'evento', title: 'Atividades Gingalileu', meta: 'Programação especial' },
+        { date: '2026-07-11', type: 'evento', title: 'Gingalileu', meta: 'Evento escolar' },
+        // Provas próximas (Junho/Julho)
+        { date: '2026-06-30', type: 'prova', title: 'Prova de Geografia', meta: '2º Trimestre · 09:00' },
+        { date: '2026-07-01', type: 'prova', title: 'Prova de Física', meta: '2º Trimestre · 08:20' },
+        { date: '2026-07-02', type: 'prova', title: 'Prova de Inglês', meta: '2º Trimestre · 10:30' },
+        { date: '2026-07-03', type: 'prova', title: 'Prova de Química', meta: '2º Trimestre · 08:20' },
+        // Provas (Agosto)
+        { date: '2026-08-10', type: 'prova', title: 'Prova de Matemática', meta: '2º Trimestre · 08:20' },
+        { date: '2026-08-11', type: 'prova', title: 'Prova de Português', meta: '2º Trimestre · 08:20' },
+        { date: '2026-08-12', type: 'prova', title: 'Inglês · Literatura', meta: '2º Trimestre · 2 provas' },
+        { date: '2026-08-13', type: 'prova', title: 'Arte · Geografia', meta: '2º Trimestre · 2 provas' },
+        { date: '2026-08-14', type: 'prova', title: 'Prova de Filosofia', meta: '2º Trimestre · 08:20' },
+        { date: '2026-08-17', type: 'prova', title: 'História · Redação', meta: '2º Trimestre · 2 provas' },
+        { date: '2026-08-18', type: 'prova', title: 'Prova de Biologia', meta: '2º Trimestre · 08:20' },
+        { date: '2026-08-26', type: 'prova', title: 'Prova de Física', meta: '2º Trimestre · 08:20' },
+        { date: '2026-08-28', type: 'prova', title: 'Prova de Química', meta: '2º Trimestre · 08:20' },
+        // Feriados
+        { date: '2026-09-07', type: 'feriado', title: 'Independência do Brasil', meta: 'Feriado nacional' },
+        { date: '2026-10-12', type: 'feriado', title: 'Nossa Senhora Aparecida', meta: 'Feriado nacional' },
+        { date: '2026-11-02', type: 'feriado', title: 'Finados', meta: 'Feriado nacional' },
+        { date: '2026-11-15', type: 'feriado', title: 'Proclamação da República', meta: 'Feriado nacional' },
+        // Eventos
+        // Semana do saco cheio
+        { date: '2026-10-12', type: 'evento', title: 'Semana do saco cheio', meta: 'Atividades especiais' },
+        { date: '2026-10-13', type: 'evento', title: 'Semana do saco cheio', meta: 'Atividades especiais' },
+        { date: '2026-10-14', type: 'evento', title: 'Semana do saco cheio', meta: 'Atividades especiais' },
+        { date: '2026-10-15', type: 'evento', title: 'Semana do saco cheio', meta: 'Atividades especiais' },
+        // Período de NR (Notas de Recuperação)
+        { date: '2026-08-19', type: 'evento', title: 'Período de NR', meta: 'Notas de Recuperação' },
+        { date: '2026-08-20', type: 'evento', title: 'Período de NR', meta: 'Notas de Recuperação' },
+        { date: '2026-08-21', type: 'evento', title: 'Período de NR', meta: 'Notas de Recuperação' },
+        { date: '2026-08-22', type: 'evento', title: 'Período de NR', meta: 'Notas de Recuperação' },
+        { date: '2026-08-23', type: 'evento', title: 'Período de NR', meta: 'Notas de Recuperação' }
+    ];
+
+    var grid = document.getElementById('calGrid');
+    var title = document.getElementById('calTitle');
+    var prevBtn = document.getElementById('calPrev');
+    var nextBtn = document.getElementById('calNext');
+    var eventsTitle = document.getElementById('calEventsTitle');
+    var eventsList = document.getElementById('calEventsList');
+    var vacationBanner = document.getElementById('calVacationBanner');
+    var vacationTitle = document.getElementById('calVacationTitle');
+    var vacationSub = document.getElementById('calVacationSub');
+
+    if (!grid) return;
+
+    var currentMonth = new Date().getMonth();
+    var currentYear = new Date().getFullYear();
+    var selectedDate = null;
+
+    function pad2(n) {
+        return n < 10 ? '0' + n : String(n);
+    }
+
+    function dateKey(y, m, d) {
+        return y + '-' + pad2(m + 1) + '-' + pad2(d);
+    }
+
+    function getEventsForDate(key) {
+        return EVENTS.filter(function (ev) { return ev.date === key; });
+    }
+
+    function getEventTypesForDate(key) {
+        var evs = getEventsForDate(key);
+        var types = {};
+        evs.forEach(function (ev) { types[ev.type] = true; });
+        return Object.keys(types);
+    }
+
+    function isToday(y, m, d) {
+        var now = new Date();
+        return now.getFullYear() === y && now.getMonth() === m && now.getDate() === d;
+    }
+
+    function isFerias(y, m, d) {
+        var date = new Date(y, m, d);
+        return date >= FERIAS_START && date <= FERIAS_END;
+    }
+
+    function updateVacationBanner() {
+        var now = new Date();
+        var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+        if (today < FERIAS_START) {
+            var diff = Math.ceil((FERIAS_START - today) / 86400000);
+            vacationBanner.hidden = false;
+            vacationTitle.textContent = 'Férias em ' + diff + (diff === 1 ? ' dia' : ' dias') + '!';
+            vacationSub.textContent = '15/Jul – 03/Ago · Aulas voltam dia 03/Ago (segunda)';
+        } else if (today <= FERIAS_END) {
+            var remaining = Math.ceil((FERIAS_END - today) / 86400000) + 1;
+            vacationBanner.hidden = false;
+            vacationTitle.textContent = 'Estamos de férias! 🎉';
+            vacationSub.textContent = remaining + (remaining === 1 ? ' dia restante' : ' dias restantes') + ' · Volta dia 03/Ago (segunda)';
+        } else {
+            vacationBanner.hidden = true;
+        }
+    }
+
+    function renderCalendar() {
+        title.textContent = MONTHS_PT[currentMonth] + ' ' + currentYear;
+
+        grid.classList.remove('cal-grid--ready');
+        grid.classList.add('cal-grid--loading');
+
+        var firstDay = new Date(currentYear, currentMonth, 1).getDay();
+        var daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+        var daysInPrev = new Date(currentYear, currentMonth, 0).getDate();
+
+        var cells = [];
+
+        for (var p = firstDay - 1; p >= 0; p--) {
+            cells.push({ day: daysInPrev - p, other: true, month: currentMonth - 1, year: currentYear });
+        }
+
+        for (var d = 1; d <= daysInMonth; d++) {
+            cells.push({ day: d, other: false, month: currentMonth, year: currentYear });
+        }
+
+        var remaining = 7 - (cells.length % 7);
+        if (remaining < 7) {
+            for (var n = 1; n <= remaining; n++) {
+                cells.push({ day: n, other: true, month: currentMonth + 1, year: currentYear });
+            }
+        }
+
+        grid.innerHTML = cells.map(function (cell) {
+            var actualMonth = cell.month;
+            var actualYear = cell.year;
+            if (actualMonth < 0) { actualMonth = 11; actualYear--; }
+            if (actualMonth > 11) { actualMonth = 0; actualYear++; }
+
+            var key = dateKey(actualYear, actualMonth, cell.day);
+            var types = getEventTypesForDate(key);
+            var today = isToday(actualYear, actualMonth, cell.day);
+            var ferias = isFerias(actualYear, actualMonth, cell.day);
+            var isSelected = selectedDate === key;
+
+            var cls = 'cal-cell';
+            if (cell.other) cls += ' cal-cell--other';
+            if (ferias && !cell.other) cls += ' cal-cell--ferias';
+            if (today) cls += ' cal-cell--today';
+            if (isSelected) cls += ' cal-cell--selected';
+
+            var dots = '';
+            if (types.length > 0) {
+                dots = '<div class="cal-cell__dots">';
+                types.forEach(function (t) {
+                    dots += '<span class="cal-cell__dot cal-cell__dot--' + t + '"></span>';
+                });
+                dots += '</div>';
+            }
+
+            return '<div class="' + cls + '" data-date="' + key + '">' +
+                '<span class="cal-cell__num">' + cell.day + '</span>' +
+                dots +
+                '</div>';
+        }).join('');
+
+        window.setTimeout(function () {
+            grid.classList.remove('cal-grid--loading');
+            grid.classList.add('cal-grid--ready');
+            window.setTimeout(function () {
+                grid.classList.remove('cal-grid--ready');
+            }, 420);
+        }, window.GalileuMotion && window.GalileuMotion.reduced ? 0 : 180);
+    }
+
+    function renderEvents(key) {
+        selectedDate = key;
+
+        var parts = key.split('-');
+        var day = parseInt(parts[2], 10);
+        var month = parseInt(parts[1], 10) - 1;
+        var year = parseInt(parts[0], 10);
+        eventsTitle.textContent = day + ' de ' + MONTHS_PT[month] + ' ' + year;
+
+        var evs = getEventsForDate(key);
+        var ferias = isFerias(year, month, day);
+
+        if (ferias) {
+            evs = evs.concat([{ date: key, type: 'ferias', title: 'Férias escolares', meta: 'Sem aulas' }]);
+        }
+
+        if (!evs.length) {
+            eventsList.innerHTML = '<p class="cal-events__empty">Nenhum evento neste dia.</p>';
+            return;
+        }
+
+        eventsList.innerHTML = evs.map(function (ev) {
+            var typeLabel = ev.type === 'prova' ? 'Prova'
+                : ev.type === 'evento' ? 'Evento'
+                : ev.type === 'ferias' ? 'Férias'
+                : 'Feriado';
+
+            var dotType = ev.type === 'ferias' ? 'feriado' : ev.type;
+
+            return '<div class="cal-event">' +
+                '<span class="cal-event__dot cal-event__dot--' + dotType + '"></span>' +
+                '<div class="cal-event__info">' +
+                    '<div class="cal-event__name">' + ev.title + '</div>' +
+                    '<div class="cal-event__meta">' + ev.meta + '</div>' +
+                '</div>' +
+                '<span class="cal-event__badge cal-event__badge--' + ev.type + '">' + typeLabel + '</span>' +
+                '</div>';
+        }).join('');
+    }
+
+    function updateSelection() {
+        var allCells = grid.querySelectorAll('.cal-cell');
+        allCells.forEach(function (cell) {
+            cell.classList.toggle('cal-cell--selected', cell.dataset.date === selectedDate);
+        });
+    }
+
+    prevBtn.addEventListener('click', function () {
+        currentMonth--;
+        if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+        selectedDate = null;
+        renderCalendar();
+        eventsList.innerHTML = '<p class="cal-events__empty">Selecione um dia para ver os eventos.</p>';
+        eventsTitle.textContent = 'Eventos do dia';
+    });
+
+    nextBtn.addEventListener('click', function () {
+        currentMonth++;
+        if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+        selectedDate = null;
+        renderCalendar();
+        eventsList.innerHTML = '<p class="cal-events__empty">Selecione um dia para ver os eventos.</p>';
+        eventsTitle.textContent = 'Eventos do dia';
+    });
+
+    grid.addEventListener('click', function (e) {
+        var cell = e.target.closest('.cal-cell');
+        if (!cell || cell.classList.contains('cal-cell--empty')) return;
+
+        var key = cell.dataset.date;
+        if (!key) return;
+
+        selectedDate = key;
+        updateSelection();
+        renderEvents(key);
+    });
+
+    updateVacationBanner();
+    renderCalendar();
+
+    var todayKey = dateKey(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
+    var todayEvents = getEventsForDate(todayKey);
+    if (todayEvents.length > 0 || isFerias(new Date().getFullYear(), new Date().getMonth(), new Date().getDate())) {
+        selectedDate = todayKey;
+        renderEvents(todayKey);
+        updateSelection();
+    }
+})();

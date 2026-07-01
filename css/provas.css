@@ -1,0 +1,557 @@
+/* =====================================================================
+   Colégio Galileu — Estilos da página de Provas (provas.html)
+   ===================================================================== */
+
+/* Permite animar o anel de progresso (--val) de forma suave */
+@property --val {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 0;
+}
+
+/* --------------------------- Cards de estatística -------------------- */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--gap);
+}
+
+.stat {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.stat:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 26px 70px rgba(65, 90, 255, .14);
+}
+
+.stat__icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.stat__icon svg {
+    width: 26px;
+    height: 26px;
+}
+
+.stat__num {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1;
+}
+
+.stat__label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-top: 4px;
+}
+
+.stat__sub {
+    font-size: 12px;
+    color: var(--text-sec);
+}
+
+.stat--blue .stat__icon {
+    background: #EAEDFF;
+    color: var(--blue);
+}
+
+.stat--orange .stat__icon {
+    background: #FFF1E3;
+    color: var(--status-hoje);
+}
+
+.stat--green .stat__icon {
+    background: #E5FAEF;
+    color: var(--status-realizada);
+}
+
+.stat--red .stat__icon {
+    background: #FFE9F2;
+    color: var(--status-breve);
+}
+
+/* Botão de estatísticas (mobile) */
+.prova-stats-toggle {
+    display: none;
+    margin-left: auto;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 14px;
+    background: var(--white);
+    box-shadow: var(--shadow-soft);
+    color: var(--blue);
+    place-items: center;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.prova-stats-toggle svg {
+    width: 22px;
+    height: 22px;
+}
+
+.prova-stats-toggle:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+.prova-stats-toggle--active {
+    background: var(--blue);
+    color: var(--white);
+}
+
+@media (max-width: 768px) {
+    [data-view="provas"] .prova-stats-toggle {
+        display: grid;
+    }
+
+    [data-view="provas"] .prova-stats {
+        display: none;
+        margin-bottom: 0;
+    }
+
+    [data-view="provas"] .prova-stats.prova-stats--open {
+        display: grid;
+        margin-bottom: var(--gap);
+        animation: provaStatsIn .25s ease;
+    }
+}
+
+@keyframes provaStatsIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ------------------------- Barra de filtros -------------------------- */
+.filterbar {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.tab {
+    padding: 9px 18px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-sec);
+    transition: background .2s ease, color .2s ease;
+}
+
+.tab:hover {
+    background: var(--gray-light);
+    color: var(--text);
+}
+
+.tab--active {
+    background: var(--grad-sidebar-active);
+    color: var(--white);
+    box-shadow: 0 10px 20px rgba(63, 79, 243, .25);
+}
+
+.tab--active:hover {
+    background: var(--grad-sidebar-active);
+    color: var(--white);
+}
+
+.filterbar__right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gray-light);
+    border-radius: 12px;
+    padding: 10px 14px;
+    min-width: 230px;
+}
+
+.search input {
+    border: none;
+    background: none;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--text);
+    width: 100%;
+}
+
+.search input::placeholder {
+    color: var(--text-sec);
+}
+
+.search svg {
+    width: 18px;
+    height: 18px;
+    color: var(--text-sec);
+    flex-shrink: 0;
+}
+
+.filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gray-light);
+    border-radius: 12px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    transition: background .2s ease;
+}
+
+.filter-btn:hover {
+    background: var(--gray-med);
+}
+
+.filter-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* ----------------------------- Timeline ------------------------------ */
+.timeline {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 8px 24px 16px;
+}
+
+.tl-group__label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--text-sec);
+    padding: 20px 0 8px;
+}
+
+.tl-group__label::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--blue);
+}
+
+.tl-group--done .tl-group__label {
+    color: #AEB4C6;
+}
+
+.tl-group--done .tl-group__label::before {
+    background: #C7CCDA;
+}
+
+/* Linha de prova */
+.prova {
+    display: grid;
+    grid-template-columns: 70px minmax(170px, 1.2fr) auto minmax(220px, 1.4fr) auto;
+    align-items: center;
+    gap: 18px;
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    transition: background .2s ease, transform .25s ease, box-shadow .25s ease;
+}
+
+.prova + .prova {
+    margin-top: 6px;
+}
+
+.prova:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-soft);
+}
+
+/* Caixa de data com barra colorida à esquerda */
+.prova__date {
+    position: relative;
+    text-align: center;
+    border-radius: 12px;
+    padding: 12px 8px;
+}
+
+.prova__date::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 10px;
+    bottom: 10px;
+    width: 4px;
+    border-radius: 999px;
+    background: var(--gray-med);
+}
+
+.prova__day {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1;
+}
+
+.prova__month {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-sec);
+    text-transform: uppercase;
+}
+
+.prova__subject {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.prova__emoji {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    background: var(--gray-light);
+    flex-shrink: 0;
+}
+
+.prova__name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.prova__trimester {
+    font-size: 12px;
+    color: var(--text-sec);
+}
+
+.prova__status {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: flex-start;
+}
+
+.prova__time {
+    font-size: 13px;
+    color: var(--text-sec);
+    white-space: nowrap;
+}
+
+.prova__action {
+    justify-self: end;
+}
+
+.btn-resumo {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: #EEF1FF;
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 12px;
+    transition: background .2s ease, transform .2s ease;
+    white-space: nowrap;
+}
+
+.btn-resumo:hover {
+    background: #E0E5FF;
+    transform: translateY(-2px);
+}
+
+.btn-resumo svg {
+    width: 15px;
+    height: 15px;
+}
+
+.btn-lock {
+    display: inline-flex;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 500;
+    color: #94A3B8;
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: var(--gray-light);
+    white-space: nowrap;
+}
+
+/* Cores das barras por status (na caixa de data) */
+.prova--hoje .prova__date {
+    background: #FFF6EE;
+}
+
+.prova--hoje .prova__date::before {
+    background: var(--status-hoje);
+}
+
+.prova--amanha .prova__date {
+    background: #FFF8F0;
+}
+
+.prova--amanha .prova__date::before {
+    background: var(--status-amanha);
+}
+
+.prova--breve .prova__date {
+    background: #FFF0F7;
+}
+
+.prova--breve .prova__date::before {
+    background: var(--status-breve);
+}
+
+.prova--realizada .prova__date {
+    background: #ECFBF3;
+}
+
+.prova--realizada .prova__date::before {
+    background: var(--status-realizada);
+}
+
+/* Linha de prova já realizada (esmaecida) */
+.tl-group--done .prova {
+    opacity: .72;
+}
+
+/* Nota da prova realizada */
+.prova__grade {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--status-realizada);
+}
+
+/* esconder linha por filtro/busca */
+.prova[hidden],
+.tl-group[hidden] {
+    display: none;
+}
+
+/* ----------- Próximas provas (variação do painel em provas) ---------- */
+.np2-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    border-bottom: 1px solid var(--gray-med);
+}
+
+.np2-item:last-of-type {
+    border-bottom: none;
+}
+
+.np2-item__date {
+    text-align: center;
+    min-width: 34px;
+    flex-shrink: 0;
+}
+
+.np2-item__day {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1;
+}
+
+.np2-item__month {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-sec);
+    text-transform: uppercase;
+}
+
+.np2-item__info {
+    flex: 1;
+    min-width: 0;
+}
+
+.np2-item__top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.np2-item__subject {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.np2-item__meta {
+    font-size: 12px;
+    color: var(--text-sec);
+    margin-top: 2px;
+}
+
+.btn-outline {
+    width: 100%;
+    margin-top: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--gray-light);
+    color: var(--blue);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px;
+    border-radius: 12px;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.btn-outline:hover {
+    background: #E9ECFF;
+    transform: translateY(-2px);
+}
+
+.btn-outline svg {
+    width: 16px;
+    height: 16px;
+}

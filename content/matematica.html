@@ -1,421 +1,123 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-header-art="matematica">
+<html lang="pt-BR" data-subject="matematica">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Matemática | Equações do 2º Grau · Colégio Galileu</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style"
-        href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&family=Outfit:wght@400;600&display=swap"
-        onload="this.onload=null;this.rel='stylesheet'">
-    <noscript>
-        <link rel="stylesheet"
-            href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&family=Outfit:wght@400;600&display=swap">
-    </noscript>
-    <link rel="stylesheet" href="resumo-shell.css">
-    <style>
-        .formula-box {
-            background-color: #f8fafc;
-            border: 2px dashed var(--accent);
-            padding: 1.25rem;
-            border-radius: 0.75rem;
-            margin: 1.5rem 0;
-            text-align: center;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--accent-dark);
-            letter-spacing: 1px;
-            overflow-x: auto;
-        }
-        .step-box {
-            background-color: #fef3c7;
-            border-left: 4px solid var(--gold);
-            padding: 1.5rem;
-            border-radius: 0 0.75rem 0.75rem 0;
-            margin: 1.5rem 0;
-        }
-        .step-box h4 { margin-top: 0; color: #92400e; margin-bottom: 0.5rem; }
-        #exercicios-section { margin-top: 4rem; }
-        .filters-container { width: 100%; overflow-x: auto; padding-bottom: 1rem; margin-bottom: 2rem; scrollbar-width: thin; }
-        .filters { display: flex; gap: 0.5rem; min-width: max-content; }
-        .filter-btn {
-            background: var(--surface); border: 2px solid var(--border); color: var(--muted);
-            padding: 0.6rem 1.2rem; border-radius: 9999px; font-weight: 600; cursor: pointer;
-            transition: all 0.2s ease; font-size: 0.95rem; white-space: nowrap;
-        }
-        .filter-btn:hover { border-color: var(--accent-soft); background: var(--accent-soft); color: var(--accent-dark); }
-        .filter-btn.active {
-            background: var(--accent); border-color: var(--accent); color: white;
-            box-shadow: 0 4px 6px -1px rgba(14, 165, 233, 0.4);
-        }
-        .exercises-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
-        .exercise-card {
-            background: var(--surface); border: 1px solid var(--border); border-radius: 1rem;
-            padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between;
-            transition: all 0.3s ease;
-        }
-        .exercise-card:hover {
-            border-color: var(--accent); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05); transform: translateY(-3px);
-        }
-        .ex-tag {
-            font-size: 0.75rem; background: #f1f5f9; color: var(--muted);
-            padding: 0.2rem 0.6rem; border-radius: 4px; font-weight: 700; float: right;
-        }
-        .ex-number { font-size: 0.85rem; font-weight: 800; color: var(--accent); text-transform: uppercase; }
-        .ex-equation { font-size: 1.5rem; font-weight: 700; color: var(--text-body); margin: 1.5rem 0; text-align: center; }
-        .btn-solve {
-            background-color: var(--accent-soft); color: var(--accent-dark); border: none; width: 100%;
-            padding: 0.75rem; font-size: 0.95rem; font-weight: 700; border-radius: 0.5rem; cursor: pointer;
-            transition: all 0.2s ease;
-        }
-        .btn-solve:hover { background-color: var(--accent); color: white; }
-        .ex-answer {
-            display: none; margin-top: 1rem; padding: 0.85rem 1rem; background: #ecfdf5;
-            border: 2px solid #10b981; color: #065f46; border-radius: 0.5rem; font-weight: 700; text-align: center;
-        }
-        .ex-answer.is-visible { display: block; }
-        @media (max-width: 768px) {
-            .exercises-grid { grid-template-columns: 1fr; }
-            .formula-box { font-size: 1.2rem; }
-        }
-        :root {
-            --accent: #c2410c;
-            --accent-dark: #9a3412;
-            --accent-soft: rgba(194, 65, 12, 0.11);
-            --gold: #ca8a04;
-            --gold-soft: rgba(234, 179, 8, 0.14);
-        }
-    </style>
-    <link rel="stylesheet" href="resumo-mobile.css">
-    <script src="resumo-perf.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Resumo — Matemática · Colégio Galileu</title>
+    <link rel="stylesheet" href="resumo-galileu.css">
 </head>
 <body>
-    <div class="back-wrap">
-        <a href="../index.html" class="back-link" aria-label="Voltar ao Colégio Galileu">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M15 18l-6-6 6-6" />
-            </svg>
-            <span>Galileu</span>
-        </a>
-    </div>
+    <a class="resumo-back" href="../index.html" aria-label="Voltar ao Colégio Galileu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        <span>Galileu</span>
+    </a>
 
-    <div id="hl-toolbar" class="hl-toolbar" role="dialog" aria-label="Grifar texto" aria-hidden="true">
-        <span class="hl-toolbar-label">Cor do grifo</span>
-        <div class="hl-swatches" role="group" aria-label="Cores rápidas">
-            <button type="button" class="hl-swatch" data-color="#fff59d" style="background:#fff59d" title="Amarelo" aria-label="Amarelo" aria-checked="true"></button>
-            <button type="button" class="hl-swatch" data-color="#c8e6c9" style="background:#c8e6c9" title="Verde" aria-label="Verde salvia"></button>
-            <button type="button" class="hl-swatch" data-color="#bbdefb" style="background:#bbdefb" title="Azul" aria-label="Azul claro"></button>
-            <button type="button" class="hl-swatch" data-color="#ffcdd2" style="background:#ffcdd2" title="Rosa" aria-label="Rosa"></button>
-            <button type="button" class="hl-swatch" data-color="#ffe0b2" style="background:#ffe0b2" title="Pêssego" aria-label="Pêssego"></button>
-            <button type="button" class="hl-swatch" data-color="#e1bee7" style="background:#e1bee7" title="Lilás" aria-label="Lilás"></button>
-            <label class="visually-hidden" for="hl-color-custom">Cor personalizada</label>
-            <input type="color" id="hl-color-custom" class="hl-color-custom" value="#fff59d" title="Personalizada">
-        </div>
-        <div class="hl-toolbar-actions">
-            <button type="button" class="hl-btn hl-btn--primary" id="hl-apply">Grifar seleção</button>
-            <button type="button" class="hl-btn hl-btn--danger" id="hl-remove" title="Remover grifo deste trecho">Remover</button>
-            <button type="button" class="hl-toolbar-close" id="hl-close" aria-label="Fechar">&times;</button>
-        </div>
-    </div>
-
-    <header class="page-header">
-        <div class="page-header-inner">
-            <div class="page-header-stripe" aria-hidden="true"></div>
-            <div class="page-header-body">
-                <p class="eyebrow">Colégio Galileu · Matemática</p>
-                <h1 class="page-title">Resumão — Equações do 2º Grau</h1>
-                <p class="page-lede">2º grau completa e incompleta, Bhaskara, Girard, biquadrada e irracional — teoria com exemplos resolvidos e 60 contas para treinar.</p>
-                <div class="hero-stats" aria-label="Dados rápidos">
-                    <div class="hero-stat">
-                        <div class="hero-stat__icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-                        </div>
-                        <div><div class="hero-stat__lbl">Tópicos</div><div class="hero-stat__val">6 tipos</div></div>
-                    </div>
-                    <div class="hero-stat">
-                        <div class="hero-stat__icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-                        </div>
-                        <div><div class="hero-stat__lbl">Contas</div><div class="hero-stat__val">60 exercícios</div></div>
-                    </div>
-                    <div class="hero-stat">
-                        <div class="hero-stat__icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83"/><circle cx="12" cy="12" r="3"/></svg>
-                        </div>
-                        <div><div class="hero-stat__lbl">Grifos</div><div class="hero-stat__val">Seleção segura</div></div>
-                    </div>
+    <header class="resumo-hero">
+        <div class="resumo-hero__card">
+            <div class="resumo-hero__content">
+                <p class="resumo-hero__eyebrow"><span class="resumo-hero__emoji">➕</span> Colégio Galileu · Matemática</p>
+                <h1 class="resumo-hero__title">Resumo — Funções</h1>
+                <p class="resumo-hero__sub">Conceitos, gráficos e aplicações das funções estudadas.</p>
+                <div class="resumo-hero__meta">
+                    <span class="resumo-meta-chip"><strong>Tema:</strong> Funções</span>
+                    <span class="resumo-meta-chip"><strong>Trimestre:</strong> 2º Trimestre</span>
+                    <span class="resumo-meta-chip"><strong>Matéria:</strong> Matemática</span>
                 </div>
-                <div class="header-actions">
-                    <button type="button" class="btn-primary" onclick="document.getElementById('exercicios-section').scrollIntoView();">Ir para as contas</button>
-                    <button type="button" class="btn-secondary btn-hl-reset" id="hl-clear-page" title="Apaga todos os grifos salvos neste resumo">Limpar grifos</button>
-                </div>
-                <nav class="toc" aria-label="Nesta página">
-                    <p class="toc-label">Nesta página</p>
-                    <div class="toc-chips">
-                        <a href="#equacao-2-grau-completa">2º Grau Completa</a>
-                        <a href="#equacao-2-grau-incompleta">2º Grau Incompleta</a>
-                        <a href="#bhaskara">Bhaskara</a>
-                        <a href="#relacoes-girard">Girard</a>
-                        <a href="#equacao-biquadrada">Biquadrada</a>
-                        <a href="#equacao-irracional">Irracional</a>
-                        <a href="#o-que-decorar">O que decorar</a>
-                        <a href="#dica-prova">Dica prova</a>
-                        <a href="#exercicios-section">Contas</a>
-                    </div>
-                </nav>
             </div>
-            <div class="page-header-visual"></div>
         </div>
     </header>
 
-    <main class="layout-wide">
-        <div class="articles-flow" id="hl-root">
-<article class="topic" id="equacao-2-grau-completa">
-            <div class="topic-inner">
-                <div class="topic-head">
-                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
-                    <div class="topic-head-meta">
-                        <span class="topic-tag">1 · Completa</span>
-                        <h2>Equação do 2º Grau Completa</h2>
-                    </div>
-                </div>
-                
-                <h3>Exemplo</h3>
-                <div class="formula-box">x² + 5x + 6 = 0</div>
-                <div class="step-box">
-                    <h4>Passo a passo</h4>
-                    <ol>
-                        <li>Identifique: <strong>a = 1</strong>, <strong>b = 5</strong>, <strong>c = 6</strong>.</li>
-                        <li>Calcule Δ: <div class="formula-box" style="font-size:1.1rem;margin:0.75rem 0">Δ = b² − 4ac = 5² − 4(1)(6) = 25 − 24 = <strong>1</strong></div></li>
-                        <li>Use Bhaskara: <div class="formula-box" style="font-size:1.1rem;margin:0.75rem 0">x = (−b ± √Δ) / 2a = (−5 ± 1) / 2</div></li>
-                        <li>Encontre as raízes: <strong>x₁ = −2</strong> e <strong>x₂ = −3</strong>.</li>
-                    </ol>
-                    <p><strong>Resposta:</strong> x = −2 e x = −3</p>
-                </div>
-            </div>
-        </article>
+    <div class="resumo-layout">
+        <nav class="resumo-nav" aria-label="Nesta página">
+            <p class="resumo-nav__label">Nesta página</p>
+            <ul class="resumo-nav__list">
+                        <li><a href="#introducao">Visão geral</a></li>
+                        <li><a href="#conceitos">Ideias principais</a></li>
+                        <li><a href="#topicos">Conteúdos da prova</a></li>
+                        <li><a href="#resumao">Revisão rápida</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+            </ul>
+        </nav>
 
-<article class="topic" id="equacao-2-grau-incompleta">
-            <div class="topic-inner">
-                <div class="topic-head">
-                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
-                    <div class="topic-head-meta">
-                        <span class="topic-tag">2 · Incompleta</span>
-                        <h2>Equação do 2º Grau Incompleta</h2>
-                    </div>
-                </div>
-                
-                <h3>Exemplo</h3>
-                <div class="formula-box">x² − 16 = 0</div>
-                <div class="step-box">
-                    <h4>Passo a passo</h4>
-                    <ol>
-                        <li>Isole o x²: <div class="formula-box" style="font-size:1.1rem;margin:0.75rem 0">x² = 16</div></li>
-                        <li>Tire a raiz: <div class="formula-box" style="font-size:1.1rem;margin:0.75rem 0">x = ±√16 = ±4</div></li>
-                    </ol>
-                    <p><strong>Resposta:</strong> x = 4 e x = −4</p>
-                </div>
-            </div>
-        </article>
-
-<article class="topic" id="bhaskara">
-            <div class="topic-inner">
-                <div class="topic-head">
-                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
-                    <div class="topic-head-meta">
-                        <span class="topic-tag">3 · Bhaskara</span>
-                        <h2>Bhaskara</h2>
-                    </div>
-                </div>
-                
-                <h3>Exemplo</h3>
-                <div class="formula-box">2x² − 3x − 2 = 0</div>
-                <div class="step-box">
-                    <h4>Passo a passo</h4>
-                    <ol>
-                        <li>Identifique: <strong>a = 2</strong>, <strong>b = −3</strong>, <strong>c = −2</strong>.</li>
-                        <li>Calcule Δ: <div class="formula-box" style="font-size:1.1rem;margin:0.75rem 0">Δ = (−3)² − 4(2)(−2) = 9 + 16 = <strong>25</strong></div></li>
-                        <li>Aplique Bhaskara: <div class="formula-box" style="font-size:1.1rem;margin:0.75rem 0">x = (3 ± 5) / 4</div></li>
-                        <li>Resolva: <strong>x₁ = 2</strong> e <strong>x₂ = −0,5</strong>.</li>
-                    </ol>
-                    <p><strong>Resposta:</strong> x = 2 e x = −0,5</p>
-                </div>
-            </div>
-        </article>
-
-<article class="topic" id="relacoes-girard">
-            <div class="topic-inner">
-                <div class="topic-head">
-                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
-                    <div class="topic-head-meta">
-                        <span class="topic-tag">4 · Girard</span>
-                        <h2>Relações de Girard</h2>
-                    </div>
-                </div>
-                
-                <h3>Exemplo</h3>
-                <div class="formula-box">x² − 7x + 12 = 0</div>
-                <div class="step-box">
-                    <h4>Passo a passo</h4>
-                    <ol>
-                        <li>Identifique: <strong>a = 1</strong>, <strong>b = −7</strong>, <strong>c = 12</strong>.</li>
-                        <li>Soma das raízes: <div class="formula-box" style="font-size:1.1rem;margin:0.75rem 0">−b/a = −(−7)/1 = <strong>7</strong></div></li>
-                        <li>Produto das raízes: <div class="formula-box" style="font-size:1.1rem;margin:0.75rem 0">c/a = 12/1 = <strong>12</strong></div></li>
-                        <li>Procure dois números que somam 7 e multiplicam 12 → <strong>3 e 4</strong>.</li>
-                    </ol>
-                    <p><strong>Resposta:</strong> raízes = 3 e 4</p>
-                </div>
-            </div>
-        </article>
-
-<article class="topic" id="equacao-biquadrada">
-            <div class="topic-inner">
-                <div class="topic-head">
-                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
-                    <div class="topic-head-meta">
-                        <span class="topic-tag">5 · Biquadrada</span>
-                        <h2>Equação Biquadrada</h2>
-                    </div>
-                </div>
-                
-                <h3>Exemplo</h3>
-                <div class="formula-box">x⁴ − 5x² + 4 = 0</div>
-                <div class="step-box">
-                    <h4>Passo a passo</h4>
-                    <ol>
-                        <li>Troque <strong>x² = y</strong> → <div class="formula-box" style="font-size:1.1rem;margin:0.75rem 0">y² − 5y + 4 = 0</div></li>
-                        <li>Fatorando: <strong>(y − 1)(y − 4) = 0</strong> → y = 1 ou y = 4.</li>
-                        <li>Volte para x: x² = 1 → x = ±1; x² = 4 → x = ±2.</li>
-                    </ol>
-                    <p><strong>Resposta:</strong> x = −2, −1, 1, 2</p>
-                </div>
-            </div>
-        </article>
-
-<article class="topic" id="equacao-irracional">
-            <div class="topic-inner">
-                <div class="topic-head">
-                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
-                    <div class="topic-head-meta">
-                        <span class="topic-tag">6 · Irracional</span>
-                        <h2>Equação Irracional</h2>
-                    </div>
-                </div>
-                
-                <h3>Exemplo</h3>
-                <div class="formula-box">√(x + 1) = 3</div>
-                <div class="step-box">
-                    <h4>Passo a passo</h4>
-                    <ol>
-                        <li>Eleve os dois lados ao quadrado: <div class="formula-box" style="font-size:1.1rem;margin:0.75rem 0">x + 1 = 9 → x = 8</div></li>
-                        <li>Confira: √(8 + 1) = √9 = 3 ✓</li>
-                    </ol>
-                    <p><strong>Resposta:</strong> x = 8</p>
-                </div>
-            </div>
-        </article>
-
-<article class="topic" id="o-que-decorar">
-            <div class="topic-inner">
-                <div class="topic-head">
-                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
-                    <div class="topic-head-meta">
-                        <span class="topic-tag">Resumo</span>
-                        <h2>O que decorar</h2>
-                    </div>
-                </div>
-                
-                <ul>
-                    <li><strong>2º grau completa:</strong> Bhaskara.</li>
-                    <li><strong>2º grau incompleta:</strong> isole o x² e tire a raiz.</li>
-                    <li><strong>Girard:</strong> soma = (−b/a), produto = (c/a).</li>
-                    <li><strong>Biquadrada:</strong> faça x² = y.</li>
-                    <li><strong>Irracional:</strong> elimine a raiz elevando ao quadrado.</li>
-                </ul>
-            </div>
-        </article>
-
-<article class="topic" id="dica-prova">
-            <div class="topic-inner">
-                <div class="topic-head">
-                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
-                    <div class="topic-head-meta">
-                        <span class="topic-tag">Prova</span>
-                        <h2>Dica para a prova</h2>
-                    </div>
-                </div>
-                
-                <p><strong>Ordem para identificar rapidamente:</strong></p>
-                <ul>
-                    <li>Tem <strong>√x</strong> → Irracional.</li>
-                    <li>Tem <strong>x⁴ e x²</strong> → Biquadrada.</li>
-                    <li>Tem <strong>x², x e número</strong> → 2º grau completa (Bhaskara).</li>
-                    <li>Tem <strong>x² e número</strong> ou <strong>x² e x</strong> → 2º grau incompleta.</li>
-                    <li>Pediu <strong>soma ou produto das raízes</strong> → Girard.</li>
-                </ul>
-            </div>
-        </article>
-
-        <section id="exercicios-section">
-            <div class="quiz-head"><h2>Contas para treinar</h2><p>60 exercícios — clique em cada card para ver a resposta.</p></div>
-            <div class="filters-container">
-                <div class="filters" id="filter-buttons">
-                    <button class="filter-btn active" onclick="filterExercises('all', this)">Todos</button>
-                    <button class="filter-btn" onclick="filterExercises('t1', this)">1. 2º Grau Completa</button>
-                    <button class="filter-btn" onclick="filterExercises('t2', this)">2. 2º Grau Incompleta</button>
-                    <button class="filter-btn" onclick="filterExercises('t3', this)">3. Bhaskara</button>
-                    <button class="filter-btn" onclick="filterExercises('t4', this)">4. Girard</button>
-                    <button class="filter-btn" onclick="filterExercises('t5', this)">5. Biquadrada</button>
-                    <button class="filter-btn" onclick="filterExercises('t6', this)">6. Irracional</button>
-                </div>
-            </div>
-            <div class="exercises-grid" id="exercises-container"></div>
-        </section>
-        </div>
-    </main>
-
-    <script src="resumo-hl.js" defer></script>
-    <script>
-        const exercisesData = [{"id":1,"type":"t1","tag":"2º Grau Completa","num":1,"q":"x² + 5x + 6 = 0","answer":"x = -2 e x = -3"},{"id":2,"type":"t1","tag":"2º Grau Completa","num":2,"q":"x² - 7x + 12 = 0","answer":"x = 3 e x = 4"},{"id":3,"type":"t1","tag":"2º Grau Completa","num":3,"q":"x² + 3x - 10 = 0","answer":"x = 2 e x = -5"},{"id":4,"type":"t1","tag":"2º Grau Completa","num":4,"q":"x² - 9x + 20 = 0","answer":"x = 4 e x = 5"},{"id":5,"type":"t1","tag":"2º Grau Completa","num":5,"q":"x² + x - 12 = 0","answer":"x = 3 e x = -4"},{"id":6,"type":"t1","tag":"2º Grau Completa","num":6,"q":"x² - 6x + 8 = 0","answer":"x = 2 e x = 4"},{"id":7,"type":"t1","tag":"2º Grau Completa","num":7,"q":"x² + 2x - 15 = 0","answer":"x = 3 e x = -5"},{"id":8,"type":"t1","tag":"2º Grau Completa","num":8,"q":"x² - 10x + 21 = 0","answer":"x = 3 e x = 7"},{"id":9,"type":"t1","tag":"2º Grau Completa","num":9,"q":"x² + 7x + 12 = 0","answer":"x = -3 e x = -4"},{"id":10,"type":"t1","tag":"2º Grau Completa","num":10,"q":"x² - 11x + 24 = 0","answer":"x = 3 e x = 8"},{"id":11,"type":"t2","tag":"2º Grau Incompleta","num":1,"q":"x² - 25 = 0","answer":"x = 5 e x = -5"},{"id":12,"type":"t2","tag":"2º Grau Incompleta","num":2,"q":"x² - 49 = 0","answer":"x = 7 e x = -7"},{"id":13,"type":"t2","tag":"2º Grau Incompleta","num":3,"q":"x² - 81 = 0","answer":"x = 9 e x = -9"},{"id":14,"type":"t2","tag":"2º Grau Incompleta","num":4,"q":"x² = 36","answer":"x = 6 e x = -6"},{"id":15,"type":"t2","tag":"2º Grau Incompleta","num":5,"q":"x² = 100","answer":"x = 10 e x = -10"},{"id":16,"type":"t2","tag":"2º Grau Incompleta","num":6,"q":"x² + 8x = 0","answer":"x = 0 e x = -8"},{"id":17,"type":"t2","tag":"2º Grau Incompleta","num":7,"q":"x² - 12x = 0","answer":"x = 0 e x = 12"},{"id":18,"type":"t2","tag":"2º Grau Incompleta","num":8,"q":"x² + 15x = 0","answer":"x = 0 e x = -15"},{"id":19,"type":"t2","tag":"2º Grau Incompleta","num":9,"q":"2x² = 0","answer":"x = 0"},{"id":20,"type":"t2","tag":"2º Grau Incompleta","num":10,"q":"5x² = 0","answer":"x = 0"},{"id":21,"type":"t3","tag":"Bhaskara","num":1,"q":"2x² - 3x - 2 = 0","answer":"x = 2 e x = -0,5"},{"id":22,"type":"t3","tag":"Bhaskara","num":2,"q":"x² - 4x - 5 = 0","answer":"x = 5 e x = -1"},{"id":23,"type":"t3","tag":"Bhaskara","num":3,"q":"3x² - 12x + 9 = 0","answer":"x = 1 e x = 3"},{"id":24,"type":"t3","tag":"Bhaskara","num":4,"q":"2x² + 7x + 3 = 0","answer":"x = -0,5 e x = -3"},{"id":25,"type":"t3","tag":"Bhaskara","num":5,"q":"x² - 8x + 15 = 0","answer":"x = 3 e x = 5"},{"id":26,"type":"t3","tag":"Bhaskara","num":6,"q":"4x² - 4x - 3 = 0","answer":"x = 1,5 e x = -0,5"},{"id":27,"type":"t3","tag":"Bhaskara","num":7,"q":"x² + 4x + 3 = 0","answer":"x = -1 e x = -3"},{"id":28,"type":"t3","tag":"Bhaskara","num":8,"q":"2x² - 5x - 3 = 0","answer":"x = 3 e x = -0,5"},{"id":29,"type":"t3","tag":"Bhaskara","num":9,"q":"x² - 13x + 40 = 0","answer":"x = 5 e x = 8"},{"id":30,"type":"t3","tag":"Bhaskara","num":10,"q":"3x² + 2x - 8 = 0","answer":"x = 4/3 e x = -2"},{"id":31,"type":"t4","tag":"Girard","num":1,"q":"x² - 9x + 20 = 0","answer":"x = 4 e x = 5"},{"id":32,"type":"t4","tag":"Girard","num":2,"q":"x² - 11x + 30 = 0","answer":"x = 5 e x = 6"},{"id":33,"type":"t4","tag":"Girard","num":3,"q":"x² - 13x + 42 = 0","answer":"x = 6 e x = 7"},{"id":34,"type":"t4","tag":"Girard","num":4,"q":"x² - 15x + 56 = 0","answer":"x = 7 e x = 8"},{"id":35,"type":"t4","tag":"Girard","num":5,"q":"x² - 8x + 15 = 0","answer":"x = 3 e x = 5"},{"id":36,"type":"t4","tag":"Girard","num":6,"q":"x² - 12x + 35 = 0","answer":"x = 5 e x = 7"},{"id":37,"type":"t4","tag":"Girard","num":7,"q":"x² - 10x + 21 = 0","answer":"x = 3 e x = 7"},{"id":38,"type":"t4","tag":"Girard","num":8,"q":"x² - 7x + 10 = 0","answer":"x = 2 e x = 5"},{"id":39,"type":"t4","tag":"Girard","num":9,"q":"x² - 14x + 45 = 0","answer":"x = 5 e x = 9"},{"id":40,"type":"t4","tag":"Girard","num":10,"q":"x² - 16x + 63 = 0","answer":"x = 7 e x = 9"},{"id":41,"type":"t5","tag":"Biquadrada","num":1,"q":"x⁴ - 5x² + 4 = 0","answer":"x = -2, -1, 1, 2"},{"id":42,"type":"t5","tag":"Biquadrada","num":2,"q":"x⁴ - 10x² + 9 = 0","answer":"x = -3, -1, 1, 3"},{"id":43,"type":"t5","tag":"Biquadrada","num":3,"q":"x⁴ - 13x² + 36 = 0","answer":"x = -3, -2, 2, 3"},{"id":44,"type":"t5","tag":"Biquadrada","num":4,"q":"x⁴ - 17x² + 16 = 0","answer":"x = -4, -1, 1, 4"},{"id":45,"type":"t5","tag":"Biquadrada","num":5,"q":"x⁴ - 20x² + 64 = 0","answer":"x = -4, 4"},{"id":46,"type":"t5","tag":"Biquadrada","num":6,"q":"x⁴ - 26x² + 25 = 0","answer":"x = -5, -1, 1, 5"},{"id":47,"type":"t5","tag":"Biquadrada","num":7,"q":"x⁴ - 29x² + 100 = 0","answer":"x = -5, -2, 2, 5"},{"id":48,"type":"t5","tag":"Biquadrada","num":8,"q":"x⁴ - 41x² + 400 = 0","answer":"x = -5, -4, 4, 5"},{"id":49,"type":"t5","tag":"Biquadrada","num":9,"q":"x⁴ - 37x² + 36 = 0","answer":"x = -6, -1, 1, 6"},{"id":50,"type":"t5","tag":"Biquadrada","num":10,"q":"x⁴ - 65x² + 64 = 0","answer":"x = -8, -1, 1, 8"},{"id":51,"type":"t6","tag":"Irracional","num":1,"q":"√(x + 4) = 5","answer":"x = 21"},{"id":52,"type":"t6","tag":"Irracional","num":2,"q":"√(x - 3) = 4","answer":"x = 19"},{"id":53,"type":"t6","tag":"Irracional","num":3,"q":"√(x + 7) = 6","answer":"x = 29"},{"id":54,"type":"t6","tag":"Irracional","num":4,"q":"√(x - 1) = 8","answer":"x = 65"},{"id":55,"type":"t6","tag":"Irracional","num":5,"q":"√(x + 9) = 10","answer":"x = 91"},{"id":56,"type":"t6","tag":"Irracional","num":6,"q":"√(2x + 1) = 5","answer":"x = 12"},{"id":57,"type":"t6","tag":"Irracional","num":7,"q":"√(3x - 2) = 4","answer":"x = 6"},{"id":58,"type":"t6","tag":"Irracional","num":8,"q":"√(4x + 1) = 7","answer":"x = 12"},{"id":59,"type":"t6","tag":"Irracional","num":9,"q":"√(5x - 4) = 6","answer":"x = 8"},{"id":60,"type":"t6","tag":"Irracional","num":10,"q":"√(2x - 6) = 3","answer":"x = 7"}];
-
-        const container = document.getElementById('exercises-container');
-
-        function renderExercises(filterType) {
-            container.innerHTML = '';
-            const filtered = filterType === 'all' ? exercisesData : exercisesData.filter(ex => ex.type === filterType);
-            filtered.forEach((ex) => {
-                const card = document.createElement('div');
-                card.className = 'exercise-card';
-                card.innerHTML = `
-                    <div>
-                        <div style="margin-bottom:0.5rem">
-                            <span class="ex-number">${ex.tag} · ${ex.num}</span>
-                            <span class="ex-tag">${ex.tag}</span>
+        <div class="resumo-content">
+                <article class="resumo-section" id="introducao">
+                    <header class="resumo-section__head">
+                        <div class="resumo-section__icon" aria-hidden="true">📋</div>
+                        <div>
+                            <span class="resumo-section__tag">Introdução</span>
+                            <h2 class="resumo-section__title">Visão geral</h2>
                         </div>
-                        <div class="ex-equation">${ex.q}</div>
+                    </header>
+                    <div class="resumo-section__body">
+                        <div class="resumo-placeholder">
+                            <div class="resumo-placeholder__icon">📝</div>
+                            <p>Conteúdo em breve — adicione textos, listas e tabelas aqui.</p>
+                        </div>
                     </div>
-                    <button type="button" class="btn-solve" onclick="toggleAnswer(this)">Ver resposta</button>
-                    <div class="ex-answer" aria-live="polite"><strong>Resposta:</strong> ${ex.answer}</div>
-                `;
-                container.appendChild(card);
-            });
-        }
+                </article>
 
-        function filterExercises(type, btnElement) {
-            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-            btnElement.classList.add('active');
-            renderExercises(type);
-        }
+                <article class="resumo-section" id="conceitos">
+                    <header class="resumo-section__head">
+                        <div class="resumo-section__icon" aria-hidden="true">💡</div>
+                        <div>
+                            <span class="resumo-section__tag">Conceitos</span>
+                            <h2 class="resumo-section__title">Ideias principais</h2>
+                        </div>
+                    </header>
+                    <div class="resumo-section__body">
+                        <div class="resumo-placeholder">
+                            <div class="resumo-placeholder__icon">📝</div>
+                            <p>Conteúdo em breve — adicione textos, listas e tabelas aqui.</p>
+                        </div>
+                    </div>
+                </article>
 
-        function toggleAnswer(btn) {
-            const box = btn.nextElementSibling;
-            const shown = box.classList.toggle('is-visible');
-            btn.textContent = shown ? 'Ocultar resposta' : 'Ver resposta';
-        }
+                <article class="resumo-section" id="topicos">
+                    <header class="resumo-section__head">
+                        <div class="resumo-section__icon" aria-hidden="true">📌</div>
+                        <div>
+                            <span class="resumo-section__tag">Tópicos</span>
+                            <h2 class="resumo-section__title">Conteúdos da prova</h2>
+                        </div>
+                    </header>
+                    <div class="resumo-section__body">
+                        <div class="resumo-placeholder">
+                            <div class="resumo-placeholder__icon">📝</div>
+                            <p>Conteúdo em breve — adicione textos, listas e tabelas aqui.</p>
+                        </div>
+                    </div>
+                </article>
 
-        (window.galileuWhenQuizVisible || function (fn) { fn(); })(function () { renderExercises('all'); });
-    </script>
+                <article class="resumo-section" id="resumao">
+                    <header class="resumo-section__head">
+                        <div class="resumo-section__icon" aria-hidden="true">⚡</div>
+                        <div>
+                            <span class="resumo-section__tag">Resumão</span>
+                            <h2 class="resumo-section__title">Revisão rápida</h2>
+                        </div>
+                    </header>
+                    <div class="resumo-section__body">
+                        <div class="resumo-placeholder">
+                            <div class="resumo-placeholder__icon">📝</div>
+                            <p>Conteúdo em breve — adicione textos, listas e tabelas aqui.</p>
+                        </div>
+                    </div>
+                </article>
+
+            <section class="resumo-quiz" id="quiz">
+                <div class="resumo-quiz__icon" aria-hidden="true">✅</div>
+                <h2 class="resumo-quiz__title">Quiz de revisão</h2>
+                <p class="resumo-quiz__sub">Exercícios e questões para testar o que você estudou neste resumo.</p>
+                <div class="resumo-placeholder">
+                    <div class="resumo-placeholder__icon">🚧</div>
+                    <p>Quiz em breve — adicione questões objetivas e discursivas aqui.</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <footer class="resumo-footer">
+        <p>Colégio Galileu · Resumo de <strong>Matemática</strong> · <a href="../index.html">Voltar ao portal</a></p>
+    </footer>
 </body>
 </html>

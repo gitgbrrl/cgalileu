@@ -1,0 +1,291 @@
+/* Galileu · motion system (GPU-friendly: opacity + transform only) */
+
+:root {
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-fast: 0.22s;
+  --motion-normal: 0.38s;
+  --motion-slow: 0.55s;
+}
+
+@keyframes gal-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes gal-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes gal-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes gal-slide-in-right {
+  from {
+    opacity: 0;
+    transform: translate3d(12px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes gal-float {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-8px, 6px, 0) scale(1.04); }
+}
+
+@keyframes gal-soft-pulse {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 1; }
+}
+
+/* ── Stagger (max 14 filhos) ── */
+.anim-stagger.anim-play > *,
+.anim-stagger.anim-play > .anim-item,
+.view.active.anim-play .anim-stagger > * {
+  animation: gal-fade-up var(--motion-normal) var(--motion-ease) both;
+}
+
+.anim-stagger.anim-play > *:nth-child(1),
+.view.active.anim-play .anim-stagger > *:nth-child(1) { animation-delay: 0.03s; }
+.anim-stagger.anim-play > *:nth-child(2),
+.view.active.anim-play .anim-stagger > *:nth-child(2) { animation-delay: 0.07s; }
+.anim-stagger.anim-play > *:nth-child(3),
+.view.active.anim-play .anim-stagger > *:nth-child(3) { animation-delay: 0.11s; }
+.anim-stagger.anim-play > *:nth-child(4),
+.view.active.anim-play .anim-stagger > *:nth-child(4) { animation-delay: 0.15s; }
+.anim-stagger.anim-play > *:nth-child(5),
+.view.active.anim-play .anim-stagger > *:nth-child(5) { animation-delay: 0.19s; }
+.anim-stagger.anim-play > *:nth-child(6),
+.view.active.anim-play .anim-stagger > *:nth-child(6) { animation-delay: 0.23s; }
+.anim-stagger.anim-play > *:nth-child(7),
+.view.active.anim-play .anim-stagger > *:nth-child(7) { animation-delay: 0.27s; }
+.anim-stagger.anim-play > *:nth-child(8),
+.view.active.anim-play .anim-stagger > *:nth-child(8) { animation-delay: 0.31s; }
+.anim-stagger.anim-play > *:nth-child(n+9),
+.view.active.anim-play .anim-stagger > *:nth-child(n+9) { animation-delay: 0.35s; }
+
+/* ── View enter (hub index) ── */
+.view.anim-play {
+  animation: gal-fade-up 0.42s var(--motion-ease) both;
+}
+
+.view.active.anim-play .page-header,
+.view.active.anim-play .detail-header {
+  animation: gal-fade-up 0.4s var(--motion-ease) both;
+}
+
+.view.active.anim-play .day-tabs {
+  animation: gal-slide-in-right 0.38s var(--motion-ease) 0.06s both;
+}
+
+#view-home.active.anim-play .home-hero .greeting {
+  animation: gal-fade-up 0.45s var(--motion-ease) 0.04s both;
+}
+
+#view-home.active.anim-play .home-hero h2 {
+  animation: gal-fade-up 0.45s var(--motion-ease) 0.1s both;
+}
+
+#view-home.active.anim-play .hero-chips {
+  animation: gal-fade-up 0.45s var(--motion-ease) 0.16s both;
+}
+
+#view-home.active.anim-play .date-badge {
+  animation: gal-fade-up 0.45s var(--motion-ease) 0.22s both;
+}
+
+#view-home .home-hero::before {
+  animation: gal-float 9s ease-in-out infinite;
+}
+
+#scheduleTable.anim-play .schedule-row {
+  animation: gal-fade-up 0.32s var(--motion-ease) both;
+}
+
+#scheduleTable.anim-play .schedule-row:nth-child(1) { animation-delay: 0.02s; }
+#scheduleTable.anim-play .schedule-row:nth-child(2) { animation-delay: 0.05s; }
+#scheduleTable.anim-play .schedule-row:nth-child(3) { animation-delay: 0.08s; }
+#scheduleTable.anim-play .schedule-row:nth-child(4) { animation-delay: 0.11s; }
+#scheduleTable.anim-play .schedule-row:nth-child(5) { animation-delay: 0.14s; }
+#scheduleTable.anim-play .schedule-row:nth-child(6) { animation-delay: 0.17s; }
+#scheduleTable.anim-play .schedule-row:nth-child(7) { animation-delay: 0.2s; }
+#scheduleTable.anim-play .schedule-row:nth-child(8) { animation-delay: 0.23s; }
+#scheduleTable.anim-play .schedule-row:nth-child(n+9) { animation-delay: 0.26s; }
+
+#view-provas.active.anim-play .prova-month-group,
+#view-horario.active.anim-play .prova-month-group {
+  animation: gal-fade-up 0.4s var(--motion-ease) both;
+}
+
+.prova-grid.anim-play .prova-card {
+  animation: gal-fade-up 0.36s var(--motion-ease) both;
+}
+
+.prova-grid.anim-play .prova-card:nth-child(1) { animation-delay: 0.04s; }
+.prova-grid.anim-play .prova-card:nth-child(2) { animation-delay: 0.08s; }
+.prova-grid.anim-play .prova-card:nth-child(3) { animation-delay: 0.12s; }
+.prova-grid.anim-play .prova-card:nth-child(4) { animation-delay: 0.16s; }
+.prova-grid.anim-play .prova-card:nth-child(n+5) { animation-delay: 0.2s; }
+
+#view-dever.active.anim-play .dever-list > .dever-card {
+  animation: gal-fade-up 0.36s var(--motion-ease) both;
+}
+
+#view-dever.active.anim-play .dever-list > .dever-card:nth-child(1) { animation-delay: 0.04s; }
+#view-dever.active.anim-play .dever-list > .dever-card:nth-child(2) { animation-delay: 0.1s; }
+#view-dever.active.anim-play .dever-list > .dever-card:nth-child(n+3) { animation-delay: 0.16s; }
+
+#view-avisos.active.anim-play #avisoList > .aviso-item {
+  animation: gal-fade-up 0.38s var(--motion-ease) both;
+}
+
+#view-avisos.active.anim-play #avisoList > .aviso-item:nth-child(1) { animation-delay: 0.05s; }
+#view-avisos.active.anim-play #avisoList > .aviso-item:nth-child(2) { animation-delay: 0.11s; }
+#view-avisos.active.anim-play #avisoList > .aviso-item:nth-child(n+3) { animation-delay: 0.17s; }
+
+/* ── Scroll reveal (content pages + hub lists) ── */
+.gal-motion-pending {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+}
+
+.gal-motion-revealed {
+  animation: gal-fade-up 0.45s var(--motion-ease) both;
+}
+
+/* ── Micro-interactions ── */
+.btn,
+.hero-chip,
+.day-tab,
+.action-tab,
+.filter-btn,
+.back-link,
+.icon-btn,
+.dever-card,
+.prova-card,
+.aviso-item,
+.main-card {
+  transition:
+    transform var(--motion-fast) var(--motion-ease),
+    box-shadow var(--motion-fast) var(--motion-ease),
+    border-color var(--motion-fast) var(--motion-ease),
+    background var(--motion-fast) var(--motion-ease),
+    opacity var(--motion-fast) var(--motion-ease);
+}
+
+.btn:active,
+.hero-chip:active,
+.day-tab:active,
+.filter-btn:active {
+  transform: scale(0.97);
+}
+
+.main-card:hover .card-icon {
+  transform: scale(1.06) rotate(-2deg);
+  transition: transform 0.32s var(--motion-ease);
+}
+
+.card-icon {
+  transition: transform 0.32s var(--motion-ease);
+}
+
+.back-btn.visible {
+  animation: gal-slide-in-right 0.35s var(--motion-ease) both;
+}
+
+.header-text #headerSub {
+  transition: opacity 0.2s ease, transform 0.25s var(--motion-ease);
+}
+
+body[data-current-view]:not([data-current-view="home"]) .header-text #headerSub {
+  animation: gal-fade-in 0.28s var(--motion-ease) both;
+}
+
+.modal-overlay[style*="flex"] .modal-box,
+.modal-overlay.is-open .modal-box {
+  animation: gal-scale-in 0.34s var(--motion-ease) both;
+}
+
+.tab-content.active {
+  animation: gal-fade-up 0.32s var(--motion-ease) both !important;
+}
+
+.toast.show {
+  animation: gal-fade-up 0.35s var(--motion-ease) both;
+}
+
+/* ── Content pages (resumo) ── */
+.page-header-inner.gal-motion-revealed {
+  animation: gal-scale-in 0.5s var(--motion-ease) both;
+}
+
+.toc-chips a.gal-motion-revealed {
+  animation: gal-fade-up 0.35s var(--motion-ease) both;
+}
+
+.toc-chips a.gal-motion-revealed:nth-child(1) { animation-delay: 0.02s; }
+.toc-chips a.gal-motion-revealed:nth-child(2) { animation-delay: 0.06s; }
+.toc-chips a.gal-motion-revealed:nth-child(3) { animation-delay: 0.1s; }
+.toc-chips a.gal-motion-revealed:nth-child(4) { animation-delay: 0.14s; }
+.toc-chips a.gal-motion-revealed:nth-child(n+5) { animation-delay: 0.18s; }
+
+article.topic {
+  transition: transform var(--motion-fast) var(--motion-ease), box-shadow var(--motion-fast) var(--motion-ease);
+}
+
+article.topic:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+}
+
+.exercise-card,
+.quiz-card,
+.gabarito-card {
+  transition: transform var(--motion-fast) var(--motion-ease), box-shadow var(--motion-fast) var(--motion-ease);
+}
+
+.exercise-card:hover,
+.quiz-card:hover {
+  transform: translateY(-2px);
+}
+
+.ex-answer.is-visible {
+  animation: gal-fade-up 0.28s var(--motion-ease) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .gal-motion-pending {
+    opacity: 1;
+    transform: none;
+  }
+
+  #view-home .home-hero::before {
+    animation: none;
+  }
+}

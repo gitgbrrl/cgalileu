@@ -3,36 +3,44 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Método não permitido' });
   }
 
-  const { messages, model } = req.body;
-  const OPENROUTER_KEY = process.env.OPENROUTER_KEY || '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';
-  const NEMOTRON_KEY = process.env.NEMOTRON_KEY || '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';
+  const { messages, model } = req.body || {};
+  const OPENROUTER_KEY = process.env.OPENROUTER_KEY;
+  const selectedModel = model || 'google/gemma-4-31b-it';
 
-  const selectedModel = model || "google/gemma-4-26b-a4b-it";
-  const activeKey = selectedModel.includes('nemotron') ? NEMOTRON_KEY : OPENROUTER_KEY;
+  if (!OPENROUTER_KEY) {
+    return res.status(500).json({ error: { message: 'Chave de API não configurada no servidor (OPENROUTER_KEY)' } });
+  }
 
-  if (!activeKey) {
-    return res.status(500).json({ error: 'Chave de API não configurada no servidor' });
+  if (!Array.isArray(messages) || messages.length === 0) {
+    return res.status(400).json({ error: { message: 'Mensagens inválidas' } });
   }
 
   try {
-    const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-      method: "POST",
+    const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+      method: 'POST',
       headers: {
-        "Authorization": `Bearer ${activeKey}`,
-        "Content-Type": "application/json",
-        "HTTP-Referer": "https://colegiogalileu.vercel.app",
-        "X-Title": "Colégio Galileu Portal"
+        Authorization: `Bearer ${OPENROUTER_KEY}`,
+        'Content-Type': 'application/json',
+        'HTTP-Referer': 'https://colegiogalileu.vercel.app',
+        'X-Title': 'Colégio Galileu Portal'
       },
       body: JSON.stringify({
-        model: model || "google/gemma-4-26b-a4b-it",
-        messages: messages
+        model: selectedModel,
+        messages,
+        max_tokens: 2048,
+        stream: false
       })
     });
 
     const data = await response.json();
+
+    if (!response.ok) {
+      return res.status(response.status).json(data);
+    }
+
     return res.status(200).json(data);
   } catch (error) {
-    console.error("Erro na Vercel API:", error);
-    return res.status(500).json({ error: 'Erro ao se conectar ao OpenRouter' });
+    console.error('Erro na Vercel API:', error);
+    return res.status(500).json({ error: { message: 'Erro ao se conectar ao OpenRouter' } });
   }
 }

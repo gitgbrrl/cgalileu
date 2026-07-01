@@ -1,0 +1,90 @@
+/* =====================================================================
+   Colégio Galileu — Financeiro (mensalidades)
+   ===================================================================== */
+
+.financeiro-page {
+    max-width: 900px;
+}
+
+.fin-list {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 10px 20px 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+.fin-row {
+    display: grid;
+    grid-template-columns: 120px 1fr 1fr auto auto;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 6px;
+    border-bottom: 1px solid var(--gray-med);
+}
+
+.fin-row:last-of-type {
+    border-bottom: none;
+}
+
+.fin-row--pendente {
+    opacity: .92;
+}
+
+.fin-row__label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.fin-row__year {
+    font-size: 12px;
+    color: var(--text-sec);
+}
+
+.fin-row__value {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.fin-row__due {
+    font-size: 13px;
+    color: var(--text-sec);
+    white-space: nowrap;
+}
+
+.fin-row__badge--pago {
+    background: var(--status-realizada);
+}
+
+.fin-row__badge--pendente {
+    background: var(--status-hoje);
+}
+
+.fin-row__action {
+    justify-self: end;
+}
+
+@media (max-width: 640px) {
+    .fin-row {
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+            "month badge"
+            "value due"
+            "action action";
+        row-gap: 8px;
+    }
+
+    .fin-row__month { grid-area: month; }
+    .fin-row__badge { grid-area: badge; justify-self: end; }
+    .fin-row__value { grid-area: value; }
+    .fin-row__due { grid-area: due; text-align: right; }
+    .fin-row__action { grid-area: action; justify-self: stretch; }
+    .fin-row__action .btn-resumo,
+    .fin-row__action .btn-lock {
+        width: 100%;
+        justify-content: center;
+    }
+}

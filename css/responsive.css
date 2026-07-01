@@ -1,0 +1,497 @@
+/* =====================================================================
+   Colégio Galileu — Responsividade fluida
+   Breakpoints: 1440 (notebook), 1024 (tablet), 430/390 (celular)
+   ===================================================================== */
+
+/* ----------------------- Notebook (≤ 1440px) ------------------------- */
+@media (max-width: 1440px) {
+    :root {
+        --pad-lateral: 32px;
+    }
+
+    .hero__title {
+        font-size: 44px;
+    }
+
+    .hero__art {
+        width: 300px;
+        right: 32px;
+    }
+}
+
+/* --------------------- Telas médias (≤ 1200px) ----------------------- */
+@media (max-width: 1200px) {
+
+    /* Painel direito vai para baixo do conteúdo */
+    .page {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .right-col {
+        position: static;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+    }
+
+    .ai-card,
+    .tip-card,
+    .progress-card {
+        grid-column: 1 / -1;
+    }
+}
+
+/* ------------------------- Tablet (≤ 1024px) ------------------------- */
+@media (max-width: 1024px) {
+    :root {
+        --sidebar-w: 84px;
+    }
+
+    /* Sidebar compacta (só ícones) */
+    .sidebar {
+        padding: 24px 14px;
+        align-items: center;
+    }
+
+    .brand__name,
+    .brand__tag,
+    .nav__item span {
+        display: none;
+    }
+
+    .brand {
+        justify-content: center;
+        margin-bottom: 28px;
+        padding: 0;
+    }
+
+    .nav__item {
+        justify-content: center;
+        padding: 14px;
+    }
+
+    .profile--mb {
+        width: 100%;
+        padding: 0;
+    }
+
+    .hero__title {
+        font-size: 38px;
+    }
+
+    .hero__art {
+        opacity: .25;
+    }
+
+    .shortcuts {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    /* Linha de prova reorganizada (tablet) */
+    .prova {
+        grid-template-columns: 64px minmax(0, 1fr) auto;
+        grid-template-areas:
+            "date subject action"
+            "date status action";
+        row-gap: 6px;
+        column-gap: 14px;
+        align-items: start;
+    }
+
+    .prova__date {
+        grid-area: date;
+    }
+
+    .prova__subject {
+        grid-area: subject;
+    }
+
+    .prova__status {
+        grid-area: status;
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .prova__resumo {
+        display: none;
+    }
+
+    .prova__action {
+        grid-area: action;
+        align-self: center;
+        max-width: 140px;
+    }
+
+    .prova__action .btn-resumo,
+    .prova__action .btn-lock {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+}
+
+/* --------------------- Celular grande (≤ 768px) ---------------------- */
+@media (max-width: 768px) {
+    :root {
+        --pad-lateral: 18px;
+        --pad-interno: 18px;
+        --gap: 16px;
+    }
+
+    .hero {
+        padding: 28px;
+        min-height: auto;
+    }
+
+    .hero__title {
+        font-size: 34px;
+    }
+
+    .hero__sub {
+        margin-bottom: 22px;
+    }
+
+    .hero__art {
+        display: none;
+    }
+
+    .shortcuts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .scard {
+        min-height: 152px;
+        padding: 14px 12px 46px;
+    }
+
+    .scard__icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        margin-bottom: 10px;
+    }
+
+    .scard__icon svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .scard__title {
+        font-size: 14px;
+    }
+
+    .scard__tag {
+        font-size: 10px;
+        margin-top: 4px;
+        line-height: 1.35;
+    }
+
+    .scard__highlight {
+        font-size: 12px;
+        line-height: 1.35;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .scard__meta {
+        font-size: 11px;
+        margin-top: 2px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .scard__list {
+        gap: 4px;
+        margin-top: 2px;
+    }
+
+    .scard__list li {
+        font-size: 11px;
+    }
+
+    .scard__list li:nth-child(n + 2) {
+        display: none;
+    }
+
+    .scard__badge {
+        margin-top: 4px;
+        padding: 3px 8px;
+        font-size: 9px;
+    }
+
+    .scard__go {
+        width: 34px;
+        height: 34px;
+        right: 10px;
+        bottom: 10px;
+    }
+
+    .scard__go svg {
+        width: 15px;
+        height: 15px;
+    }
+
+    .info-row {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .study {
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+        padding: 24px;
+    }
+
+    .study__text {
+        max-width: 100%;
+    }
+
+    .study__btn {
+        margin-left: 0;
+    }
+
+    .right-col {
+        grid-template-columns: 1fr;
+    }
+
+    .page-head__right {
+        margin-left: 0;
+        width: 100%;
+        margin-top: 12px;
+    }
+
+    .page-head {
+        flex-wrap: wrap;
+    }
+
+    .filterbar__right {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .search {
+        flex: 1;
+    }
+
+    /* Provas: layout em cartão (evita sobreposição do botão) */
+    .timeline {
+        padding: 8px 12px 16px;
+    }
+
+    .prova {
+        grid-template-columns: 58px minmax(0, 1fr);
+        grid-template-areas:
+            "date subject"
+            "date status"
+            "action action";
+        gap: 10px 12px;
+        padding: 12px;
+        align-items: start;
+    }
+
+    .prova__date {
+        padding: 10px 6px;
+    }
+
+    .prova__subject {
+        align-items: flex-start;
+    }
+
+    .prova__name {
+        word-break: break-word;
+    }
+
+    .prova__status {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .prova__action {
+        justify-self: stretch;
+        width: 100%;
+        max-width: none;
+        padding-top: 2px;
+    }
+
+    .prova__action .btn-resumo,
+    .prova__action .btn-lock {
+        width: 100%;
+        justify-content: center;
+        white-space: normal;
+        text-align: center;
+    }
+}
+
+/* ----------------------- Celular (≤ 430px) --------------------------- */
+@media (max-width: 430px) {
+    :root {
+        --sidebar-w: 0px;
+    }
+
+    /* Sidebar vira barra inferior fixa */
+    .sidebar {
+        left: 0;
+        right: 0;
+        top: auto;
+        bottom: 0;
+        width: 100%;
+        height: 64px;
+        flex-direction: row;
+        padding: 0 8px;
+        border-right: none;
+        border-top: 1px solid var(--gray-med);
+        box-shadow: 0 -8px 24px rgba(65, 90, 255, .08);
+        z-index: 100;
+    }
+
+    .brand,
+    .profile {
+        display: none;
+    }
+
+    .nav {
+        flex-direction: row;
+        justify-content: space-around;
+        width: 100%;
+        gap: 0;
+    }
+
+    .nav__item {
+        padding: 10px;
+    }
+
+    .page {
+        padding-bottom: 84px;
+    }
+
+    .hero__title {
+        font-size: 30px;
+    }
+
+    .hero__actions {
+        flex-direction: column;
+    }
+
+    .hero-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* ----------------------- Celular pequeno (≤ 390px) ------------------- */
+@media (max-width: 390px) {
+    .hero__title {
+        font-size: 27px;
+    }
+
+    .page-head__title {
+        font-size: 22px;
+    }
+
+    .tabs {
+        width: 100%;
+    }
+
+    .tab {
+        flex: 1;
+        text-align: center;
+        padding: 9px 10px;
+    }
+}
+
+/* ========================= CHAT RESPONSIVO ============================ */
+
+@media (max-width: 768px) {
+    /* Mobile: overlay ocupa a tela inteira (como página nova) */
+    .chat-overlay__panel {
+        inset: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        max-width: none;
+        transform: translateY(100%);
+    }
+
+    .chat-overlay--open .chat-overlay__panel {
+        transform: translateY(0);
+    }
+
+    .chat-overlay__backdrop {
+        background: var(--gray-light);
+    }
+
+    .chat-layout {
+        height: 100%;
+        max-height: none;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 18px 18px 20px;
+    }
+
+    .chat-header__sub {
+        display: none;
+    }
+
+    .chat-msg {
+        max-width: 92%;
+    }
+
+    .chat-welcome__suggestions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .chat-settings__models {
+        flex-direction: column;
+    }
+
+    .chat-model-btn {
+        text-align: center;
+    }
+}
+
+@media (max-width: 430px) {
+    .chat-layout {
+        padding-bottom: 24px;
+    }
+
+    .chat-header__title {
+        font-size: 17px;
+    }
+
+    .chat-welcome {
+        padding: 16px 8px;
+    }
+
+    .chat-welcome__title {
+        font-size: 18px;
+    }
+
+    .chat-input-wrap {
+        border-radius: 16px;
+    }
+
+    .chat-msg__bubble {
+        padding: 12px 14px;
+        font-size: 13px;
+    }
+
+    .chat-settings {
+        max-height: 220px;
+    }
+}

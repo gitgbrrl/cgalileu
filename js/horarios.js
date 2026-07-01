@@ -1,0 +1,314 @@
+/* =====================================================================
+   Colégio Galileu — Grade de horários
+   ===================================================================== */
+(function () {
+    'use strict';
+
+    var SLOTS = [
+        { start: '07:00', end: '07:50', kind: 'class', num: 1 },
+        { start: '07:50', end: '08:40', kind: 'class', num: 2 },
+        { start: '08:40', end: '09:30', kind: 'class', num: 3 },
+        { start: '09:30', end: '09:50', kind: 'break' },
+        { start: '09:50', end: '10:40', kind: 'class', num: 4 },
+        { start: '10:40', end: '11:30', kind: 'class', num: 5 },
+        { start: '11:30', end: '12:20', kind: 'class', num: 6 }
+    ];
+
+    var DAYS = [
+        {
+            id: 'seg', label: 'Seg',
+            schedule: [
+                { type: 'class', subject: 'História' },
+                { type: 'class', subject: 'Geografia' },
+                { type: 'class', subject: 'História' },
+                { type: 'break' },
+                { type: 'class', subject: 'Redação' },
+                { type: 'class', subject: 'Matemática' },
+                { type: 'class', subject: 'Matemática' }
+            ]
+        },
+        {
+            id: 'ter', label: 'Ter',
+            schedule: [
+                { type: 'class', subject: 'Português' },
+                { type: 'class', subject: 'Português' },
+                { type: 'class', subject: 'Inglês' },
+                { type: 'break' },
+                { type: 'class', subject: 'Geografia' },
+                { type: 'class', subject: 'Biologia' },
+                { type: 'class', subject: 'Ed. Física' }
+            ]
+        },
+        {
+            id: 'qua', label: 'Qua',
+            schedule: [
+                { type: 'class', subject: 'História' },
+                { type: 'class', subject: 'Matemática' },
+                { type: 'class', subject: 'Literatura' },
+                { type: 'break' },
+                { type: 'class', subject: 'Inglês' },
+                { type: 'class', subject: 'Física' },
+                { type: 'class', subject: 'Matemática' }
+            ]
+        },
+        {
+            id: 'qui', label: 'Qui',
+            schedule: [
+                { type: 'class', subject: 'Português' },
+                { type: 'class', subject: 'Inglês' },
+                { type: 'class', subject: 'Geografia' },
+                { type: 'break' },
+                { type: 'class', subject: 'Biologia' },
+                { type: 'class', subject: 'Proj. Flores' },
+                { type: 'class', subject: 'Artes' }
+            ]
+        },
+        {
+            id: 'sex', label: 'Sex',
+            schedule: [
+                { type: 'class', subject: 'Matemática' },
+                { type: 'class', subject: 'Matemática' },
+                { type: 'class', subject: 'Inglês' },
+                { type: 'break' },
+                { type: 'class', subject: 'Química' },
+                { type: 'class', subject: 'Filosofia' },
+                { type: 'class', subject: 'Português' }
+            ]
+        }
+    ];
+
+    var SUBJECT_DOTS = {
+        'História': '#F5A623',
+        'Geografia': '#E84C8A',
+        'Matemática': '#22C55E',
+        'Português': '#F472B6',
+        'Inglês': '#6366F1',
+        'Biologia': '#10B981',
+        'Física': '#8B5CF6',
+        'Química': '#06B6D4',
+        'Literatura': '#EC4899',
+        'Redação': '#7C3AED',
+        'Filosofia': '#64748B',
+        'Artes': '#D946EF',
+        'Ed. Física': '#84CC16',
+        'Proj. Flores': '#14B8A6'
+    };
+
+    var WEEK_ORDER = ['seg', 'ter', 'qua', 'qui', 'sex'];
+
+    function getTodayDayId() {
+        var map = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sab'];
+        return map[new Date().getDay()] || 'seg';
+    }
+
+    function getDefaultDayId() {
+        var today = getTodayDayId();
+        if (today === 'dom' || today === 'sab') return 'seg';
+        return today;
+    }
+
+    function timeToMinutes(time) {
+        var parts = time.split(':');
+        return parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+    }
+
+    function getDotColor(subject) {
+        return SUBJECT_DOTS[subject] || '#3F4FF3';
+    }
+
+    function buildDayRows(day) {
+        var before = [];
+        var after = [];
+        var seenBreak = false;
+
+        day.schedule.forEach(function (item) {
+            if (item.type === 'break') {
+                seenBreak = true;
+                return;
+            }
+            if (seenBreak) after.push(item.subject);
+            else before.push(item.subject);
+        });
+
+        var bi = 0;
+        var ai = 0;
+        var breakIndex = SLOTS.findIndex(function (s) { return s.kind === 'break'; });
+
+        return SLOTS.map(function (slot, index) {
+            if (slot.kind === 'break') {
+                return { slot: slot, type: 'break', label: 'Intervalo' };
+            }
+
+            var subject;
+            if (index < breakIndex) {
+                subject = before[bi] || null;
+                if (subject) bi += 1;
+            } else {
+                subject = after[ai] || null;
+                if (subject) ai += 1;
+            }
+
+            if (!subject) return null;
+
+            return {
+                slot: slot,
+                type: 'class',
+                subject: subject,
+                dot: getDotColor(subject)
+            };
+        }).filter(Boolean);
+    }
+
+    function getDayChainFromToday() {
+        var todayId = getTodayDayId();
+        if (todayId === 'dom' || todayId === 'sab') return WEEK_ORDER.slice();
+        var idx = WEEK_ORDER.indexOf(todayId);
+        return WEEK_ORDER.slice(idx).concat(WEEK_ORDER.slice(0, idx));
+    }
+
+    function getNextClassInfo() {
+        var now = new Date();
+        var cur = now.getHours() * 60 + now.getMinutes();
+        var todayId = getTodayDayId();
+        var chain = getDayChainFromToday();
+
+        for (var d = 0; d < chain.length; d++) {
+            var dayId = chain[d];
+            var day = DAYS.find(function (item) { return item.id === dayId; });
+            if (!day) continue;
+
+            var rows = buildDayRows(day);
+            var isToday = dayId === todayId && todayId !== 'dom' && todayId !== 'sab';
+
+            for (var i = 0; i < rows.length; i++) {
+                var row = rows[i];
+                var start = timeToMinutes(row.slot.start);
+                var end = timeToMinutes(row.slot.end);
+                var title = row.type === 'break' ? 'Intervalo' : row.subject;
+
+                if (isToday && cur >= end) continue;
+
+                if (isToday && cur >= start && cur < end) {
+                    return {
+                        tag: 'Agora',
+                        title: title,
+                        meta: row.slot.start + ' – ' + row.slot.end,
+                        empty: false
+                    };
+                }
+
+                return {
+                    tag: 'Próxima aula',
+                    title: title,
+                    meta: isToday ? row.slot.start : day.label + ' · ' + row.slot.start,
+                    empty: false
+                };
+            }
+        }
+
+        return {
+            tag: 'Sem aulas',
+            title: 'Nenhuma aula agendada',
+            meta: 'Confira a grade completa',
+            empty: true
+        };
+    }
+
+    function isSlotNow(slot, dayId) {
+        if (dayId !== getTodayDayId()) return false;
+        var now = new Date();
+        var cur = now.getHours() * 60 + now.getMinutes();
+        return cur >= timeToMinutes(slot.start) && cur < timeToMinutes(slot.end);
+    }
+
+    function renderRow(row, dayId) {
+        var now = isSlotNow(row.slot, dayId);
+        var cls = 'horario-row';
+        if (row.type === 'break') cls += ' horario-row--break';
+        if (now) cls += ' horario-row--now';
+
+        var dotStyle = row.type === 'break'
+            ? ''
+            : ' style="background:' + row.dot + '"';
+
+        var dotClass = 'horario-row__dot' + (row.type === 'break' ? ' horario-row__dot--break' : '');
+        var name = row.type === 'break' ? 'Intervalo' : row.subject;
+
+        return '<div class="' + cls + '">' +
+            '<time class="horario-row__time">' + row.slot.start + '</time>' +
+            '<div class="horario-row__body">' +
+                '<span class="' + dotClass + '"' + dotStyle + '></span>' +
+                '<span class="horario-row__name">' + name + '</span>' +
+            '</div>' +
+            '</div>';
+    }
+
+    window.GalileuHorarios = {
+        getNextClassInfo: getNextClassInfo
+    };
+
+    var dayTabs = document.getElementById('horarioDays');
+    var dayList = document.getElementById('horarioDayList');
+
+    if (!dayTabs || !dayList) return;
+
+    var activeDayId = getDefaultDayId();
+
+    function renderDayTabs() {
+        dayTabs.innerHTML = DAYS.map(function (day) {
+            var isActive = day.id === activeDayId;
+            return '<button type="button" class="horario-day' +
+                (isActive ? ' horario-day--active' : '') +
+                '" data-day="' + day.id + '" role="tab" aria-selected="' + isActive + '">' +
+                day.label +
+                '</button>';
+        }).join('');
+    }
+
+    function renderDayList(animate) {
+        var day = DAYS.find(function (d) { return d.id === activeDayId; }) || DAYS[0];
+        var rows = buildDayRows(day);
+        dayList.innerHTML = rows.map(function (row) {
+            return renderRow(row, day.id);
+        }).join('');
+
+        if (!animate || (window.GalileuMotion && window.GalileuMotion.reduced)) return;
+
+        dayList.classList.remove('horario-day-list--enter');
+        void dayList.offsetWidth;
+
+        var classRows = dayList.querySelectorAll('.horario-row:not(.horario-row--break)');
+        classRows.forEach(function (row, index) {
+            row.style.animationDelay = (index * 0.055) + 's';
+        });
+
+        dayList.classList.add('horario-day-list--enter');
+
+        window.setTimeout(function () {
+            dayList.classList.remove('horario-day-list--enter');
+            classRows.forEach(function (row) {
+                row.style.animationDelay = '';
+            });
+        }, 520);
+    }
+
+    function setActiveDay(dayId) {
+        if (!DAYS.some(function (d) { return d.id === dayId; })) return;
+        var changed = dayId !== activeDayId;
+        activeDayId = dayId;
+        renderDayTabs();
+        renderDayList(changed);
+    }
+
+    dayTabs.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-day]');
+        if (!btn) return;
+        setActiveDay(btn.dataset.day);
+    });
+
+    renderDayTabs();
+    renderDayList(false);
+    setInterval(function () {
+        renderDayList(false);
+    }, 60000);
+})();

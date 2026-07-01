@@ -1,718 +1,123 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-header-art="geografia">
+<html lang="pt-BR" data-subject="geografia">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Geografia | Resumo Europa · Colégio Galileu</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style"
-        href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&family=Outfit:wght@400;600&display=swap"
-        onload="this.onload=null;this.rel='stylesheet'">
-    <noscript>
-        <link rel="stylesheet"
-            href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&family=Outfit:wght@400;600&display=swap">
-    </noscript>
-    <link rel="stylesheet" href="resumo-shell.css">
-    <style>
-        :root {
-            --accent: #0d9488;
-            --accent-dark: #0f766e;
-            --accent-soft: rgba(13, 148, 136, 0.11);
-            --gold: #d97706;
-            --gold-soft: rgba(245, 158, 11, 0.14);
-        }
-        article.topic table { font-size: 0.92rem; }
-        @media (max-width: 768px) { article.topic table { font-size: 0.82rem; } }
-    </style>
-    <link rel="stylesheet" href="resumo-mobile.css">
-    <script src="resumo-perf.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Resumo — Geografia · Colégio Galileu</title>
+    <link rel="stylesheet" href="resumo-galileu.css">
 </head>
 <body>
-    <div class="back-wrap">
-        <a href="../index.html" class="back-link" aria-label="Voltar ao Colégio Galileu">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M15 18l-6-6 6-6" />
-            </svg>
-            <span>Galileu</span>
-        </a>
-    </div>
+    <a class="resumo-back" href="../index.html" aria-label="Voltar ao Colégio Galileu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        <span>Galileu</span>
+    </a>
 
-    <div id="hl-toolbar" class="hl-toolbar" role="dialog" aria-label="Grifar texto" aria-hidden="true">
-        <span class="hl-toolbar-label">Cor do grifo</span>
-        <div class="hl-swatches" role="group" aria-label="Cores rápidas">
-            <button type="button" class="hl-swatch" data-color="#fff59d" style="background:#fff59d" title="Amarelo" aria-label="Amarelo" aria-checked="true"></button>
-            <button type="button" class="hl-swatch" data-color="#c8e6c9" style="background:#c8e6c9" title="Verde" aria-label="Verde salvia"></button>
-            <button type="button" class="hl-swatch" data-color="#bbdefb" style="background:#bbdefb" title="Azul" aria-label="Azul claro"></button>
-            <button type="button" class="hl-swatch" data-color="#ffcdd2" style="background:#ffcdd2" title="Rosa" aria-label="Rosa"></button>
-            <button type="button" class="hl-swatch" data-color="#ffe0b2" style="background:#ffe0b2" title="Pêssego" aria-label="Pêssego"></button>
-            <button type="button" class="hl-swatch" data-color="#e1bee7" style="background:#e1bee7" title="Lilás" aria-label="Lilás"></button>
-            <label class="visually-hidden" for="hl-color-custom">Cor personalizada</label>
-            <input type="color" id="hl-color-custom" class="hl-color-custom" value="#fff59d" title="Personalizada">
-        </div>
-        <div class="hl-toolbar-actions">
-            <button type="button" class="hl-btn hl-btn--primary" id="hl-apply">Grifar seleção</button>
-            <button type="button" class="hl-btn hl-btn--danger" id="hl-remove" title="Remover grifo deste trecho">Remover</button>
-            <button type="button" class="hl-toolbar-close" id="hl-close" aria-label="Fechar">&times;</button>
-        </div>
-    </div>
-
-    <header class="page-header">
-        <div class="page-header-inner">
-            <div class="page-header-stripe" aria-hidden="true"></div>
-            <div class="page-header-body">
-                <p class="eyebrow">Colégio Galileu · Geografia</p>
-                <h1 class="page-title">Resumo — Europa</h1>
-                <p class="page-lede">Regiões, climas, vegetação, população, UE, Brexit, indústria e climograma — revisão completa do continente europeu.</p>
-                <div class="hero-stats" aria-label="Dados rápidos">
-                    <div class="hero-stat">
-                        <div class="hero-stat__icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-                        </div>
-                        <div><div class="hero-stat__lbl">Tema</div><div class="hero-stat__val">Europa</div></div>
-                    </div>
-                    <div class="hero-stat">
-                        <div class="hero-stat__icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-                        </div>
-                        <div><div class="hero-stat__lbl">Simulado</div><div class="hero-stat__val">8 obj. + 2 disc.</div></div>
-                    </div>
-                    <div class="hero-stat">
-                        <div class="hero-stat__icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83"/><circle cx="12" cy="12" r="3"/></svg>
-                        </div>
-                        <div><div class="hero-stat__lbl">Grifos</div><div class="hero-stat__val">Seleção segura</div></div>
-                    </div>
+    <header class="resumo-hero">
+        <div class="resumo-hero__card">
+            <div class="resumo-hero__content">
+                <p class="resumo-hero__eyebrow"><span class="resumo-hero__emoji">🌎</span> Colégio Galileu · Geografia</p>
+                <h1 class="resumo-hero__title">Resumo — Europa</h1>
+                <p class="resumo-hero__sub">Regiões, climas, população e integração europeia — resumo para a prova.</p>
+                <div class="resumo-hero__meta">
+                    <span class="resumo-meta-chip"><strong>Tema:</strong> Europa</span>
+                    <span class="resumo-meta-chip"><strong>Trimestre:</strong> 2º Trimestre</span>
+                    <span class="resumo-meta-chip"><strong>Matéria:</strong> Geografia</span>
                 </div>
-                <div class="header-actions">
-                    <button type="button" class="btn-primary" onclick="document.getElementById('exercicios-section').scrollIntoView();">Ir para o simulado</button>
-                    <button type="button" class="btn-secondary btn-hl-reset" id="hl-clear-page" title="Apaga todos os grifos salvos neste resumo">Limpar grifos</button>
-                </div>
-                <nav class="toc" aria-label="Nesta página">
-                    <p class="toc-label">Nesta página</p>
-                    <div class="toc-chips">
-                        <a href="#europa-geral">Europa</a>
-                        <a href="#regioes-europa">Regiões</a>
-                        <a href="#climas-europa">Climas</a>
-                        <a href="#vegetacoes-europa">Vegetações</a>
-                        <a href="#relevo-europa">Relevo</a>
-                        <a href="#hidrografia-europa">Hidrografia</a>
-                        <a href="#agricultura-europa">Agricultura</a>
-                        <a href="#envelhecimento-populacao">Envelhecimento</a>
-                        <a href="#migracao-europa">Migração</a>
-                        <a href="#uniao-europeia">União Europeia</a>
-                        <a href="#brexit">Brexit</a>
-                        <a href="#industria-europa">Indústria</a>
-                        <a href="#infraestrutura-transportes">Infraestrutura</a>
-                        <a href="#climograma">Climograma</a>
-                        <a href="#resumao-decora-isso">Resumão</a>
-                        <a href="#exercicios-section">Simulado</a>
-                    </div>
-                </nav>
             </div>
-            <div class="page-header-visual"></div>
         </div>
     </header>
 
-    <main class="layout-wide">
-        <div class="articles-flow" id="hl-root">
-<article class="topic" id="europa-geral">
-            <div class="topic-inner">
-                <div class="topic-head">
-                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
-                    <div class="topic-head-meta">
-                        <span class="topic-tag">🌍 Geral</span>
-                        <h2>Europa</h2>
-                    </div>
-                </div>
-                
-                <ul>
-                    <li>2º menor continente do mundo.</li>
-                    <li>Localizada no <strong>Hemisfério Norte</strong>.</li>
-                    <li>Cerca de <strong>50 países</strong>.</li>
-                    <li>Alto <strong>IDH</strong>, economia desenvolvida, forte indústria e tecnologia.</li>
-                </ul>
-            </div>
-        </article>
+    <div class="resumo-layout">
+        <nav class="resumo-nav" aria-label="Nesta página">
+            <p class="resumo-nav__label">Nesta página</p>
+            <ul class="resumo-nav__list">
+                        <li><a href="#introducao">Visão geral</a></li>
+                        <li><a href="#conceitos">Ideias principais</a></li>
+                        <li><a href="#topicos">Conteúdos da prova</a></li>
+                        <li><a href="#resumao">Revisão rápida</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+            </ul>
+        </nav>
 
-<article class="topic" id="regioes-europa">
-            <div class="topic-inner">
-                <div class="topic-head">
-                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
-                    <div class="topic-head-meta">
-                        <span class="topic-tag">🗺️ Regiões</span>
-                        <h2>Regiões da Europa</h2>
+        <div class="resumo-content">
+                <article class="resumo-section" id="introducao">
+                    <header class="resumo-section__head">
+                        <div class="resumo-section__icon" aria-hidden="true">📋</div>
+                        <div>
+                            <span class="resumo-section__tag">Introdução</span>
+                            <h2 class="resumo-section__title">Visão geral</h2>
+                        </div>
+                    </header>
+                    <div class="resumo-section__body">
+                        <div class="resumo-placeholder">
+                            <div class="resumo-placeholder__icon">📝</div>
+                            <p>Conteúdo em breve — adicione textos, listas e tabelas aqui.</p>
+                        </div>
                     </div>
-                </div>
-                
-                <div style="overflow-x:auto">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Região</th>
-                            <th>Características</th>
-                            <th>Clima</th>
-                            <th>Relevo</th>
-                            <th>Hidrografia</th>
-                            <th>Vegetação</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><strong>Setentrional (Norte)</strong></td>
-                            <td>Alta qualidade de vida, pouca população</td>
-                            <td>Polar, Subpolar e Temperado Frio</td>
-                            <td>Montanhas e fiordes</td>
-                            <td>Lagos, rios curtos e fiordes</td>
-                            <td>Tundra e Taiga</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Ocidental (Oeste)</strong></td>
-                            <td>Mais industrializada e rica</td>
-                            <td>Temperado Oceânico</td>
-                            <td>Planícies e colinas</td>
-                            <td>Reno e Sena</td>
-                            <td>Floresta Temperada</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Oriental (Leste)</strong></td>
-                            <td>Agricultura, mineração e economia em crescimento</td>
-                            <td>Temperado Continental</td>
-                            <td>Grandes planícies</td>
-                            <td>Volga e Danúbio</td>
-                            <td>Estepes e Florestas</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Meridional (Sul)</strong></td>
-                            <td>Turismo e agricultura mediterrânea</td>
-                            <td>Mediterrâneo</td>
-                            <td>Montanhas e planaltos</td>
-                            <td>Mar Mediterrâneo e rios menores</td>
-                            <td>Vegetação Mediterrânea</td>
-                        </tr>
-                    </tbody>
-                </table>
-                </div>
-            </div>
-        </article>
+                </article>
 
-<article class="topic" id="climas-europa">
-            <div class="topic-inner">
-                <div class="topic-head">
-                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
-                    <div class="topic-head-meta">
-                        <span class="topic-tag">🌦️ Clima</span>
-                        <h2>Climas</h2>
+                <article class="resumo-section" id="conceitos">
+                    <header class="resumo-section__head">
+                        <div class="resumo-section__icon" aria-hidden="true">💡</div>
+                        <div>
+                            <span class="resumo-section__tag">Conceitos</span>
+                            <h2 class="resumo-section__title">Ideias principais</h2>
+                        </div>
+                    </header>
+                    <div class="resumo-section__body">
+                        <div class="resumo-placeholder">
+                            <div class="resumo-placeholder__icon">📝</div>
+                            <p>Conteúdo em breve — adicione textos, listas e tabelas aqui.</p>
+                        </div>
                     </div>
-                </div>
-                
-                <ul>
-                    <li><strong>Polar:</strong> muito frio o ano todo.</li>
-                    <li><strong>Subpolar:</strong> frio intenso.</li>
-                    <li><strong>Temperado Oceânico:</strong> chuva frequente, verão ameno e inverno suave.</li>
-                    <li><strong>Temperado Continental:</strong> verão quente e inverno rigoroso.</li>
-                    <li><strong>Mediterrâneo:</strong> verão quente e seco, inverno chuvoso.</li>
-                </ul>
-            </div>
-        </article>
+                </article>
 
-<article class="topic" id="vegetacoes-europa">
-            <div class="topic-inner">
-                <div class="topic-head">
-                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
-                    <div class="topic-head-meta">
-                        <span class="topic-tag">🌳 Vegetação</span>
-                        <h2>Vegetações</h2>
+                <article class="resumo-section" id="topicos">
+                    <header class="resumo-section__head">
+                        <div class="resumo-section__icon" aria-hidden="true">📌</div>
+                        <div>
+                            <span class="resumo-section__tag">Tópicos</span>
+                            <h2 class="resumo-section__title">Conteúdos da prova</h2>
+                        </div>
+                    </header>
+                    <div class="resumo-section__body">
+                        <div class="resumo-placeholder">
+                            <div class="resumo-placeholder__icon">📝</div>
+                            <p>Conteúdo em breve — adicione textos, listas e tabelas aqui.</p>
+                        </div>
                     </div>
-                </div>
-                
-                <ul>
-                    <li><strong>Tundra:</strong> musgos e líquens → clima polar.</li>
-                    <li><strong>Taiga:</strong> coníferas → clima frio.</li>
-                    <li><strong>Floresta Temperada:</strong> folhas largas → clima temperado.</li>
-                    <li><strong>Estepe:</strong> gramíneas → clima continental.</li>
-                    <li><strong>Vegetação Mediterrânea:</strong> oliveiras e arbustos → clima mediterrâneo.</li>
-                </ul>
-            </div>
-        </article>
+                </article>
 
-<article class="topic" id="relevo-europa">
-            <div class="topic-inner">
-                <div class="topic-head">
-                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
-                    <div class="topic-head-meta">
-                        <span class="topic-tag">⛰️ Relevo</span>
-                        <h2>Relevo</h2>
+                <article class="resumo-section" id="resumao">
+                    <header class="resumo-section__head">
+                        <div class="resumo-section__icon" aria-hidden="true">⚡</div>
+                        <div>
+                            <span class="resumo-section__tag">Resumão</span>
+                            <h2 class="resumo-section__title">Revisão rápida</h2>
+                        </div>
+                    </header>
+                    <div class="resumo-section__body">
+                        <div class="resumo-placeholder">
+                            <div class="resumo-placeholder__icon">📝</div>
+                            <p>Conteúdo em breve — adicione textos, listas e tabelas aqui.</p>
+                        </div>
                     </div>
-                </div>
-                
-                <ul>
-                    <li>Planícies, planaltos e montanhas.</li>
-                    <li>Destaques: <strong>Alpes</strong>, <strong>Pireneus</strong> e <strong>Cárpatos</strong>.</li>
-                </ul>
-            </div>
-        </article>
+                </article>
 
-<article class="topic" id="hidrografia-europa">
-            <div class="topic-inner">
-                <div class="topic-head">
-                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
-                    <div class="topic-head-meta">
-                        <span class="topic-tag">💧 Hidrografia</span>
-                        <h2>Hidrografia</h2>
-                    </div>
+            <section class="resumo-quiz" id="quiz">
+                <div class="resumo-quiz__icon" aria-hidden="true">✅</div>
+                <h2 class="resumo-quiz__title">Quiz de revisão</h2>
+                <p class="resumo-quiz__sub">Exercícios e questões para testar o que você estudou neste resumo.</p>
+                <div class="resumo-placeholder">
+                    <div class="resumo-placeholder__icon">🚧</div>
+                    <p>Quiz em breve — adicione questões objetivas e discursivas aqui.</p>
                 </div>
-                
-                <p>Principais rios: <strong>Reno</strong>, <strong>Danúbio</strong>, <strong>Sena</strong> e <strong>Volga</strong>.</p>
-                <p><strong>Funções:</strong> transporte, energia, irrigação e abastecimento.</p>
-            </div>
-        </article>
-
-<article class="topic" id="agricultura-europa">
-            <div class="topic-inner">
-                <div class="topic-head">
-                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
-                    <div class="topic-head-meta">
-                        <span class="topic-tag">🚜 Agricultura</span>
-                        <h2>Agricultura</h2>
-                    </div>
-                </div>
-                
-                <ul>
-                    <li>Moderna, mecanizada e produtiva.</li>
-                    <li>Principais produtos: trigo, uva, batata e azeitona.</li>
-                </ul>
-            </div>
-        </article>
-
-<article class="topic" id="envelhecimento-populacao">
-            <div class="topic-inner">
-                <div class="topic-head">
-                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
-                    <div class="topic-head-meta">
-                        <span class="topic-tag">👴 População</span>
-                        <h2>Envelhecimento da População</h2>
-                    </div>
-                </div>
-                
-                <p><strong>Causas:</strong> baixa natalidade e alta expectativa de vida.</p>
-                <p><strong>Consequências:</strong> menos jovens, falta de mão de obra e maior gasto com aposentadorias.</p>
-                <h3>Pirâmide Etária</h3>
-                <ul>
-                    <li>Base estreita = poucos nascimentos.</li>
-                    <li>Topo largo = muitos idosos.</li>
-                </ul>
-            </div>
-        </article>
-
-<article class="topic" id="migracao-europa">
-            <div class="topic-inner">
-                <div class="topic-head">
-                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
-                    <div class="topic-head-meta">
-                        <span class="topic-tag">🌎 Migração</span>
-                        <h2>Migração</h2>
-                    </div>
-                </div>
-                
-                <p><strong>Motivos:</strong> emprego, segurança e qualidade de vida.</p>
-                <p><strong>Origem:</strong> África, Oriente Médio, Ásia e América Latina.</p>
-                <p><strong>Problemas:</strong> xenofobia e integração cultural.</p>
-            </div>
-        </article>
-
-<article class="topic" id="uniao-europeia">
-            <div class="topic-inner">
-                <div class="topic-head">
-                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
-                    <div class="topic-head-meta">
-                        <span class="topic-tag">🇪🇺 Política</span>
-                        <h2>União Europeia (UE)</h2>
-                    </div>
-                </div>
-                
-                <p>Bloco econômico que promove livre circulação, comércio e cooperação.</p>
-                <blockquote><p>Nem todos os países europeus fazem parte da UE.</p></blockquote>
-            </div>
-        </article>
-
-<article class="topic" id="brexit">
-            <div class="topic-inner">
-                <div class="topic-head">
-                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
-                    <div class="topic-head-meta">
-                        <span class="topic-tag">🇬🇧 Política</span>
-                        <h2>Brexit</h2>
-                    </div>
-                </div>
-                
-                <p>Saída do <strong>Reino Unido</strong> da UE (<strong>2020</strong>).</p>
-                <p><strong>Consequências:</strong> mudanças no comércio, fronteiras e circulação de pessoas.</p>
-            </div>
-        </article>
-
-<article class="topic" id="industria-europa">
-            <div class="topic-inner">
-                <div class="topic-head">
-                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
-                    <div class="topic-head-meta">
-                        <span class="topic-tag">🏭 Economia</span>
-                        <h2>Indústria</h2>
-                    </div>
-                </div>
-                
-                <p>Setores: automóveis, química, tecnologia, farmacêutica e máquinas.</p>
-                <p>Destaque: <strong>Alemanha</strong>, <strong>França</strong> e <strong>Itália</strong>.</p>
-            </div>
-        </article>
-
-<article class="topic" id="infraestrutura-transportes">
-            <div class="topic-inner">
-                <div class="topic-head">
-                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
-                    <div class="topic-head-meta">
-                        <span class="topic-tag">🚄 Infraestrutura</span>
-                        <h2>Infraestrutura e Transportes</h2>
-                    </div>
-                </div>
-                
-                <ul>
-                    <li><strong>Portos:</strong> Rotterdam e Hamburgo.</li>
-                    <li><strong>Ferrovias:</strong> TGV e Eurostar.</li>
-                    <li>Aeroportos modernos.</li>
-                    <li>Rodovias integradas.</li>
-                </ul>
-            </div>
-        </article>
-
-<article class="topic" id="climograma">
-            <div class="topic-inner">
-                <div class="topic-head">
-                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
-                    <div class="topic-head-meta">
-                        <span class="topic-tag">📈 Climograma</span>
-                        <h2>Como analisar um Climograma</h2>
-                    </div>
-                </div>
-                
-                <ul>
-                    <li><strong>Linha = Temperatura</strong></li>
-                    <li><strong>Barras = Chuva</strong></li>
-                </ul>
-                <h3>Identificação rápida</h3>
-                <ul>
-                    <li>Chuva o ano todo → Temperado Oceânico.</li>
-                    <li>Verão seco → Mediterrâneo.</li>
-                    <li>Muito frio → Polar.</li>
-                    <li>Grande amplitude térmica → Continental.</li>
-                </ul>
-            </div>
-        </article>
-
-<article class="topic topic--gold" id="resumao-decora-isso">
-            <div class="topic-inner">
-                <div class="topic-head">
-                    <div class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
-                    <div class="topic-head-meta">
-                        <span class="topic-tag topic-tag--inverse">🎯 Resumão</span>
-                        <h2 style="color:white;border-bottom-color:rgba(255,255,255,0.2)">Resumão (decora isso)</h2>
-                    </div>
-                </div>
-                
-                <ul style="font-size:1.05rem;font-weight:600">
-                    <li><strong>Setentrional</strong> = Norte = frio, tundra, taiga e fiordes.</li>
-                    <li><strong>Ocidental</strong> = Oeste = indústria forte e clima oceânico.</li>
-                    <li><strong>Oriental</strong> = Leste = agricultura, planícies e clima continental.</li>
-                    <li><strong>Meridional</strong> = Sul = turismo e clima mediterrâneo.</li>
-                    <li><strong>Agricultura</strong> = moderna e mecanizada.</li>
-                    <li><strong>Europa</strong> = população envelhecida.</li>
-                    <li><strong>UE</strong> = bloco econômico europeu.</li>
-                    <li><strong>Brexit</strong> = Reino Unido saiu da UE (2020).</li>
-                    <li><strong>Indústria e infraestrutura</strong> = muito desenvolvidas.</li>
-                    <li><strong>Climograma:</strong> linha = temperatura | barras = chuva.</li>
-                </ul>
-            </div>
-        </article>
-
-        <section id="exercicios-section">
-            <div class="quiz-head"><h2>Simulado — Europa</h2><p>8 questões objetivas e 2 discursivas. Finalize para ver o gabarito comentado.</p></div>
-            <form id="quiz-form">
-                <div id="questions-container"></div>
-                <button type="button" class="btn-submit" id="btn-finalizar" onclick="submitQuiz()">Finalizar Simulado e Ver Pontuação</button>
-            </form>
-            <div id="result-container">
-                <div class="score-circle" id="score-circle">0%</div>
-                <h3 class="result-message" id="result-message">Mensagem</h3>
-                <p id="result-details" style="color: var(--text-light); font-size: 1.1rem; margin-bottom: 0.5rem;">Você acertou X de 8 questões objetivas.</p>
-                <p id="open-details" style="font-weight: 600; color: var(--primary-dark); margin-bottom: 2rem;"></p>
-                <button type="button" class="btn-jump" onclick="location.reload()" style="background-color: var(--primary); color: white;">Refazer o Simulado</button>
-            </div>
-        </section>
+            </section>
         </div>
-    </main>
+    </div>
 
-    <script src="resumo-hl.js" defer></script>
-    <script>
-        // --- SIMULADO: 8 objetivas + 2 discursivas — Europa ---
-        const questionsData = [
-            {
-                type: 'mcq',
-                q: 'A Europa Setentrional (Norte) é caracterizada principalmente por:',
-                options: [
-                    'a) Clima mediterrâneo e turismo.',
-                    'b) Clima frio, fiordes e vegetação de taiga.',
-                    'c) Grandes desertos e clima árido.',
-                    'd) Predomínio de agricultura tropical.'
-                ],
-                answer: 1,
-                rationale: 'O Norte europeu tem clima frio (polar/subpolar), relevo com fiordes e vegetação de tundra e taiga.'
-            },
-            {
-                type: 'mcq',
-                q: 'A Europa Ocidental se destaca por:',
-                options: [
-                    'a) Economia baseada apenas na agricultura.',
-                    'b) Grande desenvolvimento industrial e tecnológico.',
-                    'c) Clima polar durante todo o ano.',
-                    'd) Baixa qualidade de vida.'
-                ],
-                answer: 1,
-                rationale: 'A Europa Ocidental é a região mais industrializada e rica do continente, com alta qualidade de vida.'
-            },
-            {
-                type: 'mcq',
-                q: 'A vegetação típica da Europa Meridional é:',
-                options: [
-                    'a) Taiga.',
-                    'b) Tundra.',
-                    'c) Vegetação mediterrânea.',
-                    'd) Estepe.'
-                ],
-                answer: 2,
-                rationale: 'O Sul europeu tem clima mediterrâneo, com oliveiras, arbustos e vegetação mediterrânea.'
-            },
-            {
-                type: 'mcq',
-                q: 'Qual alternativa representa corretamente um climograma de clima mediterrâneo?',
-                options: [
-                    'a) Chuvas durante todo o ano e temperaturas baixas.',
-                    'b) Verão quente e seco, inverno chuvoso.',
-                    'c) Muito frio durante o ano inteiro.',
-                    'd) Grande quantidade de neve o ano todo.'
-                ],
-                answer: 1,
-                rationale: 'No clima mediterrâneo, o verão é quente e seco e o inverno é chuvoso — padrão visível no climograma.'
-            },
-            {
-                type: 'mcq',
-                q: 'Sobre a União Europeia (UE), assinale a correta:',
-                options: [
-                    'a) Todos os países da Europa fazem parte da UE.',
-                    'b) É um bloco econômico que facilita o comércio e a circulação de pessoas.',
-                    'c) Foi criada apenas para proteger o meio ambiente.',
-                    'd) Não possui moeda própria em nenhum país.'
-                ],
-                answer: 1,
-                rationale: 'A UE é um bloco de cooperação econômica e política, mas nem todos os países europeus fazem parte dela.'
-            },
-            {
-                type: 'mcq',
-                q: 'O envelhecimento da população europeia ocorre principalmente devido:',
-                options: [
-                    'a) À alta taxa de natalidade.',
-                    'b) À baixa expectativa de vida.',
-                    'c) À baixa natalidade e alta expectativa de vida.',
-                    'd) Ao aumento da população infantil.'
-                ],
-                answer: 2,
-                rationale: 'Poucos nascimentos (base estreita na pirâmide) e maior longevidade (topo largo) envelhecem a população europeia.'
-            },
-            {
-                type: 'mcq',
-                q: 'Sobre o Brexit, marque a alternativa correta:',
-                options: [
-                    'a) Foi a entrada do Reino Unido na União Europeia.',
-                    'b) Foi a saída do Reino Unido da União Europeia.',
-                    'c) Foi a criação do euro.',
-                    'd) Foi a união política entre Reino Unido e França.'
-                ],
-                answer: 1,
-                rationale: 'Brexit = saída do Reino Unido da UE, oficializada em 2020.'
-            },
-            {
-                type: 'mcq',
-                q: '<strong>(Pegadinha)</strong> Observe as afirmações:<br><br>I. A Europa possui uma infraestrutura de transportes muito desenvolvida.<br>II. Todos os países europeus utilizam o euro.<br>III. A Europa recebe muitos imigrantes em busca de melhores condições de vida.<br><br>Assinale a alternativa correta:',
-                options: [
-                    'a) Apenas I.',
-                    'b) Apenas II.',
-                    'c) Apenas I e III.',
-                    'd) I, II e III.'
-                ],
-                answer: 2,
-                rationale: 'I e III estão corretas. A afirmação II é falsa: nem todos os países europeus usam o euro nem fazem parte da UE (ex.: Reino Unido, Noruega e Suíça).'
-            },
-            {
-                type: 'open',
-                q: 'Explique <strong>como analisar um climograma</strong> e diga o que representam <strong>a linha e as barras</strong>.',
-                keywords: ['temperatura', 'linha', 'barras', 'chuva', 'precipita', 'clima', 'ano', 'varia'],
-                minMatch: 2,
-                rationale: 'A linha representa a temperatura. As barras representam a precipitação (chuva). Para identificar o clima, observa-se a variação da temperatura e a distribuição das chuvas ao longo do ano.'
-            },
-            {
-                type: 'open',
-                q: 'Compare as quatro regiões da Europa (<strong>Setentrional, Ocidental, Oriental e Meridional</strong>), destacando <strong>uma característica principal, o clima e uma atividade econômica</strong> de cada uma.',
-                keywords: ['setentrional', 'ocidental', 'oriental', 'meridional', 'clima', 'taiga', 'industrial', 'agricultura', 'turismo', 'mediterr'],
-                minMatch: 3,
-                rationale: '<strong>Setentrional:</strong> clima frio; taiga/tundra; pesca, petróleo e energia hidrelétrica. <strong>Ocidental:</strong> clima temperado oceânico; forte industrialização e tecnologia. <strong>Oriental:</strong> clima temperado continental; agricultura e mineração. <strong>Meridional:</strong> clima mediterrâneo; turismo e agricultura mediterrânea (uva, oliveira).'
-            }
-        ];
-
-        const container = document.getElementById('questions-container');
-
-        function selectOption(qIndex, optIndex) {
-            if (document.getElementById('btn-finalizar').style.display === 'none') return;
-            for (let i = 0; i < 4; i++) {
-                const lbl = document.getElementById(`label-${qIndex}-${i}`);
-                if (lbl) lbl.classList.remove('selected');
-            }
-            const selected = document.getElementById(`label-${qIndex}-${optIndex}`);
-            if (selected) selected.classList.add('selected');
-        }
-
-        function validateOpenAnswer(userText, keywords, minMatch) {
-            if (!userText || userText.trim().length < 5) return false;
-            const normalize = str => str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-            const normalizedText = normalize(userText);
-            let matches = 0;
-            keywords.forEach(kw => {
-                if (normalizedText.includes(normalize(kw))) matches++;
-            });
-            return matches >= minMatch;
-        }
-
-        (window.galileuWhenQuizVisible || function (fn) { fn(); })(function () {
-            questionsData.forEach((q, index) => {
-                const card = document.createElement('div');
-                card.className = 'question-card';
-                card.id = `qcard-${index}`;
-
-                if (q.type === 'mcq') {
-                    const optionsHtml = q.options.map((opt, i) => `
-                        <label class="option-label" id="label-${index}-${i}">
-                            <input type="radio" class="option-input" name="q${index}" value="${i}" onchange="selectOption(${index}, ${i})">
-                            <span>${opt}</span>
-                        </label>
-                    `).join('');
-                    const label = index === 7 ? 'Questão 8 (Pegadinha)' : `Questão ${index + 1} (Objetiva)`;
-                    card.innerHTML = `
-                        <span class="q-number">${label}</span>
-                        <div class="q-text">${q.q}</div>
-                        <div class="options-grid">${optionsHtml}</div>
-                    `;
-                } else {
-                    card.innerHTML = `
-                        <span class="q-number" style="color: var(--secondary)">Questão ${index + 1} (Discursiva)</span>
-                        <div class="q-text">${q.q}</div>
-                        <textarea class="open-textarea" id="open-input-${index}" placeholder="Digite sua resposta..."></textarea>
-                        <div class="open-feedback" id="open-feedback-${index}"></div>
-                    `;
-                }
-                container.appendChild(card);
-            });
-        });
-
-        function submitQuiz() {
-            let closedScore = 0;
-            let openScore = 0;
-            let totalClosed = 0;
-            let totalOpen = 0;
-
-            questionsData.forEach((q, index) => {
-                const card = document.getElementById(`qcard-${index}`);
-
-                if (q.type === 'mcq') {
-                    totalClosed++;
-                    const radios = document.getElementsByName(`q${index}`);
-                    let selectedValue = -1;
-                    for (let i = 0; i < radios.length; i++) {
-                        if (radios[i].checked) { selectedValue = parseInt(radios[i].value, 10); break; }
-                    }
-                    for (let i = 0; i < radios.length; i++) radios[i].disabled = true;
-                    for (let i = 0; i < 4; i++) {
-                        const lbl = document.getElementById(`label-${index}-${i}`);
-                        if (lbl) lbl.classList.remove('selected', 'correct', 'wrong');
-                    }
-                    if (selectedValue !== -1) {
-                        if (selectedValue === q.answer) {
-                            closedScore++;
-                            document.getElementById(`label-${index}-${selectedValue}`).classList.add('correct');
-                            card.style.borderColor = 'var(--success)';
-                        } else {
-                            document.getElementById(`label-${index}-${selectedValue}`).classList.add('wrong');
-                            document.getElementById(`label-${index}-${q.answer}`).classList.add('correct');
-                            card.style.borderColor = 'var(--error)';
-                        }
-                    } else {
-                        document.getElementById(`label-${index}-${q.answer}`).classList.add('correct');
-                        card.style.borderColor = 'var(--error)';
-                    }
-                    let rationaleDiv = document.getElementById(`rationale-${index}`);
-                    if (!rationaleDiv) {
-                        rationaleDiv = document.createElement('div');
-                        rationaleDiv.id = `rationale-${index}`;
-                        rationaleDiv.className = 'rationale-box';
-                        card.appendChild(rationaleDiv);
-                    }
-                    rationaleDiv.innerHTML = `<strong>Gabarito:</strong> ${q.rationale}`;
-                    rationaleDiv.style.display = 'block';
-                } else {
-                    totalOpen++;
-                    const userInput = document.getElementById(`open-input-${index}`);
-                    const feedbackDiv = document.getElementById(`open-feedback-${index}`);
-                    const isCoherent = validateOpenAnswer(userInput.value, q.keywords, q.minMatch);
-                    userInput.disabled = true;
-                    feedbackDiv.classList.remove('coherent', 'incoherent');
-                    if (isCoherent) {
-                        openScore++;
-                        feedbackDiv.innerHTML = '✔️ <strong>Resposta coerente!</strong><br><br><strong>Gabarito esperado:</strong> ' + q.rationale;
-                        feedbackDiv.classList.add('coherent');
-                        card.style.borderColor = 'var(--success)';
-                    } else {
-                        feedbackDiv.innerHTML = '❌ <strong>Resposta incompleta.</strong><br>Revise os conceitos-chave do resumo.<br><br><strong>Gabarito esperado:</strong> ' + q.rationale;
-                        feedbackDiv.classList.add('incoherent');
-                        card.style.borderColor = 'var(--error)';
-                    }
-                }
-            });
-
-            const percentage = Math.round((closedScore / totalClosed) * 100);
-            const resultContainer = document.getElementById('result-container');
-            const scoreCircle = document.getElementById('score-circle');
-            const resultMsg = document.getElementById('result-message');
-            const resultDetails = document.getElementById('result-details');
-            const openDetails = document.getElementById('open-details');
-
-            scoreCircle.innerText = `${percentage}%`;
-            if (percentage >= 85) {
-                resultMsg.innerText = 'Excelente! Domínio total da Europa! 🌍';
-                scoreCircle.style.borderColor = 'var(--success)';
-                scoreCircle.style.color = 'var(--success)';
-            } else if (percentage >= 60) {
-                resultMsg.innerText = 'Muito bom! Leia os gabaritos para ajustar os detalhes.';
-                scoreCircle.style.borderColor = 'var(--secondary)';
-                scoreCircle.style.color = 'var(--secondary)';
-            } else {
-                resultMsg.innerText = 'Revise o resumão e tente de novo!';
-                scoreCircle.style.borderColor = 'var(--error)';
-                scoreCircle.style.color = 'var(--error)';
-            }
-            resultDetails.innerHTML = `Você acertou <strong>${closedScore}</strong> de ${totalClosed} questões objetivas.`;
-            openDetails.innerHTML = `Suas respostas discursivas tiveram coerência em <strong>${openScore} de ${totalOpen}</strong> questões.`;
-            document.getElementById('btn-finalizar').style.display = 'none';
-            resultContainer.style.display = 'block';
-            setTimeout(() => resultContainer.scrollIntoView({ behavior: 'smooth', block: 'center' }), 100);
-        }
-    </script>
+    <footer class="resumo-footer">
+        <p>Colégio Galileu · Resumo de <strong>Geografia</strong> · <a href="../index.html">Voltar ao portal</a></p>
+    </footer>
 </body>
 </html>

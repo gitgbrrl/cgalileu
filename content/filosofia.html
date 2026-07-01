@@ -1,910 +1,123 @@
 <!DOCTYPE html>
-
-<html lang="pt-BR" data-header-art="filosofia">
-
+<html lang="pt-BR" data-subject="filosofia">
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-
-    <title>Filosofia | Resumo e Quiz · Colégio Galileu</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style"
-        href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&family=Outfit:wght@400;600&display=swap"
-        onload="this.onload=null;this.rel='stylesheet'">
-    <noscript>
-        <link rel="stylesheet"
-            href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&family=Outfit:wght@400;600&display=swap">
-    </noscript>
-<link rel="stylesheet" href="resumo-shell.css">
-    <style>
-/* === Tema da página === */
-
-:root {
-
-            --accent: #6d28d9;
-
-            --accent-dark: #5b21b6;
-
-            --accent-soft: rgba(109, 40, 217, 0.11);
-
-            --gold: #a16207;
-
-            --gold-soft: rgba(161, 98, 7, 0.14);
-
-        }
-</style>
-
-    <link rel="stylesheet" href="resumo-mobile.css">
-    <script src="resumo-perf.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Resumo — Filosofia · Colégio Galileu</title>
+    <link rel="stylesheet" href="resumo-galileu.css">
 </head>
-
 <body>
-
-
-
-    <div class="back-wrap">
-
-        <a href="../index.html" class="back-link" aria-label="Voltar ao Colégio Galileu">
-
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-
-                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
-
-                aria-hidden="true">
-
-                <path d="M15 18l-6-6 6-6" />
-
-            </svg>
-
-            <span>Galileu</span>
-
-        </a>
-
-    </div>
-
-
-
-
-
-    <div id="hl-toolbar" class="hl-toolbar" role="dialog" aria-label="Grifar texto" aria-hidden="true">
-
-        <span class="hl-toolbar-label">Cor do grifo</span>
-
-        <div class="hl-swatches" role="group" aria-label="Cores rápidas">
-
-            <button type="button" class="hl-swatch" data-color="#fff59d" style="background:#fff59d" title="Amarelo"
-
-                aria-label="Amarelo" aria-checked="true"></button>
-
-            <button type="button" class="hl-swatch" data-color="#c8e6c9" style="background:#c8e6c9" title="Verde"
-
-                aria-label="Verde salvia"></button>
-
-            <button type="button" class="hl-swatch" data-color="#bbdefb" style="background:#bbdefb" title="Azul"
-
-                aria-label="Azul claro"></button>
-
-            <button type="button" class="hl-swatch" data-color="#ffcdd2" style="background:#ffcdd2" title="Rosa"
-
-                aria-label="Rosa"></button>
-
-            <button type="button" class="hl-swatch" data-color="#ffe0b2" style="background:#ffe0b2" title="Pêssego"
-
-                aria-label="Pêssego"></button>
-
-            <button type="button" class="hl-swatch" data-color="#e1bee7" style="background:#e1bee7" title="Lilás"
-
-                aria-label="Lilás"></button>
-
-            <label class="visually-hidden" for="hl-color-custom">Cor personalizada</label>
-
-            <input type="color" id="hl-color-custom" class="hl-color-custom" value="#fff59d" title="Personalizada">
-
-        </div>
-
-        <div class="hl-toolbar-actions">
-
-            <button type="button" class="hl-btn hl-btn--primary" id="hl-apply">Grifar seleção</button>
-
-            <button type="button" class="hl-btn hl-btn--danger" id="hl-remove" title="Remover grifo deste trecho">Remover</button>
-
-            <button type="button" class="hl-toolbar-close" id="hl-close" aria-label="Fechar">&times;</button>
-
-        </div>
-
-    </div>
-
-
-
-    <header class="page-header">
-
-        <div class="page-header-inner">
-
-            <div class="page-header-stripe" aria-hidden="true"></div>
-
-            <div class="page-header-body">
-
-                <p class="eyebrow">Colégio Galileu · Filosofia</p>
-
-                <h1 class="page-title">Roteiro de estudo: Filosofia</h1>
-
-                <p class="page-lede">Resumo completo dos Capítulos 1 e 2 + Quiz com 50 questões para você gabaritar sua prova.</p>
-
-                <div class="hero-stats" aria-label="Dados rápidos">
-
-                    <div class="hero-stat">
-
-                        <div class="hero-stat__icon" aria-hidden="true">
-
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-
-                        </div>
-
-                        <div><div class="hero-stat__lbl">Organização</div><div class="hero-stat__val">Por seções</div></div>
-
-                    </div>
-
-                    <div class="hero-stat">
-
-                        <div class="hero-stat__icon" aria-hidden="true">
-
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-
-                        </div>
-
-                        <div><div class="hero-stat__lbl">Quiz</div><div class="hero-stat__val">Ao final</div></div>
-
-                    </div>
-
-                    <div class="hero-stat">
-
-                        <div class="hero-stat__icon" aria-hidden="true">
-
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83"/><circle cx="12" cy="12" r="3"/></svg>
-
-                        </div>
-
-                        <div><div class="hero-stat__lbl">Grifos</div><div class="hero-stat__val">Seleção segura</div></div>
-
-                    </div>
-
+    <a class="resumo-back" href="../index.html" aria-label="Voltar ao Colégio Galileu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        <span>Galileu</span>
+    </a>
+
+    <header class="resumo-hero">
+        <div class="resumo-hero__card">
+            <div class="resumo-hero__content">
+                <p class="resumo-hero__eyebrow"><span class="resumo-hero__emoji">🧠</span> Colégio Galileu · Filosofia</p>
+                <h1 class="resumo-hero__title">Resumo — Ética e política</h1>
+                <p class="resumo-hero__sub">Correntes filosóficas, conceitos e autores para revisão.</p>
+                <div class="resumo-hero__meta">
+                    <span class="resumo-meta-chip"><strong>Tema:</strong> Ética e política</span>
+                    <span class="resumo-meta-chip"><strong>Trimestre:</strong> 2º Trimestre</span>
+                    <span class="resumo-meta-chip"><strong>Matéria:</strong> Filosofia</span>
                 </div>
-
-                <div class="header-actions">
-
-                    <button type="button" class="btn-primary" onclick="document.getElementById('exercicios-section').scrollIntoView();">
-
-                        Ir para o quiz
-
-                    </button>
-
-                    <button type="button" class="btn-secondary btn-hl-reset" id="hl-clear-page" title="Apaga todos os grifos salvos neste resumo">
-
-                        Limpar grifos
-
-                    </button>
-
-                </div>
-
-                <nav class="toc" aria-label="Nesta página">
-
-                    <p class="toc-label">Nesta página</p>
-
-                    <div class="toc-chips">
-
-                        <a href="#a-busca-pelo-conhecimento">A Busca pelo Conhecimento</a>
-
-                        <a href="#o-conhecimento-e-o-mundo">O Conhecimento e o Mundo</a>
-
-                        <a href="#exercicios-section">Quiz</a>
-
-                    </div>
-
-                </nav>
-
             </div>
-
-            <div class="page-header-visual"></div>
-
         </div>
-
     </header>
 
+    <div class="resumo-layout">
+        <nav class="resumo-nav" aria-label="Nesta página">
+            <p class="resumo-nav__label">Nesta página</p>
+            <ul class="resumo-nav__list">
+                        <li><a href="#introducao">Visão geral</a></li>
+                        <li><a href="#conceitos">Ideias principais</a></li>
+                        <li><a href="#topicos">Conteúdos da prova</a></li>
+                        <li><a href="#resumao">Revisão rápida</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+            </ul>
+        </nav>
 
-
-    <main class="layout-wide">
-
-        <div class="articles-flow" id="hl-root">
-
-
-
-
-
-        <!-- RESUMO CAPITULO 1 -->
-
-                <article class="topic" id="a-busca-pelo-conhecimento">
-
-            <div class="topic-inner">
-
-                <div class="topic-head">
-
-                    <div class="topic-icon" aria-hidden="true">
-
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-
-                            stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
-
+        <div class="resumo-content">
+                <article class="resumo-section" id="introducao">
+                    <header class="resumo-section__head">
+                        <div class="resumo-section__icon" aria-hidden="true">📋</div>
+                        <div>
+                            <span class="resumo-section__tag">Introdução</span>
+                            <h2 class="resumo-section__title">Visão geral</h2>
+                        </div>
+                    </header>
+                    <div class="resumo-section__body">
+                        <div class="resumo-placeholder">
+                            <div class="resumo-placeholder__icon">📝</div>
+                            <p>Conteúdo em breve — adicione textos, listas e tabelas aqui.</p>
+                        </div>
                     </div>
+                </article>
 
-                    <div class="topic-head-meta">
-
-                        <span class="topic-tag">Capítulo 1</span>
-
-                        <h2>A Busca pelo Conhecimento</h2>
-
+                <article class="resumo-section" id="conceitos">
+                    <header class="resumo-section__head">
+                        <div class="resumo-section__icon" aria-hidden="true">💡</div>
+                        <div>
+                            <span class="resumo-section__tag">Conceitos</span>
+                            <h2 class="resumo-section__title">Ideias principais</h2>
+                        </div>
+                    </header>
+                    <div class="resumo-section__body">
+                        <div class="resumo-placeholder">
+                            <div class="resumo-placeholder__icon">📝</div>
+                            <p>Conteúdo em breve — adicione textos, listas e tabelas aqui.</p>
+                        </div>
                     </div>
+                </article>
 
+                <article class="resumo-section" id="topicos">
+                    <header class="resumo-section__head">
+                        <div class="resumo-section__icon" aria-hidden="true">📌</div>
+                        <div>
+                            <span class="resumo-section__tag">Tópicos</span>
+                            <h2 class="resumo-section__title">Conteúdos da prova</h2>
+                        </div>
+                    </header>
+                    <div class="resumo-section__body">
+                        <div class="resumo-placeholder">
+                            <div class="resumo-placeholder__icon">📝</div>
+                            <p>Conteúdo em breve — adicione textos, listas e tabelas aqui.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="resumo-section" id="resumao">
+                    <header class="resumo-section__head">
+                        <div class="resumo-section__icon" aria-hidden="true">⚡</div>
+                        <div>
+                            <span class="resumo-section__tag">Resumão</span>
+                            <h2 class="resumo-section__title">Revisão rápida</h2>
+                        </div>
+                    </header>
+                    <div class="resumo-section__body">
+                        <div class="resumo-placeholder">
+                            <div class="resumo-placeholder__icon">📝</div>
+                            <p>Conteúdo em breve — adicione textos, listas e tabelas aqui.</p>
+                        </div>
+                    </div>
+                </article>
+
+            <section class="resumo-quiz" id="quiz">
+                <div class="resumo-quiz__icon" aria-hidden="true">✅</div>
+                <h2 class="resumo-quiz__title">Quiz de revisão</h2>
+                <p class="resumo-quiz__sub">Exercícios e questões para testar o que você estudou neste resumo.</p>
+                <div class="resumo-placeholder">
+                    <div class="resumo-placeholder__icon">🚧</div>
+                    <p>Quiz em breve — adicione questões objetivas e discursivas aqui.</p>
                 </div>
-
-
-
-<h3>Por que nós buscamos saber as coisas?</h3>
-
-            <p>Você já parou para pensar por que nós, humanos, somos tão curiosos? Diferente de uma árvore ou de uma
-
-                pedra, nós queremos entender como o universo funciona, de onde viemos e o que somos. Essa "busca pelo
-
-                conhecimento" não é apenas um capricho; é uma <strong>necessidade humana profunda</strong>. Assim como
-
-                precisamos comer, dormir e beber água para manter nosso corpo vivo, precisamos conhecer o mundo para dar
-
-                sentido à nossa existência.</p>
-
-
-
-            <div class="highlight-box">
-
-                "O homem busca conhecer não porque isso sempre vai dar dinheiro ou ter uma utilidade prática imediata,
-
-                mas simplesmente porque somos seres racionais e precisamos saber."
-
-            </div>
-
-
-
-            <h3>As formas de entender o mundo: Imaginação e Mito</h3>
-
-            <p>Muito antes da ciência e da razão metódica, as pessoas já tentavam explicar o mundo através da
-
-                <strong>imaginação</strong>. A imaginação é uma força poderosa que nos permite criar realidades,
-
-                projetar o futuro e dar formas ao invisível. Foi através dela que nasceram os <strong>Mitos</strong>.
-
-            </p>
-
-            <p>O poeta grego <strong>Hesíodo</strong> (aprox. 800 a.C.) escreveu a <strong>Teogonia</strong>
-
-                ("Nascimento dos deuses"). Através de histórias míticas, ele usava a imaginação para tentar explicar a
-
-                origem do universo e dos fenômenos naturais (chuva, raios, estações do ano). O mito não é apenas uma
-
-                "mentira", mas sim uma verdade simbólica que dava sentido e organização para as sociedades antigas.</p>
-
-
-
-            <h3>Manifestações Artísticas</h3>
-
-            <p>Além do mito, a <strong>Arte (manifestações artísticas)</strong> é outra forma riquíssima de conhecer e
-
-                expressar a realidade. O artista traduz o mundo não através de equações matemáticas, mas através da
-
-                intuição, da estética, dos sentimentos e, novamente, da imaginação. Pinturas, músicas e poemas são
-
-                janelas que nos mostram como o ser humano enxerga o mundo e a si mesmo.</p>
-
-
-
-            <h3>Senso Comum vs. Razão</h3>
-
-            <p>Com o tempo, desenvolvemos maneiras diferentes de lidar com a realidade:</p>
-
-            <ul>
-
-                <li><strong>Senso Comum:</strong> É o conhecimento do dia a dia. É prático, passado de geração em
-
-                    geração (tradição, costumes, crendices). Não exige provas e não questiona o "porquê" profundo das
-
-                    coisas (Ex: "Chá de boldo é bom pro estômago"). É útil, mas muitas vezes raso, acrítico e cheio de
-
-                    preconceitos.</li>
-
-                <li><strong>Razão:</strong> É a capacidade humana de pensar de forma lógica, analítica e metódica.
-
-                    Diferente da imaginação que cria livremente, a razão busca fundamentos, provas e conexões coerentes.
-
-                    É a base da Filosofia e da Ciência moderna, que não se contentam com as aparências do senso comum e
-
-                    buscam investigar a verdadeira essência da realidade.</li>
-
-            </ul>
-
-
-
-            <h3>O Ser Humano x Os Animais: Natureza e Cultura</h3>
-
-            <p><strong>Aristóteles</strong> nos definiu como <em>"Zoon Logikon"</em> (animal racional). Nossa essência é
-
-                pensar, guiados pela razão.</p>
-
-            <p>Já <strong>Blaise Pascal</strong> (séc. XVII) dizia que o homem é um <strong>"caniço pensante"</strong>.
-
-                Nosso corpo é frágil, a natureza pode nos destruir facilmente. Mas a nossa grande força é o pensamento.
-
-                Os animais agem 100% pelos instintos. O ser humano, porém, é uma síntese de:</p>
-
-            <ul>
-
-                <li><strong>Natureza:</strong> Nosso corpo e necessidades físicas biológicas.</li>
-
-                <li><strong>Cultura:</strong> Nossa capacidade racional de criar o que não existe na natureza. A cultura
-
-                    é tudo que o homem constrói material e simbolicamente (linguagem, leis, tecnologia).</li>
-
-            </ul>
-
-            </div>
-
-        </article>
-
-
-
-        <!-- RESUMO CAPITULO 2 -->
-
-                <article class="topic" id="o-conhecimento-e-o-mundo">
-
-            <div class="topic-inner">
-
-                <div class="topic-head">
-
-                    <div class="topic-icon" aria-hidden="true">
-
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-
-                            stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
-
-                    </div>
-
-                    <div class="topic-head-meta">
-
-                        <span class="topic-tag">Capítulo 2</span>
-
-                        <h2>O Conhecimento e o Mundo</h2>
-
-                    </div>
-
-                </div>
-
-
-
-<h3>O que é o Conhecimento?</h3>
-
-            <p>O conhecimento é uma relação entre o <strong>Sujeito Cognoscente</strong> (você, quem estuda/percebe) e o
-
-                <strong>Objeto Cognoscível</strong> (aquilo que está sendo estudado/percebido). Ele ocorre quando o
-
-                sujeito consegue formar na mente uma representação exata do objeto.
-
-            </p>
-
-            <p>Lembre-se do exemplo de <em>O Pequeno Príncipe</em>: O menino desenha uma jiboia engolindo um elefante,
-
-                mas os adultos veem um chapéu. Isso nos alerta que nossa percepção e nossos sentidos podem falhar ao
-
-                tentar representar o objeto real.</p>
-
-
-
-            <h3>Doxa vs. Episteme</h3>
-
-            <ul>
-
-                <li><strong>Doxa (Opinião):</strong> O famoso "Eu acho". Conhecimento semelhante ao <em>Senso
-
-                        Comum</em>. É raso, superficial, sem método e muitas vezes enganoso.</li>
-
-                <li><strong>Episteme (Ciência/Verdade):</strong> O "Eu tenho certeza" fundamentado. É o conhecimento
-
-                    metódico, seguro e refletido. (Ex: o diagnóstico preciso de um médico baseia-se em episteme, não em
-
-                    doxa).</li>
-
-            </ul>
-
-
-
-            <div class="info-box">
-
-                <h4>O que é a Verdade?</h4>
-
-                <p>Na filosofia clássica, a verdade é definida como a "adequação do intelecto à realidade" (o que eu
-
-                    penso corresponde perfeitamente ao que existe fora da minha mente).</p>
-
-                <ul style="margin-top: 10px; margin-bottom: 0;">
-
-                    <li><strong>Parmênides:</strong> Defendia seguir a Via da Verdade (Episteme) e fugir das opiniões
-
-                        enganosas.</li>
-
-                    <li><strong>Platão:</strong> Acreditava que o mundo físico era ilusório. A essência verdadeira das
-
-                        coisas estava apenas no <em>Mundo Inteligível (Mundo das Ideias)</em>.</li>
-
-                    <li><strong>Aristóteles:</strong> Discordava de seu mestre. Para ele, a verdade se encontra nas
-
-                        coisas deste mundo material. O falso, para ele, seria afirmar sobre algo o que ele não é.</li>
-
-                </ul>
-
-            </div>
-
-
-
-            <h3>Dogmatismo vs. Ceticismo</h3>
-
-            <p>Diante da busca pela verdade, as pessoas e os pensadores podem assumir posturas bem diferentes:</p>
-
-            <ul>
-
-                <li><strong>Dogmatismo:</strong> É a postura de quem acredita possuir verdades absolutas, definitivas e
-
-                    inquestionáveis. O indivíduo dogmático não aceita críticas e não reflete sobre suas próprias
-
-                    crenças. Na filosofia e na ciência, o dogmatismo exagerado impede o avanço do conhecimento.</li>
-
-                <li><strong>Ceticismo:</strong> O exato oposto. Fundada por <strong>Pirro de Élida</strong>, esta
-
-                    corrente duvida que o ser humano, com seus sentidos limitados, possa alcançar a Verdade Absoluta com
-
-                    total certeza. O cético mantém uma atitude constante de dúvida e questionamento.</li>
-
-            </ul>
-
-
-
-            <h3>Juízo de Fato e Juízo de Valor</h3>
-
-            <p>Sempre que expressamos um conhecimento ou uma afirmação sobre o mundo, emitimos um "Juízo" (um
-
-                julgamento). A filosofia divide esses juízos em duas grandes categorias:</p>
-
-            <ul>
-
-                <li><strong>Juízo de Fato:</strong> É uma afirmação descritiva e objetiva. Diz apenas como a realidade
-
-                    <strong>é</strong>, sem julgar se é bom ou ruim. <br><em>Exemplo: "A água ferve a 100 graus Celsius"
-
-                        ou "Está chovendo agora".</em>
-
-                </li>
-
-                <li><strong>Juízo de Valor:</strong> É uma afirmação normativa, avaliativa e subjetiva. Expressa nossa
-
-                    visão sobre como as coisas <strong>deveriam ser</strong>, baseada em nossa cultura, moral ou gosto
-
-                    estético (o que é certo/errado, bonito/feio, justo/injusto). <br><em>Exemplo: "O dia chuvoso é muito
-
-                        triste" ou "Mentir é errado".</em></li>
-
-            </ul>
-
-            </div>
-
-        </article>
-
-
-
-        <!-- QUIZ SECTION -->
-
-        <section id="exercicios-section">
-
-            <div class="quiz-head">
-
-                <h2>Quiz para a prova</h2>
-
-                <p>Responda às 50 questões abaixo para testar seu domínio sobre o conteúdo.</p>
-
-            </div>
-
-
-
-            <form id="quiz-form">
-
-                <div id="questions-container">
-
-                    <!-- Questions will be injected here by JS -->
-
-                </div>
-
-                <button type="button" class="btn-submit" onclick="submitQuiz()">Finalizar e Ver Nota</button>
-
-            </form>
-
-
-
-            <div id="result-container">
-
-                <div class="score-circle" id="score-circle">0%</div>
-
-                <h3 class="result-message" id="result-message">Mensagem</h3>
-
-                <p id="result-details">Você acertou X de Y questões.</p>
-
-                <button type="button" class="btn-jump" style="margin-top: 1.5rem;" onclick="location.reload()">Tentar
-
-                    Novamente</button>
-
-            </div>
-
-        </section>
-
-
-
-    
-
+            </section>
         </div>
-
-    </main>
-
-
-
-    <script src="resumo-hl.js" defer></script>
-
-
-
-<script>
-
-        // Data for the 50 questions
-
-        const questionsData = [
-
-            { q: "Qual é a necessidade exclusiva dos seres humanos segundo o Capítulo 1?", options: ["Dormir bastante", "Buscar o conhecimento", "Voar e correr", "Caçar animais"], answer: 1 },
-
-            { q: "O que o ser humano usa para entender o mundo, o universo e a si mesmo?", options: ["Apenas o instinto", "A racionalidade e o conhecimento", "A força bruta", "A velocidade"], answer: 1 },
-
-            { q: "Quem foi o poeta grego que explicou a origem dos deuses através da mitologia?", options: ["Sócrates", "Aristóteles", "Hesíodo", "Platão"], answer: 2 },
-
-            { q: "Qual é o nome da obra de Hesíodo que explica a origem dos deuses?", options: ["A República", "Teogonia", "O Banquete", "Metafísica"], answer: 1 },
-
-            { q: "O que significa a palavra 'Teogonia'?", options: ["Nascimento ou origem dos deuses", "Fim do mundo", "Guerra dos deuses", "Conhecimento absoluto"], answer: 0 },
-
-            { q: "Como o mito tentava explicar a origem do universo e dos fenômenos naturais?", options: ["Apenas com equações matemáticas", "Através de histórias míticas, símbolos e da imaginação", "Ignorando completamente a natureza", "Através de laboratórios de física"], answer: 1 },
-
-            { q: "De acordo com o texto, a vontade de conhecer é:", options: ["Uma invenção moderna", "Uma necessidade humana como comer e beber", "Algo inútil", "Um hobby passageiro"], answer: 1 },
-
-            { q: "Por que grandes nações investem bilhões para conhecer o espaço?", options: ["Para morar em outros planetas imediatamente", "Porque somos seres racionais e buscamos conhecer", "Para gastar dinheiro à toa", "Para esconder tecnologias"], answer: 1 },
-
-            { q: "Qual filósofo disse que o homem é um 'Zoon Logikon'?", options: ["Aristóteles", "Pascal", "Pirro", "Parmênides"], answer: 0 },
-
-            { q: "O que significa a expressão 'Zoon Logikon'?", options: ["Animal forte", "Animal racional", "Ser mitológico", "Deus vivo"], answer: 1 },
-
-            { q: "Qual filósofo francês afirmou que o homem é um 'caniço pensante'?", options: ["René Descartes", "Jean-Paul Sartre", "Blaise Pascal", "Voltaire"], answer: 2 },
-
-            { q: "Na frase de Pascal, o que representa o 'caniço'?", options: ["A força extrema do homem", "A fragilidade humana diante da natureza", "A imortalidade", "A velocidade humana"], answer: 1 },
-
-            { q: "Qual é a grande vantagem do ser humano sobre o Universo, segundo Pascal?", options: ["Sua força física", "Seu tamanho", "O fato de que o homem pensa e tem consciência", "Sua visão apurada"], answer: 2 },
-
-            { q: "Ao contrário dos seres humanos, como os animais agem?", options: ["Livres e criativos", "Determinados por sua natureza e instintos", "Racionalmente", "Eles criam cultura"], answer: 1 },
-
-            { q: "O que permite ao ser humano superar suas limitações naturais (como não ter asas ou garras)?", options: ["A racionalidade, criando ferramentas e tecnologias", "A magia", "A evolução biológica rápida", "O tamanho do cérebro apenas"], answer: 0 },
-
-            { q: "O ser humano é definido no texto como uma síntese de duas coisas. Quais são?", options: ["Corpo e alma", "Fogo e água", "Natureza e Cultura", "Doxa e Episteme"], answer: 2 },
-
-            { q: "O que representa a 'Natureza' no ser humano?", options: ["O pensamento abstrato", "Conjunto de características biológicas e instintos herdados", "As roupas que usamos", "Os livros que lemos"], answer: 1 },
-
-            { q: "O que representa a 'Cultura' no ser humano?", options: ["Capacidade humana de pensar, transformar o mundo e criar o que precisa", "Apenas as danças folclóricas", "O clima onde vive", "A cor dos olhos"], answer: 0 },
-
-            { q: "Por que o ser humano é considerado livre em relação aos seus instintos?", options: ["Porque não sente fome", "Porque não tem instintos", "Porque pode administrar, racionalizar e controlar seus instintos", "Porque vive isolado"], answer: 2 },
-
-            { q: "Qual é a diferença básica entre Imaginação e Razão citada no texto?", options: ["A razão cria ilusões e a imaginação busca a ciência", "A imaginação cria realidades e formas de modo livre, enquanto a razão busca fundamentos e provas lógicas", "Ambas são exatamente a mesma coisa e têm a mesma função", "Os animais possuem razão e os humanos apenas imaginação"], answer: 1 },
-
-            { q: "O ser humano já nasce com a cultura pronta?", options: ["Sim, está no DNA", "Não, ele se torna humano pelo processo de socialização", "Sim, já nasce falando", "Não, mas aprende sozinho sem ninguém"], answer: 1 },
-
-            { q: "Se um bebê humano fosse criado por animais longe da sociedade, ele...", options: ["Falaria várias línguas", "Não desenvolveria a linguagem simbólica nem comportamentos humanos", "Andaria perfeitamente sobre duas pernas e faria fogo", "Se tornaria um filósofo"], answer: 1 },
-
-            { q: "O que caracteriza o 'Senso Comum'?", options: ["Conhecimento prático do dia a dia, passado por tradição e sem exigência de provas rigorosas", "Conhecimento científico altamente rigoroso e testado", "Uma teoria filosófica criada na Grécia Antiga", "Conhecimento restrito apenas aos professores e cientistas"], answer: 0 },
-
-            { q: "No processo do conhecimento, quem é o 'sujeito cognoscente'?", options: ["Aquele que formula a ideia e busca conhecer", "A coisa que está sendo estudada", "O professor de filosofia", "O livro"], answer: 0 },
-
-            { q: "No processo do conhecimento, o que é o 'objeto cognoscível'?", options: ["Aquele que estuda", "O objeto de investigação, aquilo que se quer conhecer", "Apenas objetos inanimados", "O cérebro humano"], answer: 1 },
-
-            { q: "O conhecimento é visto como:", options: ["Uma ilusão", "A representação mental ou retrato do objeto na mente do sujeito", "Um processo físico", "Uma invenção inútil"], answer: 1 },
-
-            { q: "Qual livro infantil é citado para mostrar diferentes visões de um mesmo objeto?", options: ["Alice no País das Maravilhas", "Peter Pan", "O Pequeno Príncipe", "Cinderela"], answer: 2 },
-
-            { q: "No livro citado, o que o desenho representava para a criança?", options: ["Um chapéu", "Uma jiboia digerindo um elefante", "Uma montanha", "Uma nuvem"], answer: 1 },
-
-            { q: "O que os adultos achavam que era o desenho no Pequeno Príncipe?", options: ["Uma cobra", "Um chapéu", "Um elefante", "Uma pedra"], answer: 1 },
-
-            { q: "Como a Arte se diferencia da Ciência na forma de expressar a realidade?", options: ["A Arte usa apenas o método científico rígido", "A Arte traduz o mundo através da intuição, da estética, dos sentimentos e da imaginação", "A Arte não expressa a realidade, apenas a Ciência faz isso", "A Arte e a Ciência usam as mesmas equações para explicar o mundo"], answer: 1 },
-
-            { q: "O que é a 'Razão' na busca pelo conhecimento moderno?", options: ["Capacidade de pensar de forma lógica, analítica e metódica, buscando provas", "O hábito de acreditar em tudo sem questionar", "A mesma coisa que o Senso Comum", "A criação de contos e mitos antigos"], answer: 0 },
-
-            { q: "Como é o conhecimento baseado na 'Doxa'?", options: ["Seguro e provado", "Metodológico", "Acrítico, superficial, baseado no 'eu acho'", "Exclusivo dos cientistas"], answer: 2 },
-
-            { q: "Qual termo grego é utilizado para designar Ciência ou Conhecimento Verdadeiro?", options: ["Doxa", "Episteme", "Sofia", "Logos"], answer: 1 },
-
-            { q: "Qual é a característica principal da 'Episteme'?", options: ["É um conhecimento sobre o qual não há dúvida ou incerteza", "Baseia-se no achismo", "Muda o tempo todo", "É feito sem método"], answer: 0 },
-
-            { q: "O que significa ter uma postura de 'Dogmatismo'?", options: ["Duvidar de tudo o que os outros dizem", "Acreditar possuir verdades absolutas, definitivas e inquestionáveis", "Pesquisar constantemente para mudar de opinião", "Acreditar que a verdade não existe"], answer: 1 },
-
-            { q: "Como a Filosofia define classicamente a 'Verdade'?", options: ["A opinião da maioria", "Aquilo que a ciência não consegue explicar", "A adequação (correspondência) do intelecto à realidade", "Qualquer ideia na mente"], answer: 2 },
-
-            { q: "Quem foi Parmênides de Eleia?", options: ["Filósofo que dividiu o caminho entre a Via da Opinião e a Via da Verdade", "Autor do Pequeno Príncipe", "O criador da NASA", "O primeiro cético"], answer: 0 },
-
-            { q: "Para Parmênides, o homem deve se dedicar a quê?", options: ["À Doxa", "À Via da Verdade e não se enganar com falsas opiniões", "A inventar mitos", "Às ciências exatas"], answer: 1 },
-
-            { q: "Segundo Platão, onde se encontra a verdadeira essência das coisas?", options: ["No mundo sensível", "No fundo do mar", "Na forma inteligível (Mundo das Ideias)", "Nas opiniões"], answer: 2 },
-
-            { q: "Por que Platão achava que o mundo sensível (físico) não trazia a verdade?", options: ["Porque é marcado pela mutabilidade e pelo engano", "Porque não existe", "Porque é perfeito demais", "Porque as ideias mudam"], answer: 0 },
-
-            { q: "Onde Aristóteles buscava a essência ou verdade dos seres?", options: ["No mundo inteligível de Platão", "Na própria realidade dos seres, no mundo material", "Apenas no pensamento", "No mundo dos deuses"], answer: 1 },
-
-            { q: "Para Aristóteles, o que é o 'Falso'?", options: ["Dizer do que é que é", "Dizer do que é que não é, ou do que não é que é", "Dizer a verdade", "Falar bonito"], answer: 1 },
-
-            { q: "Qual das alternativas abaixo é um exemplo de 'Juízo de Fato'?", options: ["Está chovendo muito forte lá fora agora", "O dia chuvoso é deprimente e muito triste", "Essa música é a melhor do ano", "Mentir é o pior dos defeitos humanos"], answer: 0 },
-
-            { q: "O que é o 'Ceticismo'?", options: ["A crença de que a verdade é fácil de achar", "Corrente filosófica que questiona a possibilidade humana de alcançar a verdade com certeza absoluta", "A certeza de tudo", "A opinião popular"], answer: 1 },
-
-            { q: "Quem é o pensador grego criador do Ceticismo?", options: ["Pirro de Élida", "Parmênides", "Platão", "Pascal"], answer: 0 },
-
-            { q: "Qual é a atitude de um cético frente a uma suposta verdade?", options: ["Aceita imediatamente", "Duvida que possamos ter certeza absoluta sobre ela", "Transforma em mito", "Ignora"], answer: 1 },
-
-            { q: "Por que o dogmatismo exagerado é considerado um problema para a ciência?", options: ["Porque ele impede o avanço do conhecimento ao não permitir questionamentos", "Porque ele faz as pessoas estudarem demais", "Porque ele gera muita dúvida nas pessoas", "Porque os dogmáticos mudam de ideia o tempo todo"], answer: 0 },
-
-            { q: "O que define um 'Juízo de Fato'?", options: ["Uma afirmação que julga se algo é bom, ruim, feio ou bonito", "Uma afirmação descritiva e objetiva, que diz apenas como a realidade é", "Uma mentira contada de propósito", "Uma opinião puramente baseada no gosto pessoal"], answer: 1 },
-
-            { q: "O que define um 'Juízo de Valor'?", options: ["Uma constatação científica comprovada em laboratório", "Uma descrição exata do peso e altura de um objeto", "Uma afirmação normativa e subjetiva, que expressa como as coisas deveriam ser (bom/mau, certo/errado)", "Uma equação matemática sem solução"], answer: 2 },
-
-            { q: "Qual das alternativas abaixo é um exemplo clássico de 'Juízo de Valor'?", options: ["A água entra em ebulição aos 100°C", "O Brasil está localizado na América do Sul", "O céu está nublado hoje", "A atitude daquele juiz foi completamente injusta e imoral"], answer: 3 }
-
-        ];
-
-
-
-        const container = document.getElementById('questions-container');
-
-
-
-        // Render Questions
-
-        (window.galileuWhenQuizVisible || function (fn) { fn(); })(function () {
-questionsData.forEach((q, index) => {
-
-            const questionHTML = `
-
-                <div class="question-card" id="qcard-${index}">
-
-                    <span class="q-number">Questão ${index + 1} de 50</span>
-
-                    <div class="q-text">${q.q}</div>
-
-                    <div class="options-grid">
-
-                        ${q.options.map((opt, i) => `
-
-                            <label class="option-label" id="label-${index}-${i}">
-
-                                <input type="radio" class="option-input" name="q${index}" value="${i}" onchange="selectOption(${index}, ${i})">
-
-                                <span>${opt}</span>
-
-                            </label>
-
-                        `).join('')}
-
-                    </div>
-
-                </div>
-
-            `;
-
-            container.innerHTML += questionHTML;
-
-        });
-});// Handle visual selection highlight
-
-        function selectOption(qIndex, optIndex) {
-
-            // Remove selected class from all options in this question
-
-            for (let i = 0; i < 4; i++) {
-
-                const label = document.getElementById(`label-${qIndex}-${i}`);
-
-                if (label) label.classList.remove('selected');
-
-            }
-
-            // Add to the clicked one
-
-            document.getElementById(`label-${qIndex}-${optIndex}`).classList.add('selected');
-
-        }
-
-
-
-        // Submit and Grade
-
-        function submitQuiz() {
-
-            let score = 0;
-
-            const total = questionsData.length;
-
-
-
-            questionsData.forEach((q, index) => {
-
-                const radios = document.getElementsByName(`q${index}`);
-
-                let selectedValue = -1;
-
-
-
-                // Find selected radio
-
-                for (let i = 0; i < radios.length; i++) {
-
-                    if (radios[i].checked) {
-
-                        selectedValue = parseInt(radios[i].value);
-
-                        break;
-
-                    }
-
-                }
-
-
-
-                // Reset all classes
-
-                for (let i = 0; i < 4; i++) {
-
-                    const lbl = document.getElementById(`label-${index}-${i}`);
-
-                    if (lbl) {
-
-                        lbl.classList.remove('selected', 'correct', 'wrong');
-
-                    }
-
-                }
-
-
-
-                // Check answer and style
-
-                if (selectedValue !== -1) {
-
-                    if (selectedValue === q.answer) {
-
-                        score++;
-
-                        document.getElementById(`label-${index}-${selectedValue}`).classList.add('correct');
-
-                        document.getElementById(`qcard-${index}`).style.borderColor = 'var(--success)';
-
-                    } else {
-
-                        document.getElementById(`label-${index}-${selectedValue}`).classList.add('wrong');
-
-                        // highlight the correct one as well so the user learns
-
-                        document.getElementById(`label-${index}-${q.answer}`).classList.add('correct');
-
-                        document.getElementById(`qcard-${index}`).style.borderColor = 'var(--error)';
-
-                    }
-
-                } else {
-
-                    // if left blank, show the correct one
-
-                    document.getElementById(`label-${index}-${q.answer}`).classList.add('correct');
-
-                    document.getElementById(`qcard-${index}`).style.borderColor = 'var(--error)';
-
-                }
-
-            });
-
-
-
-            // Show results
-
-            const percentage = Math.round((score / total) * 100);
-
-            const resultContainer = document.getElementById('result-container');
-
-            const scoreCircle = document.getElementById('score-circle');
-
-            const resultMsg = document.getElementById('result-message');
-
-            const resultDetails = document.getElementById('result-details');
-
-
-
-            scoreCircle.innerText = `${percentage}%`;
-
-
-
-            if (percentage === 100) {
-
-                resultMsg.innerText = "Perfeito! Você gabaritou!";
-
-                resultMsg.style.color = "var(--success)";
-
-                scoreCircle.style.borderColor = "var(--success)";
-
-                scoreCircle.style.color = "var(--success)";
-
-            } else if (percentage >= 80) {
-
-                resultMsg.innerText = "Excelente trabalho!";
-
-            } else if (percentage >= 60) {
-
-                resultMsg.innerText = "Muito bom! Mas você pode revisar alguns pontos.";
-
-                scoreCircle.style.borderColor = "var(--secondary)";
-
-                scoreCircle.style.color = "var(--secondary)";
-
-            } else {
-
-                resultMsg.innerText = "Não desanime! Revise o resumo e tente novamente.";
-
-                scoreCircle.style.borderColor = "var(--error)";
-
-                scoreCircle.style.color = "var(--error)";
-
-            }
-
-
-
-            resultDetails.innerHTML = `Você acertou <strong>${score}</strong> de ${total} questões.`;
-
-
-
-            // Hide the submit button and show the result block
-
-            document.querySelector('.btn-submit').style.display = 'none';
-
-            resultContainer.style.display = 'block';
-
-
-
-            // Scroll down to the result slowly
-
-            setTimeout(() => {
-
-                resultContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
-
-            }, 100);
-
-        }
-
-    </script>
-
-
-
+    </div>
+
+    <footer class="resumo-footer">
+        <p>Colégio Galileu · Resumo de <strong>Filosofia</strong> · <a href="../index.html">Voltar ao portal</a></p>
+    </footer>
 </body>
-
 </html>
-

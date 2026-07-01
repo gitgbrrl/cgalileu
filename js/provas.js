@@ -1,0 +1,224 @@
+/* =====================================================================
+   Colégio Galileu — Status dinâmico das provas (hoje, amanhã, passou…)
+   ===================================================================== */
+(function () {
+    'use strict';
+
+    var PROVA_MODS = ['prova--hoje', 'prova--amanha', 'prova--breve', 'prova--realizada'];
+
+    function parseDate(str) {
+        if (!str) return null;
+        var parts = str.split('-');
+        return new Date(
+            parseInt(parts[0], 10),
+            parseInt(parts[1], 10) - 1,
+            parseInt(parts[2], 10)
+        );
+    }
+
+    function startOfDay(date) {
+        return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+    }
+
+    function dayDiff(target, now) {
+        return Math.round((startOfDay(target) - startOfDay(now)) / 86400000);
+    }
+
+    function getWhenInfo(date, now) {
+        var diff = dayDiff(date, now);
+
+        if (diff < 0) {
+            return {
+                status: 'realizadas',
+                badgeText: 'Passou',
+                badgeClass: 'badge badge--realizada',
+                provaClass: 'prova--realizada',
+                npClass: '',
+                diff: diff
+            };
+        }
+        if (diff === 0) {
+            return {
+                status: 'proximas',
+                badgeText: 'Hoje',
+                badgeClass: 'badge badge--hoje',
+                provaClass: 'prova--hoje',
+                npClass: 'np-item--hoje',
+                diff: diff
+            };
+        }
+        if (diff === 1) {
+            return {
+                status: 'proximas',
+                badgeText: 'Amanhã',
+                badgeClass: 'badge badge--amanha',
+                provaClass: 'prova--amanha',
+                npClass: 'np-item--amanha',
+                diff: diff
+            };
+        }
+        return {
+            status: 'proximas',
+            badgeText: 'Em breve',
+            badgeClass: 'badge badge--breve',
+            provaClass: 'prova--breve',
+            npClass: 'np-item--breve',
+            diff: diff
+        };
+    }
+
+    function updateProvaEl(el, now) {
+        var date = parseDate(el.dataset.date);
+        if (!date) return;
+
+        var info = getWhenInfo(date, now);
+        el.dataset.status = info.status;
+
+        PROVA_MODS.forEach(function (cls) { el.classList.remove(cls); });
+        el.classList.add(info.provaClass);
+
+        var badge = el.querySelector('.prova__status .badge');
+        if (badge) {
+            badge.className = info.badgeClass;
+            badge.textContent = info.badgeText;
+        }
+    }
+
+    function updateStats(now) {
+        var all = document.querySelectorAll('.prova');
+        var proximas = 0;
+        var realizadas = 0;
+        var hoje = 0;
+
+        all.forEach(function (el) {
+            if (el.dataset.status === 'proximas') proximas++;
+            if (el.dataset.status === 'realizadas') realizadas++;
+
+            var date = parseDate(el.dataset.date);
+            if (date && dayDiff(date, now) === 0) hoje++;
+        });
+
+        var view = document.querySelector('[data-view="provas"]');
+        if (!view) return;
+
+        var nums = view.querySelectorAll('.stats .stat__num');
+        if (nums[0]) nums[0].textContent = all.length;
+        if (nums[1]) nums[1].textContent = proximas;
+        if (nums[2]) nums[2].textContent = realizadas;
+        if (nums[3]) nums[3].textContent = hoje;
+    }
+
+    function updateHomePanel(now) {
+        var list = document.querySelector('.np-list');
+        if (!list) return;
+
+        var upcoming = Array.from(document.querySelectorAll('.prova'))
+            .map(function (el) {
+                if (el.dataset.status !== 'proximas') return null;
+
+                var date = parseDate(el.dataset.date);
+                if (!date || dayDiff(date, now) < 0) return null;
+
+                var info = getWhenInfo(date, now);
+                var dayEl = el.querySelector('.prova__day');
+                var monthEl = el.querySelector('.prova__month');
+                var nameEl = el.querySelector('.prova__name');
+                var trimEl = el.querySelector('.prova__trimester');
+                var emojiEl = el.querySelector('.prova__emoji');
+
+                return {
+                    date: date,
+                    day: dayEl ? dayEl.textContent.trim() : '',
+                    month: monthEl ? monthEl.textContent.trim() : '',
+                    subject: (emojiEl ? emojiEl.textContent + ' ' : '') +
+                        (nameEl ? nameEl.textContent.trim() : ''),
+                    trimester: trimEl ? trimEl.textContent.trim() : '',
+                    info: info
+                };
+            })
+            .filter(Boolean)
+            .sort(function (a, b) { return a.date - b.date; })
+            .slice(0, 5);
+
+        if (!upcoming.length) {
+            list.innerHTML = '<p class="np-list__empty" style="color:var(--text-sec);font-size:14px;padding:8px 0;">Nenhuma prova próxima.</p>';
+            return;
+        }
+
+        list.innerHTML = upcoming.map(function (item) {
+            var cls = 'np-item' + (item.info.npClass ? ' ' + item.info.npClass : '');
+            return '<div class="' + cls + '">' +
+                '<div class="np-item__date">' +
+                    '<div class="np-item__day">' + item.day + '</div>' +
+                    '<div class="np-item__month">' + item.month + '</div>' +
+                '</div>' +
+                '<div class="np-item__info">' +
+                    '<div class="np-item__subject">' + item.subject + '</div>' +
+                    '<div class="np-item__sub">' + item.trimester + '</div>' +
+                '</div>' +
+                '<span class="' + item.info.badgeClass + '">' + item.info.badgeText + '</span>' +
+            '</div>';
+        }).join('');
+    }
+
+    function updateAll() {
+        var now = new Date();
+        document.querySelectorAll('.prova').forEach(function (el) {
+            updateProvaEl(el, now);
+        });
+        updateStats(now);
+        updateHomePanel(now);
+        document.dispatchEvent(new CustomEvent('galileu:provas-updated'));
+    }
+
+    window.GalileuProvas = {
+        parseDate: parseDate,
+        getWhenInfo: getWhenInfo,
+        getWhenLabel: function (date, now) {
+            var info = getWhenInfo(date, now || new Date());
+            return { text: info.badgeText, className: info.badgeClass };
+        },
+        updateAll: updateAll
+    };
+
+    function initStatsToggle() {
+        var toggle = document.getElementById('provaStatsToggle');
+        var stats = document.getElementById('provaStats');
+        if (!toggle || !stats) return;
+
+        var mobileQuery = window.matchMedia('(max-width: 768px)');
+
+        function syncStatsPanel() {
+            if (mobileQuery.matches) {
+                var open = stats.classList.contains('prova-stats--open');
+                stats.setAttribute('aria-hidden', open ? 'false' : 'true');
+            } else {
+                stats.classList.remove('prova-stats--open');
+                toggle.classList.remove('prova-stats-toggle--active');
+                toggle.setAttribute('aria-expanded', 'false');
+                stats.setAttribute('aria-hidden', 'false');
+            }
+        }
+
+        toggle.addEventListener('click', function () {
+            if (!mobileQuery.matches) return;
+
+            var open = stats.classList.toggle('prova-stats--open');
+            toggle.classList.toggle('prova-stats-toggle--active', open);
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            stats.setAttribute('aria-hidden', open ? 'false' : 'true');
+        });
+
+        if (typeof mobileQuery.addEventListener === 'function') {
+            mobileQuery.addEventListener('change', syncStatsPanel);
+        } else if (typeof mobileQuery.addListener === 'function') {
+            mobileQuery.addListener(syncStatsPanel);
+        }
+
+        syncStatsPanel();
+    }
+
+    updateAll();
+    initStatsToggle();
+    setInterval(updateAll, 60000);
+})();

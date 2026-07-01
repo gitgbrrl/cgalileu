@@ -1,1052 +1,123 @@
 <!DOCTYPE html>
-
-<html lang="pt-BR" data-header-art="redacao">
-
+<html lang="pt-BR" data-subject="redacao">
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-
-    <title>Resumo de Redação · Colégio Galileu</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style"
-        href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&family=Outfit:wght@400;600&display=swap"
-        onload="this.onload=null;this.rel='stylesheet'">
-    <noscript>
-        <link rel="stylesheet"
-            href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&family=Outfit:wght@400;600&display=swap">
-    </noscript>
-<link rel="stylesheet" href="resumo-shell.css">
-    <style>
-/* === Tema da página === */
-
-:root {
-
-            --accent: #4f46e5;
-
-            --accent-dark: #4338ca;
-
-            --accent-soft: rgba(79, 70, 229, 0.11);
-
-            --gold: #b45309;
-
-            --gold-soft: rgba(180, 83, 9, 0.12);
-
-        }
-</style>
-
-    <link rel="stylesheet" href="resumo-mobile.css">
-    <script src="resumo-perf.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Resumo — Redação · Colégio Galileu</title>
+    <link rel="stylesheet" href="resumo-galileu.css">
 </head>
-
 <body>
-
-
-
-    <div class="back-wrap">
-
-        <a href="../index.html" class="back-link" aria-label="Voltar ao Colégio Galileu">
-
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-
-                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
-
-                aria-hidden="true">
-
-                <path d="M15 18l-6-6 6-6" />
-
-            </svg>
-
-            <span>Galileu</span>
-
-        </a>
-
-    </div>
-
-
-
-
-
-    <div id="hl-toolbar" class="hl-toolbar" role="dialog" aria-label="Grifar texto" aria-hidden="true">
-
-        <span class="hl-toolbar-label">Cor do grifo</span>
-
-        <div class="hl-swatches" role="group" aria-label="Cores rápidas">
-
-            <button type="button" class="hl-swatch" data-color="#fff59d" style="background:#fff59d" title="Amarelo"
-
-                aria-label="Amarelo" aria-checked="true"></button>
-
-            <button type="button" class="hl-swatch" data-color="#c8e6c9" style="background:#c8e6c9" title="Verde"
-
-                aria-label="Verde salvia"></button>
-
-            <button type="button" class="hl-swatch" data-color="#bbdefb" style="background:#bbdefb" title="Azul"
-
-                aria-label="Azul claro"></button>
-
-            <button type="button" class="hl-swatch" data-color="#ffcdd2" style="background:#ffcdd2" title="Rosa"
-
-                aria-label="Rosa"></button>
-
-            <button type="button" class="hl-swatch" data-color="#ffe0b2" style="background:#ffe0b2" title="Pêssego"
-
-                aria-label="Pêssego"></button>
-
-            <button type="button" class="hl-swatch" data-color="#e1bee7" style="background:#e1bee7" title="Lilás"
-
-                aria-label="Lilás"></button>
-
-            <label class="visually-hidden" for="hl-color-custom">Cor personalizada</label>
-
-            <input type="color" id="hl-color-custom" class="hl-color-custom" value="#fff59d" title="Personalizada">
-
-        </div>
-
-        <div class="hl-toolbar-actions">
-
-            <button type="button" class="hl-btn hl-btn--primary" id="hl-apply">Grifar seleção</button>
-
-            <button type="button" class="hl-btn hl-btn--danger" id="hl-remove" title="Remover grifo deste trecho">Remover</button>
-
-            <button type="button" class="hl-toolbar-close" id="hl-close" aria-label="Fechar">&times;</button>
-
-        </div>
-
-    </div>
-
-
-
-    <header class="page-header">
-
-        <div class="page-header-inner">
-
-            <div class="page-header-stripe" aria-hidden="true"></div>
-
-            <div class="page-header-body">
-
-                <p class="eyebrow">Colégio Galileu · Redação</p>
-
-                <h1 class="page-title">Resumo de Redação</h1>
-
-                <p class="page-lede">Aprenda a estrutura, a linguagem e as características da Reportagem. Transforme narrativas em fatos
-
-            jornalísticos.</p>
-
-                <div class="hero-stats" aria-label="Dados rápidos">
-
-                    <div class="hero-stat">
-
-                        <div class="hero-stat__icon" aria-hidden="true">
-
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-
-                        </div>
-
-                        <div><div class="hero-stat__lbl">Organização</div><div class="hero-stat__val">Por seções</div></div>
-
-                    </div>
-
-                    <div class="hero-stat">
-
-                        <div class="hero-stat__icon" aria-hidden="true">
-
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-
-                        </div>
-
-                        <div><div class="hero-stat__lbl">Quiz</div><div class="hero-stat__val">Ao final</div></div>
-
-                    </div>
-
-                    <div class="hero-stat">
-
-                        <div class="hero-stat__icon" aria-hidden="true">
-
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83"/><circle cx="12" cy="12" r="3"/></svg>
-
-                        </div>
-
-                        <div><div class="hero-stat__lbl">Grifos</div><div class="hero-stat__val">Seleção segura</div></div>
-
-                    </div>
-
+    <a class="resumo-back" href="../index.html" aria-label="Voltar ao Colégio Galileu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        <span>Galileu</span>
+    </a>
+
+    <header class="resumo-hero">
+        <div class="resumo-hero__card">
+            <div class="resumo-hero__content">
+                <p class="resumo-hero__eyebrow"><span class="resumo-hero__emoji">✍️</span> Colégio Galileu · Redação</p>
+                <h1 class="resumo-hero__title">Resumo — Dissertação argumentativa</h1>
+                <p class="resumo-hero__sub">Estrutura, coesão, repertório e dicas para a prova escrita.</p>
+                <div class="resumo-hero__meta">
+                    <span class="resumo-meta-chip"><strong>Tema:</strong> Dissertação argumentativa</span>
+                    <span class="resumo-meta-chip"><strong>Trimestre:</strong> 2º Trimestre</span>
+                    <span class="resumo-meta-chip"><strong>Matéria:</strong> Redação</span>
                 </div>
-
-                <div class="header-actions">
-
-                    <button type="button" class="btn-primary" onclick="document.getElementById('exercicios-section').scrollIntoView();">
-
-                        Ir para o quiz
-
-                    </button>
-
-                    <button type="button" class="btn-secondary btn-hl-reset" id="hl-clear-page" title="Apaga todos os grifos salvos neste resumo">
-
-                        Limpar grifos
-
-                    </button>
-
-                </div>
-
-                <nav class="toc" aria-label="Nesta página">
-
-                    <p class="toc-label">Nesta página</p>
-
-                    <div class="toc-chips">
-
-                        <a href="#o-que-e-uma-reportagem">O que é uma reportagem?</a>
-
-                        <a href="#estrutura-padrao-de-uma-reportagem">Estrutura padrão de uma Reportagem</a>
-
-                        <a href="#como-transformar-narrativa-em-reportagem">Como transformar narrativa em reportagem</a>
-
-                        <a href="#dicas-que-caem-na-prova">⚠️ Dicas que caem na prova</a>
-
-                        <a href="#exercicios-section">Quiz</a>
-
-                    </div>
-
-                </nav>
-
             </div>
-
-            <div class="page-header-visual"></div>
-
         </div>
-
     </header>
 
-
-
-    <main class="layout-wide">
-
-        <div class="articles-flow" id="hl-root">
-
-
-
-
-
-        <!-- TEORIA 1: O que é e o que deve ter -->
-
-                <article class="topic" id="o-que-e-uma-reportagem">
-
-            <div class="topic-inner">
-
-                <div class="topic-head">
-
-                    <div class="topic-icon" aria-hidden="true">
-
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-
-                            stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
-
-                    </div>
-
-                    <div class="topic-head-meta">
-
-                        <span class="topic-tag">📰 Gêneros Textuais</span>
-
-                        <h2>O que é uma reportagem?</h2>
-
-                    </div>
-
-                </div>
-
-
-
-<p><strong>Definição:</strong> É um texto jornalístico que informa e aprofunda um fato real.</p>
-
-            <p><strong>Objetivo:</strong> Explicar o que aconteceu com dados, contexto e fontes (não é opinião).</p>
-
-            <p><strong>Linguagem:</strong> Clara, direta, objetiva (escrita sempre em 3ª pessoa).</p>
-
-
-
-            <h3 style="margin-top: 2rem;">🧱 O que deve ter obrigatoriamente:</h3>
-
-            <div class="grid-2">
-
-                <div class="info-box" style="margin-top: 0;">
-
-                    <ul style="margin-bottom: 0;">
-
-                        <li><strong>Fato real e atual</strong></li>
-
-                        <li><strong>Fontes</strong> (pessoas, especialistas, dados)</li>
-
-                        <li><strong>Dados concretos</strong> (números, locais, datas)</li>
-
-                        <li><strong>Explicação do contexto</strong></li>
-
-                        <li><strong>Imparcialidade</strong> (sem emissão de julgamento ou opinião pessoal)</li>
-
-                    </ul>
-
-                </div>
-
-            </div>
-
-            </div>
-
-        </article>
-
-
-
-        <!-- TEORIA 2: Estrutura Padrão -->
-
-                <article class="topic" id="estrutura-padrao-de-uma-reportagem">
-
-            <div class="topic-inner">
-
-                <div class="topic-head">
-
-                    <div class="topic-icon" aria-hidden="true">
-
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-
-                            stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
-
-                    </div>
-
-                    <div class="topic-head-meta">
-
-                        <span class="topic-tag">🧩 Esqueleto do Texto</span>
-
-                        <h2>Estrutura padrão de uma Reportagem</h2>
-
-                    </div>
-
-                </div>
-
-
-
-<p>Toda reportagem bem escrita segue uma estrutura lógica de pirâmide invertida (do mais importante para os
-
-                detalhes):</p>
-
-
-
-            <ul>
-
-                <li><strong>Título (manchete):</strong> Chama a atenção do leitor.</li>
-
-                <li><strong>Linha fina (opcional):</strong> Um pequeno complemento do título.</li>
-
-                <li><strong>Lead (1º parágrafo):</strong> É o coração da notícia. Responde às perguntas essenciais:
-
-                    <em>o quê, quem, quando, onde, como e por quê.</em></li>
-
-                <li><strong>Corpo:</strong> Traz os detalhes, explicações profundas, causas e consequências do fato.
-
-                </li>
-
-                <li><strong>Fontes/declarações:</strong> Falas de pessoas envolvidas ou especialistas, sempre entre
-
-                    aspas.</li>
-
-                <li><strong>Fechamento:</strong> Apresenta a situação atual ou os possíveis desdobramentos futuros.</li>
-
+    <div class="resumo-layout">
+        <nav class="resumo-nav" aria-label="Nesta página">
+            <p class="resumo-nav__label">Nesta página</p>
+            <ul class="resumo-nav__list">
+                        <li><a href="#introducao">Visão geral</a></li>
+                        <li><a href="#conceitos">Ideias principais</a></li>
+                        <li><a href="#topicos">Conteúdos da prova</a></li>
+                        <li><a href="#resumao">Revisão rápida</a></li>
+                <li><a href="#quiz">Quiz</a></li>
             </ul>
+        </nav>
 
-            </div>
-
-        </article>
-
-
-
-        <!-- TEORIA 3: Passo a passo e Exemplo -->
-
-                <article class="topic" id="como-transformar-narrativa-em-reportagem">
-
-            <div class="topic-inner">
-
-                <div class="topic-head">
-
-                    <div class="topic-icon" aria-hidden="true">
-
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-
-                            stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
-
+        <div class="resumo-content">
+                <article class="resumo-section" id="introducao">
+                    <header class="resumo-section__head">
+                        <div class="resumo-section__icon" aria-hidden="true">📋</div>
+                        <div>
+                            <span class="resumo-section__tag">Introdução</span>
+                            <h2 class="resumo-section__title">Visão geral</h2>
+                        </div>
+                    </header>
+                    <div class="resumo-section__body">
+                        <div class="resumo-placeholder">
+                            <div class="resumo-placeholder__icon">📝</div>
+                            <p>Conteúdo em breve — adicione textos, listas e tabelas aqui.</p>
+                        </div>
                     </div>
+                </article>
 
-                    <div class="topic-head-meta">
-
-                        <span class="topic-tag">✍️ Prática</span>
-
-                        <h2>Como transformar narrativa em reportagem</h2>
-
+                <article class="resumo-section" id="conceitos">
+                    <header class="resumo-section__head">
+                        <div class="resumo-section__icon" aria-hidden="true">💡</div>
+                        <div>
+                            <span class="resumo-section__tag">Conceitos</span>
+                            <h2 class="resumo-section__title">Ideias principais</h2>
+                        </div>
+                    </header>
+                    <div class="resumo-section__body">
+                        <div class="resumo-placeholder">
+                            <div class="resumo-placeholder__icon">📝</div>
+                            <p>Conteúdo em breve — adicione textos, listas e tabelas aqui.</p>
+                        </div>
                     </div>
-
-                </div>
-
-
-
-<div class="step-box">
-
-                <h4>O Passo a Passo:</h4>
-
-                <ol style="margin-top: 0.5rem; margin-bottom: 0; padding-left: 1.5rem;">
-
-                    <li>Identificar o fato principal (o que aconteceu de verdade).</li>
-
-                    <li>Retirar elementos de ficção (emoções exageradas, fantasia).</li>
-
-                    <li>Responder o lead (as 6 perguntas).</li>
-
-                    <li>Organizar em ordem de importância (o mais importante primeiro).</li>
-
-                    <li>Adicionar dados e contexto.</li>
-
-                    <li>Inserir falas como fonte (se possível).</li>
-
-                    <li>Usar linguagem objetiva (sem opinião).</li>
-
-                </ol>
-
-            </div>
-
-
-
-            <h3 style="margin-top: 2.5rem;">🔄 Exemplo Prático</h3>
-
-            <div class="grid-2">
-
-                <div
-
-                    style="background: #fee2e2; padding: 1.5rem; border-radius: 0.5rem; border-left: 4px solid var(--error);">
-
-                    <h4 style="color: #991b1b; margin-top:0;">📖 Texto narrativo (original)</h4>
-
-                    <p style="margin-bottom: 0; font-style: italic;">“João estava andando à noite quando viu uma casa
-
-                        pegando fogo. Desesperado, correu e conseguiu salvar uma criança que estava lá dentro.”</p>
-
-                </div>
-
-
-
-                <div
-
-                    style="background: #d1fae5; padding: 1.5rem; border-radius: 0.5rem; border-left: 4px solid var(--success);">
-
-                    <h4 style="color: #065f46; margin-top:0;">📰 Transformação (O que muda)</h4>
-
-                    <ul style="margin-bottom: 0; padding-left: 1rem; font-size: 0.95rem;">
-
-                        <li><strong>Fato principal:</strong> incêndio + resgate.</li>
-
-                        <li><strong>Sem emoção:</strong> retirar "desesperado".</li>
-
-                        <li><strong>Lead:</strong> <em>O quê</em> (incêndio); <em>Quem</em> (João e criança);
-
-                            <em>Onde</em> (casa); <em>Quando</em> (à noite); <em>Como</em> (resgate); <em>Por quê</em>
-
-                            (causa investigada).</li>
-
-                    </ul>
-
-                </div>
-
-            </div>
-
-
-
-            <div
-
-                style="margin-top: 1.5rem; padding: 1.5rem; border: 2px solid var(--text-main); border-radius: 0.5rem;">
-
-                <h4 style="margin-top:0; text-align: center; text-transform: uppercase;">📰 Reportagem Final</h4>
-
-                <h3 style="margin: 0 0 1rem 0; font-size: 1.5rem; text-align: center;">Morador resgata criança de
-
-                    incêndio durante a noite</h3>
-
-                <p>Um homem resgatou uma criança de uma casa em chamas na noite de ontem. O caso ocorreu em uma
-
-                    residência, onde o fogo se espalhou rapidamente.</p>
-
-                <p>Segundo informações, João passava pelo local quando percebeu o incêndio e entrou na casa para retirar
-
-                    a criança. O Corpo de Bombeiros foi acionado e controlou as chamas.</p>
-
-                <p style="margin-bottom: 0;">As causas do incêndio ainda estão sendo investigadas.</p>
-
-            </div>
-
-            </div>
-
-        </article>
-
-
-
-        <!-- TEORIA 4: Dicas -->
-
-                <article class="topic topic--gold" id="dicas-que-caem-na-prova">
-
-            <div class="topic-inner">
-
-                <div class="topic-head">
-
-                    <div class="topic-icon" aria-hidden="true">
-
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-
-                            stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
-
+                </article>
+
+                <article class="resumo-section" id="topicos">
+                    <header class="resumo-section__head">
+                        <div class="resumo-section__icon" aria-hidden="true">📌</div>
+                        <div>
+                            <span class="resumo-section__tag">Tópicos</span>
+                            <h2 class="resumo-section__title">Conteúdos da prova</h2>
+                        </div>
+                    </header>
+                    <div class="resumo-section__body">
+                        <div class="resumo-placeholder">
+                            <div class="resumo-placeholder__icon">📝</div>
+                            <p>Conteúdo em breve — adicione textos, listas e tabelas aqui.</p>
+                        </div>
                     </div>
+                </article>
 
-                    <div class="topic-head-meta">
-
-                        <span class="topic-tag">Estudo</span>
-
-                        <h2 style="border: none; color: var(--secondary-dark); margin-bottom: 0.5rem;">⚠️ Dicas que caem na prova</h2>
-
+                <article class="resumo-section" id="resumao">
+                    <header class="resumo-section__head">
+                        <div class="resumo-section__icon" aria-hidden="true">⚡</div>
+                        <div>
+                            <span class="resumo-section__tag">Resumão</span>
+                            <h2 class="resumo-section__title">Revisão rápida</h2>
+                        </div>
+                    </header>
+                    <div class="resumo-section__body">
+                        <div class="resumo-placeholder">
+                            <div class="resumo-placeholder__icon">📝</div>
+                            <p>Conteúdo em breve — adicione textos, listas e tabelas aqui.</p>
+                        </div>
                     </div>
+                </article>
 
+            <section class="resumo-quiz" id="quiz">
+                <div class="resumo-quiz__icon" aria-hidden="true">✅</div>
+                <h2 class="resumo-quiz__title">Quiz de revisão</h2>
+                <p class="resumo-quiz__sub">Exercícios e questões para testar o que você estudou neste resumo.</p>
+                <div class="resumo-placeholder">
+                    <div class="resumo-placeholder__icon">🚧</div>
+                    <p>Quiz em breve — adicione questões objetivas e discursivas aqui.</p>
                 </div>
-
-
-
-<ul style="margin-top: 1rem; color: var(--text-main); font-size: 1.1rem; font-weight: 600;">
-
-                <li>Sempre começar com o <strong>Lead completo</strong>.</li>
-
-                <li>Manter <strong>imparcialidade</strong> (sem opinião pessoal).</li>
-
-                <li>Usar obrigatoriamente a <strong>3ª pessoa</strong>.</li>
-
-                <li>Priorizar <strong>clareza e objetividade</strong>.</li>
-
-                <li>Não contar uma história → o objetivo é <strong>informar os fatos</strong>.</li>
-
-            </ul>
-
-            </div>
-
-        </article>
-
-
-
-        <!-- ================= EXERCISES SECTION ================= -->
-
-        <section id="exercicios-section">
-
-            <div class="quiz-head"><h2>Quiz de revisão</h2><p>Finalize para ver o gabarito.</p></div>
-
-            <div style="display:none;text-align:center">
-
-                <h2 style="border: none; margin-bottom: 0;">🧠 Quiz</h2>
-
-                <p>Teste seus conhecimentos com estas 15 questões sobre Reportagem. Ao finalizar, o gabarito comentado
-
-                    aparecerá abaixo de cada questão.</p>
-
-            </div>
-
-
-
-            <form id="quiz-form">
-
-                <div id="questions-container">
-
-                    <!-- Injetado via Javascript -->
-
-                </div>
-
-                <button type="button" class="btn-submit" id="btn-finalizar" onclick="submitQuiz()">Finalizar Quiz e Ver
-
-                    Gabarito</button>
-
-            </form>
-
-
-
-            <div id="result-container">
-
-                <div class="score-circle" id="score-circle">0%</div>
-
-                <h3 class="result-message" id="result-message">Mensagem</h3>
-
-                <p id="result-details" style="color: var(--text-light); font-size: 1.1rem; margin-bottom: 2rem;">Você
-
-                    acertou X de 15 questões.</p>
-
-                <button type="button" class="btn-jump" onclick="location.reload()"
-
-                    style="background-color: var(--primary); color: white;">Refazer o Quiz</button>
-
-            </div>
-
-        </section>
-
-
-
-    
-
+            </section>
         </div>
-
-    </main>
-
-
-
-    <script src="resumo-hl.js" defer></script>
-
-
-
-<script>
-
-        // --- BASE DE DADOS: 15 QUESTÕES ---
-
-        const questionsData = [
-
-            {
-
-                q: "1. O que é uma reportagem?",
-
-                options: ["Texto opinativo", "Texto informativo aprofundado", "Texto narrativo fictício"],
-
-                answer: 1,
-
-                rationale: "A reportagem não é opinativa nem fictícia, mas sim um texto jornalístico que informa e aprofunda fatos reais."
-
-            },
-
-            {
-
-                q: "2. A reportagem usa qual linguagem?",
-
-                options: ["Subjetiva", "Objetiva", "Poética"],
-
-                answer: 1,
-
-                rationale: "A linguagem deve ser clara, direta e objetiva, escrita em 3ª pessoa, relatando o que de fato aconteceu."
-
-            },
-
-            {
-
-                q: "3. O lead responde:",
-
-                options: ["Só o quê", "O quê, quem, quando, onde, como e por quê", "Apenas opinião"],
-
-                answer: 1,
-
-                rationale: "O lead (geralmente o 1º parágrafo) serve para situar o leitor respondendo às perguntas fundamentais: o quê, quem, quando, onde, como e por quê."
-
-            },
-
-            {
-
-                q: "4. Qual é o primeiro elemento?",
-
-                options: ["Corpo", "Título", "Conclusão"],
-
-                answer: 1,
-
-                rationale: "O primeiro elemento estrutural de uma reportagem é o Título (ou manchete), que tem o objetivo principal de chamar a atenção do leitor."
-
-            },
-
-            {
-
-                q: "5. A reportagem pode ter opinião?",
-
-                options: ["Sim", "Não"],
-
-                answer: 1,
-
-                rationale: "A reportagem foca na imparcialidade e nos dados concretos, devendo evitar emissão de opiniões ou julgamentos pessoais do repórter."
-
-            },
-
-            {
-
-                q: "6. O foco principal é:",
-
-                options: ["Emoção", "Informação", "Fantasia"],
-
-                answer: 1,
-
-                rationale: "O foco central do texto jornalístico é transmitir informação aprofundada baseada em fatos reais, e não apelar para emoções ou fantasias."
-
-            },
-
-            {
-
-                q: "7. O texto deve ser escrito em:",
-
-                options: ["1ª pessoa", "3ª pessoa"],
-
-                answer: 1,
-
-                rationale: "Para garantir o tom de objetividade e a imparcialidade do relato jornalístico, a reportagem deve ser redigida em 3ª pessoa."
-
-            },
-
-            {
-
-                q: "8. O que são fontes?",
-
-                options: ["Lugares", "Pessoas/dados que informam", "Objetos"],
-
-                answer: 1,
-
-                rationale: "Fontes são as pessoas (especialistas, testemunhas) e os dados (documentos, estatísticas) que dão credibilidade e embasamento ao fato noticiado."
-
-            },
-
-            {
-
-                q: "9. A narrativa tem:",
-
-                options: ["Fatos reais apenas", "Elementos de história"],
-
-                answer: 1,
-
-                rationale: "A narrativa comum, diferente da reportagem jornalística pura, costuma ter elementos de história criativa, detalhes focados em sentimentos e enredo ficcional."
-
-            },
-
-            {
-
-                q: "10. Ao transformar narrativa em reportagem, deve-se:",
-
-                options: ["Manter emoção", "Tornar objetivo"],
-
-                answer: 1,
-
-                rationale: "Para que um fato vire reportagem, o texto deve perder emoções exageradas e julgamentos, tornando-se 100% objetivo e centrado nos dados."
-
-            },
-
-            {
-
-                q: "11. A manchete serve para:",
-
-                options: ["Explicar tudo", "Chamar atenção"],
-
-                answer: 1,
-
-                rationale: "A manchete (título principal) é desenhada para ser chamativa e instigar o leitor a ler o resto do texto. Os detalhes explicativos ficam no lead e no corpo."
-
-            },
-
-            {
-
-                q: "12. O corpo da reportagem contém:",
-
-                options: ["Só título", "Detalhes e explicações"],
-
-                answer: 1,
-
-                rationale: "É no corpo do texto que se desenvolvem os detalhes, a explicação do contexto, as causas, as consequências e as citações das fontes."
-
-            },
-
-            {
-
-                q: "13. A reportagem precisa ser:",
-
-                options: ["Imparcial", "Opinativa"],
-
-                answer: 0,
-
-                rationale: "Um dos pilares do jornalismo informativo clássico é a imparcialidade. O repórter relata os acontecimentos sem escolher lados ou opinar diretamente."
-
-            },
-
-            {
-
-                q: "14. O que deve ser retirado da narrativa?",
-
-                options: ["Fatos", "Exageros emocionais"],
-
-                answer: 1,
-
-                rationale: "Adjetivos desnecessários, sentimentalismos e exageros emocionais prejudicam a objetividade jornalística e devem ser removidos."
-
-            },
-
-            {
-
-                q: "15. O fechamento mostra:",
-
-                options: ["Nada", "Situação final ou continuidade"],
-
-                answer: 1,
-
-                rationale: "A conclusão ou fechamento de uma reportagem serve para atualizar o leitor sobre o status atual do caso (ex: 'As causas ainda são investigadas') ou desdobramentos futuros."
-
-            }
-
-        ];
-
-
-
-        const container = document.getElementById('questions-container');
-
-
-
-        // Renderizar Questões Dinamicamente (adaptando para quantidade variável de alternativas)
-
-        (window.galileuWhenQuizVisible || function (fn) { fn(); })(function () {
-questionsData.forEach((q, index) => {
-
-            const card = document.createElement('div');
-
-            card.className = 'question-card';
-
-            card.id = `qcard-${index}`;
-
-
-
-            let optionsHtml = q.options.map((opt, i) => `
-
-                <label class="option-label" id="label-${index}-${i}">
-
-                    <input type="radio" class="option-input" name="q${index}" value="${i}" onchange="selectOption(${index}, ${i}, ${q.options.length})">
-
-                    <span>${opt}</span>
-
-                </label>
-
-            `).join('');
-
-
-
-            card.innerHTML = `
-
-                <div class="q-text">${q.q}</div>
-
-                <div class="options-grid">${optionsHtml}</div>
-
-            `;
-
-            container.appendChild(card);
-
-        });
-});// Função de seleção visual para radio buttons
-
-        function selectOption(qIndex, optIndex, totalOptions) {
-
-            // Previne alteração se o quiz já foi finalizado
-
-            if (document.getElementById('btn-finalizar').style.display === 'none') return;
-
-
-
-            for (let i = 0; i < totalOptions; i++) {
-
-                const label = document.getElementById(`label-${qIndex}-${i}`);
-
-                if (label) label.classList.remove('selected');
-
-            }
-
-            document.getElementById(`label-${qIndex}-${optIndex}`).classList.add('selected');
-
-        }
-
-
-
-        // Função de Envio do Quiz
-
-        function submitQuiz() {
-
-            let score = 0;
-
-            const total = questionsData.length;
-
-
-
-            questionsData.forEach((q, index) => {
-
-                const card = document.getElementById(`qcard-${index}`);
-
-                const radios = document.getElementsByName(`q${index}`);
-
-                let selectedValue = -1;
-
-
-
-                for (let i = 0; i < radios.length; i++) {
-
-
-
-
-
-                    if (radios[i].checked) { selectedValue = parseInt(radios[i].value, 10); break; }
-
-
-
-
-
-                }
-
-
-
-
-
-                for (let i = 0; i < radios.length; i++) {
-
-
-
-
-
-                    radios[i].disabled = true;
-
-
-
-
-
-                }
-
-
-
-                // Reset de classes
-
-                for (let i = 0; i < q.options.length; i++) {
-
-                    const lbl = document.getElementById(`label-${index}-${i}`);
-
-                    if (lbl) lbl.classList.remove('selected', 'correct', 'wrong');
-
-                }
-
-
-
-                // Pintar certas e erradas
-
-                if (selectedValue !== -1) {
-
-                    if (selectedValue === q.answer) {
-
-                        score++;
-
-                        document.getElementById(`label-${index}-${selectedValue}`).classList.add('correct');
-
-                        card.style.borderColor = 'var(--success)';
-
-                    } else {
-
-                        document.getElementById(`label-${index}-${selectedValue}`).classList.add('wrong');
-
-                        document.getElementById(`label-${index}-${q.answer}`).classList.add('correct');
-
-                        card.style.borderColor = 'var(--error)';
-
-                    }
-
-                } else {
-
-                    document.getElementById(`label-${index}-${q.answer}`).classList.add('correct');
-
-                    card.style.borderColor = 'var(--error)';
-
-                }
-
-
-
-                // Mostrar Gabarito Comentado (Rationale)
-
-                let rationaleDiv = document.getElementById(`rationale-${index}`);
-
-                if (!rationaleDiv) {
-
-                    rationaleDiv = document.createElement('div');
-
-                    rationaleDiv.id = `rationale-${index}`;
-
-                    rationaleDiv.className = 'rationale-box';
-
-                    card.appendChild(rationaleDiv);
-
-                }
-
-                rationaleDiv.innerHTML = `<strong>Gabarito Comentado:</strong> ${q.rationale}`;
-
-                rationaleDiv.style.display = 'block';
-
-            });
-
-
-
-            // Apresentação dos Resultados
-
-            const percentage = Math.round((score / total) * 100);
-
-            const resultContainer = document.getElementById('result-container');
-
-            const scoreCircle = document.getElementById('score-circle');
-
-            const resultMsg = document.getElementById('result-message');
-
-            const resultDetails = document.getElementById('result-details');
-
-
-
-            scoreCircle.innerText = `${percentage}%`;
-
-
-
-            if (percentage >= 80) {
-
-                resultMsg.innerText = "Excelente! Você está dominando os gêneros textuais! 📰";
-
-                scoreCircle.style.borderColor = "var(--success)";
-
-                scoreCircle.style.color = "var(--success)";
-
-            } else if (percentage >= 60) {
-
-                resultMsg.innerText = "Muito bom! Leia os gabaritos comentados para fixar os detalhes.";
-
-                scoreCircle.style.borderColor = "var(--secondary)";
-
-                scoreCircle.style.color = "var(--secondary)";
-
-            } else {
-
-                resultMsg.innerText = "Precisa de atenção! Releia a estrutura da reportagem no topo.";
-
-                scoreCircle.style.borderColor = "var(--error)";
-
-                scoreCircle.style.color = "var(--error)";
-
-            }
-
-
-
-            resultDetails.innerHTML = `Você acertou <strong>${score}</strong> de ${total} questões.`;
-
-
-
-            document.getElementById('btn-finalizar').style.display = 'none';
-
-            resultContainer.style.display = 'block';
-
-
-
-            // Rola a tela até o resultado
-
-            setTimeout(() => {
-
-                resultContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
-
-            }, 100);
-
-        }
-
-    </script>
-
-
-
+    </div>
+
+    <footer class="resumo-footer">
+        <p>Colégio Galileu · Resumo de <strong>Redação</strong> · <a href="../index.html">Voltar ao portal</a></p>
+    </footer>
 </body>
-
 </html>
-

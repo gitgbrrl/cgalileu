@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="140" height="120" viewBox="0 0 140 120" fill="none">
+  <ellipse cx="70" cy="106" rx="60" ry="9" fill="#000000" opacity="0.08"/>
+  <!-- Livro base -->
+  <rect x="22" y="80" width="96" height="22" rx="6" fill="#FF9F45"/>
+  <rect x="22" y="80" width="96" height="7" rx="3.5" fill="#FFFFFF" opacity="0.2"/>
+  <!-- Livro meio -->
+  <rect x="30" y="58" width="84" height="22" rx="6" fill="#7CF0FF"/>
+  <rect x="30" y="58" width="84" height="7" rx="3.5" fill="#FFFFFF" opacity="0.25"/>
+  <!-- Livro topo -->
+  <rect x="26" y="36" width="78" height="22" rx="6" fill="#FFFFFF"/>
+  <rect x="26" y="36" width="78" height="7" rx="3.5" fill="#E8EBF5"/>
+  <rect x="36" y="44" width="7" height="10" rx="2" fill="#C9CFE6"/>
+  <!-- Marcador -->
+  <path d="M92 36h10v22l-5-4-5 4z" fill="#FF5C97"/>
+  <!-- Plantinha -->
+  <g>
+    <path d="M118 58c0-12 6-20 6-20s6 8 6 20z" fill="#35C97B"/>
+    <path d="M124 58c-9-4-15-1-15-1s5 7 15 7z" fill="#2FC079"/>
+    <path d="M112 58h24l-3 20a4 4 0 0 1-4 3.5h-10a4 4 0 0 1-4-3.5z" fill="#3F4FF3"/>
+  </g>
+</svg>
