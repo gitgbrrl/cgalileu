@@ -243,8 +243,76 @@
             '</div>';
     }
 
+    var SUBJECT_ALIASES = {
+        historia: 'História',
+        geografia: 'Geografia',
+        matematica: 'Matemática',
+        portugues: 'Português',
+        ingles: 'Inglês',
+        biologia: 'Biologia',
+        fisica: 'Física',
+        quimica: 'Química',
+        literatura: 'Literatura',
+        redacao: 'Redação',
+        filosofia: 'Filosofia',
+        arte: 'Artes',
+        artes: 'Artes'
+    };
+
+    function normalizeSubjectKey(name) {
+        return name.trim().toLowerCase()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function normalizeSubject(name) {
+        var key = normalizeSubjectKey(name);
+        return SUBJECT_ALIASES[key] || name.trim();
+    }
+
+    function getDayIdFromDate(date) {
+        var map = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sab'];
+        return map[date.getDay()] || 'seg';
+    }
+
+    function getSubjectStartTime(subject, date) {
+        var dayId = getDayIdFromDate(date);
+        if (dayId === 'dom' || dayId === 'sab') return null;
+
+        var day = DAYS.find(function (item) { return item.id === dayId; });
+        if (!day) return null;
+
+        var target = normalizeSubject(subject);
+        var rows = buildDayRows(day);
+
+        for (var i = 0; i < rows.length; i++) {
+            if (rows[i].type === 'class' && rows[i].subject === target) {
+                return rows[i].slot.start;
+            }
+        }
+
+        return null;
+    }
+
+    function getExamTimeForSubjects(subjects, date) {
+        var times = subjects.map(function (subject) {
+            return getSubjectStartTime(subject, date);
+        }).filter(Boolean);
+
+        if (!times.length) return null;
+
+        times.sort(function (a, b) {
+            return timeToMinutes(a) - timeToMinutes(b);
+        });
+
+        return times[0];
+    }
+
     window.GalileuHorarios = {
-        getNextClassInfo: getNextClassInfo
+        getNextClassInfo: getNextClassInfo,
+        getSubjectStartTime: getSubjectStartTime,
+        getExamTimeForSubjects: getExamTimeForSubjects,
+        normalizeSubject: normalizeSubject
     };
 
     var dayTabs = document.getElementById('horarioDays');

@@ -67,6 +67,36 @@
         };
     }
 
+    function getProvaSubjects(el) {
+        var nameEl = el.querySelector('.prova__name');
+        if (!nameEl) return [];
+
+        return nameEl.textContent.split('·').map(function (part) {
+            return part.trim();
+        }).filter(Boolean);
+    }
+
+    function updateProvaTime(el, date) {
+        if (!window.GalileuHorarios || !window.GalileuHorarios.getExamTimeForSubjects) return;
+
+        var time = window.GalileuHorarios.getExamTimeForSubjects(getProvaSubjects(el), date);
+        if (!time) return;
+
+        var timeEl = el.querySelector('.prova__time');
+        if (timeEl) {
+            timeEl.textContent = time;
+            return;
+        }
+
+        var statusEl = el.querySelector('.prova__status');
+        if (!statusEl) return;
+
+        timeEl = document.createElement('span');
+        timeEl.className = 'prova__time';
+        timeEl.textContent = time;
+        statusEl.appendChild(timeEl);
+    }
+
     function updateProvaEl(el, now) {
         var date = parseDate(el.dataset.date);
         if (!date) return;
@@ -82,6 +112,38 @@
             badge.className = info.badgeClass;
             badge.textContent = info.badgeText;
         }
+
+        updateProvaTime(el, date);
+    }
+
+    function reorganizeTimeline() {
+        var timeline = document.getElementById('timeline');
+        if (!timeline) return;
+
+        var doneGroup = timeline.querySelector('.tl-group--done');
+        if (!doneGroup) return;
+
+        document.querySelectorAll('.prova').forEach(function (el) {
+            if (el.dataset.status === 'realizadas' && el.parentElement !== doneGroup) {
+                doneGroup.appendChild(el);
+            }
+        });
+
+        var realizadas = Array.from(doneGroup.querySelectorAll('.prova'));
+        realizadas.sort(function (a, b) {
+            var dateA = parseDate(a.dataset.date);
+            var dateB = parseDate(b.dataset.date);
+            if (!dateA || !dateB) return 0;
+            return dateB - dateA;
+        });
+
+        realizadas.forEach(function (el) {
+            doneGroup.appendChild(el);
+        });
+
+        timeline.querySelectorAll('.tl-group:not(.tl-group--done)').forEach(function (group) {
+            group.hidden = !group.querySelector('.prova');
+        });
     }
 
     function updateStats(now) {
@@ -166,6 +228,7 @@
         document.querySelectorAll('.prova').forEach(function (el) {
             updateProvaEl(el, now);
         });
+        reorganizeTimeline();
         updateStats(now);
         updateHomePanel(now);
         document.dispatchEvent(new CustomEvent('galileu:provas-updated'));
