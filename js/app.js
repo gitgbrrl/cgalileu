@@ -5,6 +5,81 @@
 (function () {
     'use strict';
 
+    var VIEW_IDS = [
+        'inicio', 'horarios', 'provas', 'atividades', 'avisos',
+        'calendario', 'biblioteca', 'frequencia', 'financeiro'
+    ];
+
+    var VIEW_TITLES = {
+        inicio: 'Início',
+        horarios: 'Horários',
+        provas: 'Provas',
+        atividades: 'Atividades',
+        avisos: 'Avisos',
+        calendario: 'Calendário',
+        biblioteca: 'Biblioteca',
+        frequencia: 'Frequência',
+        financeiro: 'Financeiro'
+    };
+
+    function recoverGhPagesRoute() {
+        var loc = window.location;
+        if (loc.search.length <= 1 || loc.search.charAt(1) !== '/') return;
+
+        var decoded = loc.search.slice(1).split('&').map(function (part) {
+            return part.replace(/~and~/g, '&');
+        }).join('?');
+
+        var path = loc.pathname.replace(/\/$/, '') + decoded + loc.hash;
+        history.replaceState(null, '', path);
+    }
+
+    function stripIndexHtmlFromUrl() {
+        if (!/\/index\.html$/i.test(window.location.pathname)) return;
+
+        var path = window.location.pathname.replace(/\/index\.html$/i, '') || '/';
+        history.replaceState(null, '', path + window.location.search + window.location.hash);
+    }
+
+    function normalizePathname(pathname) {
+        var path = pathname.replace(/\/index\.html$/i, '');
+        if (path.length > 1 && path.endsWith('/')) path = path.slice(0, -1);
+        return path || '/';
+    }
+
+    function getRouteContext() {
+        var segments = normalizePathname(window.location.pathname).split('/').filter(Boolean);
+        var last = segments[segments.length - 1];
+
+        if (last && VIEW_IDS.indexOf(last) !== -1) {
+            var baseSegments = segments.slice(0, -1);
+            return {
+                view: last,
+                base: baseSegments.length ? '/' + baseSegments.join('/') + '/' : '/'
+            };
+        }
+
+        return {
+            view: 'inicio',
+            base: segments.length ? '/' + segments.join('/') + '/' : '/'
+        };
+    }
+
+    var routeContext = getRouteContext();
+
+    function buildUrl(view) {
+        if (view === 'inicio') {
+            return routeContext.base === '/' ? '/' : routeContext.base.replace(/\/$/, '') + '/';
+        }
+
+        if (routeContext.base === '/') return '/' + view;
+        return routeContext.base.replace(/\/$/, '') + '/' + view;
+    }
+
+    function pathsMatch(view) {
+        return normalizePathname(window.location.pathname) === normalizePathname(buildUrl(view));
+    }
+
     const views = document.querySelectorAll('.view');
     const navItems = document.querySelectorAll('.nav__item');
     const chatOverlay = document.getElementById('chatOverlay');
@@ -12,7 +87,10 @@
     const chatClose = document.getElementById('chatClose');
     const chatInput = document.getElementById('chatInput');
 
-    function showView(name) {
+    function showView(name, options) {
+        options = options || {};
+        if (VIEW_IDS.indexOf(name) === -1) name = 'inicio';
+
         closeChat();
         if (typeof window.closeUtils === 'function') window.closeUtils();
         if (typeof window.closeDicas === 'function') window.closeDicas();
@@ -24,9 +102,16 @@
             item.classList.toggle('nav__item--active', item.dataset.page === name);
         });
         window.scrollTo(0, 0);
-        document.title = 'Colégio Galileu — ' + (name.charAt(0).toUpperCase() + name.slice(1));
+        document.title = 'Colégio Galileu — ' + (VIEW_TITLES[name] || name);
         if (window.GalileuMotion) window.GalileuMotion.onViewChange(name);
+
+        if (!options.skipHistory && !pathsMatch(name)) {
+            var method = options.replace ? 'replaceState' : 'pushState';
+            history[method]({ view: name }, '', buildUrl(name));
+        }
     }
+
+    window.showGalileuView = showView;
 
     function openChat() {
         if (!chatOverlay) return;
@@ -165,4 +250,18 @@
     if (search) search.addEventListener('input', applyFilters);
 
     document.addEventListener('galileu:provas-updated', applyFilters);
+
+    recoverGhPagesRoute();
+    stripIndexHtmlFromUrl();
+    routeContext = getRouteContext();
+    showView(routeContext.view, { replace: true, skipHistory: true });
+
+    navItems.forEach(function (item) {
+        if (item.dataset.page) item.setAttribute('href', buildUrl(item.dataset.page));
+    });
+
+    window.addEventListener('popstate', function () {
+        routeContext = getRouteContext();
+        showView(routeContext.view, { skipHistory: true });
+    });
 })();

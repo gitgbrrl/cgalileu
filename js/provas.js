@@ -146,6 +146,27 @@
         });
     }
 
+    function updateTrimesterProgress() {
+        var all = document.querySelectorAll('.prova');
+        var total = all.length;
+        var realizadas = 0;
+
+        all.forEach(function (el) {
+            if (el.dataset.status === 'realizadas') realizadas++;
+        });
+
+        var percent = total ? Math.round((realizadas / total) * 100) : 0;
+        var ring = document.getElementById('provaProgressRing');
+        var num = document.getElementById('provaProgressNum');
+        var info = document.getElementById('provaProgressInfo');
+
+        if (ring) ring.style.setProperty('--val', percent);
+        if (num) num.textContent = percent + '%';
+        if (info) {
+            info.textContent = realizadas + ' de ' + total + ' provas realizadas';
+        }
+    }
+
     function updateStats(now) {
         var all = document.querySelectorAll('.prova');
         var proximas = 0;
@@ -230,6 +251,7 @@
         });
         reorganizeTimeline();
         updateStats(now);
+        updateTrimesterProgress();
         updateHomePanel(now);
         document.dispatchEvent(new CustomEvent('galileu:provas-updated'));
     }
