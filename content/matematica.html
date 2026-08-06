@@ -23,6 +23,12 @@
                     <span class="resumo-meta-chip"><strong>Trimestre:</strong> 2º Trimestre</span>
                     <span class="resumo-meta-chip"><strong>Matéria:</strong> Matemática</span>
                 </div>
+                <div class="resumo-hero__actions">
+                    <a class="resumo-btn" href="#videos">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                        Ver vídeos de estudo
+                    </a>
+                </div>
             </div>
         </div>
     </header>
@@ -31,6 +37,7 @@
         <nav class="resumo-nav" aria-label="Nesta página">
             <p class="resumo-nav__label">Nesta página</p>
             <ul class="resumo-nav__list">
+                <li><a href="#videos">Vídeos de estudo</a></li>
                 <li><a href="#semelhanca">Semelhança de figuras</a></li>
                 <li><a href="#triangulos">Semelhança de triângulos</a></li>
                 <li><a href="#pitagoras">Pitágoras</a></li>
@@ -43,6 +50,78 @@
         </nav>
 
         <div class="resumo-content">
+            <article class="resumo-section" id="videos">
+                <header class="resumo-section__head">
+                    <div class="resumo-section__icon" aria-hidden="true">🎬</div>
+                    <div>
+                        <span class="resumo-section__tag">Estudo</span>
+                        <h2 class="resumo-section__title">Vídeos de estudo</h2>
+                    </div>
+                </header>
+                <div class="resumo-section__body">
+                    <p>Escolha um vídeo na grade para assistir aqui. O player começa a reproduzir assim que você selecionar.</p>
+
+                    <div class="video-player" id="videoPlayer">
+                        <div class="video-player__placeholder" id="videoPlaceholder">
+                            <span aria-hidden="true">▶️</span>
+                            Selecione um vídeo abaixo para começar
+                        </div>
+                    </div>
+
+                    <div class="video-grid" id="videoGrid" role="list">
+                        <button class="video-card" type="button" role="listitem" data-video-id="JBP0ryUtJmg" data-video-title="Semelhança de Triângulos | Fácil e Rápido">
+                            <div class="video-card__thumb">
+                                <img src="https://img.youtube.com/vi/JBP0ryUtJmg/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+                                <span class="video-card__play" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                                </span>
+                            </div>
+                            <span class="video-card__title">Semelhança de Triângulos | Fácil e Rápido</span>
+                        </button>
+
+                        <button class="video-card" type="button" role="listitem" data-video-id="G_9XuPrIo_M" data-video-title="Congruência de Triângulos | Rápido e Fácil">
+                            <div class="video-card__thumb">
+                                <img src="https://img.youtube.com/vi/G_9XuPrIo_M/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+                                <span class="video-card__play" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                                </span>
+                            </div>
+                            <span class="video-card__title">Congruência de Triângulos | Rápido e Fácil</span>
+                        </button>
+
+                        <button class="video-card" type="button" role="listitem" data-video-id="7YeYeL2MjB4" data-video-title="Teorema de Pitágoras | Fácil e Rápido">
+                            <div class="video-card__thumb">
+                                <img src="https://img.youtube.com/vi/7YeYeL2MjB4/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+                                <span class="video-card__play" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                                </span>
+                            </div>
+                            <span class="video-card__title">Teorema de Pitágoras | Fácil e Rápido</span>
+                        </button>
+
+                        <button class="video-card" type="button" role="listitem" data-video-id="v0Yj0JWs-h4" data-video-title="Razões Trigonométricas no Triângulo Retângulo">
+                            <div class="video-card__thumb">
+                                <img src="https://img.youtube.com/vi/v0Yj0JWs-h4/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+                                <span class="video-card__play" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                                </span>
+                            </div>
+                            <span class="video-card__title">Razões Trigonométricas no Triângulo Retângulo</span>
+                        </button>
+
+                        <button class="video-card" type="button" role="listitem" data-video-id="3sJwHnMuPr0" data-video-title="Tabela Trigonométrica — Ângulos Notáveis">
+                            <div class="video-card__thumb">
+                                <img src="https://img.youtube.com/vi/3sJwHnMuPr0/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+                                <span class="video-card__play" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                                </span>
+                            </div>
+                            <span class="video-card__title">Tabela Trigonométrica — Ângulos Notáveis</span>
+                        </button>
+                    </div>
+                </div>
+            </article>
+
             <article class="resumo-section" id="semelhanca">
                 <header class="resumo-section__head">
                     <div class="resumo-section__icon" aria-hidden="true">📐</div>
@@ -448,5 +527,42 @@
     </footer>
 
     <script src="resumo-quiz.js"></script>
+    <script>
+    (function () {
+        'use strict';
+
+        var player = document.getElementById('videoPlayer');
+        var grid = document.getElementById('videoGrid');
+        if (!player || !grid) return;
+
+        var cards = Array.prototype.slice.call(grid.querySelectorAll('.video-card'));
+
+        function playVideo(card) {
+            var id = card.getAttribute('data-video-id');
+            var title = card.getAttribute('data-video-title') || 'Vídeo de estudo';
+            if (!id) return;
+
+            cards.forEach(function (item) {
+                item.classList.toggle('video-card--active', item === card);
+            });
+
+            player.innerHTML =
+                '<iframe src="https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0"' +
+                ' title="' + title.replace(/"/g, '&quot;') + '"' +
+                ' allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"' +
+                ' allowfullscreen loading="lazy"></iframe>';
+
+            if (typeof player.scrollIntoView === 'function') {
+                player.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        cards.forEach(function (card) {
+            card.addEventListener('click', function () {
+                playVideo(card);
+            });
+        });
+    })();
+    </script>
 </body>
 </html>
