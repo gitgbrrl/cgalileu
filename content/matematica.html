@@ -24,10 +24,10 @@
                     <span class="resumo-meta-chip"><strong>Matéria:</strong> Matemática</span>
                 </div>
                 <div class="resumo-hero__actions">
-                    <a class="resumo-btn" href="#videos">
+                    <button class="resumo-btn" type="button" data-open-videos>
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
                         Ver vídeos de estudo
-                    </a>
+                    </button>
                 </div>
             </div>
         </div>
@@ -50,74 +50,80 @@
         </nav>
 
         <div class="resumo-content">
-            <article class="resumo-section" id="videos">
-                <header class="resumo-section__head">
-                    <div class="resumo-section__icon" aria-hidden="true">🎬</div>
-                    <div>
-                        <span class="resumo-section__tag">Estudo</span>
-                        <h2 class="resumo-section__title">Vídeos de estudo</h2>
-                    </div>
-                </header>
-                <div class="resumo-section__body">
-                    <p>Escolha um vídeo na grade para assistir aqui. O player começa a reproduzir assim que você selecionar.</p>
+            <article class="resumo-section video-panel" id="videos">
+                <button class="video-panel__bar" type="button" id="videoToggle" aria-expanded="false" aria-controls="videoPanelBody">
+                    <span class="video-panel__bar-left">
+                        <span class="resumo-section__icon" aria-hidden="true">🎬</span>
+                        <span>
+                            <span class="resumo-section__tag">Estudo</span>
+                            <span class="resumo-section__title">Vídeos de estudo</span>
+                            <span class="video-panel__hint">5 vídeos · toque para expandir</span>
+                        </span>
+                    </span>
+                    <svg class="video-panel__chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <div class="video-panel__body" id="videoPanelBody" hidden>
+                    <div class="resumo-section__body">
+                        <p>Escolha um vídeo na grade para assistir aqui. O player começa a reproduzir assim que você selecionar.</p>
 
-                    <div class="video-player" id="videoPlayer">
-                        <div class="video-player__placeholder" id="videoPlaceholder">
-                            <span aria-hidden="true">▶️</span>
-                            Selecione um vídeo abaixo para começar
+                        <div class="video-player" id="videoPlayer">
+                            <div class="video-player__placeholder" id="videoPlaceholder">
+                                <span aria-hidden="true">▶️</span>
+                                Selecione um vídeo abaixo para começar
+                            </div>
                         </div>
-                    </div>
 
-                    <div class="video-grid" id="videoGrid" role="list">
-                        <button class="video-card" type="button" role="listitem" data-video-id="JBP0ryUtJmg" data-video-title="Semelhança de Triângulos | Fácil e Rápido">
-                            <div class="video-card__thumb">
-                                <img src="https://img.youtube.com/vi/JBP0ryUtJmg/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
-                                <span class="video-card__play" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                                </span>
-                            </div>
-                            <span class="video-card__title">Semelhança de Triângulos | Fácil e Rápido</span>
-                        </button>
+                        <div class="video-grid" id="videoGrid" role="list">
+                            <button class="video-card" type="button" role="listitem" data-video-id="JBP0ryUtJmg" data-video-title="Semelhança de Triângulos | Fácil e Rápido">
+                                <div class="video-card__thumb">
+                                    <img src="https://img.youtube.com/vi/JBP0ryUtJmg/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+                                    <span class="video-card__play" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                                    </span>
+                                </div>
+                                <span class="video-card__title">Semelhança de Triângulos | Fácil e Rápido</span>
+                            </button>
 
-                        <button class="video-card" type="button" role="listitem" data-video-id="G_9XuPrIo_M" data-video-title="Congruência de Triângulos | Rápido e Fácil">
-                            <div class="video-card__thumb">
-                                <img src="https://img.youtube.com/vi/G_9XuPrIo_M/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
-                                <span class="video-card__play" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                                </span>
-                            </div>
-                            <span class="video-card__title">Congruência de Triângulos | Rápido e Fácil</span>
-                        </button>
+                            <button class="video-card" type="button" role="listitem" data-video-id="G_9XuPrIo_M" data-video-title="Congruência de Triângulos | Rápido e Fácil">
+                                <div class="video-card__thumb">
+                                    <img src="https://img.youtube.com/vi/G_9XuPrIo_M/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+                                    <span class="video-card__play" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                                    </span>
+                                </div>
+                                <span class="video-card__title">Congruência de Triângulos | Rápido e Fácil</span>
+                            </button>
 
-                        <button class="video-card" type="button" role="listitem" data-video-id="7YeYeL2MjB4" data-video-title="Teorema de Pitágoras | Fácil e Rápido">
-                            <div class="video-card__thumb">
-                                <img src="https://img.youtube.com/vi/7YeYeL2MjB4/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
-                                <span class="video-card__play" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                                </span>
-                            </div>
-                            <span class="video-card__title">Teorema de Pitágoras | Fácil e Rápido</span>
-                        </button>
+                            <button class="video-card" type="button" role="listitem" data-video-id="7YeYeL2MjB4" data-video-title="Teorema de Pitágoras | Fácil e Rápido">
+                                <div class="video-card__thumb">
+                                    <img src="https://img.youtube.com/vi/7YeYeL2MjB4/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+                                    <span class="video-card__play" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                                    </span>
+                                </div>
+                                <span class="video-card__title">Teorema de Pitágoras | Fácil e Rápido</span>
+                            </button>
 
-                        <button class="video-card" type="button" role="listitem" data-video-id="v0Yj0JWs-h4" data-video-title="Razões Trigonométricas no Triângulo Retângulo">
-                            <div class="video-card__thumb">
-                                <img src="https://img.youtube.com/vi/v0Yj0JWs-h4/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
-                                <span class="video-card__play" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                                </span>
-                            </div>
-                            <span class="video-card__title">Razões Trigonométricas no Triângulo Retângulo</span>
-                        </button>
+                            <button class="video-card" type="button" role="listitem" data-video-id="v0Yj0JWs-h4" data-video-title="Razões Trigonométricas no Triângulo Retângulo">
+                                <div class="video-card__thumb">
+                                    <img src="https://img.youtube.com/vi/v0Yj0JWs-h4/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+                                    <span class="video-card__play" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                                    </span>
+                                </div>
+                                <span class="video-card__title">Razões Trigonométricas no Triângulo Retângulo</span>
+                            </button>
 
-                        <button class="video-card" type="button" role="listitem" data-video-id="3sJwHnMuPr0" data-video-title="Tabela Trigonométrica — Ângulos Notáveis">
-                            <div class="video-card__thumb">
-                                <img src="https://img.youtube.com/vi/3sJwHnMuPr0/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
-                                <span class="video-card__play" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                                </span>
-                            </div>
-                            <span class="video-card__title">Tabela Trigonométrica — Ângulos Notáveis</span>
-                        </button>
+                            <button class="video-card" type="button" role="listitem" data-video-id="3sJwHnMuPr0" data-video-title="Tabela Trigonométrica — Ângulos Notáveis">
+                                <div class="video-card__thumb">
+                                    <img src="https://img.youtube.com/vi/3sJwHnMuPr0/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+                                    <span class="video-card__play" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                                    </span>
+                                </div>
+                                <span class="video-card__title">Tabela Trigonométrica — Ângulos Notáveis</span>
+                            </button>
+                        </div>
                     </div>
                 </div>
             </article>
@@ -531,16 +537,70 @@
     (function () {
         'use strict';
 
+        var panel = document.getElementById('videos');
+        var toggle = document.getElementById('videoToggle');
+        var body = document.getElementById('videoPanelBody');
         var player = document.getElementById('videoPlayer');
         var grid = document.getElementById('videoGrid');
-        if (!player || !grid) return;
+        var hint = panel ? panel.querySelector('.video-panel__hint') : null;
+
+        if (!panel || !toggle || !body || !player || !grid) return;
 
         var cards = Array.prototype.slice.call(grid.querySelectorAll('.video-card'));
+        var placeholderHtml =
+            '<div class="video-player__placeholder" id="videoPlaceholder">' +
+                '<span aria-hidden="true">▶️</span>' +
+                'Selecione um vídeo abaixo para começar' +
+            '</div>';
+
+        function setOpen(open) {
+            panel.classList.toggle('video-panel--open', open);
+            body.hidden = !open;
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            if (hint) {
+                hint.textContent = open
+                    ? '5 vídeos · toque para recolher'
+                    : '5 vídeos · toque para expandir';
+            }
+
+            if (!open) {
+                player.innerHTML = placeholderHtml;
+                cards.forEach(function (item) {
+                    item.classList.remove('video-card--active');
+                });
+            }
+        }
+
+        function openVideos() {
+            setOpen(true);
+            if (typeof panel.scrollIntoView === 'function') {
+                panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        toggle.addEventListener('click', function () {
+            setOpen(body.hidden);
+        });
+
+        document.querySelectorAll('[data-open-videos]').forEach(function (btn) {
+            btn.addEventListener('click', function (e) {
+                e.preventDefault();
+                openVideos();
+            });
+        });
+
+        document.querySelectorAll('a[href="#videos"]').forEach(function (link) {
+            link.addEventListener('click', function () {
+                setOpen(true);
+            });
+        });
 
         function playVideo(card) {
             var id = card.getAttribute('data-video-id');
             var title = card.getAttribute('data-video-title') || 'Vídeo de estudo';
             if (!id) return;
+
+            setOpen(true);
 
             cards.forEach(function (item) {
                 item.classList.toggle('video-card--active', item === card);
@@ -562,6 +622,10 @@
                 playVideo(card);
             });
         });
+
+        if (window.location.hash === '#videos') {
+            setOpen(true);
+        }
     })();
     </script>
 </body>
