@@ -232,9 +232,10 @@
 
 
 
-    var PAGE_MATCH = location.pathname.match(/\/([^/]+)\.html?$/i);
+    var PAGE_MATCH = location.pathname.match(/\/([^/]+?)(?:\.html)?\/?$/i);
 
     var PAGE_KEY = (PAGE_MATCH ? PAGE_MATCH[1] : 'pagina').toLowerCase();
+    if (PAGE_KEY === 'content') PAGE_KEY = 'pagina';
 
     var LS_KEY = 'galileu_resumo_highlights_v1_' + PAGE_KEY;
 

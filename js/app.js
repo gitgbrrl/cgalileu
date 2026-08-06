@@ -253,6 +253,21 @@
 
     recoverGhPagesRoute();
     stripIndexHtmlFromUrl();
+
+    /* Se a SPA receber URL de resumo, redireciona para o HTML do resumo */
+    (function redirectContentRoute() {
+        var segments = window.location.pathname.split('/').filter(Boolean);
+        var contentIdx = segments.lastIndexOf('content');
+        if (contentIdx === -1 || !segments[contentIdx + 1]) return;
+
+        var name = segments[contentIdx + 1].replace(/\.html$/i, '');
+        if (!name || name.indexOf('.') !== -1 || VIEW_IDS.indexOf(name) !== -1) return;
+
+        var prefix = segments.slice(0, contentIdx).join('/');
+        var target = (prefix ? '/' + prefix : '') + '/content/' + name + '.html';
+        window.location.replace(target);
+    })();
+
     routeContext = getRouteContext();
     showView(routeContext.view, { replace: true, skipHistory: true });
 

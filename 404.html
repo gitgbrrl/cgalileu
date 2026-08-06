@@ -7,9 +7,25 @@
         (function () {
             var loc = window.location;
             var pathSegmentsToKeep = loc.hostname.endsWith('github.io') ? 1 : 0;
+            var segments = loc.pathname.split('/').filter(Boolean);
+            var relevant = segments.slice(pathSegmentsToKeep);
+            var origin = loc.protocol + '//' + loc.hostname + (loc.port ? ':' + loc.port : '');
+            var base = pathSegmentsToKeep
+                ? '/' + segments.slice(0, pathSegmentsToKeep).join('/')
+                : '';
 
+            /* Resumos: /content/matematica → /content/matematica.html */
+            if (relevant[0] === 'content' && relevant[1] && relevant.length <= 2) {
+                var name = relevant[1].replace(/\.html$/i, '');
+                if (name && name.indexOf('.') === -1) {
+                    loc.replace(origin + base + '/content/' + name + '.html' + loc.search + loc.hash);
+                    return;
+                }
+            }
+
+            /* SPA: /provas → /?/provas (recuperado no index) */
             loc.replace(
-                loc.protocol + '//' + loc.hostname + (loc.port ? ':' + loc.port : '') +
+                origin +
                 loc.pathname.split('/').slice(0, 1 + pathSegmentsToKeep).join('/') + '/?/' +
                 loc.pathname.slice(1).split('/').slice(pathSegmentsToKeep).join('/').replace(/&/g, '~and~') +
                 (loc.search ? '&' + loc.search.slice(1).replace(/&/g, '~and~') : '') +

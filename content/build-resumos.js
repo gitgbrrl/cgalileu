@@ -132,6 +132,7 @@ function buildHtml(subject) {
         '    <meta name="viewport" content="width=device-width, initial-scale=1">\n' +
         '    <title>Resumo — ' + subject.name + ' · Colégio Galileu</title>\n' +
         '    <link rel="stylesheet" href="resumo-galileu.css">\n' +
+        '    <script src="clean-url.js"></script>\n' +
         '</head>\n' +
         '<body>\n' +
         '    <a class="resumo-back" href="../" aria-label="Voltar ao Colégio Galileu">\n' +
