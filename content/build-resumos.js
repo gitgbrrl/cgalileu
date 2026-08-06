@@ -135,7 +135,7 @@ function buildHtml(subject) {
         '    <script src="clean-url.js"></script>\n' +
         '</head>\n' +
         '<body>\n' +
-        '    <a class="resumo-back" href="../" aria-label="Voltar ao Colégio Galileu">\n' +
+        '    <a class="resumo-back" href="../provas" aria-label="Voltar às provas">\n' +
         '        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>\n' +
         '        <span>Galileu</span>\n' +
         '    </a>\n' +
@@ -180,7 +180,7 @@ function buildHtml(subject) {
         '    </div>\n' +
         '\n' +
         '    <footer class="resumo-footer">\n' +
-        '        <p>Colégio Galileu · Resumo de <strong>' + subject.name + '</strong> · <a href="../">Voltar ao portal</a></p>\n' +
+        '        <p>Colégio Galileu · Resumo de <strong>' + subject.name + '</strong> · <a href="../provas">Voltar às provas</a></p>\n' +
         '    </footer>\n' +
         '</body>\n' +
         '</html>\n';

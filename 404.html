@@ -14,16 +14,25 @@
                 ? '/' + segments.slice(0, pathSegmentsToKeep).join('/')
                 : '';
 
-            /* Resumos: /content/matematica → /content/matematica.html */
-            if (relevant[0] === 'content' && relevant[1] && relevant.length <= 2) {
-                var name = relevant[1].replace(/\.html$/i, '');
-                if (name && name.indexOf('.') === -1) {
-                    loc.replace(origin + base + '/content/' + name + '.html' + loc.search + loc.hash);
-                    return;
-                }
+            function isSubject(name) {
+                return name && name.indexOf('.') === -1 && name.toLowerCase() !== 'index';
             }
 
-            /* SPA: /provas → /?/provas (recuperado no index) */
+            /* /provas/matematica → content/matematica.html */
+            if (relevant[0] === 'provas' && isSubject(relevant[1]) && relevant.length <= 2) {
+                var subject = relevant[1].replace(/\.html$/i, '');
+                loc.replace(origin + base + '/content/' + subject + '.html' + loc.search + loc.hash);
+                return;
+            }
+
+            /* Compat: /content/matematica → content/matematica.html */
+            if (relevant[0] === 'content' && isSubject(relevant[1]) && relevant.length <= 2) {
+                var name = relevant[1].replace(/\.html$/i, '');
+                loc.replace(origin + base + '/content/' + name + '.html' + loc.search + loc.hash);
+                return;
+            }
+
+            /* SPA: /provas, /horarios… → /?/rota */
             loc.replace(
                 origin +
                 loc.pathname.split('/').slice(0, 1 + pathSegmentsToKeep).join('/') + '/?/' +

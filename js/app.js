@@ -47,21 +47,27 @@
         return path || '/';
     }
 
+    function getSiteRootSegments(segments) {
+        /* Em GitHub Pages (projeto), o 1º segmento é o nome do repo */
+        if (segments.length && VIEW_IDS.indexOf(segments[0]) === -1 && segments[0] !== 'content') {
+            return [segments[0]];
+        }
+        return [];
+    }
+
     function getRouteContext() {
         var segments = normalizePathname(window.location.pathname).split('/').filter(Boolean);
-        var last = segments[segments.length - 1];
+        var rootSegments = getSiteRootSegments(segments);
+        var routeSegments = segments.slice(rootSegments.length);
+        var view = 'inicio';
 
-        if (last && VIEW_IDS.indexOf(last) !== -1) {
-            var baseSegments = segments.slice(0, -1);
-            return {
-                view: last,
-                base: baseSegments.length ? '/' + baseSegments.join('/') + '/' : '/'
-            };
+        if (routeSegments[0] && VIEW_IDS.indexOf(routeSegments[0]) !== -1) {
+            view = routeSegments[0];
         }
 
         return {
-            view: 'inicio',
-            base: segments.length ? '/' + segments.join('/') + '/' : '/'
+            view: view,
+            base: rootSegments.length ? '/' + rootSegments.join('/') + '/' : '/'
         };
     }
 
@@ -254,18 +260,23 @@
     recoverGhPagesRoute();
     stripIndexHtmlFromUrl();
 
-    /* Se a SPA receber URL de resumo, redireciona para o HTML do resumo */
-    (function redirectContentRoute() {
+    /* /provas/matematica ou /content/matematica → arquivo do resumo */
+    (function redirectSubjectRoute() {
         var segments = window.location.pathname.split('/').filter(Boolean);
-        var contentIdx = segments.lastIndexOf('content');
-        if (contentIdx === -1 || !segments[contentIdx + 1]) return;
+        var rootSegments = getSiteRootSegments(segments);
+        var routeSegments = segments.slice(rootSegments.length);
+        var subject = null;
 
-        var name = segments[contentIdx + 1].replace(/\.html$/i, '');
-        if (!name || name.indexOf('.') !== -1 || VIEW_IDS.indexOf(name) !== -1) return;
+        if (routeSegments[0] === 'provas' && routeSegments[1] && VIEW_IDS.indexOf(routeSegments[1]) === -1) {
+            subject = routeSegments[1].replace(/\.html$/i, '');
+        } else if (routeSegments[0] === 'content' && routeSegments[1]) {
+            subject = routeSegments[1].replace(/\.html$/i, '');
+        }
 
-        var prefix = segments.slice(0, contentIdx).join('/');
-        var target = (prefix ? '/' + prefix : '') + '/content/' + name + '.html';
-        window.location.replace(target);
+        if (!subject || subject.indexOf('.') !== -1) return;
+
+        var prefix = rootSegments.length ? '/' + rootSegments.join('/') : '';
+        window.location.replace(prefix + '/content/' + subject + '.html');
     })();
 
     routeContext = getRouteContext();
