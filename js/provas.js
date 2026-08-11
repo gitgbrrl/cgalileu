@@ -262,7 +262,8 @@
         quimica: true,
         matematica: true,
         portugues: true,
-        geografia: true
+        geografia: true,
+        historia: true
     };
 
     var SUBJECT_EMOJI = {
