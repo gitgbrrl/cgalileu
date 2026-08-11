@@ -211,7 +211,10 @@
             closeChat();
             if (typeof window.closeUtils === 'function') window.closeUtils();
             if (typeof window.closeDicas === 'function') window.closeDicas();
-        if (typeof window.closeSuporte === 'function') window.closeSuporte();
+            if (typeof window.closeSuporte === 'function') window.closeSuporte();
+            if (window.GalileuProvas && typeof window.GalileuProvas.closeResumoPick === 'function') {
+                window.GalileuProvas.closeResumoPick();
+            }
         }
     });
 

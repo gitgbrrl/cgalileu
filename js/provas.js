@@ -256,6 +256,130 @@
         document.dispatchEvent(new CustomEvent('galileu:provas-updated'));
     }
 
+    /* Resumos com conteúdo publicado no portal */
+    var AVAILABLE_RESUMOS = {
+        ingles: true,
+        quimica: true,
+        matematica: true,
+        portugues: true,
+        geografia: true
+    };
+
+    var SUBJECT_EMOJI = {
+        arte: '🎨',
+        geografia: '🌎',
+        ingles: '🌐',
+        literatura: '📚',
+        historia: '🏛️',
+        redacao: '✍️',
+        matematica: '➕',
+        portugues: '📖',
+        quimica: '⚗️',
+        fisica: '🧲',
+        biologia: '🔬',
+        filosofia: '🧠'
+    };
+
+    var ARROW_SVG = '<svg class="resumo-pick-option__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>';
+
+    function toSubjectSlug(name) {
+        return String(name || '')
+            .toLowerCase()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .replace(/[^a-z0-9]+/g, '');
+    }
+
+    function isResumoAvailable(slug) {
+        return !!AVAILABLE_RESUMOS[slug];
+    }
+
+    function buildResumoHref(slug) {
+        /* Mesmo padrão relativo dos botões "Ver resumo" no HTML */
+        return 'provas/' + slug;
+    }
+
+    function closeResumoPick() {
+        var overlay = document.getElementById('resumoPickOverlay');
+        if (!overlay) return;
+        overlay.classList.remove('resumo-pick-overlay--open');
+        overlay.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('resumo-pick-open');
+    }
+
+    function openResumoPick(subjects) {
+        var overlay = document.getElementById('resumoPickOverlay');
+        var list = document.getElementById('resumoPickList');
+        var text = document.getElementById('resumoPickText');
+        if (!overlay || !list) return;
+
+        var names = subjects.join(' e ');
+        if (text) {
+            text.textContent = 'Provas de ' + names + ' no mesmo dia. Escolha qual resumo deseja abrir.';
+        }
+
+        list.innerHTML = subjects.map(function (label) {
+            var slug = toSubjectSlug(label);
+            var emoji = SUBJECT_EMOJI[slug] || '📘';
+            var available = isResumoAvailable(slug);
+
+            if (!available) {
+                return '<div class="resumo-pick-option resumo-pick-option--disabled" aria-disabled="true">' +
+                    '<span class="resumo-pick-option__emoji">' + emoji + '</span>' +
+                    '<span class="resumo-pick-option__body">' +
+                        '<span class="resumo-pick-option__name">' + label + '</span>' +
+                        '<span class="resumo-pick-option__meta">Resumo indisponível</span>' +
+                    '</span>' +
+                '</div>';
+            }
+
+            return '<a class="resumo-pick-option" href="' + buildResumoHref(slug) + '">' +
+                '<span class="resumo-pick-option__emoji">' + emoji + '</span>' +
+                '<span class="resumo-pick-option__body">' +
+                    '<span class="resumo-pick-option__name">' + label + '</span>' +
+                    '<span class="resumo-pick-option__meta">Abrir resumo</span>' +
+                '</span>' +
+                ARROW_SVG +
+            '</a>';
+        }).join('');
+
+        overlay.classList.add('resumo-pick-overlay--open');
+        overlay.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('resumo-pick-open');
+    }
+
+    function initResumoPick() {
+        var overlay = document.getElementById('resumoPickOverlay');
+        var backdrop = document.getElementById('resumoPickBackdrop');
+        var closeBtn = document.getElementById('resumoPickClose');
+        if (!overlay) return;
+
+        if (backdrop) backdrop.addEventListener('click', closeResumoPick);
+        if (closeBtn) closeBtn.addEventListener('click', closeResumoPick);
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && overlay.classList.contains('resumo-pick-overlay--open')) {
+                closeResumoPick();
+            }
+        });
+
+        document.addEventListener('click', function (e) {
+            var btn = e.target.closest('.btn-resumo');
+            if (!btn) return;
+
+            var prova = btn.closest('.prova');
+            if (!prova) return;
+
+            var subjects = getProvaSubjects(prova);
+            if (subjects.length < 2 && !btn.hasAttribute('data-resumo-pick')) return;
+
+            if (subjects.length < 2) return;
+
+            e.preventDefault();
+            openResumoPick(subjects);
+        });
+    }
+
     window.GalileuProvas = {
         parseDate: parseDate,
         getWhenInfo: getWhenInfo,
@@ -263,7 +387,8 @@
             var info = getWhenInfo(date, now || new Date());
             return { text: info.badgeText, className: info.badgeClass };
         },
-        updateAll: updateAll
+        updateAll: updateAll,
+        closeResumoPick: closeResumoPick
     };
 
     function initStatsToggle() {
@@ -305,5 +430,6 @@
 
     updateAll();
     initStatsToggle();
+    initResumoPick();
     setInterval(updateAll, 60000);
 })();

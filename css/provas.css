@@ -419,6 +419,194 @@
     white-space: nowrap;
 }
 
+/* ---- Modal: escolher resumo (provas combinadas) ---- */
+.resumo-pick-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 275;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    pointer-events: none;
+    visibility: hidden;
+}
+
+.resumo-pick-overlay--open {
+    pointer-events: auto;
+    visibility: visible;
+}
+
+.resumo-pick-overlay__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(27, 35, 64, .45);
+    opacity: 0;
+    transition: opacity .25s ease;
+}
+
+.resumo-pick-overlay--open .resumo-pick-overlay__backdrop {
+    opacity: 1;
+}
+
+.resumo-pick-modal {
+    position: relative;
+    z-index: 1;
+    width: min(420px, 100%);
+    background: var(--white);
+    border-radius: 24px;
+    box-shadow: 0 24px 60px rgba(27, 35, 64, .2);
+    padding: 28px 24px 24px;
+    text-align: center;
+    transform: translateY(16px) scale(.96);
+    opacity: 0;
+    transition: transform .28s cubic-bezier(.22, 1, .36, 1), opacity .28s ease;
+}
+
+.resumo-pick-overlay--open .resumo-pick-modal {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+}
+
+body.resumo-pick-open {
+    overflow: hidden;
+}
+
+.resumo-pick-modal__close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 12px;
+    background: rgba(239, 68, 68, .1);
+    color: #ef4444;
+    font-size: .9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+}
+
+.resumo-pick-modal__close:hover {
+    background: #ef4444;
+    color: #fff;
+}
+
+.resumo-pick-modal__icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 16px;
+    border-radius: 18px;
+    background: #EEF1FF;
+    display: grid;
+    place-items: center;
+    font-size: 1.6rem;
+}
+
+.resumo-pick-modal__title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+}
+
+.resumo-pick-modal__text {
+    font-size: .92rem;
+    color: var(--text-sec);
+    line-height: 1.55;
+    margin-bottom: 20px;
+}
+
+.resumo-pick-modal__list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.resumo-pick-option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 16px;
+    border: 1.5px solid rgba(63, 79, 243, .12);
+    background: #F7F8FF;
+    color: var(--text);
+    text-decoration: none;
+    text-align: left;
+    cursor: pointer;
+    transition: background .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+.resumo-pick-option:hover {
+    background: #EEF1FF;
+    border-color: rgba(63, 79, 243, .28);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(63, 79, 243, .12);
+}
+
+.resumo-pick-option__emoji {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: var(--white);
+    display: grid;
+    place-items: center;
+    font-size: 1.35rem;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(27, 35, 64, .06);
+}
+
+.resumo-pick-option__body {
+    flex: 1;
+    min-width: 0;
+}
+
+.resumo-pick-option__name {
+    display: block;
+    font-size: .98rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 2px;
+}
+
+.resumo-pick-option__meta {
+    display: block;
+    font-size: .78rem;
+    font-weight: 500;
+    color: var(--blue);
+}
+
+.resumo-pick-option__arrow {
+    width: 18px;
+    height: 18px;
+    color: var(--blue);
+    flex-shrink: 0;
+}
+
+.resumo-pick-option--disabled {
+    cursor: not-allowed;
+    opacity: .72;
+    background: var(--gray-light);
+    border-color: transparent;
+}
+
+.resumo-pick-option--disabled:hover {
+    background: var(--gray-light);
+    border-color: transparent;
+    transform: none;
+    box-shadow: none;
+}
+
+.resumo-pick-option--disabled .resumo-pick-option__meta {
+    color: #94A3B8;
+}
+
+.resumo-pick-option--disabled .resumo-pick-option__arrow {
+    display: none;
+}
+
 /* Cores das barras por status (na caixa de data) */
 .prova--hoje .prova__date {
     background: #FFF6EE;
