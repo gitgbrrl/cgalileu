@@ -294,24 +294,34 @@
         return null;
     }
 
-    function getExamTimeForSubjects(subjects, date) {
-        var times = subjects.map(function (subject) {
-            return getSubjectStartTime(subject, date);
+    function getExamTimesForSubjects(subjects, date) {
+        var items = (subjects || []).map(function (subject) {
+            var label = String(subject || '').trim();
+            var time = getSubjectStartTime(label, date);
+            if (!time) return null;
+            return {
+                subject: label,
+                time: time
+            };
         }).filter(Boolean);
 
-        if (!times.length) return null;
-
-        times.sort(function (a, b) {
-            return timeToMinutes(a) - timeToMinutes(b);
+        items.sort(function (a, b) {
+            return timeToMinutes(a.time) - timeToMinutes(b.time);
         });
 
-        return times[0];
+        return items;
+    }
+
+    function getExamTimeForSubjects(subjects, date) {
+        var items = getExamTimesForSubjects(subjects, date);
+        return items.length ? items[0].time : null;
     }
 
     window.GalileuHorarios = {
         getNextClassInfo: getNextClassInfo,
         getSubjectStartTime: getSubjectStartTime,
         getExamTimeForSubjects: getExamTimeForSubjects,
+        getExamTimesForSubjects: getExamTimesForSubjects,
         normalizeSubject: normalizeSubject
     };
 

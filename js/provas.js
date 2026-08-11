@@ -76,25 +76,53 @@
         }).filter(Boolean);
     }
 
-    function updateProvaTime(el, date) {
-        if (!window.GalileuHorarios || !window.GalileuHorarios.getExamTimeForSubjects) return;
-
-        var time = window.GalileuHorarios.getExamTimeForSubjects(getProvaSubjects(el), date);
-        if (!time) return;
-
+    function ensureProvaTimeEl(el) {
         var timeEl = el.querySelector('.prova__time');
-        if (timeEl) {
-            timeEl.textContent = time;
-            return;
-        }
+        if (timeEl) return timeEl;
 
         var statusEl = el.querySelector('.prova__status');
-        if (!statusEl) return;
+        if (!statusEl) return null;
 
         timeEl = document.createElement('span');
         timeEl.className = 'prova__time';
-        timeEl.textContent = time;
         statusEl.appendChild(timeEl);
+        return timeEl;
+    }
+
+    function updateProvaTime(el, date) {
+        if (!window.GalileuHorarios) return;
+
+        var subjects = getProvaSubjects(el);
+        var timeEl = ensureProvaTimeEl(el);
+        if (!timeEl) return;
+
+        if (typeof window.GalileuHorarios.getExamTimesForSubjects === 'function') {
+            var items = window.GalileuHorarios.getExamTimesForSubjects(subjects, date);
+            if (!items.length) return;
+
+            if (items.length === 1) {
+                timeEl.className = 'prova__time';
+                timeEl.textContent = items[0].time;
+                timeEl.removeAttribute('data-earliest');
+                return;
+            }
+
+            timeEl.className = 'prova__time prova__time--multi';
+            timeEl.setAttribute('data-earliest', items[0].time);
+            timeEl.innerHTML = items.map(function (item) {
+                return '<span class="prova__time-item">' +
+                    '<span class="prova__time-subject">' + item.subject + '</span>' +
+                    '<span class="prova__time-value">' + item.time + '</span>' +
+                '</span>';
+            }).join('');
+            return;
+        }
+
+        if (!window.GalileuHorarios.getExamTimeForSubjects) return;
+        var time = window.GalileuHorarios.getExamTimeForSubjects(subjects, date);
+        if (!time) return;
+        timeEl.className = 'prova__time';
+        timeEl.textContent = time;
     }
 
     function updateProvaEl(el, now) {

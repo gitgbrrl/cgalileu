@@ -48,9 +48,9 @@
 
     function parseProvaTime(timeText) {
         if (!timeText) return 0;
-        var parts = timeText.trim().split(':');
-        if (parts.length < 2) return 0;
-        return parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+        var match = String(timeText).match(/(\d{1,2}):(\d{2})/);
+        if (!match) return 0;
+        return parseInt(match[1], 10) * 60 + parseInt(match[2], 10);
     }
 
     function getProvaWhenLabel(date, now) {
@@ -76,8 +76,26 @@
 
                 var timeEl = el.querySelector('.prova__time');
                 var nameEl = el.querySelector('.prova__name');
-                var timeText = timeEl ? timeEl.textContent : '';
-                var minutes = parseProvaTime(timeText);
+                var timeText = '';
+                if (timeEl) {
+                    if (timeEl.classList.contains('prova__time--multi')) {
+                        timeText = Array.prototype.map.call(
+                            timeEl.querySelectorAll('.prova__time-item'),
+                            function (item) {
+                                var subject = item.querySelector('.prova__time-subject');
+                                var value = item.querySelector('.prova__time-value');
+                                return (subject ? subject.textContent.trim() : '') +
+                                    ' ' +
+                                    (value ? value.textContent.trim() : '');
+                            }
+                        ).filter(Boolean).join(' · ');
+                    } else {
+                        timeText = timeEl.textContent || '';
+                    }
+                }
+                var minutes = parseProvaTime(
+                    (timeEl && timeEl.getAttribute('data-earliest')) || timeText
+                );
                 var when = new Date(date);
                 when.setHours(Math.floor(minutes / 60), minutes % 60, 0, 0);
 
