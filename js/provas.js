@@ -263,7 +263,8 @@
         matematica: true,
         portugues: true,
         geografia: true,
-        historia: true
+        historia: true,
+        literatura: true
     };
 
     var SUBJECT_EMOJI = {
