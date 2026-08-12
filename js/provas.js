@@ -292,7 +292,9 @@
         portugues: true,
         geografia: true,
         historia: true,
-        literatura: true
+        literatura: true,
+        fisica: true,
+        arte: true
     };
 
     var SUBJECT_EMOJI = {

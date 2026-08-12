@@ -134,6 +134,15 @@ a { color: inherit; }
     --subject-grad: linear-gradient(135deg, #94A3B8, #64748B, #475569);
 }
 
+[data-subject="arte"],
+[data-subject="artes"] {
+    --subject: #D946EF;
+    --subject-dark: #C026D3;
+    --subject-bg: #FDF4FF;
+    --subject-soft: rgba(217, 70, 239, 0.12);
+    --subject-grad: linear-gradient(135deg, #E879F9, #D946EF, #C026D3);
+}
+
 /* ── Voltar ── */
 .resumo-back {
     position: fixed;
@@ -1061,6 +1070,33 @@ a { color: inherit; }
 
 .resumo-footer a:hover {
     text-decoration: underline;
+}
+
+.diag-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 14px 0 20px;
+}
+
+.diag-list__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--subject-bg);
+}
+
+.diag-list__row strong {
+    color: var(--text);
+}
+
+.diag-list__row span {
+    font-size: .88rem;
+    color: var(--text-sec);
 }
 
 /* ── Seletor de textos de exemplo ── */

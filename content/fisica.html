@@ -17,10 +17,10 @@
         <div class="resumo-hero__card">
             <div class="resumo-hero__content">
                 <p class="resumo-hero__eyebrow"><span class="resumo-hero__emoji">🧲</span> Colégio Galileu · Física</p>
-                <h1 class="resumo-hero__title">Resumo — Óptica geométrica</h1>
-                <p class="resumo-hero__sub">Luz, espectro, propagação, cores e fenômenos ópticos.</p>
+                <h1 class="resumo-hero__title">Resumo — Óptica: espelhos, lentes e o olho</h1>
+                <p class="resumo-hero__sub">Espelhos esféricos, refração, lentes, instrumentos ópticos e ametropias.</p>
                 <div class="resumo-hero__meta">
-                    <span class="resumo-meta-chip"><strong>Tema:</strong> Óptica geométrica</span>
+                    <span class="resumo-meta-chip"><strong>Tema:</strong> Óptica</span>
                     <span class="resumo-meta-chip"><strong>Trimestre:</strong> 2º Trimestre</span>
                     <span class="resumo-meta-chip"><strong>Matéria:</strong> Física</span>
                 </div>
@@ -32,86 +32,410 @@
         <nav class="resumo-nav" aria-label="Nesta página">
             <p class="resumo-nav__label">Nesta página</p>
             <ul class="resumo-nav__list">
-                        <li><a href="#introducao">Visão geral</a></li>
-                        <li><a href="#conceitos">Ideias principais</a></li>
-                        <li><a href="#topicos">Conteúdos da prova</a></li>
-                        <li><a href="#resumao">Revisão rápida</a></li>
+                <li><a href="#espelhos">Espelhos esféricos</a></li>
+                <li><a href="#refracao">Refração</a></li>
+                <li><a href="#lentes">Lentes esféricas</a></li>
+                <li><a href="#instrumentos">Instrumentos ópticos</a></li>
+                <li><a href="#olho">Olho e ametropias</a></li>
                 <li><a href="#quiz">Quiz</a></li>
             </ul>
         </nav>
 
         <div class="resumo-content">
-                <article class="resumo-section" id="introducao">
-                    <header class="resumo-section__head">
-                        <div class="resumo-section__icon" aria-hidden="true">📋</div>
-                        <div>
-                            <span class="resumo-section__tag">Introdução</span>
-                            <h2 class="resumo-section__title">Visão geral</h2>
-                        </div>
-                    </header>
-                    <div class="resumo-section__body">
-                        <div class="resumo-placeholder">
-                            <div class="resumo-placeholder__icon">📝</div>
-                            <p>Conteúdo em breve — adicione textos, listas e tabelas aqui.</p>
-                        </div>
+            <article class="resumo-section" id="espelhos">
+                <header class="resumo-section__head">
+                    <div class="resumo-section__icon" aria-hidden="true">🪞</div>
+                    <div>
+                        <span class="resumo-section__tag">Óptica</span>
+                        <h2 class="resumo-section__title">Espelhos Esféricos</h2>
                     </div>
-                </article>
+                </header>
+                <div class="resumo-section__body">
+                    <p>Espelhos esféricos resultam do corte de uma <mark>calota esférica</mark> espelhada. Dividem-se em dois tipos:</p>
+                    <ul>
+                        <li><strong><mark>Espelho côncavo:</mark></strong> a superfície refletora é a <strong>interna</strong>.</li>
+                        <li><strong><mark>Espelho convexo:</mark></strong> a superfície refletora é a <strong>externa</strong>.</li>
+                    </ul>
 
-                <article class="resumo-section" id="conceitos">
-                    <header class="resumo-section__head">
-                        <div class="resumo-section__icon" aria-hidden="true">💡</div>
-                        <div>
-                            <span class="resumo-section__tag">Conceitos</span>
-                            <h2 class="resumo-section__title">Ideias principais</h2>
-                        </div>
-                    </header>
-                    <div class="resumo-section__body">
-                        <div class="resumo-placeholder">
-                            <div class="resumo-placeholder__icon">📝</div>
-                            <p>Conteúdo em breve — adicione textos, listas e tabelas aqui.</p>
-                        </div>
+                    <h3>Comportamento dos raios e foco</h3>
+                    <div class="rule-item">
+                        <p class="rule-item__title">Espelho côncavo</p>
+                        <p class="rule-item__desc">Raios paralelos ao eixo principal refletem <strong>convergindo</strong> para um ponto chamado <mark>foco real</mark> (formado pelo encontro dos próprios raios refletidos).</p>
                     </div>
-                </article>
+                    <div class="rule-item">
+                        <p class="rule-item__title">Espelho convexo</p>
+                        <p class="rule-item__desc">Raios paralelos ao eixo principal refletem <strong>divergindo</strong>. Os <em>prolongamentos</em> desses raios se encontram em um ponto, caracterizando um <mark>foco virtual</mark>.</p>
+                    </div>
 
-                <article class="resumo-section" id="topicos">
-                    <header class="resumo-section__head">
-                        <div class="resumo-section__icon" aria-hidden="true">📌</div>
-                        <div>
-                            <span class="resumo-section__tag">Tópicos</span>
-                            <h2 class="resumo-section__title">Conteúdos da prova</h2>
-                        </div>
-                    </header>
-                    <div class="resumo-section__body">
-                        <div class="resumo-placeholder">
-                            <div class="resumo-placeholder__icon">📝</div>
-                            <p>Conteúdo em breve — adicione textos, listas e tabelas aqui.</p>
-                        </div>
+                    <h3>Formação de imagens e aplicações</h3>
+                    <div class="rule-item">
+                        <p class="rule-item__title">Espelho côncavo</p>
+                        <p class="rule-item__desc">
+                            A imagem <strong>varia</strong> conforme a posição do objeto (pode ser maior, menor, igual, direita ou invertida).<br>
+                            <strong>Objeto próximo:</strong> imagem <mark>virtual, direita e maior</mark>.<br>
+                            <strong>Aplicações:</strong> espelhos de maquiagem, espelhos de dentista, usinas termossolares e telescópios refletores.
+                        </p>
                     </div>
-                </article>
+                    <div class="rule-item">
+                        <p class="rule-item__title">Espelho convexo</p>
+                        <p class="rule-item__desc">
+                            Produz <strong>sempre</strong> uma imagem <mark>virtual, direita e menor (reduzida)</mark>, independentemente da posição do objeto.<br>
+                            <strong>Aplicações:</strong> ampliação do campo visual em retrovisores de carros, saídas de edifícios, corredores de supermercados e portas de ônibus.
+                        </p>
+                    </div>
+                </div>
+            </article>
 
-                <article class="resumo-section" id="resumao">
-                    <header class="resumo-section__head">
-                        <div class="resumo-section__icon" aria-hidden="true">⚡</div>
-                        <div>
-                            <span class="resumo-section__tag">Resumão</span>
-                            <h2 class="resumo-section__title">Revisão rápida</h2>
+            <article class="resumo-section" id="refracao">
+                <header class="resumo-section__head">
+                    <div class="resumo-section__icon" aria-hidden="true">✏️</div>
+                    <div>
+                        <span class="resumo-section__tag">Fenômeno</span>
+                        <h2 class="resumo-section__title">Refração da Luz</h2>
+                    </div>
+                </header>
+                <div class="resumo-section__body">
+                    <p>Refração é o fenômeno em que a luz muda de meio de propagação e altera sua <mark>velocidade e direção</mark> (ex.: a colher que parece “quebrada” dentro do copo d’água).</p>
+                    <ul>
+                        <li><strong>Velocidade da luz no vácuo (c):</strong> limite máximo no universo — <mark>c ≈ 3 · 10⁸ m/s</mark> (300.000 km/s).</li>
+                        <li><strong>Diferença para a reflexão:</strong> na reflexão a luz volta ao mesmo meio (mantém a velocidade); na refração a luz troca de meio (altera a velocidade).</li>
+                    </ul>
+
+                    <h3>Índice de refração (n) e refringência</h3>
+                    <p>O índice de refração absoluto é uma grandeza adimensional que mede o quanto a luz desacelera no meio:</p>
+                    <div class="resumo-formula">n = c / v</div>
+                    <ul>
+                        <li>Quanto maior o valor de <strong>n</strong>, mais <mark>refringente</mark> é o meio e menor é a velocidade da luz nele.</li>
+                        <li>Como <em>c</em> é a velocidade máxima, o índice de refração é sempre maior ou igual a 1 (<mark>n ≥ 1</mark>).</li>
+                        <li>No vácuo: <strong>n = 1</strong>. No ar: <strong>n ≈ 1</strong>.</li>
+                    </ul>
+
+                    <h3>Leis da refração</h3>
+                    <p>Os ângulos são medidos em relação à <mark>reta normal</mark> (perpendicular à superfície).</p>
+                    <div class="rule-item">
+                        <p class="rule-item__title">1ª Lei</p>
+                        <p class="rule-item__desc">O raio incidente, o raio refratado e a reta normal são <strong>coplanares</strong> (estão no mesmo plano).</p>
+                    </div>
+                    <div class="rule-item">
+                        <p class="rule-item__title">2ª Lei (Lei de Snell-Descartes)</p>
+                        <p class="rule-item__desc">O produto do índice de refração pelo seno do ângulo com a normal é constante.</p>
+                    </div>
+                    <div class="resumo-formula">n₁ · sen(î) = n₂ · sen(r̂)</div>
+                </div>
+            </article>
+
+            <article class="resumo-section" id="lentes">
+                <header class="resumo-section__head">
+                    <div class="resumo-section__icon" aria-hidden="true">🔍</div>
+                    <div>
+                        <span class="resumo-section__tag">Óptica</span>
+                        <h2 class="resumo-section__title">Lentes Esféricas</h2>
+                    </div>
+                </header>
+                <div class="resumo-section__body">
+                    <p>Corpos transparentes delimitados por superfícies curvas ou planas.</p>
+
+                    <h3>Comportamento óptico (lentes de vidro imersas no ar)</h3>
+                    <div class="rule-item">
+                        <p class="rule-item__title">Lentes convergentes (bordas finas)</p>
+                        <p class="rule-item__desc">
+                            Os raios paralelos convergem para um <mark>foco real</mark>.<br>
+                            <strong>Formatos:</strong> biconvexa, plano-convexa, côncavo-convexa.
+                        </p>
+                    </div>
+                    <div class="rule-item">
+                        <p class="rule-item__title">Lentes divergentes (bordas espessas)</p>
+                        <p class="rule-item__desc">
+                            Os raios paralelos se afastam (divergem), vindo de um <mark>foco virtual</mark>.<br>
+                            <strong>Formatos:</strong> bicôncava, plano-côncava, convexo-côncava.
+                        </p>
+                    </div>
+
+                    <h3>Formação de imagens</h3>
+                    <div class="rule-item">
+                        <p class="rule-item__title">Lente convergente</p>
+                        <p class="rule-item__desc">
+                            A imagem varia com a distância do objeto.<br>
+                            <strong>Objeto próximo</strong> (entre o foco e a lente): imagem <mark>virtual, direita e maior</mark>.<br>
+                            <strong>Aplicações:</strong> lupas e óculos para hipermetropia.
+                        </p>
+                    </div>
+                    <div class="rule-item">
+                        <p class="rule-item__title">Lente divergente</p>
+                        <p class="rule-item__desc">
+                            Produz <strong>sempre</strong> uma imagem <mark>virtual, direita e menor (reduzida)</mark>.<br>
+                            <strong>Aplicações:</strong> olho mágico de portas e óculos para miopia.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="resumo-section" id="instrumentos">
+                <header class="resumo-section__head">
+                    <div class="resumo-section__icon" aria-hidden="true">🔬</div>
+                    <div>
+                        <span class="resumo-section__tag">Aplicações</span>
+                        <h2 class="resumo-section__title">Instrumentos Ópticos</h2>
+                    </div>
+                </header>
+                <div class="resumo-section__body">
+                    <div class="rule-item">
+                        <p class="rule-item__title">1. Lupa (microscópio simples)</p>
+                        <p class="rule-item__desc">Formada por uma única lente <mark>convergente</mark>. Produz imagem <strong>virtual, direita e ampliada</strong>. Quanto menor a distância focal, maior é a ampliação.</p>
+                    </div>
+                    <div class="rule-item">
+                        <p class="rule-item__title">2. Microscópio composto</p>
+                        <p class="rule-item__desc">
+                            Utiliza duas lentes convergentes associadas:<br>
+                            <strong>Objetiva</strong> (próxima ao objeto): gera imagem <mark>real e ampliada</mark>.<br>
+                            <strong>Ocular</strong> (próxima ao olho): funciona como lupa, ampliando ainda mais a imagem da objetiva.
+                        </p>
+                    </div>
+                    <div class="rule-item">
+                        <p class="rule-item__title">3. Máquina fotográfica</p>
+                        <p class="rule-item__desc">
+                            Funciona como uma câmara escura. A luz passa pelo diafragma e por lentes convergentes, projetando no fundo uma imagem <mark>real, invertida e menor</mark>.<br>
+                            <strong>Analógica:</strong> registra em filme. <strong>Digital:</strong> registra em sensor eletrônico (resolução em pixels).
+                        </p>
+                    </div>
+                    <div class="rule-item">
+                        <p class="rule-item__title">4. Telescópios</p>
+                        <p class="rule-item__desc">
+                            <strong>Refratores (lunetas):</strong> usam lentes convergentes para focar a luz.<br>
+                            <strong>Refletores:</strong> usam combinação de espelhos côncavos e planos (modelo de Newton).
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="resumo-section" id="olho">
+                <header class="resumo-section__head">
+                    <div class="resumo-section__icon" aria-hidden="true">👁️</div>
+                    <div>
+                        <span class="resumo-section__tag">Visão</span>
+                        <h2 class="resumo-section__title">Olho Humano e Ametropias</h2>
+                    </div>
+                </header>
+                <div class="resumo-section__body">
+                    <p>O olho humano funciona como uma <mark>câmara escura</mark> de projeção.</p>
+
+                    <h3>Estruturas principais</h3>
+                    <ul>
+                        <li><strong><mark>Córnea:</mark></strong> camada transparente externa que faz a primeira refração da luz.</li>
+                        <li><strong><mark>Cristalino:</mark></strong> lente convergente natural flexível que ajusta o foco.</li>
+                        <li><strong><mark>Retina:</mark></strong> anteparo no fundo do olho onde a imagem deve ser projetada de forma <strong>real, menor e invertida</strong> (o cérebro desinverte a imagem).</li>
+                        <li><strong><mark>Nervo óptico:</mark></strong> transmite os impulsos luminosos da retina ao cérebro.</li>
+                    </ul>
+
+                    <h3>Ponto de formação da imagem</h3>
+                    <div class="diag-list">
+                        <div class="diag-list__row">
+                            <strong>Olho emetrope (normal)</strong>
+                            <span>Imagem exatamente na retina</span>
                         </div>
-                    </header>
-                    <div class="resumo-section__body">
-                        <div class="resumo-placeholder">
-                            <div class="resumo-placeholder__icon">📝</div>
-                            <p>Conteúdo em breve — adicione textos, listas e tabelas aqui.</p>
+                        <div class="diag-list__row">
+                            <strong>Miopia</strong>
+                            <span>Imagem <em>antes</em> da retina</span>
+                        </div>
+                        <div class="diag-list__row">
+                            <strong>Hipermetropia</strong>
+                            <span>Imagem <em>depois</em> da retina</span>
+                        </div>
+                        <div class="diag-list__row">
+                            <strong>Astigmatismo</strong>
+                            <span>Imagem espalhada em múltiplos pontos</span>
                         </div>
                     </div>
-                </article>
+
+                    <h3>Correção dos defeitos visuais</h3>
+                    <div class="rule-item">
+                        <p class="rule-item__title">1. Miopia</p>
+                        <p class="rule-item__desc">
+                            Dificuldade para ver de <strong>longe</strong> (globo ocular muito longo ou excesso de convergência do cristalino).<br>
+                            <strong>Correção:</strong> <mark>lentes divergentes</mark> (afastam os raios para focar sobre a retina).
+                        </p>
+                    </div>
+                    <div class="rule-item">
+                        <p class="rule-item__title">2. Hipermetropia</p>
+                        <p class="rule-item__desc">
+                            Dificuldade para ver de <strong>perto</strong> (globo ocular muito curto ou pouca convergência do olho).<br>
+                            <strong>Correção:</strong> <mark>lentes convergentes</mark> (aumentam a convergência dos raios para focar sobre a retina).
+                        </p>
+                    </div>
+                    <div class="rule-item">
+                        <p class="rule-item__title">3. Astigmatismo</p>
+                        <p class="rule-item__desc">
+                            Visão embaçada para perto e longe (curvatura irregular da córnea/cristalino).<br>
+                            <strong>Correção:</strong> <mark>lentes cilíndricas</mark> (compensam a assimetria do olho).
+                        </p>
+                    </div>
+                </div>
+            </article>
 
             <section class="resumo-quiz" id="quiz">
-                <div class="resumo-quiz__icon" aria-hidden="true">✅</div>
+                <div class="resumo-quiz__icon" aria-hidden="true">🧠</div>
                 <h2 class="resumo-quiz__title">Quiz de revisão</h2>
-                <p class="resumo-quiz__sub">Exercícios e questões para testar o que você estudou neste resumo.</p>
-                <div class="resumo-placeholder">
-                    <div class="resumo-placeholder__icon">🚧</div>
-                    <p>Quiz em breve — adicione questões objetivas e discursivas aqui.</p>
+                <p class="resumo-quiz__sub">15 questões sobre espelhos, refração, lentes, instrumentos e o olho humano.</p>
+
+                <div class="quiz-list" id="quizList">
+                    <article class="quiz-q" data-answer="c">
+                        <p class="quiz-q__title">1. Um motorista utiliza o espelho retrovisor do seu carro para monitorar os veículos atrás. Ele nota que a imagem refletida é sempre direita e menor do que o veículo real. O espelho utilizado é do tipo:</p>
+                        <div class="quiz-q__options">
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) Côncavo.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) Plano.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) Convexo.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) Cilíndrico.</button>
+                        </div>
+                    </article>
+
+                    <article class="quiz-q" data-answer="b">
+                        <p class="quiz-q__title">2. Quando um feixe de raios luminosos paralelos incide sobre um espelho côncavo, os raios refletidos se cruzam em um único ponto situado à frente da superfície refletora. Esse ponto é denominado:</p>
+                        <div class="quiz-q__options">
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) Foco virtual.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) Foco real.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) Centro de refração.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) Ponto cego.</button>
+                        </div>
+                    </article>
+
+                    <article class="quiz-q" data-answer="c">
+                        <p class="quiz-q__title">3. O fenômeno óptico caracterizado pela mudança no meio de propagação da luz, acompanhado pela alteração da sua velocidade e direção, chama-se:</p>
+                        <div class="quiz-q__options">
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) Reflexão.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) Difração.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) Refração.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) Dispersão.</button>
+                        </div>
+                    </article>
+
+                    <article class="quiz-q" data-answer="d">
+                        <p class="quiz-q__title">4. A velocidade da luz no vácuo é de 3 · 10⁸ m/s. Se a luz se propaga em um meio transparente com velocidade de 1,5 · 10⁸ m/s, o índice de refração absoluto desse meio é:</p>
+                        <div class="quiz-q__options">
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) 0,5</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) 1,0</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) 1,5</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) 2,0</button>
+                        </div>
+                    </article>
+
+                    <article class="quiz-q" data-answer="b">
+                        <p class="quiz-q__title">5. De acordo com a 2ª Lei da Refração (Lei de Snell-Descartes), o produto do índice de refração do meio pelo seno do ângulo formado com a reta normal é constante. A fórmula correta dessa lei é:</p>
+                        <div class="quiz-q__options">
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) n₁ · cos(î) = n₂ · cos(r̂)</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) n₁ · sen(î) = n₂ · sen(r̂)</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) n₁ · v₁ = n₂ · v₂</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) n₁ + sen(î) = n₂ + sen(r̂)</button>
+                        </div>
+                    </article>
+
+                    <article class="quiz-q" data-answer="b">
+                        <p class="quiz-q__title">6. Uma lente esférica de vidro imersa no ar que possui bordas finas faz com que os raios incidentes paralelos se aproximem após a passagem pela lente. Essa lente tem comportamento:</p>
+                        <div class="quiz-q__options">
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) Divergente e possui foco virtual.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) Convergente e possui foco real.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) Divergente e possui foco real.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) Cilíndrico e possui foco nulo.</button>
+                        </div>
+                    </article>
+
+                    <article class="quiz-q" data-answer="c">
+                        <p class="quiz-q__title">7. Qualquer objeto posicionado diante de uma lente esférica DIVERGENTE produzirá uma imagem com as seguintes características constantes:</p>
+                        <div class="quiz-q__options">
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) Real, invertida e maior.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) Virtual, direita e maior.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) Virtual, direita e menor.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) Real, direita e menor.</button>
+                        </div>
+                    </article>
+
+                    <article class="quiz-q" data-answer="a">
+                        <p class="quiz-q__title">8. Uma pessoa utiliza um instrumento de observação composto por uma única lente convergente para ler letras muito pequenas em um contrato. Esse instrumento é uma lupa e a imagem observada por ela é:</p>
+                        <div class="quiz-q__options">
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) Virtual, direita e ampliada.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) Real, invertida e reduzida.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) Virtual, invertida e ampliada.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) Real, direita e reduzida.</button>
+                        </div>
+                    </article>
+
+                    <article class="quiz-q" data-answer="b">
+                        <p class="quiz-q__title">9. No microscópio composto, a lente posicionada próxima ao objeto observado é chamada de objetiva. A imagem gerada por essa lente é:</p>
+                        <div class="quiz-q__options">
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) Virtual e reduzida.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) Real e ampliada.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) Virtual e ampliada.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) Real e reduzida.</button>
+                        </div>
+                    </article>
+
+                    <article class="quiz-q" data-answer="b">
+                        <p class="quiz-q__title">10. Uma máquina fotográfica projeta no fundo de sua câmara (filme ou sensor) uma imagem do objeto fotografado com as seguintes características:</p>
+                        <div class="quiz-q__options">
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) Virtual, direita e maior.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) Real, invertida e reduzida.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) Virtual, invertida e maior.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) Real, direita e ampliada.</button>
+                        </div>
+                    </article>
+
+                    <article class="quiz-q" data-answer="c">
+                        <p class="quiz-q__title">11. A estrutura do olho humano responsável por fazer o ajuste fino do foco, funcionando como uma lente convergente natural e flexível, é chamada de:</p>
+                        <div class="quiz-q__options">
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) Córnea.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) Retina.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) Cristalino.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) Nervo óptico.</button>
+                        </div>
+                    </article>
+
+                    <article class="quiz-q" data-answer="c">
+                        <p class="quiz-q__title">12. Em um olho humano com visão perfeita (emetrope), a imagem dos objetos observados deve ser projetada exatamente sobre a:</p>
+                        <div class="quiz-q__options">
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) Córnea.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) Íris.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) Retina.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) Pupila.</button>
+                        </div>
+                    </article>
+
+                    <article class="quiz-q" data-answer="b">
+                        <p class="quiz-q__title">13. Um indivíduo apresenta grande dificuldade para enxergar objetos distantes de forma nítida, pois a imagem desses objetos forma-se ANTES da retina. Esse defeito visual e a lente usada para sua correção são, respectivamente:</p>
+                        <div class="quiz-q__options">
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) Hipermetropia e lente convergente.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) Miopia e lente divergente.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) Astigmatismo e lente cilíndrica.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) Miopia e lente convergente.</button>
+                        </div>
+                    </article>
+
+                    <article class="quiz-q" data-answer="b">
+                        <p class="quiz-q__title">14. A hipermetropia é caracterizada pela dificuldade de enxergar objetos próximos sem nitidez. Isso ocorre porque a imagem se forma DEPOIS (atrás) da retina. A correção é feita com:</p>
+                        <div class="quiz-q__options">
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) Lentes divergentes.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) Lentes convergentes.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) Lentes cilíndricas.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) Espelhos planos.</button>
+                        </div>
+                    </article>
+
+                    <article class="quiz-q" data-answer="c">
+                        <p class="quiz-q__title">15. O defeito visual provocado por uma irregularidade na curvatura da córnea, fazendo com que os raios de luz refratem em diferentes ângulos e se espalhem em múltiplos pontos da retina, é o astigmatismo. Sua correção exige o uso de:</p>
+                        <div class="quiz-q__options">
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) Lentes convergentes biconvexas.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) Lentes divergentes bicôncavas.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) Lentes cilíndricas.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) Lentes plano-convexas.</button>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="quiz-result" id="quizResult" hidden>
+                    <p>Você acertou <strong id="quizScoreNum">0</strong> de <strong id="quizTotalNum">15</strong> questões.</p>
+                </div>
+
+                <div class="quiz-actions">
+                    <button class="resumo-btn" id="quizCheckBtn" type="button">Corrigir respostas</button>
+                    <button class="resumo-btn resumo-btn--ghost" id="quizResetBtn" type="button" hidden>Tentar novamente</button>
                 </div>
             </section>
         </div>
@@ -120,5 +444,7 @@
     <footer class="resumo-footer">
         <p>Colégio Galileu · Resumo de <strong>Física</strong> · <a href="../provas">Voltar às provas</a></p>
     </footer>
+
+    <script src="resumo-quiz.js"></script>
 </body>
 </html>
