@@ -294,7 +294,9 @@
         historia: true,
         literatura: true,
         fisica: true,
-        arte: true
+        arte: true,
+        filosofia: true,
+        biologia: true
     };
 
     var SUBJECT_EMOJI = {
