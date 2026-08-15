@@ -235,7 +235,10 @@
         var name = row.type === 'break' ? 'Intervalo' : row.subject;
 
         return '<div class="' + cls + '">' +
-            '<time class="horario-row__time">' + row.slot.start + '</time>' +
+            '<time class="horario-row__time">' +
+                '<span>' + row.slot.start + '</span>' +
+                '<span>' + row.slot.end + '</span>' +
+            '</time>' +
             '<div class="horario-row__body">' +
                 '<span class="' + dotClass + '"' + dotStyle + '></span>' +
                 '<span class="horario-row__name">' + name + '</span>' +

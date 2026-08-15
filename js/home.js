@@ -136,7 +136,11 @@
     }
 
     function getAtividadesSummary() {
-        if (!ATIVIDADES.length) {
+        var titles = window.GalileuAtividades && typeof window.GalileuAtividades.getPendingTitles === 'function'
+            ? window.GalileuAtividades.getPendingTitles()
+            : ATIVIDADES;
+
+        if (!titles.length) {
             return {
                 tag: 'Nenhuma pendente',
                 items: [],
@@ -145,13 +149,13 @@
             };
         }
 
-        var tag = ATIVIDADES.length === 1
+        var tag = titles.length === 1
             ? '1 pendente'
-            : ATIVIDADES.length + ' pendentes';
+            : titles.length + ' pendentes';
 
         return {
             tag: tag,
-            items: ATIVIDADES.slice(0, 2),
+            items: titles.slice(0, 2),
             empty: false,
             emptyText: ''
         };
