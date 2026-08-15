@@ -145,7 +145,7 @@
                 tag: 'Nenhuma pendente',
                 items: [],
                 empty: true,
-                emptyText: 'Nenhuma atividade pendente'
+                emptyText: 'Nenhum dever pendente'
             };
         }
 

@@ -1,5 +1,5 @@
 /* =====================================================================
-   Colégio Galileu — Lista de atividades
+   Colégio Galileu — Deveres e listas (com respostas)
    ===================================================================== */
 (function () {
     'use strict';
@@ -7,6 +7,7 @@
     var MONTHS = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
 
     var SUBJECT_COLORS = {
+        'Geral': '#3F4FF3',
         'Redação': '#7C3AED',
         'História': '#F5A623',
         'Biologia': '#10B981',
@@ -22,103 +23,29 @@
 
     var ATIVIDADES = [
         {
-            title: 'Crônica jornalística a partir de uma notícia',
-            subject: 'Redação',
-            emoji: '✍️',
-            type: 'Produção textual',
-            due: '2026-08-16',
+            id: 'teste',
+            title: 'Atividade de teste',
+            subject: 'Geral',
+            emoji: '📝',
+            type: 'Dever',
+            due: null,
             status: 'pendente',
-            desc: 'Transforme um fato do cotidiano em crônica, com reflexão e linguagem leve.'
-        },
-        {
-            title: 'Linha do tempo da Era Vargas',
-            subject: 'História',
-            emoji: '🏛️',
-            type: 'Trabalho',
-            due: '2026-08-17',
-            status: 'pendente',
-            desc: 'Organize Governo Provisório, Intentona, Plano Cohen e Estado Novo em uma linha do tempo.'
-        },
-        {
-            title: 'Exercícios de evolução e filogenia',
-            subject: 'Biologia',
-            emoji: '🔬',
-            type: 'Lista',
-            due: '2026-08-18',
-            status: 'pendente',
-            desc: 'Resolva questões sobre Lamarck, Darwin, homologia e árvores filogenéticas.'
-        },
-        {
-            title: 'Resenha: o caniço pensante',
-            subject: 'Filosofia',
-            emoji: '🧠',
-            type: 'Resenha',
-            due: '2026-08-21',
-            status: 'andamento',
-            desc: 'Comente a metáfora de Pascal e diferencie juízo de fato e juízo de valor.'
-        },
-        {
-            title: 'Lista de óptica: espelhos e lentes',
-            subject: 'Física',
-            emoji: '🧲',
-            type: 'Lista',
-            due: '2026-08-25',
-            status: 'pendente',
-            desc: 'Classifique imagens em espelhos esféricos, lentes e ametropias.'
-        },
-        {
-            title: 'Revisão da tabela periódica',
-            subject: 'Química',
-            emoji: '⚗️',
-            type: 'Exercícios',
-            due: '2026-08-27',
-            status: 'pendente',
-            desc: 'Compare raio atômico, energia de ionização e famílias da tabela.'
-        },
-        {
-            title: 'Painel visual sobre Brasília',
-            subject: 'Arte',
-            emoji: '🎨',
-            type: 'Painel',
-            due: '2026-08-12',
-            status: 'entregue',
-            desc: 'Mostre o Plano Piloto de Lúcio Costa e os edifícios de Niemeyer.'
-        },
-        {
-            title: 'Texto de casamento (~120 palavras)',
-            subject: 'Inglês',
-            emoji: '🌐',
-            type: 'Produção textual',
-            due: '2026-08-11',
-            status: 'entregue',
-            desc: 'Use vocabulário de wedding e pelo menos uma relative clause.'
-        },
-        {
-            title: 'Lista de orações adverbiais',
-            subject: 'Português',
-            emoji: '📖',
-            type: 'Lista',
-            due: '2026-08-10',
-            status: 'entregue',
-            desc: 'Identifique o tipo de oração e o uso da vírgula em cada período.'
-        },
-        {
-            title: 'Exercícios de trigonometria',
-            subject: 'Matemática',
-            emoji: '➕',
-            type: 'Lista',
-            due: '2026-08-09',
-            status: 'entregue',
-            desc: 'Aplique seno, cosseno e tangente nos triângulos da lista.'
-        },
-        {
-            title: 'Mapa mental da União Europeia',
-            subject: 'Geografia',
-            emoji: '🌎',
-            type: 'Mapa mental',
-            due: '2026-08-08',
-            status: 'entregue',
-            desc: 'Relacione instituições, Zona do Euro e desafios atuais do bloco.'
+            demo: true,
+            desc: 'Exemplo de dever. Clique para abrir as respostas.',
+            questions: [
+                {
+                    prompt: 'Qual é o objetivo desta página?',
+                    answer: 'Guardar deveres e listas, com as respostas já abertas ao clicar no card.'
+                },
+                {
+                    prompt: 'O que aparece ao abrir um dever?',
+                    answer: 'O enunciado de cada questão e a resposta logo abaixo, pronta para consultar.'
+                },
+                {
+                    prompt: 'Como novos deveres entram aqui?',
+                    answer: 'Cada atividade vira um card na lista. Ao clicar, esta mesma tela mostra as questões e o gabarito.'
+                }
+            ]
         }
     ];
 
@@ -174,9 +101,14 @@
         return status === 'pendente' || status === 'andamento' || status === 'atrasada';
     }
 
+    function findById(id) {
+        return ATIVIDADES.find(function (item) { return item.id === id; }) || null;
+    }
+
     function getPendingTitles() {
         var now = new Date();
         return ATIVIDADES
+            .filter(function (item) { return !item.demo; })
             .map(function (item) {
                 var date = parseDate(item.due);
                 return {
@@ -198,6 +130,12 @@
     var list = document.getElementById('ativList');
     if (!list) return;
 
+    var browse = document.getElementById('ativBrowse');
+    var detail = document.getElementById('ativDetail');
+    var detailTitle = document.getElementById('ativDetailTitle');
+    var detailSub = document.getElementById('ativDetailSub');
+    var detailBody = document.getElementById('ativDetailBody');
+    var pageHead = document.querySelector('[data-view="atividades"] > .main-col > .page-head');
     var tabs = Array.prototype.slice.call(document.querySelectorAll('#ativTabs .tab'));
     var search = document.getElementById('ativSearch');
     var empty = document.getElementById('ativEmpty');
@@ -208,6 +146,48 @@
         if (activeFilter === 'pendentes') return isPending(status);
         if (activeFilter === 'entregues') return status === 'entregue';
         return true;
+    }
+
+    function renderAnswers(item) {
+        var questions = item.questions || [];
+        if (!questions.length) {
+            return '<p class="ativ-empty">Este dever ainda não tem respostas.</p>';
+        }
+
+        return questions.map(function (q, index) {
+            return '<article class="ativ-q">' +
+                '<span class="ativ-q__num">' + (index + 1) + '</span>' +
+                '<div class="ativ-q__body">' +
+                    '<h3 class="ativ-q__prompt">' + q.prompt + '</h3>' +
+                    '<div class="ativ-q__answer">' +
+                        '<span class="ativ-q__answer-label">Resposta</span>' +
+                        '<p>' + q.answer + '</p>' +
+                    '</div>' +
+                '</div>' +
+            '</article>';
+        }).join('');
+    }
+
+    function openDetail(id) {
+        var item = findById(id);
+        if (!item || !detail) return;
+
+        if (detailTitle) detailTitle.textContent = item.emoji + ' ' + item.title;
+        if (detailSub) detailSub.textContent = item.subject + ' · ' + item.type;
+        if (detailBody) detailBody.innerHTML = renderAnswers(item);
+
+        if (browse) browse.hidden = true;
+        if (pageHead) pageHead.hidden = true;
+        detail.hidden = false;
+        window.scrollTo(0, 0);
+    }
+
+    function closeDetail() {
+        if (!detail || detail.hidden) return;
+        detail.hidden = true;
+        if (browse) browse.hidden = false;
+        if (pageHead) pageHead.hidden = false;
+        window.scrollTo(0, 0);
     }
 
     function render() {
@@ -234,7 +214,9 @@
             if (status === 'entregue') cls += ' ativ-card--entregue';
             if (urgent) cls += ' ativ-card--urgente';
 
-            return '<article class="' + cls + '" style="--ativ-color:' + color + '">' +
+            var prazo = formatDue(date, now, status);
+
+            return '<button type="button" class="' + cls + '" style="--ativ-color:' + color + '" data-ativ-id="' + item.id + '">' +
                 '<div class="ativ-card__top">' +
                     '<div class="ativ-card__subject">' +
                         '<span class="ativ-card__emoji" aria-hidden="true">' + item.emoji + '</span>' +
@@ -248,12 +230,15 @@
                 '<h3 class="ativ-card__title">' + item.title + '</h3>' +
                 '<p class="ativ-card__desc">' + item.desc + '</p>' +
                 '<div class="ativ-card__foot">' +
-                    '<span class="ativ-card__prazo">' +
-                        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>' +
-                        formatDue(date, now, status) +
-                    '</span>' +
+                    (prazo
+                        ? '<span class="ativ-card__prazo">' +
+                            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>' +
+                            prazo +
+                          '</span>'
+                        : '<span class="ativ-card__prazo">Sem prazo</span>') +
+                    '<span class="ativ-card__go">Ver respostas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>' +
                 '</div>' +
-            '</article>';
+            '</button>';
         }).join('');
 
         list.innerHTML = html;
@@ -276,6 +261,33 @@
     });
 
     if (search) search.addEventListener('input', render);
+
+    list.addEventListener('click', function (e) {
+        var card = e.target.closest('[data-ativ-id]');
+        if (!card) return;
+        openDetail(card.getAttribute('data-ativ-id'));
+    });
+
+    document.addEventListener('click', function (e) {
+        var back = e.target.closest('[data-ativ-back]');
+        if (!back) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        closeDetail();
+    }, true);
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        if (!detail || detail.hidden) return;
+        e.stopImmediatePropagation();
+        closeDetail();
+    }, true);
+
+    document.querySelectorAll('[data-page="atividades"], [data-goto="atividades"]').forEach(function (el) {
+        el.addEventListener('click', function () {
+            closeDetail();
+        });
+    });
 
     render();
 })();
