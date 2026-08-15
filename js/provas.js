@@ -296,7 +296,8 @@
         fisica: true,
         arte: true,
         filosofia: true,
-        biologia: true
+        biologia: true,
+        redacao: true
     };
 
     var SUBJECT_EMOJI = {
