@@ -267,12 +267,6 @@
         grid-template-columns: 1fr;
     }
 
-    .page-head__right {
-        margin-left: 0;
-        width: 100%;
-        margin-top: 12px;
-    }
-
     .page-head {
         flex-wrap: wrap;
     }
@@ -382,15 +376,6 @@
     .hero__title {
         font-size: 30px;
     }
-
-    .hero__actions {
-        flex-direction: column;
-    }
-
-    .hero-btn {
-        width: 100%;
-        justify-content: center;
-    }
 }
 
 /* ----------------------- Celular pequeno (≤ 390px) ------------------- */
@@ -425,6 +410,8 @@
         width: 100%;
         max-width: none;
         transform: translateY(100%);
+        opacity: 1;
+        transition: transform .36s cubic-bezier(.22, 1, .36, 1);
     }
 
     .chat-overlay--open .chat-overlay__panel {

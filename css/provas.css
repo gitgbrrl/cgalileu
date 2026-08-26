@@ -226,28 +226,6 @@
     flex-shrink: 0;
 }
 
-.filter-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--gray-light);
-    border-radius: 12px;
-    padding: 10px 16px;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--text);
-    transition: background .2s ease;
-}
-
-.filter-btn:hover {
-    background: var(--gray-med);
-}
-
-.filter-btn svg {
-    width: 16px;
-    height: 16px;
-}
-
 /* ----------------------------- Timeline ------------------------------ */
 .timeline {
     background: var(--white);
@@ -671,101 +649,8 @@ body.resumo-pick-open {
     opacity: .72;
 }
 
-/* Nota da prova realizada */
-.prova__grade {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--status-realizada);
-}
-
 /* esconder linha por filtro/busca */
 .prova[hidden],
 .tl-group[hidden] {
     display: none;
-}
-
-/* ----------- Próximas provas (variação do painel em provas) ---------- */
-.np2-item {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 14px;
-    border-radius: var(--radius-sm);
-    border-bottom: 1px solid var(--gray-med);
-}
-
-.np2-item:last-of-type {
-    border-bottom: none;
-}
-
-.np2-item__date {
-    text-align: center;
-    min-width: 34px;
-    flex-shrink: 0;
-}
-
-.np2-item__day {
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--text);
-    line-height: 1;
-}
-
-.np2-item__month {
-    font-size: 10px;
-    font-weight: 600;
-    color: var(--text-sec);
-    text-transform: uppercase;
-}
-
-.np2-item__info {
-    flex: 1;
-    min-width: 0;
-}
-
-.np2-item__top {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.np2-item__subject {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--text);
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.np2-item__meta {
-    font-size: 12px;
-    color: var(--text-sec);
-    margin-top: 2px;
-}
-
-.btn-outline {
-    width: 100%;
-    margin-top: 14px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    background: var(--gray-light);
-    color: var(--blue);
-    font-size: 14px;
-    font-weight: 600;
-    padding: 12px;
-    border-radius: 12px;
-    transition: background .2s ease, transform .2s ease;
-}
-
-.btn-outline:hover {
-    background: #E9ECFF;
-    transform: translateY(-2px);
-}
-
-.btn-outline svg {
-    width: 16px;
-    height: 16px;
 }

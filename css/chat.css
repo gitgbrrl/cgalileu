@@ -11,11 +11,13 @@
     z-index: 200;
     pointer-events: none;
     visibility: hidden;
+    transition: visibility 0s linear .32s;
 }
 
 .chat-overlay--open {
     pointer-events: auto;
     visibility: visible;
+    transition-delay: 0s;
 }
 
 .chat-overlay__backdrop {
@@ -37,9 +39,9 @@
     bottom: 28px;
     width: 400px;
     max-width: calc(100vw - 56px);
-    transform: translateY(16px) scale(.98);
+    transform: translateY(24px) scale(.96);
     opacity: 0;
-    transition: transform .28s ease, opacity .28s ease;
+    transition: transform .32s cubic-bezier(.22, 1, .36, 1), opacity .28s ease;
 }
 
 .chat-overlay--open .chat-overlay__panel {
@@ -110,6 +112,10 @@ body.chat-open {
 @media (prefers-reduced-motion: reduce) {
     .chat-maint__tape {
         animation: none;
+    }
+
+    .chat-overlay {
+        transition: none;
     }
 }
 

@@ -68,51 +68,6 @@
     max-width: 320px;
 }
 
-.hero__actions {
-    display: flex;
-    gap: 16px;
-    flex-wrap: wrap;
-}
-
-.hero-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    background: var(--white);
-    color: var(--text);
-    font-size: 15px;
-    font-weight: 600;
-    padding: 16px 28px;
-    border-radius: 999px;
-    transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
-}
-
-.hero-btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 16px 30px rgba(0, 0, 0, .18);
-}
-
-.hero-btn__icon {
-    display: grid;
-    place-items: center;
-}
-
-.hero-btn--ai .hero-btn__icon {
-    color: var(--blue);
-}
-
-.hero-btn--ai:hover {
-    background: #EEF1FF;
-}
-
-.hero-btn--utils .hero-btn__icon {
-    color: #8A78F0;
-}
-
-.hero-btn--utils:hover {
-    background: #F3EFFF;
-}
-
 /* Ilustração dos livros */
 .hero__art {
     position: absolute;
