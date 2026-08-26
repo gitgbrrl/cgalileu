@@ -24,10 +24,57 @@
         return Math.round((startOfDay(target) - startOfDay(now)) / 86400000);
     }
 
-    function getWhenInfo(date, now) {
+    function timeToMinutes(time) {
+        var match = String(time || '').match(/(\d{1,2}):(\d{2})/);
+        if (!match) return null;
+        return parseInt(match[1], 10) * 60 + parseInt(match[2], 10);
+    }
+
+    function nowMinutes(now) {
+        return now.getHours() * 60 + now.getMinutes();
+    }
+
+    function getExamTimeItems(el, date) {
+        var subjects = getProvaSubjects(el);
+        if (window.GalileuHorarios && typeof window.GalileuHorarios.getExamTimesForSubjects === 'function') {
+            return window.GalileuHorarios.getExamTimesForSubjects(subjects, date) || [];
+        }
+        return [];
+    }
+
+    function getLatestStartMinutes(el, date) {
+        var items = getExamTimeItems(el, date);
+        if (items.length) {
+            return timeToMinutes(items[items.length - 1].time);
+        }
+
+        var timeEl = el.querySelector('.prova__time');
+        if (!timeEl) return null;
+
+        if (timeEl.classList.contains('prova__time--multi')) {
+            var latest = null;
+            Array.prototype.forEach.call(timeEl.querySelectorAll('.prova__time-value'), function (node) {
+                var mins = timeToMinutes(node.textContent);
+                if (mins != null && (latest == null || mins > latest)) latest = mins;
+            });
+            return latest;
+        }
+
+        return timeToMinutes(timeEl.getAttribute('data-earliest') || timeEl.textContent);
+    }
+
+    function hasExamStarted(date, now, startMinutes) {
+        var diff = dayDiff(date, now);
+        if (diff < 0) return true;
+        if (diff > 0) return false;
+        if (startMinutes == null) return false;
+        return nowMinutes(now) >= startMinutes;
+    }
+
+    function getWhenInfo(date, now, startMinutes) {
         var diff = dayDiff(date, now);
 
-        if (diff < 0) {
+        if (hasExamStarted(date, now, startMinutes)) {
             return {
                 status: 'realizadas',
                 badgeText: 'Passou',
@@ -90,15 +137,11 @@
     }
 
     function updateProvaTime(el, date) {
-        if (!window.GalileuHorarios) return;
-
-        var subjects = getProvaSubjects(el);
         var timeEl = ensureProvaTimeEl(el);
         if (!timeEl) return;
 
-        if (typeof window.GalileuHorarios.getExamTimesForSubjects === 'function') {
-            var items = window.GalileuHorarios.getExamTimesForSubjects(subjects, date);
-            if (!items.length) return;
+        var items = getExamTimeItems(el, date);
+        if (items.length) {
 
             if (items.length === 1) {
                 timeEl.className = 'prova__time';
@@ -117,19 +160,14 @@
             }).join('');
             return;
         }
-
-        if (!window.GalileuHorarios.getExamTimeForSubjects) return;
-        var time = window.GalileuHorarios.getExamTimeForSubjects(subjects, date);
-        if (!time) return;
-        timeEl.className = 'prova__time';
-        timeEl.textContent = time;
     }
 
     function updateProvaEl(el, now) {
         var date = parseDate(el.dataset.date);
         if (!date) return;
 
-        var info = getWhenInfo(date, now);
+        var startMinutes = getLatestStartMinutes(el, date);
+        var info = getWhenInfo(date, now, startMinutes);
         el.dataset.status = info.status;
 
         PROVA_MODS.forEach(function (cls) { el.classList.remove(cls); });
@@ -206,7 +244,7 @@
             if (el.dataset.status === 'realizadas') realizadas++;
 
             var date = parseDate(el.dataset.date);
-            if (date && dayDiff(date, now) === 0) hoje++;
+            if (el.dataset.status === 'proximas' && date && dayDiff(date, now) === 0) hoje++;
         });
 
         var view = document.querySelector('[data-view="provas"]');
@@ -228,9 +266,12 @@
                 if (el.dataset.status !== 'proximas') return null;
 
                 var date = parseDate(el.dataset.date);
-                if (!date || dayDiff(date, now) < 0) return null;
+                if (!date) return null;
 
-                var info = getWhenInfo(date, now);
+                var startMinutes = getLatestStartMinutes(el, date);
+                if (hasExamStarted(date, now, startMinutes)) return null;
+
+                var info = getWhenInfo(date, now, startMinutes);
                 var dayEl = el.querySelector('.prova__day');
                 var monthEl = el.querySelector('.prova__month');
                 var nameEl = el.querySelector('.prova__name');
@@ -418,8 +459,8 @@
     window.GalileuProvas = {
         parseDate: parseDate,
         getWhenInfo: getWhenInfo,
-        getWhenLabel: function (date, now) {
-            var info = getWhenInfo(date, now || new Date());
+        getWhenLabel: function (date, now, startMinutes) {
+            var info = getWhenInfo(date, now || new Date(), startMinutes);
             return { text: info.badgeText, className: info.badgeClass };
         },
         updateAll: updateAll,

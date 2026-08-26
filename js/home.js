@@ -47,15 +47,30 @@
     }
 
     function parseProvaTime(timeText) {
-        if (!timeText) return 0;
+        if (!timeText) return null;
         var match = String(timeText).match(/(\d{1,2}):(\d{2})/);
-        if (!match) return 0;
+        if (!match) return null;
         return parseInt(match[1], 10) * 60 + parseInt(match[2], 10);
     }
 
-    function getProvaWhenLabel(date, now) {
+    function getLatestProvaMinutes(timeEl) {
+        if (!timeEl) return null;
+
+        if (timeEl.classList.contains('prova__time--multi')) {
+            var latest = null;
+            Array.prototype.forEach.call(timeEl.querySelectorAll('.prova__time-value'), function (node) {
+                var mins = parseProvaTime(node.textContent);
+                if (mins != null && (latest == null || mins > latest)) latest = mins;
+            });
+            return latest;
+        }
+
+        return parseProvaTime(timeEl.getAttribute('data-earliest') || timeEl.textContent);
+    }
+
+    function getProvaWhenLabel(date, now, startMinutes) {
         if (window.GalileuProvas) {
-            return window.GalileuProvas.getWhenLabel(date, now);
+            return window.GalileuProvas.getWhenLabel(date, now, startMinutes);
         }
         return { text: 'Em breve', className: 'badge badge--breve' };
     }
@@ -93,18 +108,18 @@
                         timeText = timeEl.textContent || '';
                     }
                 }
-                var minutes = parseProvaTime(
-                    (timeEl && timeEl.getAttribute('data-earliest')) || timeText
-                );
+                var minutes = getLatestProvaMinutes(timeEl);
                 var when = new Date(date);
-                when.setHours(Math.floor(minutes / 60), minutes % 60, 0, 0);
+                if (minutes != null) {
+                    when.setHours(Math.floor(minutes / 60), minutes % 60, 0, 0);
+                }
 
                 return {
                     subject: nameEl ? nameEl.textContent.trim() : 'Prova',
                     date: date,
                     when: when,
                     timeText: timeText,
-                    badge: getProvaWhenLabel(date, now)
+                    badge: getProvaWhenLabel(date, now, minutes)
                 };
             })
             .filter(Boolean)

@@ -65,6 +65,66 @@ body.chat-open {
     min-height: 0;
 }
 
+/* ------------------------ Faixa de manutenção ------------------------ */
+.chat-maint {
+    position: relative;
+    flex-shrink: 0;
+    height: 34px;
+    margin: -20px -22px 14px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+}
+
+.chat-maint__tape {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        -45deg,
+        #111 0 12px,
+        #FFD100 12px 24px
+    );
+    background-size: 34px 34px;
+    animation: chatTape 1.2s linear infinite;
+}
+
+.chat-maint__text {
+    position: relative;
+    z-index: 1;
+    background: #111;
+    color: #FFD100;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 999px;
+    box-shadow: 0 0 0 2px #FFD100;
+}
+
+@keyframes chatTape {
+    from { background-position: 0 0; }
+    to { background-position: 34px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .chat-maint__tape {
+        animation: none;
+    }
+}
+
+.chat-overlay--maintenance .chat-header__actions,
+.chat-overlay--maintenance .chat-settings,
+.chat-overlay--maintenance .chat-welcome__suggestions,
+.chat-overlay--maintenance .chat-input-bar {
+    display: none;
+}
+
+.chat-overlay--maintenance .chat-header {
+    border-bottom: none;
+    padding-bottom: 8px;
+}
+
 /* ----------------------------- Header -------------------------------- */
 .chat-header {
     display: flex;

@@ -125,7 +125,13 @@ Seja amigável, didático e objetivo. Use exemplos práticos quando possível. R
         chatSend.addEventListener('click', sendMessage);
     }
 
+    function isChatMaintenance() {
+        var overlay = document.getElementById('chatOverlay');
+        return !!(overlay && overlay.classList.contains('chat-overlay--maintenance'));
+    }
+
     function sendMessage() {
+        if (isChatMaintenance()) return;
         const text = chatInput.value.trim();
         if (!text || isGenerating) return;
 

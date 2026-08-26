@@ -124,7 +124,9 @@
         chatOverlay.classList.add('chat-overlay--open');
         chatOverlay.setAttribute('aria-hidden', 'false');
         document.body.classList.add('chat-open');
-        if (chatInput) chatInput.focus();
+        if (chatInput && !chatOverlay.classList.contains('chat-overlay--maintenance')) {
+            chatInput.focus();
+        }
     }
 
     function closeChat() {
