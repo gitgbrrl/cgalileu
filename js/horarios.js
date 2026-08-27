@@ -278,7 +278,7 @@
         return map[date.getDay()] || 'seg';
     }
 
-    function getSubjectStartTime(subject, date) {
+    function getSubjectSlot(subject, date) {
         var dayId = getDayIdFromDate(date);
         if (dayId === 'dom' || dayId === 'sab') return null;
 
@@ -290,21 +290,27 @@
 
         for (var i = 0; i < rows.length; i++) {
             if (rows[i].type === 'class' && rows[i].subject === target) {
-                return rows[i].slot.start;
+                return rows[i].slot;
             }
         }
 
         return null;
     }
 
+    function getSubjectStartTime(subject, date) {
+        var slot = getSubjectSlot(subject, date);
+        return slot ? slot.start : null;
+    }
+
     function getExamTimesForSubjects(subjects, date) {
         var items = (subjects || []).map(function (subject) {
             var label = String(subject || '').trim();
-            var time = getSubjectStartTime(label, date);
-            if (!time) return null;
+            var slot = getSubjectSlot(label, date);
+            if (!slot) return null;
             return {
                 subject: label,
-                time: time
+                time: slot.start,
+                period: slot.num
             };
         }).filter(Boolean);
 

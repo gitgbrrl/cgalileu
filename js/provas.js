@@ -123,6 +123,18 @@
         }).filter(Boolean);
     }
 
+    function periodLabel(period) {
+        if (period == null || period === '') return '';
+        return period + 'º horário';
+    }
+
+    function renderProvaClock(item) {
+        var period = periodLabel(item.period);
+        var clock = '<span class="prova__time-value">' + item.time + '</span>';
+        if (!period) return clock;
+        return '<span class="prova__period">' + period + '</span>' + clock;
+    }
+
     function ensureProvaTimeEl(el) {
         var timeEl = el.querySelector('.prova__time');
         if (timeEl) return timeEl;
@@ -145,8 +157,8 @@
 
             if (items.length === 1) {
                 timeEl.className = 'prova__time';
-                timeEl.textContent = items[0].time;
-                timeEl.removeAttribute('data-earliest');
+                timeEl.setAttribute('data-earliest', items[0].time);
+                timeEl.innerHTML = renderProvaClock(items[0]);
                 return;
             }
 
@@ -155,7 +167,7 @@
             timeEl.innerHTML = items.map(function (item) {
                 return '<span class="prova__time-item">' +
                     '<span class="prova__time-subject">' + item.subject + '</span>' +
-                    '<span class="prova__time-value">' + item.time + '</span>' +
+                    renderProvaClock(item) +
                 '</span>';
             }).join('');
             return;

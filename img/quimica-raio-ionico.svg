@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-labelledby="t">
+<title id="t">Comparação do raio: átomo neutro, cátion e ânion</title>
+<rect width="760" height="300" rx="18" fill="#F8FAFF"/>
+
+<text x="380" y="28" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#1B2340">Raio iônico</text>
+<circle cx="160" cy="150" r="62" fill="#A5F3FC" stroke="#0891B2" stroke-width="3"/>
+<circle cx="160" cy="150" r="10" fill="#0891B2"/>
+<text x="160" y="232" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#1B2340">Átomo neutro</text>
+<text x="160" y="250" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#667085">referência</text>
+
+<circle cx="380" cy="150" r="40" fill="#FBCFE8" stroke="#DB2777" stroke-width="3"/>
+<circle cx="380" cy="150" r="10" fill="#DB2777"/>
+<text x="380" y="232" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#1B2340">Cátion (Na⁺)</text>
+<text x="380" y="250" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#667085">sempre menor · eletrosfera contrai</text>
+
+<circle cx="600" cy="150" r="84" fill="#DDD6FE" stroke="#7C3AED" stroke-width="3"/>
+<circle cx="600" cy="150" r="10" fill="#7C3AED"/>
+<text x="600" y="252" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#1B2340">Ânion (Cl⁻)</text>
+<text x="600" y="270" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#667085">sempre maior · elétrons se repelem</text>
+
+</svg>

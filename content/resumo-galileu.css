@@ -28,6 +28,8 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
+[hidden] { display: none !important; }
+
 html {
     scroll-behavior: smooth;
     scroll-padding-top: 88px;
@@ -532,6 +534,10 @@ a { color: inherit; }
     border: 1px solid var(--gray-med);
     background: var(--white);
     box-shadow: var(--shadow-soft);
+}
+
+.resumo-figure--wide img {
+    width: min(100%, 760px);
 }
 
 .resumo-figure figcaption {

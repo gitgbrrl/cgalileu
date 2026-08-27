@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 772 278" role="img" aria-labelledby="t">
+<title id="t">Classificação: metais, ametais, gases nobres e hidrogênio</title>
+<rect width="772" height="278" rx="18" fill="#F8FAFF"/>
+<text x="386" y="28" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#1B2340">Quatro categorias gerais</text>
+
+<rect x="28" y="48" width="170" height="210" rx="16" fill="#E0F2FE"/>
+<rect x="93" y="64" width="40" height="28" rx="4" fill="#7DD3FC"/>
+<rect x="97" y="68" width="32" height="6" rx="2" fill="#fff" opacity=".7"/>
+<rect x="97" y="78" width="22" height="6" rx="2" fill="#fff" opacity=".45"/>
+<text x="113" y="112" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#1B2340">Metais</text>
+<text x="113" y="138" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#475569">Brilho, maleáveis,</text>
+<text x="113" y="156" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#475569">dúcteis, bons</text>
+<text x="113" y="174" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#475569">condutores de calor</text>
+<text x="113" y="192" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#475569">e eletricidade</text>
+
+<rect x="210" y="48" width="170" height="210" rx="16" fill="#FEF3C7"/>
+<circle cx="283" cy="78" r="16" fill="#FBBF24"/>
+<circle cx="307" cy="78" r="12" fill="#F59E0B"/>
+<text x="295" y="112" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#1B2340">Ametais</text>
+<text x="295" y="138" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#475569">Sem brilho metálico,</text>
+<text x="295" y="156" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#475569">maus condutores,</text>
+<text x="295" y="174" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#475569">pouco maleáveis</text>
+<text x="295" y="192" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#475569">e dúcteis</text>
+
+<rect x="392" y="48" width="170" height="210" rx="16" fill="#EDE9FE"/>
+<circle cx="477" cy="78" r="16" fill="none" stroke="#A78BFA" stroke-width="3"/>
+<circle cx="477" cy="78" r="5" fill="#A78BFA"/>
+<text x="477" y="112" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#1B2340">Gases nobres</text>
+<text x="477" y="138" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#475569">Família 18 (8A),</text>
+<text x="477" y="156" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#475569">baixa reatividade,</text>
+<text x="477" y="174" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#475569">forma monoatômica</text>
+<text x="477" y="192" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#475569">gasosa</text>
+
+<rect x="574" y="48" width="170" height="210" rx="16" fill="#FCE7F3"/>
+<circle cx="659" cy="78" r="18" fill="#F472B6"/>
+<text x="659" y="83" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#fff">H</text>
+<text x="659" y="112" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#1B2340">Hidrogênio</text>
+<text x="659" y="138" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#475569">Categoria própria.</text>
+<text x="659" y="156" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#475569">Gás inflamável e</text>
+<text x="659" y="174" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#475569">de densidade</text>
+<text x="659" y="192" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#475569">baixíssima</text>
+</svg>

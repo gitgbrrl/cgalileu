@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 292" role="img" aria-labelledby="t">
+<title id="t">Famílias representativas e número de elétrons de valência</title>
+<rect width="760" height="292" rx="18" fill="#F8FAFF"/>
+<text x="380" y="28" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#1B2340">Famílias A — elétrons de valência</text>
+<rect x="24" y="48" width="172" height="104" rx="16" fill="#fff" stroke="#FB7185" stroke-width="2"/>
+<rect x="24" y="48" width="172" height="8" rx="4" fill="#FB7185"/>
+<text x="110" y="84" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">1 / 1A</text>
+<text x="110" y="106" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#1B2340">Alcalinos</text>
+<text x="110" y="132" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#FB7185">1 e⁻</text>
+
+<rect x="208" y="48" width="172" height="104" rx="16" fill="#fff" stroke="#FB923C" stroke-width="2"/>
+<rect x="208" y="48" width="172" height="8" rx="4" fill="#FB923C"/>
+<text x="294" y="84" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">2 / 2A</text>
+<text x="294" y="106" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#1B2340">Alc.-terrosos</text>
+<text x="294" y="132" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#FB923C">2 e⁻</text>
+
+<rect x="392" y="48" width="172" height="104" rx="16" fill="#fff" stroke="#FBBF24" stroke-width="2"/>
+<rect x="392" y="48" width="172" height="8" rx="4" fill="#FBBF24"/>
+<text x="478" y="84" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">13 / 3A</text>
+<text x="478" y="106" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#1B2340">Fam. do Boro</text>
+<text x="478" y="132" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#FBBF24">3 e⁻</text>
+
+<rect x="576" y="48" width="172" height="104" rx="16" fill="#fff" stroke="#A3E635" stroke-width="2"/>
+<rect x="576" y="48" width="172" height="8" rx="4" fill="#A3E635"/>
+<text x="662" y="84" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">14 / 4A</text>
+<text x="662" y="106" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#1B2340">Fam. do Carbono</text>
+<text x="662" y="132" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#A3E635">4 e⁻</text>
+
+<rect x="24" y="166" width="172" height="104" rx="16" fill="#fff" stroke="#34D399" stroke-width="2"/>
+<rect x="24" y="166" width="172" height="8" rx="4" fill="#34D399"/>
+<text x="110" y="202" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">15 / 5A</text>
+<text x="110" y="224" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#1B2340">Fam. do Nitrogênio</text>
+<text x="110" y="250" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#34D399">5 e⁻</text>
+
+<rect x="208" y="166" width="172" height="104" rx="16" fill="#fff" stroke="#22D3EE" stroke-width="2"/>
+<rect x="208" y="166" width="172" height="8" rx="4" fill="#22D3EE"/>
+<text x="294" y="202" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">16 / 6A</text>
+<text x="294" y="224" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#1B2340">Calcogênios</text>
+<text x="294" y="250" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#22D3EE">6 e⁻</text>
+
+<rect x="392" y="166" width="172" height="104" rx="16" fill="#fff" stroke="#60A5FA" stroke-width="2"/>
+<rect x="392" y="166" width="172" height="8" rx="4" fill="#60A5FA"/>
+<text x="478" y="202" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">17 / 7A</text>
+<text x="478" y="224" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#1B2340">Halogênios</text>
+<text x="478" y="250" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#60A5FA">7 e⁻</text>
+
+<rect x="576" y="166" width="172" height="104" rx="16" fill="#fff" stroke="#A78BFA" stroke-width="2"/>
+<rect x="576" y="166" width="172" height="8" rx="4" fill="#A78BFA"/>
+<text x="662" y="202" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">18 / 8A</text>
+<text x="662" y="224" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#1B2340">Gases nobres</text>
+<text x="662" y="250" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#A78BFA">8 e⁻ (He=2)</text>
+
+</svg>

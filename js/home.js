@@ -98,14 +98,27 @@
                             timeEl.querySelectorAll('.prova__time-item'),
                             function (item) {
                                 var subject = item.querySelector('.prova__time-subject');
+                                var period = item.querySelector('.prova__period');
                                 var value = item.querySelector('.prova__time-value');
-                                return (subject ? subject.textContent.trim() : '') +
-                                    ' ' +
-                                    (value ? value.textContent.trim() : '');
+                                var parts = [];
+                                if (subject && subject.textContent.trim()) parts.push(subject.textContent.trim());
+                                if (period && period.textContent.trim()) parts.push(period.textContent.trim());
+                                if (value && value.textContent.trim()) parts.push(value.textContent.trim());
+                                return parts.join(' · ');
                             }
                         ).filter(Boolean).join(' · ');
                     } else {
-                        timeText = timeEl.textContent || '';
+                        var periodEl = timeEl.querySelector('.prova__period');
+                        var valueEl = timeEl.querySelector('.prova__time-value');
+                        if (periodEl || valueEl) {
+                            timeText = [periodEl, valueEl]
+                                .filter(Boolean)
+                                .map(function (node) { return node.textContent.trim(); })
+                                .filter(Boolean)
+                                .join(' · ');
+                        } else {
+                            timeText = timeEl.textContent || '';
+                        }
                     }
                 }
                 var minutes = getLatestProvaMinutes(timeEl);

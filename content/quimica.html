@@ -23,7 +23,7 @@
             <div class="resumo-hero__content">
                 <p class="resumo-hero__eyebrow"><span class="resumo-hero__emoji">⚗️</span> Colégio Galileu · Química</p>
                 <h1 class="resumo-hero__title">Resumo — Tabela Periódica</h1>
-                <p class="resumo-hero__sub">Períodos, famílias, elétrons de valência, propriedades periódicas, reatividade e comparações que costumam cair na prova.</p>
+                <p class="resumo-hero__sub">Estrutura, classificação, famílias e propriedades periódicas — com mapas para visualizar a tabela na prova.</p>
                 <div class="resumo-hero__meta">
                     <span class="resumo-meta-chip"><strong>Tema:</strong> Tabela Periódica</span>
                     <span class="resumo-meta-chip"><strong>Trimestre:</strong> 2º Trimestre</span>
@@ -37,190 +37,239 @@
         <nav class="resumo-nav" aria-label="Nesta página">
             <p class="resumo-nav__label">Nesta página</p>
             <ul class="resumo-nav__list">
-                <li><a href="#o-que-e">O que é</a></li>
-                <li><a href="#organizacao">Organização</a></li>
-                <li><a href="#periodos">Períodos</a></li>
-                <li><a href="#familias">Famílias</a></li>
-                <li><a href="#eletrons-valencia">Elétrons de valência</a></li>
+                <li><a href="#estrutura">Estrutura</a></li>
                 <li><a href="#classificacao">Classificação</a></li>
-                <li><a href="#numero-atomico">Número atômico</a></li>
+                <li><a href="#familias-a">Famílias A</a></li>
+                <li><a href="#transicao">Transição</a></li>
                 <li><a href="#raio-atomico">Raio atômico</a></li>
+                <li><a href="#raio-ionico">Raio iônico</a></li>
+                <li><a href="#eletronegatividade">Eletronegatividade</a></li>
                 <li><a href="#energia-ionizacao">Energia de ionização</a></li>
-                <li><a href="#carga-blindagem">Carga e blindagem</a></li>
-                <li><a href="#reatividade">Reatividade</a></li>
-                <li><a href="#ions">Formação de íons</a></li>
-                <li><a href="#aplicacoes">Aplicações</a></li>
-                <li><a href="#comparacoes">Comparações</a></li>
                 <li><a href="#resumao">Resumo final</a></li>
                 <li><a href="#quiz">Quiz</a></li>
             </ul>
         </nav>
 
         <div class="resumo-content">
-            <article class="resumo-section" id="o-que-e">
+            <article class="resumo-section" id="estrutura">
                 <header class="resumo-section__head">
                     <div class="resumo-section__icon" aria-hidden="true">🧪</div>
                     <div>
-                        <span class="resumo-section__tag">Introdução</span>
-                        <h2 class="resumo-section__title">O que é a Tabela Periódica?</h2>
-                    </div>
-                </header>
-                <div class="resumo-section__body">
-                    <p>A <strong>Tabela Periódica</strong> organiza todos os elementos químicos conhecidos de acordo com seu <strong>número atômico (número de prótons)</strong> e suas propriedades.</p>
-                    <p>Ela facilita o estudo dos elementos, permitindo prever seu comportamento químico.</p>
-                </div>
-            </article>
-
-            <article class="resumo-section" id="organizacao">
-                <header class="resumo-section__head">
-                    <div class="resumo-section__icon" aria-hidden="true">📖</div>
-                    <div>
                         <span class="resumo-section__tag">Estrutura</span>
-                        <h2 class="resumo-section__title">Organização da Tabela Periódica</h2>
+                        <h2 class="resumo-section__title">A estrutura da Tabela Periódica</h2>
                     </div>
                 </header>
                 <div class="resumo-section__body">
-                    <p>A tabela é dividida em:</p>
-                    <ul>
-                        <li><strong>Períodos</strong> (linhas horizontais)</li>
-                        <li><strong>Famílias ou Grupos</strong> (colunas verticais)</li>
-                    </ul>
-                    <p>Atualmente existem <strong>7 períodos</strong> e <strong>18 famílias</strong>.</p>
-                    <div class="resumo-section__actions">
-                        <button class="resumo-btn resumo-btn--outline" type="button" data-open-modal="orgModal">
-                            Ver mais detalhes
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
-                        </button>
-                    </div>
-                </div>
-            </article>
+                    <p>A tabela periódica organiza os elementos químicos em ordem crescente de <strong>número atômico</strong> (quantidade de prótons no núcleo do átomo). O primeiro elemento é o hidrogênio (<strong>Z = 1</strong>) e o último atualmente conhecido é o oganessônio (<strong>Z = 118</strong>).</p>
 
-            <article class="resumo-section" id="periodos">
-                <header class="resumo-section__head">
-                    <div class="resumo-section__icon" aria-hidden="true">➡️</div>
-                    <div>
-                        <span class="resumo-section__tag">Linhas</span>
-                        <h2 class="resumo-section__title">Períodos</h2>
-                    </div>
-                </header>
-                <div class="resumo-section__body">
-                    <p>Os períodos são as <strong>linhas horizontais</strong>. Eles indicam o número de <strong>camadas eletrônicas</strong> (níveis de energia) que um átomo possui.</p>
+                    <figure class="resumo-figure resumo-figure--wide">
+                        <img src="../img/quimica-mapa-tabela.svg" alt="Mapa da tabela periódica com 7 períodos, 18 famílias, metais, ametais, gases nobres, hidrogênio, lantanídeos e actinídeos" width="760" height="480" loading="lazy">
+                        <figcaption>Mapa de referência: linhas = períodos · colunas = famílias. Cores separam metais, ametais, gases nobres e o hidrogênio.</figcaption>
+                    </figure>
+
+                    <h3>Períodos (linhas horizontais)</h3>
+                    <p>São <strong>7 períodos</strong> ao todo. Todos os elementos de um mesmo período possuem o <strong>mesmo número de camadas eletrônicas</strong> (níveis de energia).</p>
                     <div class="resumo-callout">
-                        <strong>Exemplo</strong><br>
-                        Sódio (Na) → 3º período → possui <strong>3 camadas eletrônicas</strong>.<br>
-                        Potássio (K) → 4º período → possui <strong>4 camadas</strong>.
+                        <strong>Exemplo:</strong> elementos do 2º período possuem <strong>2 camadas eletrônicas</strong>.
                     </div>
-                    <div class="resumo-callout">
-                        <strong>Regra para decorar:</strong> Período = Número de camadas.
-                    </div>
-                </div>
-            </article>
 
-            <article class="resumo-section" id="familias">
-                <header class="resumo-section__head">
-                    <div class="resumo-section__icon" aria-hidden="true">⬇️</div>
-                    <div>
-                        <span class="resumo-section__tag">Colunas</span>
-                        <h2 class="resumo-section__title">Famílias (Grupos)</h2>
-                    </div>
-                </header>
-                <div class="resumo-section__body">
-                    <p>São as <strong>colunas verticais</strong>. Os elementos de uma mesma família possuem propriedades químicas semelhantes porque têm a mesma quantidade de <strong>elétrons de valência</strong>.</p>
-                    <p><strong>Exemplo — Família 1 (Metais Alcalinos):</strong> Lítio, Sódio, Potássio. Todos possuem <strong>1 elétron na última camada</strong>.</p>
-                </div>
-            </article>
+                    <figure class="resumo-figure resumo-figure--wide">
+                        <img src="../img/quimica-camadas.svg" alt="Átomos do 2º período com duas camadas eletrônicas: lítio, berílio, carbono, oxigênio e neônio" width="760" height="318" loading="lazy">
+                        <figcaption>Mesmo período = mesmas camadas. O que muda da esquerda para a direita é o número de elétrons na última camada.</figcaption>
+                    </figure>
 
-            <article class="resumo-section" id="eletrons-valencia">
-                <header class="resumo-section__head">
-                    <div class="resumo-section__icon" aria-hidden="true">⚛️</div>
-                    <div>
-                        <span class="resumo-section__tag">Valência</span>
-                        <h2 class="resumo-section__title">Elétrons de Valência</h2>
-                    </div>
-                </header>
-                <div class="resumo-section__body">
-                    <p>São os elétrons da <strong>última camada eletrônica</strong>. São os responsáveis pelas ligações químicas.</p>
-                    <p>Quanto mais fácil um átomo perde ou ganha esses elétrons, mais reativo ele será.</p>
+                    <h3>Famílias ou grupos (colunas verticais)</h3>
+                    <p>São <strong>18 colunas</strong> compostas por elementos com <strong>propriedades químicas semelhantes</strong>.</p>
                     <ul>
-                        <li><strong>Sódio</strong> → 1 elétron de valência.</li>
-                        <li><strong>Cloro</strong> → 7 elétrons de valência.</li>
+                        <li><strong>Famílias A (elementos representativos):</strong> famílias 1, 2 e de 13 a 18 (ou 1A a 8A).</li>
+                        <li><strong>Famílias B (elementos de transição):</strong> famílias de 3 a 12 (ou 1B a 8B; a família 8B abrange as colunas 8, 9 e 10).</li>
                     </ul>
+
+                    <figure class="resumo-figure resumo-figure--wide">
+                        <img src="../img/quimica-familias-ab.svg" alt="Tabela destacando famílias A nas bordas e famílias B no centro, com a família 8B nas colunas 8, 9 e 10" width="760" height="300" loading="lazy">
+                        <figcaption>Bordas coloridas = famílias A. Centro cinza = famílias B. A faixa mais escura no meio é a 8B (colunas 8, 9 e 10).</figcaption>
+                    </figure>
+
+                    <figure class="resumo-figure resumo-figure--wide">
+                        <img src="../img/quimica-estrutura.svg" alt="Esquema da tabela: 7 períodos na vertical e 18 famílias na horizontal, com H, He e Og destacados" width="760" height="300" loading="lazy">
+                        <figcaption>Linha = mesmo número de camadas. Coluna = propriedades parecidas.</figcaption>
+                    </figure>
                 </div>
             </article>
 
             <article class="resumo-section" id="classificacao">
                 <header class="resumo-section__head">
-                    <div class="resumo-section__icon" aria-hidden="true">🔬</div>
+                    <div class="resumo-section__icon" aria-hidden="true">🎨</div>
                     <div>
-                        <span class="resumo-section__tag">Elementos</span>
-                        <h2 class="resumo-section__title">Classificação dos Elementos</h2>
+                        <span class="resumo-section__tag">Categorias</span>
+                        <h2 class="resumo-section__title">Classificação geral dos elementos</h2>
                     </div>
                 </header>
                 <div class="resumo-section__body">
+                    <p>Os elementos químicos são divididos em <strong>quatro categorias</strong> segundo suas propriedades físicas e químicas:</p>
+
+                    <figure class="resumo-figure resumo-figure--wide">
+                        <img src="../img/quimica-classificacao.svg" alt="Quatro categorias: metais, ametais, gases nobres e hidrogênio" width="772" height="278" loading="lazy">
+                        <figcaption>As quatro categorias cobradas neste resumo.</figcaption>
+                    </figure>
+
                     <div class="rule-item">
-                        <p class="rule-item__title">🩶 Metais</p>
-                        <p class="rule-item__desc">Brilho, bons condutores, maleáveis, dúcteis, geralmente sólidos. Ex.: Ferro, Alumínio, Ouro, Cobre.</p>
+                        <p class="rule-item__title">Metais</p>
+                        <p class="rule-item__desc">Apresentam brilho, maleabilidade (podem ser moldados), ductilidade (formam fios) e são excelentes condutores térmicos e elétricos.</p>
                     </div>
                     <div class="rule-item">
-                        <p class="rule-item__title">🌫️ Ametais</p>
-                        <p class="rule-item__desc">Maus condutores, sem brilho metálico, podem ser sólidos, líquidos ou gases. Ex.: Oxigênio, Carbono, Enxofre.</p>
+                        <p class="rule-item__title">Ametais (não metais)</p>
+                        <p class="rule-item__desc">Apresentam propriedades opostas às dos metais: sem brilho metálico, maus condutores e pouco maleáveis/dúcteis.</p>
                     </div>
                     <div class="rule-item">
-                        <p class="rule-item__title">🟢 Gases Nobres (Grupo 18)</p>
-                        <p class="rule-item__desc">Muito estáveis, quase não reagem, última camada completa. Ex.: Hélio, Neônio, Argônio.</p>
+                        <p class="rule-item__title">Gases nobres</p>
+                        <p class="rule-item__desc">Elementos da família 18 (8A), com <strong>baixa reatividade</strong> química (dificilmente formam compostos) e encontrados na forma <strong>monoatômica gasosa</strong>.</p>
                     </div>
                     <div class="rule-item">
-                        <p class="rule-item__title">🟣 Halogênios (Grupo 17)</p>
-                        <p class="rule-item__desc">Muito reativos, tendem a ganhar 1 elétron. Ex.: Flúor, Cloro, Bromo.</p>
-                    </div>
-                    <div class="rule-item">
-                        <p class="rule-item__title">🔴 Metais Alcalinos (Grupo 1)</p>
-                        <p class="rule-item__desc">Muito reativos, 1 elétron de valência, tendem a perder esse elétron. Ex.: Lítio, Sódio, Potássio.</p>
-                    </div>
-                    <div class="rule-item">
-                        <p class="rule-item__title">🟠 Metais Alcalino-terrosos (Grupo 2)</p>
-                        <p class="rule-item__desc">2 elétrons de valência, bastante reativos. Ex.: Magnésio, Cálcio.</p>
-                    </div>
-                    <div class="rule-item">
-                        <p class="rule-item__title">🔵 Elementos de Transição</p>
-                        <p class="rule-item__desc">Ficam no centro da tabela, usados na fabricação de ligas metálicas. Ex.: Ferro, Níquel, Cromo.</p>
+                        <p class="rule-item__title">Hidrogênio</p>
+                        <p class="rule-item__desc">Elemento único, não enquadrado nas demais categorias. Na forma de substância simples, é um gás altamente inflamável e de densidade baixíssima.</p>
                     </div>
                 </div>
             </article>
 
-            <article class="resumo-section" id="numero-atomico">
+            <article class="resumo-section" id="familias-a">
                 <header class="resumo-section__head">
-                    <div class="resumo-section__icon" aria-hidden="true">⚛️</div>
+                    <div class="resumo-section__icon" aria-hidden="true">🏛️</div>
                     <div>
-                        <span class="resumo-section__tag">Átomo</span>
-                        <h2 class="resumo-section__title">Número Atômico</h2>
+                        <span class="resumo-section__tag">Famílias A</span>
+                        <h2 class="resumo-section__title">Famílias representativas</h2>
                     </div>
                 </header>
                 <div class="resumo-section__body">
-                    <p>Representado pela letra <strong>Z</strong>. É o número de prótons do átomo.</p>
-                    <p>Num átomo neutro: <strong>Prótons = Elétrons</strong>.</p>
+                    <p>Nas famílias representativas, o número da família A indica exatamente a quantidade de <strong>elétrons na camada de valência</strong> (última camada).</p>
+
+                    <figure class="resumo-figure resumo-figure--wide">
+                        <img src="../img/quimica-familias-a.svg" alt="Oito famílias A com o número de elétrons de valência de 1 a 8" width="760" height="292" loading="lazy">
+                        <figcaption>Família A = número de elétrons na última camada (Hélio é a exceção: 2, e não 8).</figcaption>
+                    </figure>
+
+                    <div class="rule-item">
+                        <p class="rule-item__title">Família 1 (1A) — metais alcalinos</p>
+                        <p class="rule-item__desc">Possuem 1 elétron na última camada. São sólidos macios, bons condutores e reagem <strong>violentamente com a água</strong>.</p>
+                    </div>
+                    <div class="rule-item">
+                        <p class="rule-item__title">Família 2 (2A) — metais alcalino-terrosos</p>
+                        <p class="rule-item__desc">Possuem 2 elétrons na última camada. São mais duros que os alcalinos e reagem com água de forma menos violenta.</p>
+                    </div>
+                    <div class="rule-item">
+                        <p class="rule-item__title">Família 13 (3A) — família do boro</p>
+                        <p class="rule-item__desc">Possuem 3 elétrons de valência.</p>
+                    </div>
+                    <div class="rule-item">
+                        <p class="rule-item__title">Família 14 (4A) — família do carbono</p>
+                        <p class="rule-item__desc">Possuem 4 elétrons de valência.</p>
+                    </div>
+                    <div class="rule-item">
+                        <p class="rule-item__title">Família 15 (5A) — família do nitrogênio</p>
+                        <p class="rule-item__desc">Possuem 5 elétrons de valência.</p>
+                    </div>
+                    <div class="rule-item">
+                        <p class="rule-item__title">Família 16 (6A) — calcogênios</p>
+                        <p class="rule-item__desc">Possuem 6 elétrons na última camada. O termo significa “formadores de compostos de cobre”. Reagem com hidrogênio formando ácidos.</p>
+                    </div>
+                    <div class="rule-item">
+                        <p class="rule-item__title">Família 17 (7A) — halogênios</p>
+                        <p class="rule-item__desc">Possuem 7 elétrons de valência. O termo significa “formadores de sais” (ex.: NaCl). Reagem com hidrogênio formando ácidos.</p>
+                    </div>
+                    <div class="rule-item">
+                        <p class="rule-item__title">Família 18 (8A) — gases nobres</p>
+                        <p class="rule-item__desc">Possuem 8 elétrons na última camada (exceto o hélio, que possui 2).</p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="resumo-section" id="transicao">
+                <header class="resumo-section__head">
+                    <div class="resumo-section__icon" aria-hidden="true">🔹</div>
+                    <div>
+                        <span class="resumo-section__tag">Famílias B</span>
+                        <h2 class="resumo-section__title">Centro metálico — elementos de transição</h2>
+                    </div>
+                </header>
+                <div class="resumo-section__body">
+                    <p>Compreendem os elementos das colunas <strong>3 a 12</strong>. Todos são <strong>metais</strong> e possuem distribuição eletrônica mais complexa (o número da família <strong>não coincide</strong> diretamente com os elétrons de valência).</p>
+
+                    <figure class="resumo-figure resumo-figure--wide">
+                        <img src="../img/quimica-transicao.svg" alt="Transição externa no centro da tabela, lantanídeos no 6º período e actinídeos no 7º período" width="760" height="310" loading="lazy">
+                        <figcaption>A faixa inferior evita que a tabela fique excessivamente larga.</figcaption>
+                    </figure>
+
+                    <ul>
+                        <li><strong>Transição externa:</strong> ocupam as 10 colunas centrais no corpo principal da tabela.</li>
+                        <li><strong>Transição interna:</strong> pertencem à família 3 e ao bloco central, mas ficam destacados na parte inferior da tabela.</li>
+                        <li><strong>Lantanídeos:</strong> pertencem ao <strong>6º período</strong>.</li>
+                        <li><strong>Actinídeos:</strong> pertencem ao <strong>7º período</strong>.</li>
+                    </ul>
                 </div>
             </article>
 
             <article class="resumo-section" id="raio-atomico">
                 <header class="resumo-section__head">
-                    <div class="resumo-section__icon" aria-hidden="true">📏</div>
+                    <div class="resumo-section__icon" aria-hidden="true">📐</div>
                     <div>
                         <span class="resumo-section__tag">Propriedade</span>
-                        <h2 class="resumo-section__title">Raio Atômico</h2>
+                        <h2 class="resumo-section__title">Raio atômico (tamanho do átomo)</h2>
                     </div>
                 </header>
                 <div class="resumo-section__body">
-                    <p>É o tamanho do átomo.</p>
-                    <p><strong>Tendência:</strong></p>
+                    <p>É a distância entre o centro do núcleo e a última camada eletrônica.</p>
                     <ul>
-                        <li>⬇️ Aumenta de cima para baixo.</li>
-                        <li>⬅️ Aumenta da direita para a esquerda.</li>
+                        <li><strong>No mesmo período (linha):</strong> o raio atômico <strong>aumenta da direita para a esquerda</strong>. Quanto menor o número atômico, menor a carga nuclear (menos prótons para atrair a eletrosfera), tornando o raio maior.</li>
+                        <li><strong>Na mesma família (coluna):</strong> o raio atômico <strong>aumenta de cima para baixo</strong>. Ao descer na coluna, novas camadas eletrônicas são adicionadas, aumentando o tamanho do átomo.</li>
                     </ul>
-                    <div class="resumo-callout">
-                        <strong>Dica:</strong> Maior raio → canto <strong>inferior esquerdo</strong>. Menor raio → canto <strong>superior direito</strong>.<br>
-                        <strong>Exemplo:</strong> Potássio possui raio maior que o Lítio.
+
+                    <figure class="resumo-figure resumo-figure--wide">
+                        <img src="../img/quimica-raio-atomico.svg" alt="Setas mostrando que o raio atômico aumenta para a esquerda na linha e para baixo na coluna" width="760" height="310" loading="lazy">
+                        <figcaption>Átomos maiores no canto inferior esquerdo; menores no canto superior direito.</figcaption>
+                    </figure>
+                </div>
+            </article>
+
+            <article class="resumo-section" id="raio-ionico">
+                <header class="resumo-section__head">
+                    <div class="resumo-section__icon" aria-hidden="true">⚪</div>
+                    <div>
+                        <span class="resumo-section__tag">Propriedade</span>
+                        <h2 class="resumo-section__title">Raio iônico</h2>
                     </div>
+                </header>
+                <div class="resumo-section__body">
+                    <figure class="resumo-figure resumo-figure--wide">
+                        <img src="../img/quimica-raio-ionico.svg" alt="Átomo neutro ao lado de um cátion menor e um ânion maior" width="760" height="300" loading="lazy">
+                        <figcaption>Cátion contrai; ânion expande.</figcaption>
+                    </figure>
+                    <ul>
+                        <li><strong>Cátion (perdeu elétrons):</strong> o raio iônico é <strong>sempre menor</strong> que o do átomo neutro original, pois a eletrosfera se contrai. Ex.: Na → Na⁺.</li>
+                        <li><strong>Ânion (ganhou elétrons):</strong> o raio iônico é <strong>sempre maior</strong> que o do átomo neutro original, pois os elétrons extras se repelem, expandindo a eletrosfera. Ex.: Cl → Cl⁻.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="resumo-section" id="eletronegatividade">
+                <header class="resumo-section__head">
+                    <div class="resumo-section__icon" aria-hidden="true">🧲</div>
+                    <div>
+                        <span class="resumo-section__tag">Propriedade</span>
+                        <h2 class="resumo-section__title">Eletronegatividade</h2>
+                    </div>
+                </header>
+                <div class="resumo-section__body">
+                    <p>É a força com que um átomo atrai elétrons para perto de si em uma ligação química. O <strong>flúor (F)</strong> é o elemento mais eletronegativo.</p>
+                    <ul>
+                        <li><strong>Na tabela:</strong> aumenta <strong>da esquerda para a direita</strong> e <strong>de baixo para cima</strong>.</li>
+                        <li><strong>Relação com o raio:</strong> átomos menores têm o núcleo positivo mais próximo da superfície, atraindo elétrons de ligação com maior força (a eletronegatividade cresce no sentido <strong>oposto</strong> ao raio atômico).</li>
+                        <li>Os <strong>gases nobres são desconsiderados</strong> nesta propriedade.</li>
+                    </ul>
+
+                    <figure class="resumo-figure resumo-figure--wide">
+                        <img src="../img/quimica-eletronegatividade.svg" alt="Setas da eletronegatividade para a direita na linha e para cima na coluna, rumo ao flúor" width="760" height="310" loading="lazy">
+                        <figcaption>Cresce em direção ao flúor, no canto superior direito (sem contar os gases nobres).</figcaption>
+                    </figure>
                 </div>
             </article>
 
@@ -229,133 +278,21 @@
                     <div class="resumo-section__icon" aria-hidden="true">⚡</div>
                     <div>
                         <span class="resumo-section__tag">Propriedade</span>
-                        <h2 class="resumo-section__title">Energia de Ionização</h2>
+                        <h2 class="resumo-section__title">Energia de ionização</h2>
                     </div>
                 </header>
                 <div class="resumo-section__body">
-                    <p>É a energia necessária para retirar um elétron do átomo.</p>
-                    <p><strong>Tendência:</strong></p>
+                    <p>É a quantidade de energia necessária para <strong>remover um elétron de um átomo neutro no estado gasoso</strong>.</p>
                     <ul>
-                        <li>➡️ Aumenta da esquerda para a direita.</li>
-                        <li>⬆️ Aumenta de baixo para cima.</li>
+                        <li><strong>Na tabela:</strong> aumenta <strong>da esquerda para a direita</strong> e <strong>de baixo para cima</strong>.</li>
+                        <li><strong>Relação com o raio:</strong> quanto menor o raio atômico, mais fortemente os elétrons são atraídos pelo núcleo, exigindo <strong>maior energia</strong> para serem removidos.</li>
+                        <li>O <strong>hélio (He)</strong> possui uma das maiores energias de ionização da tabela.</li>
                     </ul>
-                    <div class="resumo-callout">
-                        Quem segura os elétrons com mais força possui maior energia de ionização.<br>
-                        <strong>Exemplo:</strong> Hélio possui energia de ionização muito alta. Frâncio possui energia muito baixa.
-                    </div>
-                </div>
-            </article>
 
-            <article class="resumo-section" id="carga-blindagem">
-                <header class="resumo-section__head">
-                    <div class="resumo-section__icon" aria-hidden="true">🛡️</div>
-                    <div>
-                        <span class="resumo-section__tag">Núcleo</span>
-                        <h2 class="resumo-section__title">Carga Nuclear e Blindagem Eletrônica</h2>
-                    </div>
-                </header>
-                <div class="resumo-section__body">
-                    <p><strong>Carga nuclear</strong> é a força que o núcleo exerce sobre os elétrons. Quanto maior essa força:</p>
-                    <ul>
-                        <li>menor o átomo;</li>
-                        <li>maior a energia de ionização.</li>
-                    </ul>
-                    <p><strong>Blindagem eletrônica:</strong> as camadas internas "protegem" os elétrons externos da atração do núcleo. Quanto mais camadas:</p>
-                    <ul>
-                        <li>maior a blindagem;</li>
-                        <li>maior o raio;</li>
-                        <li>menor a energia de ionização.</li>
-                    </ul>
-                </div>
-            </article>
-
-            <article class="resumo-section" id="reatividade">
-                <header class="resumo-section__head">
-                    <div class="resumo-section__icon" aria-hidden="true">⚡</div>
-                    <div>
-                        <span class="resumo-section__tag">Comportamento</span>
-                        <h2 class="resumo-section__title">Reatividade</h2>
-                    </div>
-                </header>
-                <div class="resumo-section__body">
-                    <p><strong>Metais:</strong> quanto mais fácil perder elétrons, mais reativos. Ex.: Potássio &gt; Sódio &gt; Lítio.</p>
-                    <p><strong>Ametais:</strong> quanto mais fácil ganhar elétrons, mais reativos. Ex.: Flúor é um dos elementos mais reativos da tabela.</p>
-                </div>
-            </article>
-
-            <article class="resumo-section" id="ions">
-                <header class="resumo-section__head">
-                    <div class="resumo-section__icon" aria-hidden="true">➕</div>
-                    <div>
-                        <span class="resumo-section__tag">Íons</span>
-                        <h2 class="resumo-section__title">Formação de Íons</h2>
-                    </div>
-                </header>
-                <div class="resumo-section__body">
-                    <div class="resumo-compare">
-                        <div class="resumo-callout">
-                            <strong>Cátion (+)</strong><br>
-                            Perde elétrons.<br>
-                            Ex.: Na → Na⁺
-                        </div>
-                        <div class="resumo-callout">
-                            <strong>Ânion (−)</strong><br>
-                            Ganha elétrons.<br>
-                            Ex.: Cl → Cl⁻
-                        </div>
-                    </div>
-                </div>
-            </article>
-
-            <article class="resumo-section" id="aplicacoes">
-                <header class="resumo-section__head">
-                    <div class="resumo-section__icon" aria-hidden="true">🌍</div>
-                    <div>
-                        <span class="resumo-section__tag">Cotidiano</span>
-                        <h2 class="resumo-section__title">Aplicações no Cotidiano</h2>
-                    </div>
-                </header>
-                <div class="resumo-section__body">
-                    <table>
-                        <thead>
-                            <tr><th>Elemento</th><th>Aplicação</th></tr>
-                        </thead>
-                        <tbody>
-                            <tr><td><strong>Lítio</strong></td><td>Baterias de celulares e carros elétricos.</td></tr>
-                            <tr><td><strong>Flúor</strong></td><td>Creme dental e tratamento da água.</td></tr>
-                            <tr><td><strong>Hélio</strong></td><td>Balões e equipamentos médicos.</td></tr>
-                            <tr><td><strong>Hidrogênio</strong></td><td>Combustível e produção de amônia.</td></tr>
-                            <tr><td><strong>Potássio</strong></td><td>Fertilizantes e vidros especiais.</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </article>
-
-            <article class="resumo-section" id="comparacoes">
-                <header class="resumo-section__head">
-                    <div class="resumo-section__icon" aria-hidden="true">🎯</div>
-                    <div>
-                        <span class="resumo-section__tag">Prova</span>
-                        <h2 class="resumo-section__title">Comparações que costumam cair</h2>
-                    </div>
-                </header>
-                <div class="resumo-section__body">
-                    <div class="rule-item">
-                        <p class="rule-item__title">Hélio × Frâncio</p>
-                        <p class="rule-item__desc">Maior energia de ionização: <strong>Hélio</strong>.</p>
-                    </div>
-                    <div class="rule-item">
-                        <p class="rule-item__title">Magnésio × Cloro</p>
-                        <p class="rule-item__desc">Maior raio: <strong>Magnésio</strong>. Maior energia de ionização: <strong>Cloro</strong>.</p>
-                    </div>
-                    <div class="rule-item">
-                        <p class="rule-item__title">Rubídio × Estrôncio × Iodo</p>
-                        <p class="rule-item__desc">Maior raio: <strong>Rubídio</strong>. Maior energia de ionização: <strong>Iodo</strong>.</p>
-                    </div>
-                    <div class="rule-item">
-                        <p class="rule-item__title">Lítio × Flúor × Potássio</p>
-                        <p class="rule-item__desc">Maior reatividade metálica: <strong>Potássio</strong>. Maior reatividade entre ametais: <strong>Flúor</strong>.</p>
-                    </div>
+                    <figure class="resumo-figure resumo-figure--wide">
+                        <img src="../img/quimica-ionizacao.svg" alt="Setas da energia de ionização para a direita na linha e para cima na coluna" width="760" height="310" loading="lazy">
+                        <figcaption>Mesmo sentido da eletronegatividade: átomo pequeno segura o elétron com mais força.</figcaption>
+                    </figure>
                 </div>
             </article>
 
@@ -364,180 +301,181 @@
                     <div class="resumo-section__icon" aria-hidden="true">🎯</div>
                     <div>
                         <span class="resumo-section__tag">Resumão</span>
-                        <h2 class="resumo-section__title">Resumo final (decore isso)</h2>
+                        <h2 class="resumo-section__title">Para decorar na prova</h2>
                     </div>
                 </header>
                 <div class="resumo-section__body">
                     <ul>
-                        <li><strong>Período</strong> = número de camadas eletrônicas.</li>
-                        <li><strong>Família</strong> = número de elétrons de valência (para elementos representativos).</li>
-                        <li><strong>Metais</strong> → perdem elétrons.</li>
-                        <li><strong>Ametais</strong> → ganham elétrons.</li>
-                        <li><strong>Gases nobres</strong> → quase não reagem.</li>
-                        <li><strong>Halogênios</strong> → muito reativos e ganham elétrons.</li>
-                        <li><strong>Raio atômico:</strong> aumenta ⬇️ e ⬅️.</li>
-                        <li><strong>Energia de ionização:</strong> aumenta ⬆️ e ➡️.</li>
-                        <li><strong>Mais camadas</strong> = maior blindagem = maior raio.</li>
-                        <li><strong>Cátion</strong> = perde elétrons (+). <strong>Ânion</strong> = ganha elétrons (−).</li>
-                        <li><strong>Hélio</strong> = maior energia de ionização.</li>
-                        <li><strong>Frâncio</strong> = uma das menores energias de ionização.</li>
+                        <li>Organização: <strong>número atômico crescente</strong> (Z = prótons). H (Z = 1) até Og (Z = 118).</li>
+                        <li><strong>Período = camadas.</strong> <strong>Família A = elétrons de valência.</strong></li>
+                        <li>Famílias A: 1, 2 e 13–18. Famílias B (transição): 3–12.</li>
+                        <li>Quatro categorias: metais, ametais, gases nobres e hidrogênio.</li>
+                        <li>Lantanídeos: 6º período. Actinídeos: 7º período.</li>
+                        <li>Raio atômico aumenta ⬅️ e ⬇️. Cátion menor; ânion maior.</li>
+                        <li>Eletronegatividade e energia de ionização aumentam ➡️ e ⬆️.</li>
+                        <li>Mais eletronegativo: <strong>F</strong>. Alta ionização: <strong>He</strong>. Gases nobres fora da eletronegatividade.</li>
                     </ul>
+
+                    <figure class="resumo-figure resumo-figure--wide">
+                        <img src="../img/quimica-tendencias.svg" alt="Comparação visual: raio atômico cresce para a esquerda e para baixo; eletronegatividade e energia de ionização crescem para a direita e para cima" width="760" height="340" loading="lazy">
+                        <figcaption>Cola da prova: raio ←↓ · eletronegatividade e ionização →↑ (sentidos opostos).</figcaption>
+                    </figure>
                 </div>
             </article>
 
             <section class="resumo-quiz" id="quiz">
-                <div class="resumo-quiz__icon" aria-hidden="true">✅</div>
+                <div class="resumo-quiz__icon" aria-hidden="true">🧠</div>
                 <h2 class="resumo-quiz__title">Quiz de revisão</h2>
-                <p class="resumo-quiz__sub">15 questões para testar o que você estudou neste resumo.</p>
+                <p class="resumo-quiz__sub">15 questões sobre estrutura, famílias e propriedades periódicas.</p>
 
                 <div class="quiz-list" id="quizList">
-                    <article class="quiz-q" data-answer="b">
-                        <p class="quiz-q__title">1. A Tabela Periódica organiza os elementos de acordo com:</p>
+                    <article class="quiz-q" data-answer="c">
+                        <p class="quiz-q__title">1. A organização dos elementos na tabela periódica moderna é feita de acordo com o aumento do:</p>
                         <div class="quiz-q__options">
-                            <button class="quiz-q__opt" type="button" data-opt="a">a) Massa do átomo.</button>
-                            <button class="quiz-q__opt" type="button" data-opt="b">b) Número de prótons.</button>
-                            <button class="quiz-q__opt" type="button" data-opt="c">c) Número de nêutrons.</button>
-                            <button class="quiz-q__opt" type="button" data-opt="d">d) Cor do elemento.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) Número de massa.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) Raio atômico.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) Número atômico (quantidade de prótons).</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) Número de nêutrons.</button>
                         </div>
                     </article>
 
                     <article class="quiz-q" data-answer="b">
-                        <p class="quiz-q__title">2. Os períodos indicam:</p>
+                        <p class="quiz-q__title">2. Elementos químicos posicionados no mesmo PERÍODO (linha horizontal) da tabela periódica possuem necessariamente em comum:</p>
                         <div class="quiz-q__options">
-                            <button class="quiz-q__opt" type="button" data-opt="a">a) Número de elétrons de valência.</button>
-                            <button class="quiz-q__opt" type="button" data-opt="b">b) Número de camadas eletrônicas.</button>
-                            <button class="quiz-q__opt" type="button" data-opt="c">c) Reatividade.</button>
-                            <button class="quiz-q__opt" type="button" data-opt="d">d) Família química.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) A mesma quantidade de elétrons na camada de valência.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) O mesmo número de camadas eletrônicas.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) A mesma eletronegatividade.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) A mesma reatividade química.</button>
                         </div>
                     </article>
 
                     <article class="quiz-q" data-answer="c">
-                        <p class="quiz-q__title">3. Os elementos da mesma família possuem:</p>
+                        <p class="quiz-q__title">3. Nas famílias representativas (Famílias A), o número que identifica a família corresponde diretamente ao número de:</p>
                         <div class="quiz-q__options">
-                            <button class="quiz-q__opt" type="button" data-opt="a">a) Mesmo número de prótons.</button>
-                            <button class="quiz-q__opt" type="button" data-opt="b">b) Mesmo número de camadas.</button>
-                            <button class="quiz-q__opt" type="button" data-opt="c">c) Propriedades semelhantes e mesmo número de elétrons de valência.</button>
-                            <button class="quiz-q__opt" type="button" data-opt="d">d) A mesma massa.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) Camadas eletrônicas ocupadas.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) Prótons presentes no núcleo.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) Elétrons na camada de valência.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) Nêutrons na eletrosfera.</button>
                         </div>
                     </article>
 
-                    <article class="quiz-q" data-answer="d">
-                        <p class="quiz-q__title">4. Qual grupo corresponde aos gases nobres?</p>
+                    <article class="quiz-q" data-answer="b">
+                        <p class="quiz-q__title">4. A família 17 (7A) da tabela periódica é conhecida pelo nome específico de:</p>
                         <div class="quiz-q__options">
-                            <button class="quiz-q__opt" type="button" data-opt="a">a) Grupo 1.</button>
-                            <button class="quiz-q__opt" type="button" data-opt="b">b) Grupo 2.</button>
-                            <button class="quiz-q__opt" type="button" data-opt="c">c) Grupo 17.</button>
-                            <button class="quiz-q__opt" type="button" data-opt="d">d) Grupo 18.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) Calcogênios.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) Halogênios.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) Gases nobres.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) Metais alcalino-terrosos.</button>
+                        </div>
+                    </article>
+
+                    <article class="quiz-q" data-answer="b">
+                        <p class="quiz-q__title">5. Qual é a denominação dada aos elementos pertencentes ao bloco central da tabela periódica (famílias 3 a 12)?</p>
+                        <div class="quiz-q__options">
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) Ametais ou não metais.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) Elementos de transição.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) Elementos representativos.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) Gases inertes.</button>
                         </div>
                     </article>
 
                     <article class="quiz-q" data-answer="c">
-                        <p class="quiz-q__title">5. O Flúor pertence aos:</p>
+                        <p class="quiz-q__title">6. As séries dos lantanídeos e actinídeos pertencem à classificação dos elementos de transição interna e estão localizadas, respectivamente, nos períodos:</p>
                         <div class="quiz-q__options">
-                            <button class="quiz-q__opt" type="button" data-opt="a">a) Gases nobres.</button>
-                            <button class="quiz-q__opt" type="button" data-opt="b">b) Metais alcalinos.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) 3º e 4º períodos.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) 5º e 6º períodos.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) 6º e 7º períodos.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) 1º e 2º períodos.</button>
+                        </div>
+                    </article>
+
+                    <article class="quiz-q" data-answer="c">
+                        <p class="quiz-q__title">7. Sobre o elemento hidrogênio, é correto afirmar que:</p>
+                        <div class="quiz-q__options">
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) Pertence à família dos metais alcalinos por ter 1 elétron na última camada.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) É um gás nobre com alta estabilidade química.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) Apresenta uma química única e não se enquadra perfeitamente em nenhuma das classificações gerais.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) É um metal maleável e bom condutor elétrico.</button>
+                        </div>
+                    </article>
+
+                    <article class="quiz-q" data-answer="b">
+                        <p class="quiz-q__title">8. O raio atômico na tabela periódica apresenta um padrão de crescimento no qual os átomos tendem a ser MAIORES no sentido:</p>
+                        <div class="quiz-q__options">
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) Da esquerda para a direita e de baixo para cima.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) Da direita para a esquerda e de cima para baixo.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) Da esquerda para a direita e de cima para baixo.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) Da direita para a esquerda e de baixo para cima.</button>
+                        </div>
+                    </article>
+
+                    <article class="quiz-q" data-answer="b">
+                        <p class="quiz-q__title">9. Ao comparar o tamanho do átomo neutro de sódio (Na) com o seu respectivo cátion (Na⁺), verifica-se que:</p>
+                        <div class="quiz-q__options">
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) O cátion Na⁺ é maior que o átomo neutro de Na.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) O cátion Na⁺ é menor que o átomo neutro de Na.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) Ambos possuem exatamente o mesmo raio.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) O raio do cátion independe da perda de elétrons.</button>
+                        </div>
+                    </article>
+
+                    <article class="quiz-q" data-answer="b">
+                        <p class="quiz-q__title">10. O raio iônico de um ÂNION (íon negativo) é sempre maior do que o raio do seu átomo neutro de origem porque:</p>
+                        <div class="quiz-q__options">
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) A quantidade de prótons no núcleo aumenta, empurrando a eletrosfera.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) O ganho de elétrons aumenta a repulsão na eletrosfera, expandindo o seu tamanho.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) Aumenta o número de camadas eletrônicas do átomo.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) O átomo perde a camada de valência.</button>
+                        </div>
+                    </article>
+
+                    <article class="quiz-q" data-answer="c">
+                        <p class="quiz-q__title">11. A propriedade periódica definida como a força com que um átomo atrai os elétrons de uma ligação química para perto de si é a:</p>
+                        <div class="quiz-q__options">
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) Energia de ionização.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) Raio atômico.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) Eletronegatividade.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) Ductilidade.</button>
+                        </div>
+                    </article>
+
+                    <article class="quiz-q" data-answer="b">
+                        <p class="quiz-q__title">12. Qual é o elemento químico considerado o padrão máximo de eletronegatividade na tabela periódica?</p>
+                        <div class="quiz-q__options">
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) Frâncio (Fr).</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) Flúor (F).</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) Hélio (He).</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) Oxigênio (O).</button>
+                        </div>
+                    </article>
+
+                    <article class="quiz-q" data-answer="c">
+                        <p class="quiz-q__title">13. A energia de ionização refere-se à energia necessária para:</p>
+                        <div class="quiz-q__options">
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) Adicionar um elétron à camada mais externa de um átomo no estado sólido.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) Unir dois átomos de ametais em uma ligação covalente.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) Remover um elétron de um átomo neutro no estado gasoso.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) Quebrar o núcleo de um átomo em prótons e nêutrons.</button>
+                        </div>
+                    </article>
+
+                    <article class="quiz-q" data-answer="b">
+                        <p class="quiz-q__title">14. Átomos com raio atômico PEQUENO apresentam, em regra geral:</p>
+                        <div class="quiz-q__options">
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) Baixa eletronegatividade e baixa energia de ionização.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) Alta eletronegatividade e alta energia de ionização.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) Alta eletronegatividade e baixa energia de ionização.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) Nenhuma relação com as propriedades de atração de elétrons.</button>
+                        </div>
+                    </article>
+
+                    <article class="quiz-q" data-answer="b">
+                        <p class="quiz-q__title">15. Os elementos químicos que pertencem à Família 18 (8A) formam substâncias de baixa reatividade química e são classificados como:</p>
+                        <div class="quiz-q__options">
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) Metais alcalinos.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) Gases nobres.</button>
                             <button class="quiz-q__opt" type="button" data-opt="c">c) Halogênios.</button>
-                            <button class="quiz-q__opt" type="button" data-opt="d">d) Metais de transição.</button>
-                        </div>
-                    </article>
-
-                    <article class="quiz-q" data-answer="a">
-                        <p class="quiz-q__title">6. O raio atômico aumenta:</p>
-                        <div class="quiz-q__options">
-                            <button class="quiz-q__opt" type="button" data-opt="a">a) Da direita para a esquerda e de cima para baixo.</button>
-                            <button class="quiz-q__opt" type="button" data-opt="b">b) Da esquerda para a direita.</button>
-                            <button class="quiz-q__opt" type="button" data-opt="c">c) Apenas de baixo para cima.</button>
-                            <button class="quiz-q__opt" type="button" data-opt="d">d) Apenas da direita para a esquerda.</button>
-                        </div>
-                    </article>
-
-                    <article class="quiz-q" data-answer="c">
-                        <p class="quiz-q__title">7. A energia de ionização aumenta:</p>
-                        <div class="quiz-q__options">
-                            <button class="quiz-q__opt" type="button" data-opt="a">a) Da direita para a esquerda.</button>
-                            <button class="quiz-q__opt" type="button" data-opt="b">b) De cima para baixo.</button>
-                            <button class="quiz-q__opt" type="button" data-opt="c">c) Da esquerda para a direita e de baixo para cima.</button>
-                            <button class="quiz-q__opt" type="button" data-opt="d">d) Apenas para baixo.</button>
-                        </div>
-                    </article>
-
-                    <article class="quiz-q" data-answer="c">
-                        <p class="quiz-q__title">8. Qual elemento possui maior energia de ionização?</p>
-                        <div class="quiz-q__options">
-                            <button class="quiz-q__opt" type="button" data-opt="a">a) Frâncio.</button>
-                            <button class="quiz-q__opt" type="button" data-opt="b">b) Potássio.</button>
-                            <button class="quiz-q__opt" type="button" data-opt="c">c) Hélio.</button>
-                            <button class="quiz-q__opt" type="button" data-opt="d">d) Lítio.</button>
-                        </div>
-                    </article>
-
-                    <article class="quiz-q" data-answer="b">
-                        <p class="quiz-q__title">9. Os metais tendem a:</p>
-                        <div class="quiz-q__options">
-                            <button class="quiz-q__opt" type="button" data-opt="a">a) Ganhar elétrons.</button>
-                            <button class="quiz-q__opt" type="button" data-opt="b">b) Perder elétrons.</button>
-                            <button class="quiz-q__opt" type="button" data-opt="c">c) Não reagir.</button>
-                            <button class="quiz-q__opt" type="button" data-opt="d">d) Formar ânions.</button>
-                        </div>
-                    </article>
-
-                    <article class="quiz-q" data-answer="b">
-                        <p class="quiz-q__title">10. Quando um átomo perde elétrons forma um:</p>
-                        <div class="quiz-q__options">
-                            <button class="quiz-q__opt" type="button" data-opt="a">a) Ânion.</button>
-                            <button class="quiz-q__opt" type="button" data-opt="b">b) Cátion.</button>
-                            <button class="quiz-q__opt" type="button" data-opt="c">c) Isótopo.</button>
-                            <button class="quiz-q__opt" type="button" data-opt="d">d) Molécula.</button>
-                        </div>
-                    </article>
-
-                    <article class="quiz-q" data-answer="b">
-                        <p class="quiz-q__title">11. Qual elemento é muito utilizado em baterias de celulares?</p>
-                        <div class="quiz-q__options">
-                            <button class="quiz-q__opt" type="button" data-opt="a">a) Ferro.</button>
-                            <button class="quiz-q__opt" type="button" data-opt="b">b) Lítio.</button>
-                            <button class="quiz-q__opt" type="button" data-opt="c">c) Cloro.</button>
-                            <button class="quiz-q__opt" type="button" data-opt="d">d) Argônio.</button>
-                        </div>
-                    </article>
-
-                    <article class="quiz-q" data-answer="b">
-                        <p class="quiz-q__title">12. Entre Magnésio e Cloro, quem possui maior energia de ionização?</p>
-                        <div class="quiz-q__options">
-                            <button class="quiz-q__opt" type="button" data-opt="a">a) Magnésio.</button>
-                            <button class="quiz-q__opt" type="button" data-opt="b">b) Cloro.</button>
-                            <button class="quiz-q__opt" type="button" data-opt="c">c) Os dois possuem a mesma.</button>
-                            <button class="quiz-q__opt" type="button" data-opt="d">d) Não é possível determinar.</button>
-                        </div>
-                    </article>
-
-                    <article class="quiz-q" data-answer="a">
-                        <p class="quiz-q__title">13. Qual elemento possui maior raio atômico?</p>
-                        <div class="quiz-q__options">
-                            <button class="quiz-q__opt" type="button" data-opt="a">a) Rubídio.</button>
-                            <button class="quiz-q__opt" type="button" data-opt="b">b) Estrôncio.</button>
-                            <button class="quiz-q__opt" type="button" data-opt="c">c) Iodo.</button>
-                            <button class="quiz-q__opt" type="button" data-opt="d">d) Hélio.</button>
-                        </div>
-                    </article>
-
-                    <article class="quiz-q" data-answer="b">
-                        <p class="quiz-q__title">14. Os halogênios tendem a:</p>
-                        <div class="quiz-q__options">
-                            <button class="quiz-q__opt" type="button" data-opt="a">a) Perder elétrons.</button>
-                            <button class="quiz-q__opt" type="button" data-opt="b">b) Ganhar um elétron.</button>
-                            <button class="quiz-q__opt" type="button" data-opt="c">c) Não reagir.</button>
-                            <button class="quiz-q__opt" type="button" data-opt="d">d) Formar cátions.</button>
-                        </div>
-                    </article>
-
-                    <article class="quiz-q" data-answer="b">
-                        <p class="quiz-q__title">15. Sobre os gases nobres, assinale a alternativa correta:</p>
-                        <div class="quiz-q__options">
-                            <button class="quiz-q__opt" type="button" data-opt="a">a) São extremamente reativos.</button>
-                            <button class="quiz-q__opt" type="button" data-opt="b">b) Possuem a última camada eletrônica completa e são pouco reativos.</button>
-                            <button class="quiz-q__opt" type="button" data-opt="c">c) São todos metais.</button>
-                            <button class="quiz-q__opt" type="button" data-opt="d">d) Tendem a perder dois elétrons.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) Calcogênios.</button>
                         </div>
                     </article>
                 </div>
@@ -554,155 +492,10 @@
         </div>
     </div>
 
-    <div class="resumo-modal" id="orgModal" hidden aria-hidden="true">
-        <div class="resumo-modal__backdrop" data-close-modal></div>
-        <div class="resumo-modal__panel" role="dialog" aria-modal="true" aria-labelledby="orgModalTitle">
-            <button class="resumo-modal__close" type="button" data-close-modal aria-label="Fechar">&times;</button>
-            <h2 class="resumo-modal__title" id="orgModalTitle">📖 Organização da Tabela Periódica</h2>
-            <div class="resumo-modal__body">
-                <p>Cada quadrinho da tabela representa <strong>um elemento químico</strong>.</p>
-                <p><strong>Exemplo:</strong></p>
-                <pre class="resumo-code">     Na
-     11
-Sódio
-22,99</pre>
-                <ul>
-                    <li><strong>Na</strong> → símbolo químico.</li>
-                    <li><strong>11</strong> → número atômico (número de prótons).</li>
-                    <li><strong>22,99</strong> → massa atômica (aproximada).</li>
-                </ul>
-
-                <h3>O que significa o número atômico (Z)?</h3>
-                <p>É o número de <strong>prótons</strong> existentes no núcleo. Em um átomo neutro: <strong>Número de prótons = número de elétrons.</strong></p>
-                <div class="resumo-callout">
-                    <strong>Exemplo — Carbono (C)</strong><br>
-                    Número atômico = <strong>6</strong><br>
-                    Logo possui 6 prótons e 6 elétrons.
-                </div>
-
-                <h3>Como a tabela é organizada?</h3>
-                <p>Ela possui <strong>7 períodos</strong> (linhas horizontais) e <strong>18 famílias ou grupos</strong> (colunas verticais).</p>
-                <pre class="resumo-pre">Famílias (Grupos)
-
- 1  2   3 ... 17 18
- ↓  ↓        ↓  ↓
-
---------------------  ← Período 1
---------------------  ← Período 2
---------------------  ← Período 3
---------------------  ← Período 4
---------------------  ← Período 5
---------------------  ← Período 6
---------------------  ← Período 7</pre>
-
-                <h3>➡️ Como analisar os PERÍODOS?</h3>
-                <p>Os <strong>períodos</strong> são as linhas. Eles indicam <strong>quantas camadas eletrônicas</strong> o átomo possui.</p>
-                <div class="resumo-callout">
-                    <strong>Sódio (Na)</strong> — 3º período → possui <strong>3 camadas eletrônicas</strong>.<br>
-                    <strong>Potássio (K)</strong> — 4º período → possui <strong>4 camadas</strong>.<br><br>
-                    <strong>Regra que sempre cai:</strong> Período = número de camadas eletrônicas.
-                </div>
-
-                <h3>⬇️ Como analisar as FAMÍLIAS (GRUPOS)?</h3>
-                <p>As famílias são as <strong>colunas</strong>, numeradas de <strong>1 até 18</strong>. Os elementos da mesma família possuem propriedades parecidas porque possuem praticamente a mesma quantidade de elétrons de valência (nos elementos representativos).</p>
-                <table>
-                    <thead>
-                        <tr><th>Grupo</th><th>Nome</th><th>Elétrons de valência</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr><td>1</td><td>Metais Alcalinos</td><td>1</td></tr>
-                        <tr><td>2</td><td>Metais Alcalino-terrosos</td><td>2</td></tr>
-                        <tr><td>13</td><td>Família do Boro</td><td>3</td></tr>
-                        <tr><td>14</td><td>Família do Carbono</td><td>4</td></tr>
-                        <tr><td>15</td><td>Família do Nitrogênio</td><td>5</td></tr>
-                        <tr><td>16</td><td>Calcogênios</td><td>6</td></tr>
-                        <tr><td>17</td><td>Halogênios</td><td>7</td></tr>
-                        <tr><td>18</td><td>Gases Nobres</td><td>8 (He possui 2)</td></tr>
-                    </tbody>
-                </table>
-
-                <h3>Como descobrir os elétrons de valência?</h3>
-                <p>Para os <strong>elementos representativos</strong> (famílias 1, 2 e 13 a 18), basta olhar a família:</p>
-                <ul>
-                    <li>Grupo 1 → 1 elétron.</li>
-                    <li>Grupo 2 → 2 elétrons.</li>
-                    <li>Grupo 13 → 3 elétrons.</li>
-                    <li>Grupo 14 → 4 elétrons.</li>
-                    <li>Grupo 15 → 5 elétrons.</li>
-                    <li>Grupo 16 → 6 elétrons.</li>
-                    <li>Grupo 17 → 7 elétrons.</li>
-                    <li>Grupo 18 → camada completa (8 elétrons, exceto Hélio com 2).</li>
-                </ul>
-                <div class="resumo-callout">
-                    <strong>Cloro (Cl)</strong> — família 17 → <strong>7 elétrons de valência</strong>.<br>
-                    <strong>Oxigênio (O)</strong> — família 16 → <strong>6 elétrons de valência</strong>.<br>
-                    <strong>Magnésio (Mg)</strong> — família 2 → <strong>2 elétrons de valência</strong>.
-                </div>
-
-                <h3>🎯 Como analisar rapidamente um elemento na prova</h3>
-                <ol>
-                    <li><strong>Veja o período</strong> → descobre o número de camadas.</li>
-                    <li><strong>Veja a família</strong> → descobre quantos elétrons de valência ele possui (para os elementos representativos).</li>
-                    <li><strong>Veja o lado da tabela</strong> → esquerda (metais), direita (ametais), última coluna (gases nobres).</li>
-                </ol>
-                <div class="resumo-callout">
-                    <strong>Exemplo — Cloro (Cl)</strong><br>
-                    Período 3 → 3 camadas.<br>
-                    Grupo 17 → 7 elétrons de valência.<br>
-                    É um halogênio, ametal, tende a ganhar 1 elétron.
-                </div>
-
-                <h3>💡 Dica para decorar</h3>
-                <ul>
-                    <li><strong>Linha (período) = Camadas.</strong></li>
-                    <li><strong>Coluna (família) = Elétrons de valência.</strong></li>
-                </ul>
-                <div class="resumo-callout">
-                    <em>"Linha = onde o átomo está. Coluna = como ele se comporta."</em>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <footer class="resumo-footer">
         <p>Colégio Galileu · Resumo de <strong>Química</strong> · <a href="../provas">Voltar às provas</a></p>
     </footer>
 
     <script src="resumo-quiz.js"></script>
-    <script>
-    (function () {
-        'use strict';
-
-        function closeModal(modal) {
-            if (!modal) return;
-            modal.hidden = true;
-            modal.setAttribute('aria-hidden', 'true');
-            document.body.style.overflow = '';
-        }
-
-        document.querySelectorAll('[data-open-modal]').forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                var modal = document.getElementById(btn.getAttribute('data-open-modal'));
-                if (!modal) return;
-                modal.hidden = false;
-                modal.setAttribute('aria-hidden', 'false');
-                document.body.style.overflow = 'hidden';
-                var closeBtn = modal.querySelector('.resumo-modal__close');
-                if (closeBtn) closeBtn.focus();
-            });
-        });
-
-        document.querySelectorAll('[data-close-modal]').forEach(function (el) {
-            el.addEventListener('click', function () {
-                closeModal(el.closest('.resumo-modal'));
-            });
-        });
-
-        document.addEventListener('keydown', function (e) {
-            if (e.key !== 'Escape') return;
-            document.querySelectorAll('.resumo-modal:not([hidden])').forEach(closeModal);
-        });
-    })();
-    </script>
 </body>
 </html>

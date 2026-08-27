@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" role="img" aria-labelledby="t">
+<title id="t">Eletronegatividade aumenta da esquerda para a direita e de baixo para cima</title>
+<rect width="760" height="310" rx="18" fill="#F8FAFF"/>
+<text x="380" y="28" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#1B2340">Eletronegatividade aumenta</text>
+<rect x="80" y="48" width="600" height="214" rx="16" fill="#F5F3FF"/>
+<circle cx="170" cy="98" r="8" fill="#DDD6FE" stroke="#7C3AED" stroke-width="2"/>
+<circle cx="380" cy="98" r="14" fill="#C4B5FD" stroke="#7C3AED" stroke-width="2"/>
+<circle cx="590" cy="98" r="28" fill="#7C3AED" stroke="#5B21B6" stroke-width="2"/>
+<text x="590" y="103" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#fff">F</text>
+<circle cx="170" cy="198" r="6" fill="#EDE9FE" stroke="#A78BFA" stroke-width="2"/>
+<circle cx="380" cy="198" r="10" fill="#DDD6FE" stroke="#7C3AED" stroke-width="2"/>
+<circle cx="590" cy="198" r="16" fill="#A78BFA" stroke="#7C3AED" stroke-width="2"/>
+<path d="M210 98 H548" stroke="#7C3AED" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<polygon points="562,98 546,90 546,106" fill="#7C3AED"/>
+<text x="380" y="84" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" font-weight="600" fill="#7C3AED">na linha →</text>
+<path d="M590 168 V134" stroke="#7C3AED" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<polygon points="590,122 582,138 598,138" fill="#7C3AED"/>
+<text x="606" y="156" font-family="Poppins,Segoe UI,sans-serif" font-size="12" font-weight="600" fill="#7C3AED">↑ na coluna</text>
+<text x="380" y="292" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">Máximo no flúor (F). Gases nobres ficam de fora desta propriedade.</text>
+</svg>

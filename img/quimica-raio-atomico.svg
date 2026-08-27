@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" role="img" aria-labelledby="t">
+<title id="t">Raio atômico aumenta da direita para a esquerda e de cima para baixo</title>
+<rect width="760" height="310" rx="18" fill="#F8FAFF"/>
+<text x="380" y="28" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#1B2340">Raio atômico aumenta</text>
+<rect x="80" y="48" width="600" height="214" rx="16" fill="#ECFEFF"/>
+<circle cx="170" cy="98" r="16" fill="#A5F3FC" stroke="#0891B2" stroke-width="2"/>
+<circle cx="380" cy="98" r="11" fill="#67E8F9" stroke="#0891B2" stroke-width="2"/>
+<circle cx="590" cy="98" r="7" fill="#22D3EE" stroke="#0891B2" stroke-width="2"/>
+<circle cx="170" cy="198" r="38" fill="#67E8F9" stroke="#0891B2" stroke-width="2"/>
+<circle cx="380" cy="198" r="26" fill="#22D3EE" stroke="#0891B2" stroke-width="2"/>
+<circle cx="590" cy="198" r="16" fill="#0891B2" stroke="#0E7490" stroke-width="2"/>
+<text x="170" y="102" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#164E63">Li</text>
+<text x="590" y="102" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="9" font-weight="700" fill="#164E63">F</text>
+<text x="170" y="202" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#164E63">Fr</text>
+<text x="590" y="202" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#fff">At</text>
+<path d="M540 98 H210" stroke="#0891B2" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<polygon points="198,98 214,90 214,106" fill="#0891B2"/>
+<text x="380" y="84" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" font-weight="600" fill="#0891B2">← na linha (período)</text>
+<path d="M170 122 V154" stroke="#0891B2" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<polygon points="170,168 162,152 178,152" fill="#0891B2"/>
+<text x="214" y="148" font-family="Poppins,Segoe UI,sans-serif" font-size="12" font-weight="600" fill="#0891B2">na coluna ↓</text>
+<text x="380" y="292" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">Maior raio: canto inferior esquerdo · menor: canto superior direito</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" role="img" aria-labelledby="t">
+<title id="t">Energia de ionização aumenta da esquerda para a direita e de baixo para cima</title>
+<rect width="760" height="310" rx="18" fill="#F8FAFF"/>
+<text x="380" y="28" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#1B2340">Energia de ionização aumenta</text>
+<rect x="80" y="48" width="600" height="214" rx="16" fill="#FFF7ED"/>
+<circle cx="170" cy="98" r="8" fill="#FED7AA" stroke="#EA580C" stroke-width="2"/>
+<circle cx="380" cy="98" r="14" fill="#FDBA74" stroke="#EA580C" stroke-width="2"/>
+<circle cx="590" cy="98" r="28" fill="#EA580C" stroke="#C2410C" stroke-width="2"/>
+<text x="590" y="103" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#fff">He</text>
+<circle cx="170" cy="198" r="6" fill="#FFEDD5" stroke="#FB923C" stroke-width="2"/>
+<circle cx="380" cy="198" r="10" fill="#FED7AA" stroke="#EA580C" stroke-width="2"/>
+<circle cx="590" cy="198" r="16" fill="#FB923C" stroke="#EA580C" stroke-width="2"/>
+<path d="M210 98 H548" stroke="#EA580C" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<polygon points="562,98 546,90 546,106" fill="#EA580C"/>
+<text x="380" y="84" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" font-weight="600" fill="#EA580C">na linha →</text>
+<path d="M590 168 V134" stroke="#EA580C" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<polygon points="590,122 582,138 598,138" fill="#EA580C"/>
+<text x="606" y="156" font-family="Poppins,Segoe UI,sans-serif" font-size="12" font-weight="600" fill="#EA580C">↑ na coluna</text>
+<text x="380" y="292" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">Átomo menor segura o elétron com mais força. Destaque: hélio (He).</text>
+</svg>
