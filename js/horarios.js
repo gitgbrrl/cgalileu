@@ -278,20 +278,31 @@
         return map[date.getDay()] || 'seg';
     }
 
-    function getSubjectSlot(subject, date) {
-        var dayId = getDayIdFromDate(date);
-        if (dayId === 'dom' || dayId === 'sab') return null;
-
-        var day = DAYS.find(function (item) { return item.id === dayId; });
-        if (!day) return null;
-
-        var target = normalizeSubject(subject);
+    function findSubjectSlotInDay(day, target) {
         var rows = buildDayRows(day);
-
         for (var i = 0; i < rows.length; i++) {
             if (rows[i].type === 'class' && rows[i].subject === target) {
                 return rows[i].slot;
             }
+        }
+        return null;
+    }
+
+    function getSubjectSlot(subject, date) {
+        var target = normalizeSubject(subject);
+        var dayId = date ? getDayIdFromDate(date) : null;
+
+        if (dayId && dayId !== 'dom' && dayId !== 'sab') {
+            var day = DAYS.find(function (item) { return item.id === dayId; });
+            if (day) {
+                var sameDay = findSubjectSlotInDay(day, target);
+                if (sameDay) return sameDay;
+            }
+        }
+
+        for (var i = 0; i < DAYS.length; i++) {
+            var found = findSubjectSlotInDay(DAYS[i], target);
+            if (found) return found;
         }
 
         return null;

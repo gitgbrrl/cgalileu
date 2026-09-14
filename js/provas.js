@@ -192,6 +192,7 @@
         }
 
         updateProvaTime(el, date);
+        applyResumoLock(el);
     }
 
     function reorganizeTimeline() {
@@ -337,21 +338,8 @@
         document.dispatchEvent(new CustomEvent('galileu:provas-updated'));
     }
 
-    /* Resumos com conteúdo publicado no portal */
-    var AVAILABLE_RESUMOS = {
-        ingles: true,
-        quimica: true,
-        matematica: true,
-        portugues: true,
-        geografia: true,
-        historia: true,
-        literatura: true,
-        fisica: true,
-        arte: true,
-        filosofia: true,
-        biologia: true,
-        redacao: true
-    };
+    /* Resumos com conteúdo publicado no portal. Vazio = todos indisponíveis. */
+    var AVAILABLE_RESUMOS = {};
 
     var SUBJECT_EMOJI = {
         arte: '🎨',
@@ -380,6 +368,19 @@
 
     function isResumoAvailable(slug) {
         return !!AVAILABLE_RESUMOS[slug];
+    }
+
+    function applyResumoLock(el) {
+        var action = el.querySelector('.prova__action');
+        if (!action) return;
+
+        var subjects = getProvaSubjects(el);
+        var anyAvailable = subjects.some(function (name) {
+            return isResumoAvailable(toSubjectSlug(name));
+        });
+        if (anyAvailable) return;
+        if (action.querySelector('.btn-lock')) return;
+        action.innerHTML = '<span class="btn-lock">Resumo indisponível</span>';
     }
 
     function buildResumoHref(slug) {

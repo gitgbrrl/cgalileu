@@ -13,14 +13,56 @@
     var FERIAS_END = new Date(2026, 7, 3);
     var VOLTA_AULAS = new Date(2026, 7, 3);
 
+    function localFromKey(key) {
+        var parts = key.split('-');
+        return new Date(
+            parseInt(parts[0], 10),
+            parseInt(parts[1], 10) - 1,
+            parseInt(parts[2], 10)
+        );
+    }
+
+    function tri3Meta(subject, date) {
+        var meta = '3º Trimestre';
+        if (window.GalileuHorarios && typeof window.GalileuHorarios.getExamTimesForSubjects === 'function') {
+            var items = window.GalileuHorarios.getExamTimesForSubjects([subject], localFromKey(date));
+            if (items && items[0]) {
+                meta += ' · ' + items[0].period + 'º horário · ' + items[0].time;
+            }
+        }
+        return meta;
+    }
+
+    function prova3(date, subject, title) {
+        return {
+            date: date,
+            type: 'prova',
+            title: title || ('Prova de ' + subject),
+            meta: tri3Meta(subject, date)
+        };
+    }
+
     var EVENTS = [
-        // Provas já realizadas (Junho)
+        // Provas já realizadas (2º trimestre)
         { date: '2026-06-22', type: 'prova', title: 'Prova de História', meta: '2º Trimestre · Realizada' },
         { date: '2026-06-23', type: 'prova', title: 'Prova de Português', meta: '2º Trimestre · Realizada' },
         { date: '2026-06-24', type: 'prova', title: 'Prova de Literatura', meta: '2º Trimestre · Realizada' },
         { date: '2026-06-25', type: 'prova', title: 'Prova de Biologia', meta: '2º Trimestre · Realizada' },
         { date: '2026-06-26', type: 'prova', title: 'Prova de Matemática', meta: '2º Trimestre · Realizada' },
         { date: '2026-06-29', type: 'prova', title: 'Prova de Redação', meta: '2º Trimestre · Realizada' },
+        { date: '2026-06-30', type: 'prova', title: 'Prova de Geografia', meta: '2º Trimestre · Realizada' },
+        { date: '2026-07-01', type: 'prova', title: 'Prova de Física', meta: '2º Trimestre · Realizada' },
+        { date: '2026-07-02', type: 'prova', title: 'Prova de Inglês', meta: '2º Trimestre · Realizada' },
+        { date: '2026-07-03', type: 'prova', title: 'Prova de Química', meta: '2º Trimestre · Realizada' },
+        { date: '2026-08-10', type: 'prova', title: 'Prova de Matemática', meta: '2º Trimestre · Realizada' },
+        { date: '2026-08-11', type: 'prova', title: 'Prova de Português', meta: '2º Trimestre · Realizada' },
+        { date: '2026-08-12', type: 'prova', title: 'Inglês · Literatura', meta: '2º Trimestre · Realizada' },
+        { date: '2026-08-13', type: 'prova', title: 'Arte · Geografia', meta: '2º Trimestre · Realizada' },
+        { date: '2026-08-14', type: 'prova', title: 'Prova de Filosofia', meta: '2º Trimestre · Realizada' },
+        { date: '2026-08-17', type: 'prova', title: 'História · Redação', meta: '2º Trimestre · Realizada' },
+        { date: '2026-08-18', type: 'prova', title: 'Prova de Biologia', meta: '2º Trimestre · Realizada' },
+        { date: '2026-08-26', type: 'prova', title: 'Prova de Física', meta: '2º Trimestre · Realizada' },
+        { date: '2026-08-28', type: 'prova', title: 'Prova de Química', meta: '2º Trimestre · Realizada' },
         // Eventos escolares (Junho/Julho)
         { date: '2026-06-20', type: 'evento', title: 'Festa Junina', meta: 'Evento escolar' },
         { date: '2026-07-07', type: 'evento', title: 'Atividades Gingalileu', meta: 'Programação especial' },
@@ -28,38 +70,52 @@
         { date: '2026-07-09', type: 'evento', title: 'Atividades Gingalileu', meta: 'Programação especial' },
         { date: '2026-07-10', type: 'evento', title: 'Atividades Gingalileu', meta: 'Programação especial' },
         { date: '2026-07-11', type: 'evento', title: 'Gingalileu', meta: 'Evento escolar' },
-        // Provas próximas (Junho/Julho)
-        { date: '2026-06-30', type: 'prova', title: 'Prova de Geografia', meta: '2º Trimestre · 09:00' },
-        { date: '2026-07-01', type: 'prova', title: 'Prova de Física', meta: '2º Trimestre · 08:20' },
-        { date: '2026-07-02', type: 'prova', title: 'Prova de Inglês', meta: '2º Trimestre · 10:30' },
-        { date: '2026-07-03', type: 'prova', title: 'Prova de Química', meta: '2º Trimestre · 08:20' },
-        // Provas (Agosto)
-        { date: '2026-08-10', type: 'prova', title: 'Prova de Matemática', meta: '2º Trimestre · 08:20' },
-        { date: '2026-08-11', type: 'prova', title: 'Prova de Português', meta: '2º Trimestre · 08:20' },
-        { date: '2026-08-12', type: 'prova', title: 'Inglês · Literatura', meta: '2º Trimestre · 2 provas' },
-        { date: '2026-08-13', type: 'prova', title: 'Arte · Geografia', meta: '2º Trimestre · 2 provas' },
-        { date: '2026-08-14', type: 'prova', title: 'Prova de Filosofia', meta: '2º Trimestre · 08:20' },
-        { date: '2026-08-17', type: 'prova', title: 'História · Redação', meta: '2º Trimestre · 2 provas' },
-        { date: '2026-08-18', type: 'prova', title: 'Prova de Biologia', meta: '2º Trimestre · 08:20' },
-        { date: '2026-08-26', type: 'prova', title: 'Prova de Física', meta: '2º Trimestre · 08:20' },
-        { date: '2026-08-28', type: 'prova', title: 'Prova de Química', meta: '2º Trimestre · 08:20' },
-        // Feriados
-        { date: '2026-09-07', type: 'feriado', title: 'Independência do Brasil', meta: 'Feriado nacional' },
-        { date: '2026-10-12', type: 'feriado', title: 'Nossa Senhora Aparecida', meta: 'Feriado nacional' },
-        { date: '2026-11-02', type: 'feriado', title: 'Finados', meta: 'Feriado nacional' },
-        { date: '2026-11-15', type: 'feriado', title: 'Proclamação da República', meta: 'Feriado nacional' },
-        // Eventos
-        // Semana do saco cheio
-        { date: '2026-10-12', type: 'evento', title: 'Semana do saco cheio', meta: 'Atividades especiais' },
-        { date: '2026-10-13', type: 'evento', title: 'Semana do saco cheio', meta: 'Atividades especiais' },
-        { date: '2026-10-14', type: 'evento', title: 'Semana do saco cheio', meta: 'Atividades especiais' },
-        { date: '2026-10-15', type: 'evento', title: 'Semana do saco cheio', meta: 'Atividades especiais' },
         // Período de NR (Notas de Recuperação)
         { date: '2026-08-19', type: 'evento', title: 'Período de NR', meta: 'Notas de Recuperação' },
         { date: '2026-08-20', type: 'evento', title: 'Período de NR', meta: 'Notas de Recuperação' },
         { date: '2026-08-21', type: 'evento', title: 'Período de NR', meta: 'Notas de Recuperação' },
         { date: '2026-08-22', type: 'evento', title: 'Período de NR', meta: 'Notas de Recuperação' },
-        { date: '2026-08-23', type: 'evento', title: 'Período de NR', meta: 'Notas de Recuperação' }
+        { date: '2026-08-23', type: 'evento', title: 'Período de NR', meta: 'Notas de Recuperação' },
+        // Feriados
+        { date: '2026-09-07', type: 'feriado', title: 'Independência do Brasil', meta: 'Feriado nacional' },
+        { date: '2026-10-12', type: 'feriado', title: 'Nossa Senhora Aparecida', meta: 'Feriado nacional' },
+        { date: '2026-10-15', type: 'feriado', title: 'Dia do Professor', meta: 'Feriado escolar' },
+        { date: '2026-10-25', type: 'feriado', title: 'Feriado', meta: 'Sem aulas' },
+        { date: '2026-11-02', type: 'feriado', title: 'Finados', meta: 'Feriado nacional' },
+        { date: '2026-11-15', type: 'feriado', title: 'Proclamação da República', meta: 'Feriado nacional' },
+        { date: '2026-11-20', type: 'feriado', title: 'Consciência Negra', meta: 'Feriado nacional' },
+        // Recesso de outubro
+        { date: '2026-10-13', type: 'evento', title: 'Recesso', meta: 'Sem aulas' },
+        { date: '2026-10-14', type: 'evento', title: 'Recesso', meta: 'Sem aulas' },
+        { date: '2026-10-16', type: 'evento', title: 'Recesso', meta: 'Sem aulas' },
+        // Avaliações processuais e proficiência
+        { date: '2026-10-21', type: 'prova', title: 'Processual', meta: '3º Trimestre' },
+        { date: '2026-10-26', type: 'prova', title: 'Processual', meta: '3º Trimestre' },
+        { date: '2026-11-12', type: 'prova', title: 'Prova de Proficiência', meta: '3º Trimestre' },
+        // Provas do 3º trimestre (setembro e outubro)
+        prova3('2026-09-21', 'História'),
+        prova3('2026-09-22', 'Português'),
+        prova3('2026-09-23', 'Física'),
+        prova3('2026-09-24', 'Redação'),
+        prova3('2026-09-25', 'Inglês'),
+        prova3('2026-09-28', 'Matemática'),
+        prova3('2026-09-29', 'Geografia'),
+        prova3('2026-09-30', 'Literatura'),
+        prova3('2026-10-01', 'Biologia'),
+        prova3('2026-10-02', 'Química'),
+        // Provas do 3º trimestre (novembro e dezembro)
+        prova3('2026-11-13', 'Filosofia'),
+        prova3('2026-11-17', 'História'),
+        prova3('2026-11-19', 'Redação'),
+        prova3('2026-11-23', 'Matemática'),
+        prova3('2026-11-24', 'Biologia'),
+        prova3('2026-11-25', 'Literatura'),
+        prova3('2026-11-26', 'Inglês'),
+        prova3('2026-11-27', 'Química'),
+        prova3('2026-11-30', 'Geografia'),
+        prova3('2026-12-01', 'Português'),
+        prova3('2026-12-02', 'Física'),
+        prova3('2026-12-03', 'Arte')
     ];
 
     var grid = document.getElementById('calGrid');
