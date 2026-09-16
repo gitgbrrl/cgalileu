@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img" aria-labelledby="t">
+<title id="t">Comparação gráfica entre juros simples e compostos a 10% ao período</title>
+<rect width="760" height="340" rx="18" fill="#F8FAFF"/>
+<text x="380" y="30" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#1B2340">Juros simples × juros compostos (C = 100, i = 10%)</text>
+<line x1="70" y1="280" x2="700" y2="280" stroke="#CBD5E1" stroke-width="2"/>
+<line x1="70" y1="50" x2="70" y2="280" stroke="#CBD5E1" stroke-width="2"/>
+<text x="40" y="284" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#667085">100</text>
+<text x="40" y="200" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#667085">140</text>
+<text x="40" y="120" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#667085">180</text>
+<text x="32" y="62" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#667085">220</text>
+<text x="70" y="302" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#667085">0</text>
+<text x="220" y="302" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#667085">2</text>
+<text x="370" y="302" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#667085">4</text>
+<text x="520" y="302" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#667085">6</text>
+<text x="655" y="302" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#667085">8 períodos</text>
+<polyline fill="none" stroke="#6366F1" stroke-width="3.5" stroke-linecap="round" points="70,280 220,240 370,200 520,160 670,120"/>
+<polyline fill="none" stroke="#F43F5E" stroke-width="3.5" stroke-linecap="round" points="70,280 220,238 370,187 520,126 670,52"/>
+<circle cx="670" cy="120" r="5" fill="#6366F1"/>
+<circle cx="670" cy="52" r="5" fill="#F43F5E"/>
+<rect x="90" y="58" width="14" height="14" rx="3" fill="#6366F1"/>
+<text x="110" y="70" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#1B2340">Simples — reta  M = C(1 + i·t)</text>
+<rect x="90" y="80" width="14" height="14" rx="3" fill="#F43F5E"/>
+<text x="110" y="92" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#1B2340">Compostos — curva  M = C(1 + i)^t</text>
+<text x="380" y="328" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">Compostos crescem mais rápido porque a taxa incide sobre o montante anterior.</text>
+</svg>

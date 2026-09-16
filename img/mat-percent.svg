@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" role="img" aria-labelledby="t">
+<title id="t">Fator de multiplicação: aumento de 20% e desconto de 15%</title>
+<rect width="760" height="280" rx="18" fill="#F8FAFF"/>
+<text x="380" y="32" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#1B2340">Fator de multiplicação</text>
+<text x="40" y="68" font-family="Poppins,Segoe UI,sans-serif" font-size="13" font-weight="600" fill="#16A34A">Acréscimo de 20% → F = 1,20</text>
+<rect x="40" y="80" width="500" height="36" rx="10" fill="#E2E8F0"/>
+<rect x="40" y="80" width="420" height="36" rx="10" fill="#22C55E"/>
+<rect x="460" y="80" width="80" height="36" fill="#86EFAC"/>
+<text x="250" y="104" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#14532D">100%</text>
+<text x="500" y="104" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#166534">+20%</text>
+<text x="620" y="104" font-family="Poppins,Segoe UI,sans-serif" font-size="18" font-weight="800" fill="#16A34A">× 1,20</text>
+<text x="40" y="168" font-family="Poppins,Segoe UI,sans-serif" font-size="13" font-weight="600" fill="#DC2626">Decréscimo de 15% → F = 0,85</text>
+<rect x="40" y="180" width="500" height="36" rx="10" fill="#FEE2E2"/>
+<rect x="40" y="180" width="425" height="36" rx="10" fill="#EF4444"/>
+<text x="250" y="204" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#fff">85% do valor original</text>
+<text x="620" y="204" font-family="Poppins,Segoe UI,sans-serif" font-size="18" font-weight="800" fill="#DC2626">× 0,85</text>
+<text x="380" y="254" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">i na forma decimal: 20% = 0,20 · 15% = 0,15</text>
+</svg>

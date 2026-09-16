@@ -338,8 +338,12 @@
         document.dispatchEvent(new CustomEvent('galileu:provas-updated'));
     }
 
-    /* Resumos com conteúdo publicado no portal. Vazio = todos indisponíveis. */
-    var AVAILABLE_RESUMOS = {};
+    /* Resumos com conteúdo publicado no portal. */
+    var AVAILABLE_RESUMOS = {
+        portugues: true,
+        matematica: true,
+        historia: true
+    };
 
     var SUBJECT_EMOJI = {
         arte: '🎨',
@@ -375,12 +379,27 @@
         if (!action) return;
 
         var subjects = getProvaSubjects(el);
-        var anyAvailable = subjects.some(function (name) {
+        var available = subjects.filter(function (name) {
             return isResumoAvailable(toSubjectSlug(name));
         });
-        if (anyAvailable) return;
-        if (action.querySelector('.btn-lock')) return;
-        action.innerHTML = '<span class="btn-lock">Resumo indisponível</span>';
+
+        if (!available.length) {
+            if (!action.querySelector('.btn-lock')) {
+                action.innerHTML = '<span class="btn-lock">Resumo indisponível</span>';
+            }
+            return;
+        }
+
+        var pick = subjects.length > 1;
+        var href = pick ? '#' : buildResumoHref(toSubjectSlug(available[0]));
+        var existing = action.querySelector('.btn-resumo');
+        if (existing && existing.getAttribute('href') === href && (!pick || existing.hasAttribute('data-resumo-pick'))) {
+            return;
+        }
+
+        action.innerHTML = '<a class="btn-resumo" href="' + href + '"' +
+            (pick ? ' data-resumo-pick' : '') +
+            '>Ver resumo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a>';
     }
 
     function buildResumoHref(slug) {

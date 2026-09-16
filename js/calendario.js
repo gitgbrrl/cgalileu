@@ -133,6 +133,8 @@
     var currentMonth = new Date().getMonth();
     var currentYear = new Date().getFullYear();
     var selectedDate = null;
+    var labelRotateTimer = null;
+    var resizeTimer = null;
 
     function pad2(n) {
         return n < 10 ? '0' + n : String(n);
@@ -146,11 +148,41 @@
         return EVENTS.filter(function (ev) { return ev.date === key; });
     }
 
-    function getEventTypesForDate(key) {
-        var evs = getEventsForDate(key);
-        var types = {};
-        evs.forEach(function (ev) { types[ev.type] = true; });
-        return Object.keys(types);
+    function escapeHtml(value) {
+        return String(value)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function displayTitle(title) {
+        return String(title || '').replace(/^Prova de /i, '');
+    }
+
+    function getCellEvents(key, includeFerias) {
+        var evs = getEventsForDate(key).slice();
+        if (includeFerias) {
+            evs.push({ date: key, type: 'ferias', title: 'Férias' });
+        }
+        return evs;
+    }
+
+    function renderCellLabels(evs) {
+        if (!evs.length) return '';
+
+        var rotate = evs.length > 1 ? ' cal-cell__labels--rotate' : '';
+        var labels = evs.map(function (ev, index) {
+            var type = ev.type === 'ferias' ? 'feriado' : ev.type;
+            var active = index === 0 ? ' is-active' : '';
+            return '<span class="cal-cell__label cal-cell__label--' + type + active + '">' +
+                '<span class="cal-cell__label-track">' +
+                    '<span class="cal-cell__label-text">' + escapeHtml(displayTitle(ev.title)) + '</span>' +
+                '</span>' +
+            '</span>';
+        }).join('');
+
+        return '<div class="cal-cell__labels' + rotate + '">' + labels + '</div>';
     }
 
     function isToday(y, m, d) {
@@ -216,9 +248,9 @@
             if (actualMonth > 11) { actualMonth = 0; actualYear++; }
 
             var key = dateKey(actualYear, actualMonth, cell.day);
-            var types = getEventTypesForDate(key);
             var today = isToday(actualYear, actualMonth, cell.day);
             var ferias = isFerias(actualYear, actualMonth, cell.day);
+            var evs = getCellEvents(key, ferias && !cell.other);
             var isSelected = selectedDate === key;
 
             var cls = 'cal-cell';
@@ -226,29 +258,78 @@
             if (ferias && !cell.other) cls += ' cal-cell--ferias';
             if (today) cls += ' cal-cell--today';
             if (isSelected) cls += ' cal-cell--selected';
+            if (evs.length) cls += ' cal-cell--event';
 
-            var dots = '';
-            if (types.length > 0) {
-                dots = '<div class="cal-cell__dots">';
-                types.forEach(function (t) {
-                    dots += '<span class="cal-cell__dot cal-cell__dot--' + t + '"></span>';
-                });
-                dots += '</div>';
-            }
+            var aria = evs.length
+                ? ' aria-label="' + escapeHtml(cell.day + ', ' + evs.map(function (ev) { return ev.title; }).join(', ')) + '"'
+                : '';
 
-            return '<div class="' + cls + '" data-date="' + key + '">' +
+            return '<div class="' + cls + '" data-date="' + key + '"' + aria + '>' +
                 '<span class="cal-cell__num">' + cell.day + '</span>' +
-                dots +
+                renderCellLabels(evs) +
                 '</div>';
         }).join('');
 
         window.setTimeout(function () {
             grid.classList.remove('cal-grid--loading');
             grid.classList.add('cal-grid--ready');
+            window.requestAnimationFrame(function () {
+                enhanceCellLabels();
+            });
             window.setTimeout(function () {
                 grid.classList.remove('cal-grid--ready');
             }, 420);
         }, window.GalileuMotion && window.GalileuMotion.reduced ? 0 : 180);
+    }
+
+    function setupMarquee(label) {
+        var track = label.querySelector('.cal-cell__label-track');
+        var text = label.querySelector('.cal-cell__label-text:not(.cal-cell__label-text--clone)');
+        if (!track || !text) return;
+
+        var clone = label.querySelector('.cal-cell__label-text--clone');
+        if (clone) clone.parentNode.removeChild(clone);
+        label.classList.remove('cal-cell__label--marquee');
+        track.style.removeProperty('--cal-marquee-duration');
+
+        if (window.GalileuMotion && window.GalileuMotion.reduced) return;
+        if (label.clientWidth < 8) return;
+
+        if (text.scrollWidth > label.clientWidth + 2) {
+            clone = text.cloneNode(true);
+            clone.classList.add('cal-cell__label-text--clone');
+            clone.setAttribute('aria-hidden', 'true');
+            track.appendChild(clone);
+            label.classList.add('cal-cell__label--marquee');
+            track.style.setProperty('--cal-marquee-duration', Math.max(4.8, text.scrollWidth / 16) + 's');
+        }
+    }
+
+    function enhanceCellLabels() {
+        if (labelRotateTimer) {
+            clearInterval(labelRotateTimer);
+            labelRotateTimer = null;
+        }
+
+        var labels = grid.querySelectorAll('.cal-cell__label.is-active');
+        Array.prototype.forEach.call(labels, setupMarquee);
+
+        var rotating = grid.querySelectorAll('.cal-cell__labels--rotate');
+        if (!rotating.length || (window.GalileuMotion && window.GalileuMotion.reduced)) return;
+
+        labelRotateTimer = setInterval(function () {
+            Array.prototype.forEach.call(rotating, function (wrap) {
+                var items = wrap.querySelectorAll('.cal-cell__label');
+                if (items.length < 2) return;
+
+                var current = wrap.querySelector('.cal-cell__label.is-active') || items[0];
+                var idx = Array.prototype.indexOf.call(items, current);
+                current.classList.remove('is-active');
+                var next = items[(idx + 1) % items.length];
+                next.classList.add('is-active');
+                setupMarquee(next);
+            });
+        }, 4200);
     }
 
     function renderEvents(key) {
@@ -326,6 +407,11 @@
         selectedDate = key;
         updateSelection();
         renderEvents(key);
+    });
+
+    window.addEventListener('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(enhanceCellLabels, 180);
     });
 
     updateVacationBanner();

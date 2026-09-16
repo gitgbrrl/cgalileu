@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 200" role="img" aria-labelledby="t">
+<title id="t">Linha do tempo do colapso do bloco socialista de 1986 a 1991</title>
+<rect width="760" height="200" rx="18" fill="#F8FAFF"/>
+<text x="380" y="28" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#1B2340">Queda do bloco socialista</text>
+<line x1="40" y1="100" x2="720" y2="100" stroke="#16A34A" stroke-width="4"/>
+<circle cx="90" cy="100" r="9" fill="#16A34A"/>
+<text x="90" y="64" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#166534">1986</text>
+<text x="90" y="136" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#1B2340">Chernobyl</text>
+<circle cx="230" cy="100" r="9" fill="#16A34A"/>
+<text x="230" y="64" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#166534">1988</text>
+<text x="230" y="136" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#1B2340">Bálticos</text>
+<circle cx="380" cy="100" r="11" fill="#15803D"/>
+<text x="380" y="64" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#166534">1989</text>
+<text x="380" y="136" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#1B2340">Queda do Muro</text>
+<circle cx="530" cy="100" r="9" fill="#16A34A"/>
+<text x="530" y="64" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#166534">1990</text>
+<text x="530" y="136" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#1B2340">Alemanha unida</text>
+<circle cx="670" cy="100" r="9" fill="#16A34A"/>
+<text x="670" y="64" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#166534">1991</text>
+<text x="670" y="136" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#1B2340">Fim da URSS</text>
+<text x="380" y="178" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">Perestroika e Glasnost abriram o caminho; 1989 foi o marco visível.</text>
+</svg>

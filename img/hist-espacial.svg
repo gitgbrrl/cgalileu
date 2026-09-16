@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-labelledby="t">
+<title id="t">Linha do tempo da corrida espacial de 1957 a 1969</title>
+<rect width="760" height="220" rx="18" fill="#F8FAFF"/>
+<text x="380" y="28" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#1B2340">Corrida espacial</text>
+<line x1="50" y1="120" x2="710" y2="120" stroke="#3948F4" stroke-width="4"/>
+<circle cx="90" cy="120" r="10" fill="#DC2626"/>
+<text x="90" y="70" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#B91C1C">1957</text>
+<text x="90" y="88" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#1B2340">Sputnik</text>
+<text x="90" y="160" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#667085">URSS</text>
+<circle cx="230" cy="120" r="10" fill="#2563EB"/>
+<text x="230" y="70" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#1D4ED8">1958</text>
+<text x="230" y="88" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#1B2340">Explorer</text>
+<text x="230" y="160" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#667085">EUA</text>
+<circle cx="370" cy="120" r="10" fill="#DC2626"/>
+<text x="370" y="70" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#B91C1C">1961</text>
+<text x="370" y="88" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#1B2340">Gagarin</text>
+<text x="370" y="160" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#667085">1º humano</text>
+<circle cx="510" cy="120" r="10" fill="#DC2626"/>
+<text x="510" y="70" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#B91C1C">1963</text>
+<text x="510" y="88" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#1B2340">Tereshkova</text>
+<text x="510" y="160" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#667085">1ª mulher</text>
+<circle cx="650" cy="120" r="10" fill="#2563EB"/>
+<text x="650" y="70" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#1D4ED8">1969</text>
+<text x="650" y="88" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#1B2340">Apollo 11</text>
+<text x="650" y="160" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#667085">Lua — EUA</text>
+<text x="380" y="200" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">A URSS liderou o começo; os EUA fecharam com o pouso lunar.</text>
+</svg>

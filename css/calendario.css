@@ -79,15 +79,20 @@
 
 .cal-cell {
     position: relative;
+    min-width: 0;
+    max-width: 100%;
     aspect-ratio: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
+    padding: 7px 3px 4px;
     border-radius: 14px;
     cursor: pointer;
+    overflow: hidden;
+    isolation: isolate;
     transition: background .18s ease, transform .15s ease, box-shadow .18s ease;
-    gap: 3px;
+    gap: 4px;
 }
 
 .cal-cell:hover:not(.cal-cell--empty) {
@@ -158,27 +163,97 @@
     color: #16A34A;
 }
 
-/* Indicadores de eventos */
-.cal-cell__dots {
+/* Texto do evento no dia */
+.cal-cell__labels {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin-top: auto;
+    min-height: 1.2em;
+    position: relative;
+    overflow: hidden;
+}
+
+.cal-cell__label {
+    display: none;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    text-align: center;
+    pointer-events: none;
+}
+
+.cal-cell__label.is-active {
+    display: block;
+}
+
+.cal-cell__label-track {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.cal-cell__label-text {
+    display: inline;
+}
+
+.cal-cell__label--prova { color: #FF5C97; }
+.cal-cell__label--evento { color: var(--blue); }
+.cal-cell__label--feriado { color: #16A34A; }
+
+.cal-cell--today .cal-cell__label--prova { color: #FFD0E0; }
+.cal-cell--today .cal-cell__label--evento { color: rgba(255, 255, 255, 0.88); }
+.cal-cell--today .cal-cell__label--feriado { color: #BBF7D0; }
+
+.cal-cell--other .cal-cell__label {
+    opacity: 0.55;
+}
+
+.cal-cell__label--marquee {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.cal-cell__label--marquee .cal-cell__label-track {
     display: flex;
-    gap: 3px;
-    height: 6px;
-    align-items: center;
+    max-width: none;
+    overflow: visible;
+    text-overflow: clip;
+    gap: 12px;
+    width: max-content;
+    animation: cal-label-marquee var(--cal-marquee-duration, 6s) linear infinite;
 }
 
-.cal-cell__dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
+.cal-cell__label--marquee .cal-cell__label-text {
+    flex: 0 0 auto;
 }
 
-.cal-cell__dot--prova { background: #FF5C97; }
-.cal-cell__dot--evento { background: var(--blue); }
-.cal-cell__dot--feriado { background: #22C55E; }
+@keyframes cal-label-marquee {
+    0%, 16% { transform: translateX(0); }
+    100% { transform: translateX(calc(-50% - 7px)); }
+}
 
-.cal-cell--today .cal-cell__dot--prova { background: #FFB8D0; }
-.cal-cell--today .cal-cell__dot--evento { background: rgba(255, 255, 255, 0.75); }
-.cal-cell--today .cal-cell__dot--feriado { background: #86EFAC; }
+@media (prefers-reduced-motion: reduce) {
+    .cal-cell__label--marquee {
+        text-overflow: ellipsis;
+        mask-image: none;
+    }
+
+    .cal-cell__label--marquee .cal-cell__label-track {
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        animation: none;
+        width: auto;
+    }
+}
 
 /* Legenda */
 .cal-legend {
@@ -359,6 +434,7 @@
     }
 
     .cal-cell {
+        padding: 5px 2px 3px;
         border-radius: 10px;
     }
 
@@ -366,9 +442,8 @@
         font-size: 13px;
     }
 
-    .cal-cell__dot {
-        width: 5px;
-        height: 5px;
+    .cal-cell__label {
+        font-size: 8px;
     }
 
     .cal-events {

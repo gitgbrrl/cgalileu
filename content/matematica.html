@@ -22,11 +22,11 @@
         <div class="resumo-hero__card">
             <div class="resumo-hero__content">
                 <p class="resumo-hero__eyebrow"><span class="resumo-hero__emoji">➕</span> Colégio Galileu · Matemática</p>
-                <h1 class="resumo-hero__title">Resumo — Semelhança, Pitágoras e Trigonometria</h1>
-                <p class="resumo-hero__sub">Figuras semelhantes, triângulo retângulo, relações métricas e razões trigonométricas dos ângulos notáveis.</p>
+                <h1 class="resumo-hero__title">Resumo — Porcentagem, juros e funções</h1>
+                <p class="resumo-hero__sub">Fatores de aumento e desconto, juros simples e compostos, mercado financeiro e o que caracteriza uma função — com gráficos e playlist.</p>
                 <div class="resumo-hero__meta">
-                    <span class="resumo-meta-chip"><strong>Tema:</strong> Geometria e trigonometria</span>
-                    <span class="resumo-meta-chip"><strong>Trimestre:</strong> 2º Trimestre</span>
+                    <span class="resumo-meta-chip"><strong>Tema:</strong> Porcentagem, juros e funções</span>
+                    <span class="resumo-meta-chip"><strong>Trimestre:</strong> 3º Trimestre</span>
                     <span class="resumo-meta-chip"><strong>Matéria:</strong> Matemática</span>
                 </div>
                 <div class="resumo-hero__actions">
@@ -44,13 +44,11 @@
             <p class="resumo-nav__label">Nesta página</p>
             <ul class="resumo-nav__list">
                 <li><a href="#videos">Vídeos de estudo</a></li>
-                <li><a href="#semelhanca">Semelhança de figuras</a></li>
-                <li><a href="#triangulos">Semelhança de triângulos</a></li>
-                <li><a href="#pitagoras">Pitágoras</a></li>
-                <li><a href="#relacoes-metricas">Relações métricas</a></li>
-                <li><a href="#razoes-trig">Razões trigonométricas</a></li>
-                <li><a href="#angulos-notaveis">Ângulos notáveis</a></li>
-                <li><a href="#relacoes-trigo">Relações trigonométricas</a></li>
+                <li><a href="#porcentagem">Porcentagem</a></li>
+                <li><a href="#juros">Juros</a></li>
+                <li><a href="#mercado">Mercado financeiro</a></li>
+                <li><a href="#funcoes">Funções</a></li>
+                <li><a href="#crescimento">Crescimento e raízes</a></li>
                 <li><a href="#quiz">Quiz</a></li>
             </ul>
         </nav>
@@ -61,440 +59,289 @@
                     <span class="video-panel__bar-left">
                         <span class="resumo-section__icon" aria-hidden="true">🎬</span>
                         <span>
-                            <span class="resumo-section__tag">Estudo</span>
-                            <span class="resumo-section__title">Vídeos de estudo</span>
-                            <span class="video-panel__hint">5 vídeos · toque para expandir</span>
+                            <span class="resumo-section__tag">Playlist</span>
+                            <span class="resumo-section__title">Vídeos de estudo <span class="video-panel__count">4</span></span>
+                            <span class="video-panel__hint">4 vídeos · toque para expandir</span>
                         </span>
                     </span>
                     <svg class="video-panel__chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                 </button>
                 <div class="video-panel__body" id="videoPanelBody" hidden>
                     <div class="resumo-section__body">
-                        <p>Escolha um vídeo na grade para assistir aqui. O player começa a reproduzir assim que você selecionar.</p>
+                        <p>Player à esquerda, playlist à direita. Toque em um item para reproduzir na hora — os quatro vídeos cobrem o que é função, função do 1º grau, gráfico/raiz e domínio.</p>
 
-                        <div class="video-player" id="videoPlayer">
-                            <div class="video-player__placeholder" id="videoPlaceholder">
-                                <span aria-hidden="true">▶️</span>
-                                Selecione um vídeo abaixo para começar
+                        <div class="video-theater">
+                            <div>
+                                <p class="video-now" id="videoNow">Nenhum vídeo selecionado<span>Toque em um item da playlist</span></p>
+                                <div class="video-player" id="videoPlayer">
+                                    <div class="video-player__placeholder" id="videoPlaceholder">
+                                        <span aria-hidden="true">▶</span>
+                                        Escolha um vídeo na playlist para assistir aqui
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="video-playlist" id="videoGrid">
+                                <button class="video-row" type="button" data-video-id="6OkI2V-kUo4" data-video-title="O que é uma Função? Entenda tudo em 18 minutos" data-video-topic="O que é função">
+                                    <span class="video-row__num">1</span>
+                                    <span class="video-row__thumb">
+                                        <img src="https://img.youtube.com/vi/6OkI2V-kUo4/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+                                        <svg class="video-row__play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                                    </span>
+                                    <span>
+                                        <span class="video-row__topic">O que é função</span>
+                                        <span class="video-row__title">O que é uma Função? Entenda tudo em 18 minutos</span>
+                                    </span>
+                                </button>
+                                <button class="video-row" type="button" data-video-id="4q2N2HzSivA" data-video-title="FUNÇÃO DO 1º GRAU | FÁCIL e RÁPIDO" data-video-topic="Função afim">
+                                    <span class="video-row__num">2</span>
+                                    <span class="video-row__thumb">
+                                        <img src="https://img.youtube.com/vi/4q2N2HzSivA/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+                                        <svg class="video-row__play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                                    </span>
+                                    <span>
+                                        <span class="video-row__topic">Função afim</span>
+                                        <span class="video-row__title">FUNÇÃO DO 1º GRAU | FÁCIL e RÁPIDO</span>
+                                    </span>
+                                </button>
+                                <button class="video-row" type="button" data-video-id="JgGseIonmYI" data-video-title="FUNÇÃO DO 1º GRAU | COMO CONSTRUIR GRÁFICO | RAIZ" data-video-topic="Gráfico e raiz">
+                                    <span class="video-row__num">3</span>
+                                    <span class="video-row__thumb">
+                                        <img src="https://img.youtube.com/vi/JgGseIonmYI/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+                                        <svg class="video-row__play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                                    </span>
+                                    <span>
+                                        <span class="video-row__topic">Gráfico e raiz</span>
+                                        <span class="video-row__title">FUNÇÃO DO 1º GRAU | COMO CONSTRUIR GRÁFICO | RAIZ</span>
+                                    </span>
+                                </button>
+                                <button class="video-row" type="button" data-video-id="GkuG8xZrYbs" data-video-title="DOMÍNIO, CONTRADOMÍNIO e IMAGEM" data-video-topic="Domínio e imagem">
+                                    <span class="video-row__num">4</span>
+                                    <span class="video-row__thumb">
+                                        <img src="https://img.youtube.com/vi/GkuG8xZrYbs/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+                                        <svg class="video-row__play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                                    </span>
+                                    <span>
+                                        <span class="video-row__topic">Domínio e imagem</span>
+                                        <span class="video-row__title">DOMÍNIO, CONTRADOMÍNIO e IMAGEM</span>
+                                    </span>
+                                </button>
                             </div>
                         </div>
-
-                        <div class="video-grid" id="videoGrid" role="list">
-                            <button class="video-card" type="button" role="listitem" data-video-id="JBP0ryUtJmg" data-video-title="Semelhança de Triângulos | Fácil e Rápido">
-                                <div class="video-card__thumb">
-                                    <img src="https://img.youtube.com/vi/JBP0ryUtJmg/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
-                                    <span class="video-card__play" aria-hidden="true">
-                                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                                    </span>
-                                </div>
-                                <span class="video-card__title">Semelhança de Triângulos | Fácil e Rápido</span>
-                            </button>
-
-                            <button class="video-card" type="button" role="listitem" data-video-id="G_9XuPrIo_M" data-video-title="Congruência de Triângulos | Rápido e Fácil">
-                                <div class="video-card__thumb">
-                                    <img src="https://img.youtube.com/vi/G_9XuPrIo_M/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
-                                    <span class="video-card__play" aria-hidden="true">
-                                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                                    </span>
-                                </div>
-                                <span class="video-card__title">Congruência de Triângulos | Rápido e Fácil</span>
-                            </button>
-
-                            <button class="video-card" type="button" role="listitem" data-video-id="7YeYeL2MjB4" data-video-title="Teorema de Pitágoras | Fácil e Rápido">
-                                <div class="video-card__thumb">
-                                    <img src="https://img.youtube.com/vi/7YeYeL2MjB4/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
-                                    <span class="video-card__play" aria-hidden="true">
-                                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                                    </span>
-                                </div>
-                                <span class="video-card__title">Teorema de Pitágoras | Fácil e Rápido</span>
-                            </button>
-
-                            <button class="video-card" type="button" role="listitem" data-video-id="v0Yj0JWs-h4" data-video-title="Razões Trigonométricas no Triângulo Retângulo">
-                                <div class="video-card__thumb">
-                                    <img src="https://img.youtube.com/vi/v0Yj0JWs-h4/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
-                                    <span class="video-card__play" aria-hidden="true">
-                                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                                    </span>
-                                </div>
-                                <span class="video-card__title">Razões Trigonométricas no Triângulo Retângulo</span>
-                            </button>
-
-                            <button class="video-card" type="button" role="listitem" data-video-id="3sJwHnMuPr0" data-video-title="Tabela Trigonométrica — Ângulos Notáveis">
-                                <div class="video-card__thumb">
-                                    <img src="https://img.youtube.com/vi/3sJwHnMuPr0/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
-                                    <span class="video-card__play" aria-hidden="true">
-                                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                                    </span>
-                                </div>
-                                <span class="video-card__title">Tabela Trigonométrica — Ângulos Notáveis</span>
-                            </button>
-                        </div>
                     </div>
                 </div>
             </article>
 
-            <article class="resumo-section" id="semelhanca">
+            <article class="resumo-section" id="porcentagem">
                 <header class="resumo-section__head">
-                    <div class="resumo-section__icon" aria-hidden="true">📐</div>
+                    <div class="resumo-section__icon" aria-hidden="true">📊</div>
                     <div>
-                        <span class="resumo-section__tag">Geometria</span>
-                        <h2 class="resumo-section__title">Semelhança de Figuras Planas</h2>
+                        <span class="resumo-section__tag">Porcentagem</span>
+                        <h2 class="resumo-section__title">Acréscimo e decréscimo</h2>
                     </div>
                 </header>
                 <div class="resumo-section__body">
-                    <p>Duas figuras planas são consideradas <strong>semelhantes</strong> quando possuem a mesma forma, mantendo seus ângulos correspondentes exatamente iguais (congruentes) e suas medidas de lados correspondentes proporcionais.</p>
+                    <p>A <mark>porcentagem</mark> é uma fração de base 100. Para calcular aumentos e descontos rápido, use o <strong>fator multiplicativo</strong> (i na forma decimal):</p>
+                    <p class="resumo-formula">Acréscimo: F = 1 + i &nbsp;&nbsp;·&nbsp;&nbsp; Decréscimo: F = 1 − i</p>
+                    <p class="resumo-formula">Valor final = Valor inicial × (1 ± i)</p>
 
-                    <h3 style="color:var(--text);font-size:16px;margin:18px 0 10px;">🔹 Razão de Semelhança (k)</h3>
-                    <p>A <strong>razão de semelhança</strong> (indicada pela letra <strong>k</strong>) é o valor constante obtido pela divisão da medida de um lado de uma figura pela medida do lado correspondente da outra figura.</p>
-                    <div class="resumo-formula">k = Lado₁ / Lado₂</div>
-                    <ul>
-                        <li><strong>Proporção entre perímetros:</strong> a razão entre os perímetros de duas figuras semelhantes é igual à razão de semelhança <strong>k</strong>.</li>
-                        <li><strong>Proporção entre áreas:</strong> a razão entre as áreas de duas figuras semelhantes é igual ao quadrado da razão de semelhança (<strong>k²</strong>).</li>
-                    </ul>
-                </div>
-            </article>
-
-            <article class="resumo-section" id="triangulos">
-                <header class="resumo-section__head">
-                    <div class="resumo-section__icon" aria-hidden="true">🔺</div>
-                    <div>
-                        <span class="resumo-section__tag">Triângulos</span>
-                        <h2 class="resumo-section__title">Semelhança de Triângulos</h2>
-                    </div>
-                </header>
-                <div class="resumo-section__body">
-                    <p>Dois triângulos são semelhantes se, e somente se, possuem os três ângulos internos respectivamente congruentes e os lados correspondentes proporcionais.</p>
+                    <figure class="resumo-figure resumo-figure--wide">
+                        <img src="../img/mat-percent.svg" alt="Barras mostrando aumento de 20% com fator 1,20 e desconto de 15% com fator 0,85" width="760" height="280" loading="lazy">
+                        <figcaption>+20% multiplica por 1,20. −15% multiplica por 0,85.</figcaption>
+                    </figure>
 
                     <div class="resumo-callout">
-                        <strong>Teorema Fundamental da Semelhança</strong><br>
-                        Se uma reta paralela a um dos lados de um triângulo intercepta os outros dois lados em pontos distintos, ela forma um novo triângulo que é <strong>semelhante ao triângulo original</strong>.
+                        <strong>Atenção:</strong> aumento seguido de desconto <em>não</em> volta ao preço original. O desconto incide sobre o valor já aumentado.
                     </div>
 
-                    <p><strong>Casos de semelhança</strong> — basta comprovar um dos três:</p>
-                    <div class="rule-item">
-                        <p class="rule-item__title">1. AA (Ângulo – Ângulo)</p>
-                        <p class="rule-item__desc">Se dois triângulos possuem dois ângulos internos respectivamente congruentes, eles são semelhantes.</p>
-                    </div>
-                    <div class="rule-item">
-                        <p class="rule-item__title">2. LLL (Lado – Lado – Lado)</p>
-                        <p class="rule-item__desc">Se os três lados de um triângulo forem proporcionais aos três lados correspondentes de outro triângulo, eles são semelhantes.</p>
-                    </div>
-                    <div class="rule-item">
-                        <p class="rule-item__title">3. LAL (Lado – Ângulo – Lado)</p>
-                        <p class="rule-item__desc">Se dois lados de um triângulo forem proporcionais aos lados correspondentes de outro e os ângulos formados por esses lados forem congruentes, os triângulos são semelhantes.</p>
-                    </div>
-                </div>
-            </article>
-
-            <article class="resumo-section" id="pitagoras">
-                <header class="resumo-section__head">
-                    <div class="resumo-section__icon" aria-hidden="true">📐</div>
-                    <div>
-                        <span class="resumo-section__tag">Triângulo retângulo</span>
-                        <h2 class="resumo-section__title">O Triângulo Retângulo e o Teorema de Pitágoras</h2>
-                    </div>
-                </header>
-                <div class="resumo-section__body">
-                    <p>Um <strong>triângulo retângulo</strong> é aquele que possui um ângulo interno reto (medindo exatamente 90°).</p>
-                    <ul>
-                        <li><strong>Hipotenusa (a):</strong> maior lado, sempre oposto ao ângulo reto (90°).</li>
-                        <li><strong>Catetos (b e c):</strong> os dois lados que formam o ângulo reto.</li>
-                        <li><strong>Cateto oposto:</strong> lado de frente para um determinado ângulo agudo.</li>
-                        <li><strong>Cateto adjacente:</strong> lado que ajuda a formar o ângulo agudo analisado (fica “junto” ao ângulo).</li>
-                    </ul>
-
-                    <h3 style="color:var(--text);font-size:16px;margin:18px 0 10px;">🔹 Teorema de Pitágoras</h3>
-                    <p>Em todo triângulo retângulo, o quadrado da medida da hipotenusa é igual à soma dos quadrados das medidas dos catetos.</p>
-                    <div class="resumo-formula">a² = b² + c²</div>
-
-                    <h3 style="color:var(--text);font-size:16px;margin:18px 0 10px;">🔹 Aplicações práticas</h3>
-                    <div class="resumo-compare">
-                        <div class="resumo-callout">
-                            <strong>Diagonal do quadrado</strong> de lado L<br>
-                            <strong>d = L√2</strong>
-                        </div>
-                        <div class="resumo-callout">
-                            <strong>Altura do triângulo equilátero</strong> de lado L<br>
-                            <strong>h = (L√3) / 2</strong>
-                        </div>
-                    </div>
-                </div>
-            </article>
-
-            <article class="resumo-section" id="relacoes-metricas">
-                <header class="resumo-section__head">
-                    <div class="resumo-section__icon" aria-hidden="true">📏</div>
-                    <div>
-                        <span class="resumo-section__tag">Relações</span>
-                        <h2 class="resumo-section__title">Relações Métricas no Triângulo Retângulo</h2>
-                    </div>
-                </header>
-                <div class="resumo-section__body">
-                    <p>Ao desenhar a altura relativa à hipotenusa em um triângulo retângulo, formam-se dois novos triângulos retângulos menores, ambos semelhantes entre si e semelhantes ao triângulo original.</p>
-                    <ul>
-                        <li><strong>a:</strong> hipotenusa do triângulo principal</li>
-                        <li><strong>b e c:</strong> catetos do triângulo principal</li>
-                        <li><strong>h:</strong> altura relativa à hipotenusa</li>
-                        <li><strong>m:</strong> projeção ortogonal do cateto <em>c</em> sobre a hipotenusa</li>
-                        <li><strong>n:</strong> projeção ortogonal do cateto <em>b</em> sobre a hipotenusa</li>
-                    </ul>
-                    <ol>
-                        <li><strong>Soma das projeções:</strong> <code>a = m + n</code></li>
-                        <li><strong>Quadrado de um cateto:</strong> <code>b² = a · n</code> e <code>c² = a · m</code></li>
-                        <li><strong>Altura ao quadrado:</strong> <code>h² = m · n</code></li>
-                        <li><strong>Produto da hipotenusa pela altura:</strong> <code>a · h = b · c</code></li>
-                    </ol>
-                </div>
-            </article>
-
-            <article class="resumo-section" id="razoes-trig">
-                <header class="resumo-section__head">
-                    <div class="resumo-section__icon" aria-hidden="true">🔄</div>
-                    <div>
-                        <span class="resumo-section__tag">Trigonometria</span>
-                        <h2 class="resumo-section__title">Razões Trigonométricas no Triângulo Retângulo</h2>
-                    </div>
-                </header>
-                <div class="resumo-section__body">
-                    <p>As razões trigonométricas são relações entre as medidas dos lados de um triângulo retângulo em relação a um de seus ângulos agudos (α).</p>
-
-                    <figure class="resumo-figure">
-                        <img src="../img/trigo-triangulo.png" alt="Triângulo retângulo com seno, cosseno e tangente: sin(α)=b/a, cos(α)=c/a, tan(α)=b/c" width="520" height="280" loading="lazy">
-                        <figcaption>Definições de seno, cosseno e tangente no triângulo retângulo</figcaption>
-                    </figure>
-
-                    <div class="rule-item">
-                        <p class="rule-item__title">Seno (sin)</p>
-                        <p class="rule-item__desc">Razão entre o cateto oposto e a hipotenusa.</p>
-                        <div class="resumo-formula">sin(α) = Cateto Oposto / Hipotenusa</div>
-                    </div>
-                    <div class="rule-item">
-                        <p class="rule-item__title">Cosseno (cos)</p>
-                        <p class="rule-item__desc">Razão entre o cateto adjacente e a hipotenusa.</p>
-                        <div class="resumo-formula">cos(α) = Cateto Adjacente / Hipotenusa</div>
-                    </div>
-                    <div class="rule-item">
-                        <p class="rule-item__title">Tangente (tan)</p>
-                        <p class="rule-item__desc">Razão entre o cateto oposto e o cateto adjacente.</p>
-                        <div class="resumo-formula">tan(α) = Cateto Oposto / Cateto Adjacente</div>
-                    </div>
-                </div>
-            </article>
-
-            <article class="resumo-section" id="angulos-notaveis">
-                <header class="resumo-section__head">
-                    <div class="resumo-section__icon" aria-hidden="true">⭐</div>
-                    <div>
-                        <span class="resumo-section__tag">Valores fixos</span>
-                        <h2 class="resumo-section__title">Razões Trigonométricas dos Ângulos Notáveis</h2>
-                    </div>
-                </header>
-                <div class="resumo-section__body">
-                    <p>Os ângulos de <strong>30°</strong>, <strong>45°</strong> e <strong>60°</strong> aparecem com grande frequência em problemas geométricos. Seus valores trigonométricos são fixos e fundamentais:</p>
-
-                    <figure class="resumo-figure">
-                        <img src="../img/angulos-notaveis.png" alt="Tabela das razões trigonométricas dos ângulos notáveis 30°, 45° e 60°" width="480" height="260" loading="lazy">
-                        <figcaption>Tabela dos ângulos notáveis</figcaption>
+                    <figure class="resumo-figure resumo-figure--wide">
+                        <img src="../img/mat-percent-seq.svg" alt="R$ 200 sobe 15% para R$ 230 e depois cai 10% para R$ 207" width="760" height="220" loading="lazy">
+                        <figcaption>200 × 1,15 × 0,90 = 207. Os 10% saem de 230, não de 200.</figcaption>
                     </figure>
                 </div>
             </article>
 
-            <article class="resumo-section" id="relacoes-trigo">
+            <article class="resumo-section" id="juros">
                 <header class="resumo-section__head">
-                    <div class="resumo-section__icon" aria-hidden="true">🔗</div>
+                    <div class="resumo-section__icon" aria-hidden="true">💰</div>
                     <div>
-                        <span class="resumo-section__tag">Identidades</span>
-                        <h2 class="resumo-section__title">Relações entre as Razões Trigonométricas</h2>
+                        <span class="resumo-section__tag">Matemática financeira</span>
+                        <h2 class="resumo-section__title">Juros simples e compostos</h2>
                     </div>
                 </header>
                 <div class="resumo-section__body">
-                    <p>Existem identidades algébricas que conectam o seno, o cosseno e a tangente de um mesmo ângulo agudo α.</p>
-
-                    <div class="rule-item">
-                        <p class="rule-item__title">Relação fundamental da trigonometria</p>
-                        <p class="rule-item__desc">Para qualquer ângulo agudo α, a soma do quadrado do seno com o quadrado do cosseno é sempre igual a 1.</p>
-                        <div class="resumo-formula">sin²(α) + cos²(α) = 1</div>
+                    <div class="topic-grid">
+                        <div class="topic-card">
+                            <span class="topic-card__kicker">Simples</span>
+                            <h3>Incide só no capital inicial</h3>
+                            <p>A taxa não “renda sobre renda”. O juro de cada período é o mesmo.</p>
+                        </div>
+                        <div class="topic-card">
+                            <span class="topic-card__kicker">Compostos</span>
+                            <h3>Juros sobre juros</h3>
+                            <p>A taxa incide sobre o montante acumulado do período anterior. É o regime do sistema financeiro real.</p>
+                        </div>
                     </div>
 
+                    <p class="resumo-formula">Simples: J = C · i · t &nbsp;&nbsp;→&nbsp;&nbsp; M = C · (1 + i · t)</p>
+                    <p class="resumo-formula">Compostos: M = C · (1 + i)<sup>t</sup> &nbsp;&nbsp;→&nbsp;&nbsp; J = M − C</p>
+                    <p><strong>C</strong> capital inicial · <strong>i</strong> taxa decimal · <strong>t</strong> tempo · <strong>M</strong> montante.</p>
+
+                    <figure class="resumo-figure resumo-figure--wide">
+                        <img src="../img/mat-juros.svg" alt="Gráfico: juros simples formam uma reta e compostos uma curva que sobe mais rápido" width="760" height="340" loading="lazy">
+                        <figcaption>Com C = 100 e i = 10% por período, a curva composta se afasta da reta simples.</figcaption>
+                    </figure>
+                </div>
+            </article>
+
+            <article class="resumo-section" id="mercado">
+                <header class="resumo-section__head">
+                    <div class="resumo-section__icon" aria-hidden="true">🏦</div>
+                    <div>
+                        <span class="resumo-section__tag">Educação financeira</span>
+                        <h2 class="resumo-section__title">Conceitos de mercado</h2>
+                    </div>
+                </header>
+                <div class="resumo-section__body">
                     <div class="rule-item">
-                        <p class="rule-item__title">Relação entre seno, cosseno e tangente</p>
-                        <p class="rule-item__desc">A tangente de um ângulo α é equivalente à divisão do seu seno pelo seu cosseno.</p>
-                        <div class="resumo-formula">tan(α) = sin(α) / cos(α)</div>
+                        <p class="rule-item__title">Investimento</p>
+                        <p class="rule-item__desc">Aplicar capital visando rentabilidade futura, com análise de fundamentos e riscos calculados.</p>
+                    </div>
+                    <div class="rule-item">
+                        <p class="rule-item__title">Empréstimo</p>
+                        <p class="rule-item__desc">Tomar crédito com o compromisso de devolver o capital somado a juros.</p>
+                    </div>
+                    <div class="rule-item">
+                        <p class="rule-item__title">Aposta × especulação</p>
+                        <p class="rule-item__desc"><strong>Aposta:</strong> baseada no acaso, sem controle de risco (expectativa de retorno negativo no longo prazo).<br>
+                        <strong>Especulação:</strong> operação de alto risco que busca lucro com a variação de preço no curto prazo, com análise técnica ou de mercado.</p>
                     </div>
 
-                    <div class="rule-item">
-                        <p class="rule-item__title">Ângulos complementares</p>
-                        <p class="rule-item__desc">Quando dois ângulos agudos α e β somam 90° (α + β = 90°):</p>
-                        <ul>
-                            <li>sin(α) = cos(β)</li>
-                            <li>cos(α) = sin(β)</li>
-                        </ul>
+                    <figure class="resumo-figure resumo-figure--wide">
+                        <img src="../img/mat-renda.svg" alt="Dois blocos: renda fixa com regras definidas e renda variável sem retorno garantido" width="760" height="220" loading="lazy">
+                        <figcaption>Na renda fixa as regras saem na aplicação. Na variável o retorno oscila com o mercado.</figcaption>
+                    </figure>
+
+                    <h3>Renda fixa</h3>
+                    <ul>
+                        <li><strong>Selic:</strong> taxa básica de juros da economia brasileira, definida pelo Banco Central.</li>
+                        <li><strong>CDI:</strong> taxa muito próxima da Selic, referência de investimentos bancários (ex.: CDBs).</li>
+                        <li><strong>IPCA:</strong> índice oficial da inflação. <mark>IPCA + taxa fixa</mark> garante ganho real acima da inflação.</li>
+                    </ul>
+
+                    <h3>Renda variável</h3>
+                    <p>Retorno <strong>não garantido</strong>. <strong>Ações</strong> são frações do capital social de uma empresa na bolsa: ao comprar, o investidor torna-se <mark>sócio</mark>.</p>
+                </div>
+            </article>
+
+            <article class="resumo-section" id="funcoes">
+                <header class="resumo-section__head">
+                    <div class="resumo-section__icon" aria-hidden="true">📈</div>
+                    <div>
+                        <span class="resumo-section__tag">Funções</span>
+                        <h2 class="resumo-section__title">O que é uma função</h2>
                     </div>
+                </header>
+                <div class="resumo-section__body">
+                    <p>Uma <mark>função</mark> f: A → B é uma regra que associa <strong>cada</strong> elemento de A a um <strong>único</strong> elemento de B.</p>
+
+                    <h3>Formas de representação</h3>
+                    <ul>
+                        <li><strong>Algébrica:</strong> fórmula, como f(x) = 2x + 3.</li>
+                        <li><strong>Diagrama de flechas:</strong> conjuntos com setas de A para B.</li>
+                        <li><strong>Gráfica:</strong> pontos (x, y) no plano cartesiano.</li>
+                    </ul>
+
+                    <figure class="resumo-figure resumo-figure--wide">
+                        <img src="../img/mat-flechas.svg" alt="Diagrama de flechas 1→2, 2→4, 3→6 ao lado do gráfico da reta y = 2x" width="760" height="300" loading="lazy">
+                        <figcaption>Mesma função f(x) = 2x: flechas à esquerda, gráfico à direita.</figcaption>
+                    </figure>
+
+                    <figure class="resumo-figure resumo-figure--wide">
+                        <img src="../img/mat-funcao-afim.svg" alt="Reta crescente f(x) = 2x + 3 cortando o eixo y em 3 e o eixo x em −1,5" width="760" height="300" loading="lazy">
+                        <figcaption>Função afim: reta. Intercepto y = 3; raiz em x = −3/2.</figcaption>
+                    </figure>
+
+                    <h3>Quando o gráfico não é função?</h3>
+                    <p>Use o <mark>teste da reta vertical</mark>: se alguma reta paralela ao eixo y cruzar a curva em <strong>mais de um ponto</strong>, aquele x teria dois y — <strong>não é função</strong>. Clássico: circunferência.</p>
+
+                    <figure class="resumo-figure resumo-figure--wide">
+                        <img src="../img/mat-reta-vertical.svg" alt="À esquerda uma reta cruzada uma vez por uma vertical; à direita uma circunferência cruzada duas vezes" width="760" height="300" loading="lazy">
+                        <figcaption>Um cruzamento: é função. Dois cruzamentos: não é.</figcaption>
+                    </figure>
+
+                    <h3>Domínio, contradomínio e imagem</h3>
+                    <ul>
+                        <li><strong>Domínio (D):</strong> conjunto de partida A — todos os x possíveis.</li>
+                        <li><strong>Contradomínio (CD):</strong> conjunto de chegada B — os y possíveis em tese.</li>
+                        <li><strong>Imagem (Im):</strong> só os y que de fato correspondem a algum x (os atingidos pelas flechas).</li>
+                    </ul>
+
+                    <figure class="resumo-figure resumo-figure--wide">
+                        <img src="../img/mat-dominio.svg" alt="Conjunto domínio à esquerda apontando para a imagem, que fica dentro do contradomínio" width="760" height="260" loading="lazy">
+                        <figcaption>Imagem ⊆ contradomínio. Nem todo elemento de B precisa ser atingido.</figcaption>
+                    </figure>
+                </div>
+            </article>
+
+            <article class="resumo-section" id="crescimento">
+                <header class="resumo-section__head">
+                    <div class="resumo-section__icon" aria-hidden="true">🔍</div>
+                    <div>
+                        <span class="resumo-section__tag">Leitura do gráfico</span>
+                        <h2 class="resumo-section__title">Crescimento e raízes</h2>
+                    </div>
+                </header>
+                <div class="resumo-section__body">
+                    <ul>
+                        <li><strong>Crescente:</strong> se x<sub>2</sub> &gt; x<sub>1</sub>, então f(x<sub>2</sub>) &gt; f(x<sub>1</sub>).</li>
+                        <li><strong>Decrescente:</strong> se x<sub>2</sub> &gt; x<sub>1</sub>, então f(x<sub>2</sub>) &lt; f(x<sub>1</sub>).</li>
+                        <li><strong>Constante:</strong> f(x) = k para qualquer x.</li>
+                    </ul>
+
+                    <figure class="resumo-figure resumo-figure--wide">
+                        <img src="../img/mat-crescimento.svg" alt="Três gráficos: reta subindo, reta descendo e reta horizontal" width="760" height="250" loading="lazy">
+                        <figcaption>Olhe da esquerda para a direita: sobe, desce ou fica parado.</figcaption>
+                    </figure>
+
+                    <p>A <mark>raiz (ou zero)</mark> é o x do domínio tal que f(x) = 0. Geometricamente, é onde o gráfico <strong>corta ou toca o eixo x</strong>.</p>
+
+                    <figure class="resumo-figure resumo-figure--wide">
+                        <img src="../img/mat-raiz.svg" alt="Reta 3x − 12 cortando o eixo x no ponto x = 4" width="760" height="280" loading="lazy">
+                        <figcaption>Para f(x) = 3x − 12, 3x − 12 = 0 → x = 4.</figcaption>
+                    </figure>
+
+                    <figure class="resumo-figure resumo-figure--wide">
+                        <img src="../img/mat-parabola.svg" alt="Parábola 2x² − 8 cortando o eixo x em −2 e 2" width="760" height="280" loading="lazy">
+                        <figcaption>f(x) = 2x² − 8 = 0 → x = 2 ou x = −2.</figcaption>
+                    </figure>
                 </div>
             </article>
 
             <section class="resumo-quiz" id="quiz">
-                <div class="resumo-quiz__icon" aria-hidden="true">🧠</div>
+                <div class="resumo-quiz__icon" aria-hidden="true">✅</div>
                 <h2 class="resumo-quiz__title">Quiz de revisão</h2>
-                <p class="resumo-quiz__sub">15 questões para testar o que você estudou neste resumo.</p>
-
-                <div class="quiz-list" id="quizList">
-                    <article class="quiz-q" data-answer="c">
-                        <p class="quiz-q__title">1. Duas figuras planas são semelhantes e a razão de semelhança entre seus lados é k = 3. Se a área da menor figura é igual a 12 cm², qual é a área da maior figura?</p>
-                        <div class="quiz-q__options">
-                            <button class="quiz-q__opt" type="button" data-opt="a">a) 36 cm²</button>
-                            <button class="quiz-q__opt" type="button" data-opt="b">b) 72 cm²</button>
-                            <button class="quiz-q__opt" type="button" data-opt="c">c) 108 cm²</button>
-                            <button class="quiz-q__opt" type="button" data-opt="d">d) 144 cm²</button>
-                        </div>
-                    </article>
-
-                    <article class="quiz-q" data-answer="c">
-                        <p class="quiz-q__title">2. Um triângulo ABC possui lados medindo 6 cm, 8 cm e 10 cm. Um triângulo DEF, semelhante a ABC, possui o maior lado medindo 15 cm. Qual é o perímetro do triângulo DEF?</p>
-                        <div class="quiz-q__options">
-                            <button class="quiz-q__opt" type="button" data-opt="a">a) 24 cm</button>
-                            <button class="quiz-q__opt" type="button" data-opt="b">b) 30 cm</button>
-                            <button class="quiz-q__opt" type="button" data-opt="c">c) 36 cm</button>
-                            <button class="quiz-q__opt" type="button" data-opt="d">d) 40 cm</button>
-                        </div>
-                    </article>
-
-                    <article class="quiz-q" data-answer="c">
-                        <p class="quiz-q__title">3. Qual dos critérios a seguir garante que dois triângulos são semelhantes apenas pela verificação da igualdade de dois de seus ângulos internos?</p>
-                        <div class="quiz-q__options">
-                            <button class="quiz-q__opt" type="button" data-opt="a">a) Critério LLL</button>
-                            <button class="quiz-q__opt" type="button" data-opt="b">b) Critério LAL</button>
-                            <button class="quiz-q__opt" type="button" data-opt="c">c) Critério AA</button>
-                            <button class="quiz-q__opt" type="button" data-opt="d">d) Critério ALA</button>
-                        </div>
-                    </article>
-
-                    <article class="quiz-q" data-answer="b">
-                        <p class="quiz-q__title">4. Em um triângulo retângulo, os catetos medem 9 cm e 12 cm. Qual é a medida da hipotenusa desse triângulo?</p>
-                        <div class="quiz-q__options">
-                            <button class="quiz-q__opt" type="button" data-opt="a">a) 13 cm</button>
-                            <button class="quiz-q__opt" type="button" data-opt="b">b) 15 cm</button>
-                            <button class="quiz-q__opt" type="button" data-opt="c">c) 18 cm</button>
-                            <button class="quiz-q__opt" type="button" data-opt="d">d) 21 cm</button>
-                        </div>
-                    </article>
-
-                    <article class="quiz-q" data-answer="b">
-                        <p class="quiz-q__title">5. Qual é a medida da diagonal de um quadrado cujo lado mede 5√2 cm?</p>
-                        <div class="quiz-q__options">
-                            <button class="quiz-q__opt" type="button" data-opt="a">a) 5 cm</button>
-                            <button class="quiz-q__opt" type="button" data-opt="b">b) 10 cm</button>
-                            <button class="quiz-q__opt" type="button" data-opt="c">c) 10√2 cm</button>
-                            <button class="quiz-q__opt" type="button" data-opt="d">d) 20 cm</button>
-                        </div>
-                    </article>
-
-                    <article class="quiz-q" data-answer="a">
-                        <p class="quiz-q__title">6. Em um triângulo retângulo, as projeções dos catetos sobre a hipotenusa medem 4 cm e 9 cm. A medida da altura relativa à hipotenusa é igual a:</p>
-                        <div class="quiz-q__options">
-                            <button class="quiz-q__opt" type="button" data-opt="a">a) 6 cm</button>
-                            <button class="quiz-q__opt" type="button" data-opt="b">b) 13 cm</button>
-                            <button class="quiz-q__opt" type="button" data-opt="c">c) 18 cm</button>
-                            <button class="quiz-q__opt" type="button" data-opt="d">d) 36 cm</button>
-                        </div>
-                    </article>
-
-                    <article class="quiz-q" data-answer="b">
-                        <p class="quiz-q__title">7. Sabendo que a hipotenusa de um triângulo retângulo mede 25 cm e uma das projeções dos catetos mede 9 cm, a medida do cateto correspondente a essa projeção é:</p>
-                        <div class="quiz-q__options">
-                            <button class="quiz-q__opt" type="button" data-opt="a">a) 12 cm</button>
-                            <button class="quiz-q__opt" type="button" data-opt="b">b) 15 cm</button>
-                            <button class="quiz-q__opt" type="button" data-opt="c">c) 20 cm</button>
-                            <button class="quiz-q__opt" type="button" data-opt="d">d) 225 cm</button>
-                        </div>
-                    </article>
-
-                    <article class="quiz-q" data-answer="a">
-                        <p class="quiz-q__title">8. Em um triângulo retângulo, a hipotenusa mede 10 cm e o cateto oposto ao ângulo θ mede 6 cm. O valor de sin(θ) é:</p>
-                        <div class="quiz-q__options">
-                            <button class="quiz-q__opt" type="button" data-opt="a">a) 0,6</button>
-                            <button class="quiz-q__opt" type="button" data-opt="b">b) 0,8</button>
-                            <button class="quiz-q__opt" type="button" data-opt="c">c) 0,75</button>
-                            <button class="quiz-q__opt" type="button" data-opt="d">d) 1,33</button>
-                        </div>
-                    </article>
-
-                    <article class="quiz-q" data-answer="b">
-                        <p class="quiz-q__title">9. Para um ângulo agudo α, se cos(α) = 4/5, qual é o valor da tan(α) no mesmo triângulo retângulo?</p>
-                        <div class="quiz-q__options">
-                            <button class="quiz-q__opt" type="button" data-opt="a">a) 3/5</button>
-                            <button class="quiz-q__opt" type="button" data-opt="b">b) 3/4</button>
-                            <button class="quiz-q__opt" type="button" data-opt="c">c) 4/3</button>
-                            <button class="quiz-q__opt" type="button" data-opt="d">d) 5/3</button>
-                        </div>
-                    </article>
-
-                    <article class="quiz-q" data-answer="a">
-                        <p class="quiz-q__title">10. Uma escada de 10 m de comprimento está apoiada em um muro vertical, formando um ângulo de 30° com o solo plano. A altura alcançada pela escada no muro é de:</p>
-                        <div class="quiz-q__options">
-                            <button class="quiz-q__opt" type="button" data-opt="a">a) 5 m</button>
-                            <button class="quiz-q__opt" type="button" data-opt="b">b) 5√3 m</button>
-                            <button class="quiz-q__opt" type="button" data-opt="c">c) 10√3 m</button>
-                            <button class="quiz-q__opt" type="button" data-opt="d">d) 8 m</button>
-                        </div>
-                    </article>
-
-                    <article class="quiz-q" data-answer="c">
-                        <p class="quiz-q__title">11. Qual é o valor numérico da expressão sin(30°) + cos(60°) + tan(45°)?</p>
-                        <div class="quiz-q__options">
-                            <button class="quiz-q__opt" type="button" data-opt="a">a) 1</button>
-                            <button class="quiz-q__opt" type="button" data-opt="b">b) √2</button>
-                            <button class="quiz-q__opt" type="button" data-opt="c">c) 2</button>
-                            <button class="quiz-q__opt" type="button" data-opt="d">d) 3/2</button>
-                        </div>
-                    </article>
-
-                    <article class="quiz-q" data-answer="b">
-                        <p class="quiz-q__title">12. Sabendo que em um triângulo retângulo a hipotenusa mede 12 cm e um dos ângulos agudos mede 45°, a medida de cada um dos catetos é:</p>
-                        <div class="quiz-q__options">
-                            <button class="quiz-q__opt" type="button" data-opt="a">a) 6 cm</button>
-                            <button class="quiz-q__opt" type="button" data-opt="b">b) 6√2 cm</button>
-                            <button class="quiz-q__opt" type="button" data-opt="c">c) 12√2 cm</button>
-                            <button class="quiz-q__opt" type="button" data-opt="d">d) 3√2 cm</button>
-                        </div>
-                    </article>
-
-                    <article class="quiz-q" data-answer="b">
-                        <p class="quiz-q__title">13. Se para um ângulo agudo x sabe-se que sin(x) = 5/13, qual é o valor de cos(x) utilizando a Relação Fundamental da Trigonometria?</p>
-                        <div class="quiz-q__options">
-                            <button class="quiz-q__opt" type="button" data-opt="a">a) 8/13</button>
-                            <button class="quiz-q__opt" type="button" data-opt="b">b) 12/13</button>
-                            <button class="quiz-q__opt" type="button" data-opt="c">c) 10/13</button>
-                            <button class="quiz-q__opt" type="button" data-opt="d">d) 11/13</button>
-                        </div>
-                    </article>
-
-                    <article class="quiz-q" data-answer="c">
-                        <p class="quiz-q__title">14. Se o seno de um ângulo θ é igual a √3/2 e o seu cosseno é igual a 1/2, qual é o valor de tan(θ)?</p>
-                        <div class="quiz-q__options">
-                            <button class="quiz-q__opt" type="button" data-opt="a">a) √3/3</button>
-                            <button class="quiz-q__opt" type="button" data-opt="b">b) 1</button>
-                            <button class="quiz-q__opt" type="button" data-opt="c">c) √3</button>
-                            <button class="quiz-q__opt" type="button" data-opt="d">d) 2</button>
-                        </div>
-                    </article>
-
-                    <article class="quiz-q" data-answer="a">
-                        <p class="quiz-q__title">15. Sabendo que α e β são ângulos complementares (α + β = 90°) e que sin(α) = 0,28, qual é o valor do cos(β)?</p>
-                        <div class="quiz-q__options">
-                            <button class="quiz-q__opt" type="button" data-opt="a">a) 0,28</button>
-                            <button class="quiz-q__opt" type="button" data-opt="b">b) 0,72</button>
-                            <button class="quiz-q__opt" type="button" data-opt="c">c) 0,96</button>
-                            <button class="quiz-q__opt" type="button" data-opt="d">d) 1,00</button>
-                        </div>
-                    </article>
+                <p class="resumo-quiz__sub">15 questões. Marque uma alternativa e depois corrija.</p>
+                <div id="quizList">
+                    <article class="quiz-q" data-answer="b"><p class="quiz-q__title">1. Um produto que custava R$ 200,00 sofreu um aumento de 15% e, em seguida, um desconto de 10%. Qual é o valor final do produto?</p><div class="quiz-q__options"><button class="quiz-q__opt" type="button" data-opt="a">a) R$ 200,00</button><button class="quiz-q__opt" type="button" data-opt="b">b) R$ 207,00</button><button class="quiz-q__opt" type="button" data-opt="c">c) R$ 210,00</button><button class="quiz-q__opt" type="button" data-opt="d">d) R$ 215,00</button></div></article>
+                    <article class="quiz-q" data-answer="a"><p class="quiz-q__title">2. Na aplicação de um capital C a juros simples durante 4 meses com uma taxa de 2% ao mês, o total de juros gerado equivale a:</p><div class="quiz-q__options"><button class="quiz-q__opt" type="button" data-opt="a">a) 8% do capital inicial.</button><button class="quiz-q__opt" type="button" data-opt="b">b) 8,24% do capital inicial.</button><button class="quiz-q__opt" type="button" data-opt="c">c) 16% do capital inicial.</button><button class="quiz-q__opt" type="button" data-opt="d">d) 20% do capital inicial.</button></div></article>
+                    <article class="quiz-q" data-answer="c"><p class="quiz-q__title">3. Qual é a principal característica que diferencia o regime de juros compostos do regime de juros simples?</p><div class="quiz-q__options"><button class="quiz-q__opt" type="button" data-opt="a">a) Os juros compostos incidem sempre sobre o valor do capital inicial fixo.</button><button class="quiz-q__opt" type="button" data-opt="b">b) Os juros compostos utilizam taxas obrigatoriamente negativas.</button><button class="quiz-q__opt" type="button" data-opt="c">c) Os juros compostos fazem com que a taxa incida sobre o montante acumulado no período anterior.</button><button class="quiz-q__opt" type="button" data-opt="d">d) Os juros compostos são aplicados apenas em investimentos de renda variável.</button></div></article>
+                    <article class="quiz-q" data-answer="b"><p class="quiz-q__title">4. A taxa básica de juros da economia brasileira, definida pelo Banco Central, que serve de referência para outras taxas do mercado, é a taxa:</p><div class="quiz-q__options"><button class="quiz-q__opt" type="button" data-opt="a">a) IPCA</button><button class="quiz-q__opt" type="button" data-opt="b">b) Selic</button><button class="quiz-q__opt" type="button" data-opt="c">c) CDI</button><button class="quiz-q__opt" type="button" data-opt="d">d) Ibovespa</button></div></article>
+                    <article class="quiz-q" data-answer="c"><p class="quiz-q__title">5. Um investimento em renda fixa com rentabilidade descrita como “IPCA + 5% ao ano” garante ao investidor:</p><div class="quiz-q__options"><button class="quiz-q__opt" type="button" data-opt="a">a) Um rendimento nominal fixo de 5% ao ano, desconsiderando a inflação.</button><button class="quiz-q__opt" type="button" data-opt="b">b) A variação exata da taxa Selic somada ao índice de ações da bolsa.</button><button class="quiz-q__opt" type="button" data-opt="c">c) A cobertura completa da inflação do período mais um ganho real constante de 5% ao ano.</button><button class="quiz-q__opt" type="button" data-opt="d">d) A ausência total de cobrança de taxas ou tributos bancários.</button></div></article>
+                    <article class="quiz-q" data-answer="d"><p class="quiz-q__title">6. A principal diferença entre renda fixa e renda variável reside no fato de que a renda variável:</p><div class="quiz-q__options"><button class="quiz-q__opt" type="button" data-opt="a">a) Oferece rendimento garantido e previsível desde o momento do aporte.</button><button class="quiz-q__opt" type="button" data-opt="b">b) Não possui oscilação de mercado nem risco de rentabilidade negativa.</button><button class="quiz-q__opt" type="button" data-opt="c">c) Não permite o investimento por parte de pessoas físicas.</button><button class="quiz-q__opt" type="button" data-opt="d">d) Apresenta retornos não garantidos que oscilam conforme as condições de mercado e de empresas.</button></div></article>
+                    <article class="quiz-q" data-answer="b"><p class="quiz-q__title">7. Ao comprar uma ação na Bolsa de Valores, o investidor passa a ser:</p><div class="quiz-q__options"><button class="quiz-q__opt" type="button" data-opt="a">a) Credor do governo federal.</button><button class="quiz-q__opt" type="button" data-opt="b">b) Sócio de uma fração do capital social da empresa emissora.</button><button class="quiz-q__opt" type="button" data-opt="c">c) Proprietário do Banco Central do Brasil.</button><button class="quiz-q__opt" type="button" data-opt="d">d) Garantido pelo Fundo Garantidor de Créditos (FGC).</button></div></article>
+                    <article class="quiz-q" data-answer="b"><p class="quiz-q__title">8. Para que uma relação entre dois conjuntos A e B seja classificada como uma FUNÇÃO f: A → B, é OBRIGATÓRIO que:</p><div class="quiz-q__options"><button class="quiz-q__opt" type="button" data-opt="a">a) Todos os elementos do conjunto B recebam ao menos uma flecha.</button><button class="quiz-q__opt" type="button" data-opt="b">b) Todo elemento do conjunto A esteja associado a um único elemento do conjunto B.</button><button class="quiz-q__opt" type="button" data-opt="c">c) O número de elementos de A seja exatamente igual ao número de elementos de B.</button><button class="quiz-q__opt" type="button" data-opt="d">d) A imagem da função seja idêntica ao domínio da função.</button></div></article>
+                    <article class="quiz-q" data-answer="c"><p class="quiz-q__title">9. Utilizando o teste da reta vertical no plano cartesiano, conclui-se que uma curva NÃO é um gráfico de função se uma reta vertical interceptar o gráfico em:</p><div class="quiz-q__options"><button class="quiz-q__opt" type="button" data-opt="a">a) Nenhum ponto.</button><button class="quiz-q__opt" type="button" data-opt="b">b) Exatamente um ponto.</button><button class="quiz-q__opt" type="button" data-opt="c">c) Dois ou mais pontos.</button><button class="quiz-q__opt" type="button" data-opt="d">d) Pontos localizados exclusivamente no eixo x.</button></div></article>
+                    <article class="quiz-q" data-answer="b"><p class="quiz-q__title">10. Em uma função f: A → B, o subconjunto do contradomínio B formado por todos os valores de y que correspondem a algum x do domínio é chamado de:</p><div class="quiz-q__options"><button class="quiz-q__opt" type="button" data-opt="a">a) Domínio principal.</button><button class="quiz-q__opt" type="button" data-opt="b">b) Conjunto imagem.</button><button class="quiz-q__opt" type="button" data-opt="c">c) Raiz da função.</button><button class="quiz-q__opt" type="button" data-opt="d">d) Coeficiente angular.</button></div></article>
+                    <article class="quiz-q" data-answer="d"><p class="quiz-q__title">11. Dada a função f(x) = −3x + 15, a sua raiz ou zero é o número:</p><div class="quiz-q__options"><button class="quiz-q__opt" type="button" data-opt="a">a) −5</button><button class="quiz-q__opt" type="button" data-opt="b">b) 0</button><button class="quiz-q__opt" type="button" data-opt="c">c) 3</button><button class="quiz-q__opt" type="button" data-opt="d">d) 5</button></div></article>
+                    <article class="quiz-q" data-answer="a"><p class="quiz-q__title">12. Uma função é dita DECRESCENTE em um determinado intervalo quando:</p><div class="quiz-q__options"><button class="quiz-q__opt" type="button" data-opt="a">a) Aumentando o valor de x, o valor correspondente de f(x) diminui.</button><button class="quiz-q__opt" type="button" data-opt="b">b) Aumentando o valor de x, o valor correspondente de f(x) também aumenta.</button><button class="quiz-q__opt" type="button" data-opt="c">c) Todos os valores de f(x) se mantêm constantes e iguais a zero.</button><button class="quiz-q__opt" type="button" data-opt="d">d) O seu gráfico no plano cartesiano forma uma reta paralela ao eixo x.</button></div></article>
+                    <article class="quiz-q" data-answer="c"><p class="quiz-q__title">13. A expressão matemática que relaciona cada elemento do domínio ao seu respectivo valor na imagem (como f(x) = ax + b) representa a função de forma:</p><div class="quiz-q__options"><button class="quiz-q__opt" type="button" data-opt="a">a) Tabular.</button><button class="quiz-q__opt" type="button" data-opt="b">b) Diagramática.</button><button class="quiz-q__opt" type="button" data-opt="c">c) Algébrica.</button><button class="quiz-q__opt" type="button" data-opt="d">d) Gráfica.</button></div></article>
+                    <article class="quiz-q" data-answer="a"><p class="quiz-q__title">14. Se a função f(x) = 2x² − 8 tem seu domínio nos números reais, o ponto onde o seu gráfico intercepta o eixo horizontal x ocorre quando x vale:</p><div class="quiz-q__options"><button class="quiz-q__opt" type="button" data-opt="a">a) 2 e −2</button><button class="quiz-q__opt" type="button" data-opt="b">b) 4 e −4</button><button class="quiz-q__opt" type="button" data-opt="c">c) 8 e −8</button><button class="quiz-q__opt" type="button" data-opt="d">d) Apenas 0</button></div></article>
+                    <article class="quiz-q" data-answer="c"><p class="quiz-q__title">15. A prática de comprar ativos financeiros buscando lucro de curto prazo a partir da oscilação dos preços, assumindo riscos elevados com base em análises de mercado, é denominada:</p><div class="quiz-q__options"><button class="quiz-q__opt" type="button" data-opt="a">a) Investimento passivo.</button><button class="quiz-q__opt" type="button" data-opt="b">b) Aposta recreativa.</button><button class="quiz-q__opt" type="button" data-opt="c">c) Especulação financeira.</button><button class="quiz-q__opt" type="button" data-opt="d">d) Empréstimo consignado.</button></div></article>
                 </div>
-
                 <div class="quiz-result" id="quizResult" hidden>
                     <p>Você acertou <strong id="quizScoreNum">0</strong> de <strong id="quizTotalNum">15</strong> questões.</p>
                 </div>
-
                 <div class="quiz-actions">
                     <button class="resumo-btn" id="quizCheckBtn" type="button">Corrigir respostas</button>
                     <button class="resumo-btn resumo-btn--ghost" id="quizResetBtn" type="button" hidden>Tentar novamente</button>
@@ -506,102 +353,7 @@
     <footer class="resumo-footer">
         <p>Colégio Galileu · Resumo de <strong>Matemática</strong> · <a href="../provas">Voltar às provas</a></p>
     </footer>
-
     <script src="resumo-quiz.js"></script>
-    <script>
-    (function () {
-        'use strict';
-
-        var panel = document.getElementById('videos');
-        var toggle = document.getElementById('videoToggle');
-        var body = document.getElementById('videoPanelBody');
-        var player = document.getElementById('videoPlayer');
-        var grid = document.getElementById('videoGrid');
-        var hint = panel ? panel.querySelector('.video-panel__hint') : null;
-
-        if (!panel || !toggle || !body || !player || !grid) return;
-
-        var cards = Array.prototype.slice.call(grid.querySelectorAll('.video-card'));
-        var placeholderHtml =
-            '<div class="video-player__placeholder" id="videoPlaceholder">' +
-                '<span aria-hidden="true">▶️</span>' +
-                'Selecione um vídeo abaixo para começar' +
-            '</div>';
-
-        function setOpen(open) {
-            panel.classList.toggle('video-panel--open', open);
-            body.hidden = !open;
-            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-            if (hint) {
-                hint.textContent = open
-                    ? '5 vídeos · toque para recolher'
-                    : '5 vídeos · toque para expandir';
-            }
-
-            if (!open) {
-                player.innerHTML = placeholderHtml;
-                cards.forEach(function (item) {
-                    item.classList.remove('video-card--active');
-                });
-            }
-        }
-
-        function openVideos() {
-            setOpen(true);
-            if (typeof panel.scrollIntoView === 'function') {
-                panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-        }
-
-        toggle.addEventListener('click', function () {
-            setOpen(body.hidden);
-        });
-
-        document.querySelectorAll('[data-open-videos]').forEach(function (btn) {
-            btn.addEventListener('click', function (e) {
-                e.preventDefault();
-                openVideos();
-            });
-        });
-
-        document.querySelectorAll('a[href="#videos"]').forEach(function (link) {
-            link.addEventListener('click', function () {
-                setOpen(true);
-            });
-        });
-
-        function playVideo(card) {
-            var id = card.getAttribute('data-video-id');
-            var title = card.getAttribute('data-video-title') || 'Vídeo de estudo';
-            if (!id) return;
-
-            setOpen(true);
-
-            cards.forEach(function (item) {
-                item.classList.toggle('video-card--active', item === card);
-            });
-
-            player.innerHTML =
-                '<iframe src="https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0"' +
-                ' title="' + title.replace(/"/g, '&quot;') + '"' +
-                ' allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"' +
-                ' allowfullscreen loading="lazy"></iframe>';
-
-            if (typeof player.scrollIntoView === 'function') {
-                player.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            }
-        }
-
-        cards.forEach(function (card) {
-            card.addEventListener('click', function () {
-                playVideo(card);
-            });
-        });
-
-        if (window.location.hash === '#videos') {
-            setOpen(true);
-        }
-    })();
-    </script>
+    <script src="resumo-videos.js"></script>
 </body>
 </html>

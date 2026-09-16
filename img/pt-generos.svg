@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-labelledby="t">
+<title id="t">Cinco gêneros: crônica geral, jornalística, literária, argumentativa e artigo de opinião</title>
+<rect width="760" height="220" rx="18" fill="#F8FAFF"/>
+<text x="380" y="28" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#1B2340">Do cotidiano à tese: o caminho dos gêneros</text>
+<rect x="18" y="48" width="136" height="130" rx="14" fill="#FDF2F8"/>
+<text x="86" y="78" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" font-weight="800" fill="#BE185D">Crônica</text>
+<text x="86" y="100" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#1B2340">cotidiano</text>
+<text x="86" y="118" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#667085">cena curta</text>
+<rect x="164" y="48" width="136" height="130" rx="14" fill="#EEF2FF"/>
+<text x="232" y="78" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" font-weight="800" fill="#4338CA">Jornalística</text>
+<text x="232" y="100" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#1B2340">fato + olhar</text>
+<text x="232" y="118" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#667085">notícia recente</text>
+<rect x="310" y="48" width="136" height="130" rx="14" fill="#F5F3FF"/>
+<text x="378" y="78" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" font-weight="800" fill="#6D28D9">Literária</text>
+<text x="378" y="100" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#1B2340">emoção</text>
+<text x="378" y="118" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#667085">sem notícia</text>
+<rect x="456" y="48" width="136" height="130" rx="14" fill="#FEF3C7"/>
+<text x="524" y="78" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" font-weight="800" fill="#B45309">Argumentativa</text>
+<text x="524" y="100" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#1B2340">cena + crítica</text>
+<text x="524" y="118" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#667085">ponto de vista</text>
+<rect x="602" y="48" width="140" height="130" rx="14" fill="#ECFDF3"/>
+<text x="672" y="78" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" font-weight="800" fill="#15803D">Artigo</text>
+<text x="672" y="100" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#1B2340">tese pública</text>
+<text x="672" y="118" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#667085">assinado</text>
+<text x="380" y="202" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">Quanto mais à direita, mais o texto existe para defender uma ideia.</text>
+</svg>

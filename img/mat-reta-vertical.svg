@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-labelledby="t">
+<title id="t">Teste da reta vertical: reta é função, circunferência não é</title>
+<rect width="760" height="300" rx="18" fill="#F8FAFF"/>
+<text x="380" y="28" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#1B2340">Teste da reta vertical</text>
+<rect x="30" y="48" width="340" height="210" rx="16" fill="#ECFDF3"/>
+<text x="200" y="74" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#15803D">É função</text>
+<line x1="70" y1="220" x2="330" y2="220" stroke="#94A3B8"/>
+<line x1="90" y1="90" x2="90" y2="230" stroke="#94A3B8"/>
+<line x1="90" y1="200" x2="310" y2="100" stroke="#16A34A" stroke-width="3"/>
+<line x1="200" y1="90" x2="200" y2="230" stroke="#F43F5E" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="200" cy="150" r="6" fill="#F43F5E"/>
+<text x="200" y="246" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#166534">A reta vertical cruza em 1 ponto</text>
+<rect x="390" y="48" width="340" height="210" rx="16" fill="#FEF2F2"/>
+<text x="560" y="74" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#B91C1C">Não é função</text>
+<line x1="430" y1="220" x2="690" y2="220" stroke="#94A3B8"/>
+<line x1="450" y1="90" x2="450" y2="230" stroke="#94A3B8"/>
+<circle cx="560" cy="160" r="58" fill="none" stroke="#DC2626" stroke-width="3"/>
+<line x1="560" y1="90" x2="560" y2="230" stroke="#F43F5E" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="560" cy="102" r="6" fill="#F43F5E"/>
+<circle cx="560" cy="218" r="6" fill="#F43F5E"/>
+<text x="560" y="246" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#991B1B">A reta vertical cruza em 2 pontos</text>
+<text x="380" y="284" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">Se alguma vertical corta a curva mais de uma vez, aquele x teria dois y.</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" role="img" aria-labelledby="t">
+<title id="t">Domínio, contradomínio e imagem em um diagrama de conjuntos</title>
+<rect width="760" height="260" rx="18" fill="#F8FAFF"/>
+<text x="380" y="30" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#1B2340">Domínio, contradomínio e imagem</text>
+<ellipse cx="160" cy="145" rx="88" ry="78" fill="#EEF2FF" stroke="#6366F1" stroke-width="2.5"/>
+<ellipse cx="470" cy="145" rx="150" ry="90" fill="#F1F5F9" stroke="#94A3B8" stroke-width="2.5"/>
+<ellipse cx="430" cy="145" rx="88" ry="62" fill="#ECFDF3" stroke="#16A34A" stroke-width="2.5"/>
+<text x="160" y="80" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#4338CA">Domínio D</text>
+<text x="160" y="150" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#1B2340">todos os x</text>
+<text x="160" y="168" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#1B2340">possíveis</text>
+<text x="430" y="140" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#15803D">Imagem</text>
+<text x="430" y="158" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#166534">y que de fato</text>
+<text x="430" y="174" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#166534">são atingidos</text>
+<text x="560" y="92" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#475569">Contradomínio</text>
+<text x="575" y="150" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#475569">todo o</text>
+<text x="575" y="166" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#475569">conjunto B</text>
+<line x1="248" y1="145" x2="342" y2="145" stroke="#3948F4" stroke-width="3"/>
+<polygon points="342,145 330,139 330,151" fill="#3948F4"/>
+<text x="380" y="240" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">Imagem ⊆ contradomínio. Nem todo elemento de B precisa ser atingido.</text>
+</svg>

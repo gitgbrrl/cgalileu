@@ -241,7 +241,7 @@
 }
 
 .cal-grid--loading .cal-cell__num,
-.cal-grid--loading .cal-cell__dots {
+.cal-grid--loading .cal-cell__labels {
     opacity: 0;
 }
 

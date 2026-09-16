@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" role="img" aria-labelledby="t">
+<title id="t">Raiz da função f(x) = 3x − 12 no ponto x = 4</title>
+<rect width="760" height="280" rx="18" fill="#F8FAFF"/>
+<text x="380" y="30" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#1B2340">Raiz de f(x) = 3x − 12</text>
+<line x1="80" y1="150" x2="700" y2="150" stroke="#94A3B8" stroke-width="2"/>
+<line x1="200" y1="40" x2="200" y2="250" stroke="#94A3B8" stroke-width="2"/>
+<text x="688" y="168" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">x</text>
+<text x="178" y="50" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">y</text>
+<line x1="80" y1="230" x2="640" y2="50" stroke="#3948F4" stroke-width="3.5"/>
+<circle cx="440" cy="150" r="8" fill="#F43F5E"/>
+<line x1="440" y1="150" x2="440" y2="248" stroke="#F43F5E" stroke-dasharray="4 4"/>
+<text x="440" y="266" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#BE123C">x = 4  (corta o eixo x)</text>
+<text x="470" y="138" font-family="Poppins,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#3948F4">f(4) = 0</text>
+<text x="380" y="54" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">3x − 12 = 0  →  x = 4</text>
+</svg>

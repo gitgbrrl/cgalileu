@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-labelledby="t">
+<title id="t">Renda fixa com regras definidas versus renda variável sem retorno garantido</title>
+<rect width="760" height="220" rx="18" fill="#F8FAFF"/>
+<text x="380" y="28" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#1B2340">Renda fixa × renda variável</text>
+<rect x="36" y="48" width="330" height="130" rx="16" fill="#ECFDF3"/>
+<text x="201" y="80" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="15" font-weight="800" fill="#15803D">Renda fixa</text>
+<text x="201" y="108" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="13" fill="#1B2340">regras definidas na aplicação</text>
+<text x="201" y="132" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#166534">Selic · CDI · IPCA + taxa</text>
+<rect x="394" y="48" width="330" height="130" rx="16" fill="#FEF3C7"/>
+<text x="559" y="80" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="15" font-weight="800" fill="#B45309">Renda variável</text>
+<text x="559" y="108" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="13" fill="#1B2340">retorno não garantido</text>
+<text x="559" y="132" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#92400E">ações → sócio da empresa</text>
+<text x="380" y="202" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">IPCA + 5% = cobre a inflação e ainda rende 5% de ganho real.</text>
+</svg>

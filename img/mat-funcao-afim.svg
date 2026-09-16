@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-labelledby="t">
+<title id="t">Gráfico da função afim f(x) = 2x + 3, com raiz em x = -1,5</title>
+<rect width="760" height="300" rx="18" fill="#F8FAFF"/>
+<text x="380" y="28" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#1B2340">Função afim f(x) = 2x + 3</text>
+<line x1="60" y1="200" x2="700" y2="200" stroke="#94A3B8" stroke-width="2"/>
+<line x1="280" y1="40" x2="280" y2="270" stroke="#94A3B8" stroke-width="2"/>
+<text x="688" y="218" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">x</text>
+<text x="258" y="50" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">y</text>
+<line x1="80" y1="260" x2="640" y2="70" stroke="#3948F4" stroke-width="3.5"/>
+<circle cx="280" cy="155" r="7" fill="#16A34A"/>
+<text x="292" y="148" font-family="Poppins,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#15803D">(0, 3) intercepto y</text>
+<circle cx="190" cy="200" r="7" fill="#F43F5E"/>
+<text x="80" y="188" font-family="Poppins,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#BE123C">raiz x = −3/2</text>
+<circle cx="400" cy="110" r="6" fill="#3948F4"/>
+<text x="412" y="104" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#1B2340">(2, 7)</text>
+<text x="380" y="288" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">Reta crescente: a = 2 &gt; 0. Corta o eixo x quando 2x + 3 = 0.</text>
+</svg>
