@@ -43,26 +43,6 @@
     }
 
     var EVENTS = [
-        // Provas já realizadas (2º trimestre)
-        { date: '2026-06-22', type: 'prova', title: 'Prova de História', meta: '2º Trimestre · Realizada' },
-        { date: '2026-06-23', type: 'prova', title: 'Prova de Português', meta: '2º Trimestre · Realizada' },
-        { date: '2026-06-24', type: 'prova', title: 'Prova de Literatura', meta: '2º Trimestre · Realizada' },
-        { date: '2026-06-25', type: 'prova', title: 'Prova de Biologia', meta: '2º Trimestre · Realizada' },
-        { date: '2026-06-26', type: 'prova', title: 'Prova de Matemática', meta: '2º Trimestre · Realizada' },
-        { date: '2026-06-29', type: 'prova', title: 'Prova de Redação', meta: '2º Trimestre · Realizada' },
-        { date: '2026-06-30', type: 'prova', title: 'Prova de Geografia', meta: '2º Trimestre · Realizada' },
-        { date: '2026-07-01', type: 'prova', title: 'Prova de Física', meta: '2º Trimestre · Realizada' },
-        { date: '2026-07-02', type: 'prova', title: 'Prova de Inglês', meta: '2º Trimestre · Realizada' },
-        { date: '2026-07-03', type: 'prova', title: 'Prova de Química', meta: '2º Trimestre · Realizada' },
-        { date: '2026-08-10', type: 'prova', title: 'Prova de Matemática', meta: '2º Trimestre · Realizada' },
-        { date: '2026-08-11', type: 'prova', title: 'Prova de Português', meta: '2º Trimestre · Realizada' },
-        { date: '2026-08-12', type: 'prova', title: 'Inglês · Literatura', meta: '2º Trimestre · Realizada' },
-        { date: '2026-08-13', type: 'prova', title: 'Arte · Geografia', meta: '2º Trimestre · Realizada' },
-        { date: '2026-08-14', type: 'prova', title: 'Prova de Filosofia', meta: '2º Trimestre · Realizada' },
-        { date: '2026-08-17', type: 'prova', title: 'História · Redação', meta: '2º Trimestre · Realizada' },
-        { date: '2026-08-18', type: 'prova', title: 'Prova de Biologia', meta: '2º Trimestre · Realizada' },
-        { date: '2026-08-26', type: 'prova', title: 'Prova de Física', meta: '2º Trimestre · Realizada' },
-        { date: '2026-08-28', type: 'prova', title: 'Prova de Química', meta: '2º Trimestre · Realizada' },
         // Eventos escolares (Junho/Julho)
         { date: '2026-06-20', type: 'evento', title: 'Festa Junina', meta: 'Evento escolar' },
         { date: '2026-07-07', type: 'evento', title: 'Atividades Gingalileu', meta: 'Programação especial' },

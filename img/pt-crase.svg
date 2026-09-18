@@ -1,14 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-labelledby="t">
-<title id="t">Macete da crase: trocar a palavra feminina por uma masculina</title>
+<title id="t">Macete da crase e casos de casa e distância</title>
 <rect width="760" height="220" rx="18" fill="#F8FAFF"/>
-<text x="380" y="30" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#1B2340">Macete da crase: troque por uma palavra masculina</text>
-<rect x="30" y="52" width="340" height="120" rx="16" fill="#ECFDF3"/>
-<text x="200" y="84" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="14" font-weight="800" fill="#15803D">Surgiu “AO” → TEM crase</text>
-<text x="200" y="112" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="13" fill="#1B2340">Vou à escola.</text>
-<text x="200" y="138" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="13" fill="#166534">Vou ao colégio.</text>
-<rect x="390" y="52" width="340" height="120" rx="16" fill="#FEF2F2"/>
-<text x="560" y="84" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="14" font-weight="800" fill="#B91C1C">Surgiu só “A/O” → NÃO tem</text>
-<text x="560" y="112" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="13" fill="#1B2340">Conheço a cidade.</text>
-<text x="560" y="138" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="13" fill="#991B1B">Conheço o bairro.</text>
-<text x="380" y="198" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">à = a (preposição) + a (artigo feminino).</text>
+<text x="380" y="28" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#1B2340">Crase: troque por palavra masculina</text>
+<rect x="22" y="48" width="230" height="120" rx="16" fill="#ECFDF3"/>
+<text x="137" y="80" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="13" font-weight="800" fill="#15803D">Saiu “AO” → usa à</text>
+<text x="137" y="108" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#1B2340">Vou à Argentina.</text>
+<text x="137" y="132" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#166534">Vou ao Chile.</text>
+<rect x="265" y="48" width="230" height="120" rx="16" fill="#FEF2F2"/>
+<text x="380" y="80" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="13" font-weight="800" fill="#B91C1C">Saiu “A/O” → sem crase</text>
+<text x="380" y="108" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#1B2340">Andar a pé.</text>
+<text x="380" y="132" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#991B1B">Começou a correr.</text>
+<rect x="508" y="48" width="230" height="120" rx="16" fill="#FFFBEB"/>
+<text x="623" y="80" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="13" font-weight="800" fill="#B45309">Depende do detalhe</text>
+<text x="623" y="108" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#1B2340">à distância de 500 m</text>
+<text x="623" y="132" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#92400E">ensino a distância</text>
+<text x="380" y="198" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">Casa e distância: com especificativo pode ter crase; sozinhas, não.</text>
 </svg>

@@ -262,6 +262,10 @@
     background: #C7CCDA;
 }
 
+.tl-group--done:not(:has(.prova)) {
+    display: none;
+}
+
 /* Linha de prova */
 .prova {
     display: grid;
