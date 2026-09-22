@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-labelledby="t">
+<title id="t">Velocidade do som: sólidos mais rápidos que líquidos e gases; zero no vácuo</title>
+<rect width="760" height="220" rx="18" fill="#F8F5FF"/>
+<text x="380" y="28" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#1B2340">Quanto mais rígido o meio, mais rápido o som</text>
+<rect x="28" y="52" width="168" height="118" rx="14" fill="#ECFDF3"/>
+<text x="112" y="92" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="16" font-weight="800" fill="#15803D">Sólido</text>
+<text x="112" y="118" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="13" fill="#1B2340">mais rápido</text>
+<text x="112" y="142" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">partículas juntas</text>
+<rect x="208" y="52" width="168" height="118" rx="14" fill="#DBEAFE"/>
+<text x="292" y="92" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="16" font-weight="800" fill="#1D4ED8">Líquido</text>
+<text x="292" y="118" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="13" fill="#1B2340">intermediário</text>
+<text x="292" y="142" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">água, óleo</text>
+<rect x="388" y="52" width="168" height="118" rx="14" fill="#FEF3C7"/>
+<text x="472" y="92" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="16" font-weight="800" fill="#B45309">Gás</text>
+<text x="472" y="118" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="13" fill="#1B2340">mais lento</text>
+<text x="472" y="142" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">ar: calor acelera</text>
+<rect x="568" y="52" width="168" height="118" rx="14" fill="#FEE2E2"/>
+<text x="652" y="92" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="16" font-weight="800" fill="#B91C1C">Vácuo</text>
+<text x="652" y="118" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="13" fill="#1B2340">não propaga</text>
+<text x="652" y="142" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">sem matéria</text>
+<text x="380" y="202" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">v sólidos &gt; v líquidos &gt; v gases. No espaço sideral o som some.</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" role="img" aria-labelledby="t">
+<title id="t">Classificação das ondas por natureza e por direção de vibração</title>
+<rect width="760" height="280" rx="18" fill="#F8F5FF"/>
+<text x="380" y="28" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#1B2340">Dois critérios independentes</text>
+<rect x="24" y="48" width="348" height="200" rx="16" fill="#EEF2FF"/>
+<text x="198" y="78" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="14" font-weight="800" fill="#4338CA">Quanto à natureza</text>
+<rect x="44" y="96" width="308" height="64" rx="12" fill="#FFFFFF"/>
+<text x="198" y="122" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#1B2340">Mecânicas</text>
+<text x="198" y="144" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">exigem meio · som, corda, lago</text>
+<rect x="44" y="170" width="308" height="64" rx="12" fill="#FFFFFF"/>
+<text x="198" y="196" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#1B2340">Eletromagnéticas</text>
+<text x="198" y="218" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">vão no vácuo · luz, rádio, raios X</text>
+<rect x="388" y="48" width="348" height="200" rx="16" fill="#F5F3FF"/>
+<text x="562" y="78" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="14" font-weight="800" fill="#6D28D9">Quanto à vibração</text>
+<rect x="408" y="96" width="308" height="64" rx="12" fill="#FFFFFF"/>
+<text x="562" y="122" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#1B2340">Transversais  ¥</text>
+<text x="562" y="144" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">vibra 90° da propagação · corda, luz</text>
+<rect x="408" y="170" width="308" height="64" rx="12" fill="#FFFFFF"/>
+<text x="562" y="196" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#1B2340">Longitudinais  %</text>
+<text x="562" y="218" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">vibra na mesma direção · som, mola</text>
+<text x="380" y="266" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">O som é mecânico e longitudinal. A luz é eletromagnética e transversal.</text>
+</svg>

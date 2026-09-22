@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-labelledby="t">
+<title id="t">Três domínios morfoclimáticos do Oriente Médio</title>
+<rect width="760" height="220" rx="18" fill="#FFF1F6"/>
+<text x="380" y="28" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#1B2340">Mais de 90% da região é árida, semiárida ou de solo exposto</text>
+<rect x="24" y="48" width="228" height="128" rx="16" fill="#FEF3C7"/>
+<text x="138" y="82" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="15" font-weight="800" fill="#B45309">Desértico</text>
+<text x="138" y="110" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#1B2340">amplitude térmica</text>
+<text x="138" y="132" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">Arábia, Síria, Kavir</text>
+<rect x="266" y="48" width="228" height="128" rx="16" fill="#FDE68A"/>
+<text x="380" y="82" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="15" font-weight="800" fill="#92400E">Semiárido</text>
+<text x="380" y="110" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#1B2340">chuva no inverno</text>
+<text x="380" y="132" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">estepe e pastoreio</text>
+<rect x="508" y="48" width="228" height="128" rx="16" fill="#BBF7D0"/>
+<text x="622" y="82" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="15" font-weight="800" fill="#15803D">Mediterrâneo</text>
+<text x="622" y="110" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#1B2340">inverno úmido</text>
+<text x="622" y="132" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">uvas, azeitonas, cidades</text>
+<text x="380" y="202" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">O litoral concentra gente e fruticultura; o interior pede irrigação.</text>
+</svg>

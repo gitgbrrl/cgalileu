@@ -342,7 +342,11 @@
     var AVAILABLE_RESUMOS = {
         portugues: true,
         matematica: true,
-        historia: true
+        historia: true,
+        literatura: true,
+        redacao: true,
+        fisica: true,
+        geografia: true
     };
 
     var SUBJECT_EMOJI = {

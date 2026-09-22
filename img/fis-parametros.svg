@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" role="img" aria-labelledby="t">
+<title id="t">Crista, vale, amplitude e comprimento de onda</title>
+<rect width="760" height="250" rx="18" fill="#F8F5FF"/>
+<text x="380" y="26" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#1B2340">Parâmetros de uma onda transversal</text>
+<line x1="40" y1="140" x2="720" y2="140" stroke="#CBD5E1" stroke-width="2"/>
+<path d="M50 140 C90 140 110 60 170 60 C230 60 250 220 310 220 C370 220 390 60 450 60 C510 60 530 220 590 220 C650 220 670 140 710 140" fill="none" stroke="#7C3AED" stroke-width="5"/>
+<circle cx="170" cy="60" r="6" fill="#F59E0B"/>
+<circle cx="450" cy="60" r="6" fill="#F59E0B"/>
+<circle cx="310" cy="220" r="6" fill="#0EA5E9"/>
+<text x="170" y="48" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#B45309">crista</text>
+<text x="450" y="48" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#B45309">crista</text>
+<text x="310" y="240" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#0369A1">vale</text>
+<line x1="170" y1="60" x2="170" y2="140" stroke="#EC4899" stroke-width="2"/>
+<text x="188" y="108" font-family="Poppins,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#BE185D">A</text>
+<line x1="170" y1="232" x2="450" y2="232" stroke="#15803D" stroke-width="2"/>
+<text x="310" y="226" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#15803D">»  (crista a crista)</text>
+<text x="380" y="70" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">equilíbrio</text>
+</svg>
