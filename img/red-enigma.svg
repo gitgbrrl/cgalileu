@@ -1,22 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 210" role="img" aria-labelledby="t">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="210" viewBox="0 0 760 210" role="img" aria-labelledby="t">
 <title id="t">Estrutura da narrativa de enigma em quatro etapas</title>
 <rect width="760" height="210" rx="18" fill="#F5F3FF"/>
-<text x="380" y="28" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#1B2340">O enigma é um quebra-cabeça para o leitor</text>
+<text x="380" y="28" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="15" font-weight="700" fill="#1B2340">O enigma Ã© um quebra-cabeÃ§a para o leitor</text>
 <rect x="20" y="52" width="165" height="110" rx="14" fill="#EEF2FF"/>
-<text x="102" y="88" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="13" font-weight="800" fill="#4338CA">1. Mistério</text>
-<text x="102" y="116" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#1B2340">crime ou fato</text>
-<text x="102" y="136" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">inexplicável</text>
+<text x="102" y="88" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="13" font-weight="800" fill="#4338CA">1. MistÃ©rio</text>
+<text x="102" y="116" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="12" fill="#1B2340">crime ou fato</text>
+<text x="102" y="136" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="12" fill="#667085">inexplicÃ¡vel</text>
 <rect x="205" y="52" width="165" height="110" rx="14" fill="#DBEAFE"/>
-<text x="287" y="88" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="13" font-weight="800" fill="#1D4ED8">2. Investigação</text>
-<text x="287" y="116" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#1B2340">pistas e</text>
-<text x="287" y="136" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">suspeitos</text>
+<text x="287" y="88" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="13" font-weight="800" fill="#1D4ED8">2. InvestigaÃ§Ã£o</text>
+<text x="287" y="116" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="12" fill="#1B2340">pistas e</text>
+<text x="287" y="136" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="12" fill="#667085">suspeitos</text>
 <rect x="390" y="52" width="165" height="110" rx="14" fill="#FDE68A"/>
-<text x="472" y="88" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="13" font-weight="800" fill="#B45309">3. Clímax</text>
-<text x="472" y="116" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#1B2340">insight ou</text>
-<text x="472" y="136" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">reunião final</text>
+<text x="472" y="88" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="13" font-weight="800" fill="#B45309">3. ClÃ­max</text>
+<text x="472" y="116" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="12" fill="#1B2340">insight ou</text>
+<text x="472" y="136" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="12" fill="#667085">reuniÃ£o final</text>
 <rect x="575" y="52" width="165" height="110" rx="14" fill="#BBF7D0"/>
-<text x="657" y="88" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="13" font-weight="800" fill="#15803D">4. Desfecho</text>
-<text x="657" y="116" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#1B2340">culpado +</text>
-<text x="657" y="136" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">lógica passo a passo</text>
-<text x="380" y="192" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">Sem magia: a solução precisa caber nas pistas dadas ao leitor.</text>
+<text x="657" y="88" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="13" font-weight="800" fill="#15803D">4. Desfecho</text>
+<text x="657" y="116" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="12" fill="#1B2340">culpado +</text>
+<text x="657" y="136" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="12" fill="#667085">lÃ³gica passo a passo</text>
+<text x="380" y="192" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="12" fill="#667085">Sem magia: a soluÃ§Ã£o precisa caber nas pistas dadas ao leitor.</text>
 </svg>

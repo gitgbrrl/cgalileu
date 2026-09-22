@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-labelledby="t">
-<title id="t">Onda longitudinal com compressão e rarefação</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="220" viewBox="0 0 760 220" role="img" aria-labelledby="t">
+<title id="t">Onda longitudinal com compressÃ£o e rarefaÃ§Ã£o</title>
 <rect width="760" height="220" rx="18" fill="#F8F5FF"/>
-<text x="380" y="28" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#1B2340">Som: as partículas vibram na mesma direção da onda</text>
+<text x="380" y="28" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="15" font-weight="700" fill="#1B2340">Som: as partÃ­culas vibram na mesma direÃ§Ã£o da onda</text>
 <g fill="#7C3AED">
 <circle cx="60" cy="110" r="7"/>
 <circle cx="86" cy="110" r="7"/>
@@ -24,11 +24,11 @@
 <rect x="48" y="78" width="80" height="64" rx="10" fill="none" stroke="#DC2626" stroke-width="2"/>
 <rect x="244" y="78" width="80" height="64" rx="10" fill="none" stroke="#DC2626" stroke-width="2"/>
 <rect x="438" y="78" width="80" height="64" rx="10" fill="none" stroke="#DC2626" stroke-width="2"/>
-<text x="88" y="164" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#B91C1C">compressão</text>
-<text x="284" y="164" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#B91C1C">compressão</text>
-<text x="182" y="196" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#0369A1">rarefação</text>
-<text x="376" y="196" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#0369A1">rarefação</text>
+<text x="88" y="164" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="12" font-weight="700" fill="#B91C1C">compressÃ£o</text>
+<text x="284" y="164" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="12" font-weight="700" fill="#B91C1C">compressÃ£o</text>
+<text x="182" y="196" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="12" font-weight="700" fill="#0369A1">rarefaÃ§Ã£o</text>
+<text x="376" y="196" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="12" font-weight="700" fill="#0369A1">rarefaÃ§Ã£o</text>
 <polygon points="700,88 736,110 700,132" fill="#22C55E"/>
-<text x="680" y="58" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#15803D">propagação ’</text>
-<text x="380" y="214" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">Na compressão a pressão sobe; na rarefação, as moléculas se afastam.</text>
+<text x="680" y="58" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="12" font-weight="700" fill="#15803D">propagaÃ§Ã£o -&gt;</text>
+<text x="380" y="214" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="12" fill="#667085">Na compressÃ£o a pressÃ£o sobe; na rarefaÃ§Ã£o, as molÃ©culas se afastam.</text>
 </svg>

@@ -1,26 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" role="img" aria-labelledby="t">
-<title id="t">Cinco fases do di·rio de Carolina Maria de Jesus</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="230" viewBox="0 0 760 230" role="img" aria-labelledby="t">
+<title id="t">Cinco fases do di√°rio de Carolina Maria de Jesus</title>
 <rect width="760" height="230" rx="18" fill="#FDF2F8"/>
-<text x="380" y="26" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#1B2340">O di·rio em cinco fases</text>
+<text x="380" y="26" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="15" font-weight="700" fill="#1B2340">O di√°rio em cinco fases</text>
 <rect x="16" y="48" width="136" height="128" rx="14" fill="#FCE7F3"/>
-<text x="84" y="78" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" font-weight="800" fill="#BE185D">1955</text>
-<text x="84" y="108" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#1B2340">rotina e fome</text>
-<text x="84" y="128" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#667085">sapatos da Vera</text>
+<text x="84" y="78" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="12" font-weight="800" fill="#BE185D">1955</text>
+<text x="84" y="108" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="12" fill="#1B2340">rotina e fome</text>
+<text x="84" y="128" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="11" fill="#667085">sapatos da Vera</text>
 <rect x="160" y="48" width="136" height="128" rx="14" fill="#FBCFE8"/>
-<text x="228" y="78" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" font-weight="800" fill="#BE185D">maijul 58</text>
-<text x="228" y="108" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#1B2340">fome amarela</text>
-<text x="228" y="128" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#667085">crÌtica polÌtica</text>
+<text x="228" y="78" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="12" font-weight="800" fill="#BE185D">mai-jul 58</text>
+<text x="228" y="108" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="12" fill="#1B2340">fome amarela</text>
+<text x="228" y="128" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="11" fill="#667085">cr√≠tica pol√≠tica</text>
 <rect x="304" y="48" width="136" height="128" rx="14" fill="#F9A8D4"/>
-<text x="372" y="78" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" font-weight="800" fill="#9D174D">agodez 58</text>
-<text x="372" y="108" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#1B2340">violÍncia</text>
-<text x="372" y="128" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#667085">livros como ideal</text>
+<text x="372" y="78" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="12" font-weight="800" fill="#9D174D">ago-dez 58</text>
+<text x="372" y="108" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="12" fill="#1B2340">viol√™ncia</text>
+<text x="372" y="128" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="11" fill="#667085">livros como ideal</text>
 <rect x="448" y="48" width="136" height="128" rx="14" fill="#F472B6"/>
-<text x="516" y="78" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" font-weight="800" fill="#831843">janmai 59</text>
-<text x="516" y="108" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#1B2340">enchente</text>
-<text x="516" y="128" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#FFFFFF">doenÁa e porco</text>
+<text x="516" y="78" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="12" font-weight="800" fill="#831843">jan-mai 59</text>
+<text x="516" y="108" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="12" fill="#1B2340">enchente</text>
+<text x="516" y="128" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="11" fill="#FFFFFF">doen√ßa e porco</text>
 <rect x="592" y="48" width="152" height="128" rx="14" fill="#EC4899"/>
-<text x="668" y="78" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" font-weight="800" fill="#FFFFFF">jun 59jan 60</text>
-<text x="668" y="108" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#FFFFFF">imprensa</text>
-<text x="668" y="128" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="11" fill="#FDF2F8">Aud·lio e o livro</text>
-<text x="380" y="208" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">H· uma lacuna longa entre 1956 e maio de 1958.</text>
+<text x="668" y="78" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">jun 59-jan 60</text>
+<text x="668" y="108" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="12" fill="#FFFFFF">imprensa</text>
+<text x="668" y="128" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="11" fill="#FDF2F8">Aud√°lio e o livro</text>
+<text x="380" y="208" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="12" fill="#667085">H√° uma lacuna longa entre 1956 e maio de 1958.</text>
 </svg>

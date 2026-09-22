@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-labelledby="t">
-<title id="t">S„o Paulo como casa: centro È sala de visita, favela È quarto de despejo</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="220" viewBox="0 0 760 220" role="img" aria-labelledby="t">
+<title id="t">S√£o Paulo como casa: centro √© sala de visita, favela √© quarto de despejo</title>
 <rect width="760" height="220" rx="18" fill="#FDF2F8"/>
-<text x="380" y="28" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#1B2340">A met·fora da casa que organiza o livro</text>
+<text x="380" y="28" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="15" font-weight="700" fill="#1B2340">A met√°fora da casa que organiza o livro</text>
 <rect x="36" y="52" width="328" height="124" rx="16" fill="#ECFDF3"/>
-<text x="200" y="92" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="16" font-weight="800" fill="#15803D">Sala de visita</text>
-<text x="200" y="120" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="13" fill="#1B2340">centro de S„o Paulo</text>
-<text x="200" y="144" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">a cidade que se mostra</text>
+<text x="200" y="92" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="16" font-weight="800" fill="#15803D">Sala de visita</text>
+<text x="200" y="120" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="13" fill="#1B2340">centro de S√£o Paulo</text>
+<text x="200" y="144" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="12" fill="#667085">a cidade que se mostra</text>
 <rect x="396" y="52" width="328" height="124" rx="16" fill="#FEE2E2"/>
-<text x="560" y="92" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="16" font-weight="800" fill="#B91C1C">Quarto de despejo</text>
-<text x="560" y="120" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="13" fill="#1B2340">Favela do CanindÈ</text>
-<text x="560" y="144" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">o que a metrÛpole esconde</text>
-<text x="380" y="204" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">Carolina escreve de dentro do quarto que a cidade joga fora.</text>
+<text x="560" y="92" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="16" font-weight="800" fill="#B91C1C">Quarto de despejo</text>
+<text x="560" y="120" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="13" fill="#1B2340">Favela do Canind√©</text>
+<text x="560" y="144" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="12" fill="#667085">o que a metr√≥pole esconde</text>
+<text x="380" y="204" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="12" fill="#667085">Carolina escreve de dentro do quarto que a cidade joga fora.</text>
 </svg>
