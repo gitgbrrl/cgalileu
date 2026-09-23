@@ -1,7 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" role="img" aria-labelledby="t">
-<title id="t">Zeros da função f(x) = 2x² − 8 em x = −2 e x = 2</title>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="280" viewBox="0 0 760 280" role="img" aria-labelledby="t">
+<title id="t">Zeros da funcao f(x) = 2x^2 - 8 em x = -2 e x = 2</title>
 <rect width="760" height="280" rx="18" fill="#F8FAFF"/>
-<text x="380" y="28" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#1B2340">f(x) = 2x² − 8 corta o eixo x em ±2</text>
+<text x="380" y="28" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#1B2340">f(x) = 2x^2 - 8 corta o eixo x em +2 e -2</text>
 <line x1="60" y1="150" x2="700" y2="150" stroke="#94A3B8" stroke-width="2"/>
 <line x1="380" y1="36" x2="380" y2="250" stroke="#94A3B8" stroke-width="2"/>
 <text x="688" y="168" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">x</text>
@@ -10,8 +11,8 @@
 <circle cx="250" cy="150" r="8" fill="#F43F5E"/>
 <circle cx="510" cy="150" r="8" fill="#F43F5E"/>
 <circle cx="380" cy="225" r="6" fill="#16A34A"/>
-<text x="250" y="178" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#BE123C">x = −2</text>
+<text x="250" y="178" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#BE123C">x = -2</text>
 <text x="510" y="178" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#BE123C">x = 2</text>
-<text x="392" y="240" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#15803D">vértice (0, −8)</text>
-<text x="380" y="268" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">2x² − 8 = 0 → x² = 4 → x = 2 ou x = −2</text>
+<text x="392" y="240" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#15803D">vertice (0, -8)</text>
+<text x="380" y="268" text-anchor="middle" font-family="Poppins,Segoe UI,sans-serif" font-size="12" fill="#667085">2x^2 - 8 = 0 -&gt; x^2 = 4 -&gt; x = 2 ou x = -2</text>
 </svg>
