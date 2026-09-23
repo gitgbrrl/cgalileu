@@ -1530,6 +1530,14 @@ a { color: inherit; }
     font-size: 16px;
 }
 
+.case-card p {
+    margin: 0 0 10px;
+}
+
+.case-card p:last-child {
+    margin-bottom: 0;
+}
+
 .case-card__label {
     display: inline-block;
     margin: 10px 0 6px;
