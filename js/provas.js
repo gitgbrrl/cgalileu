@@ -346,7 +346,8 @@
         literatura: true,
         redacao: true,
         fisica: true,
-        geografia: true
+        geografia: true,
+        ingles: true
     };
 
     var SUBJECT_EMOJI = {
