@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="280" viewBox="0 0 760 280" role="img" aria-labelledby="t">
+<title id="t">Estrutura basica do virus: envelopados e nao envelopados</title>
+<rect width="760" height="280" rx="18" fill="#E8FBF1"/>
+<text x="380" y="36" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="15" font-weight="700" fill="#1B2340">Estrutura b&#225;sica do v&#237;rus</text>
+<line x1="380" y1="52" x2="380" y2="78" stroke="#059669" stroke-width="2"/>
+<line x1="190" y1="78" x2="570" y2="78" stroke="#059669" stroke-width="2"/>
+<line x1="190" y1="78" x2="190" y2="98" stroke="#059669" stroke-width="2"/>
+<line x1="570" y1="78" x2="570" y2="98" stroke="#059669" stroke-width="2"/>
+<polygon points="184,98 196,98 190,108" fill="#059669"/>
+<polygon points="564,98 576,98 570,108" fill="#059669"/>
+<rect x="40" y="112" width="300" height="140" rx="16" fill="#FFFFFF"/>
+<text x="190" y="144" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="15" font-weight="700" fill="#059669">V&#237;rus envelopados</text>
+<text x="190" y="172" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="13" fill="#1B2340">Membrana fosfolip&#237;dica</text>
+<text x="190" y="194" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="13" fill="#667085">Sens&#237;veis a &#225;lcool</text>
+<text x="190" y="222" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="12" fill="#1B2340">COVID-19, dengue, herpes, catapora</text>
+<rect x="420" y="112" width="300" height="140" rx="16" fill="#FFFFFF"/>
+<text x="570" y="144" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="15" font-weight="700" fill="#047857">V&#237;rus n&#227;o envelopados</text>
+<text x="570" y="172" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="13" fill="#1B2340">Apenas nucleocaps&#237;deo</text>
+<text x="570" y="194" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="13" fill="#667085">Mais resistentes</text>
+<text x="570" y="222" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="12" fill="#1B2340">HPV, hepatite A</text>
+</svg>

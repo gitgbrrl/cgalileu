@@ -347,7 +347,8 @@
         redacao: true,
         fisica: true,
         geografia: true,
-        ingles: true
+        ingles: true,
+        biologia: true
     };
 
     var SUBJECT_EMOJI = {

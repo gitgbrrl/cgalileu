@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" role="img" aria-labelledby="t">
+<title id="t">Transmissao das protozooses: via fecal-oral e vetores</title>
+<rect width="760" height="300" rx="18" fill="#E8FBF1"/>
+<text x="380" y="36" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="15" font-weight="700" fill="#1B2340">Transmiss&#227;o de protozooses</text>
+<line x1="380" y1="52" x2="380" y2="78" stroke="#059669" stroke-width="2"/>
+<line x1="190" y1="78" x2="570" y2="78" stroke="#059669" stroke-width="2"/>
+<line x1="190" y1="78" x2="190" y2="98" stroke="#059669" stroke-width="2"/>
+<line x1="570" y1="78" x2="570" y2="98" stroke="#059669" stroke-width="2"/>
+<polygon points="184,98 196,98 190,108" fill="#059669"/>
+<polygon points="564,98 576,98 570,108" fill="#059669"/>
+<rect x="40" y="112" width="300" height="160" rx="16" fill="#FFFFFF"/>
+<text x="190" y="144" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="15" font-weight="700" fill="#B45309">Via fecal-oral</text>
+<text x="190" y="168" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="13" fill="#667085">&#193;gua e alimentos</text>
+<text x="190" y="200" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="13" fill="#1B2340">Ingest&#227;o de cistos contaminados</text>
+<text x="190" y="232" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="13" fill="#1B2340">Ameb&#237;ase e giard&#237;ase</text>
+<rect x="420" y="112" width="300" height="160" rx="16" fill="#FFFFFF"/>
+<text x="570" y="144" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="15" font-weight="700" fill="#059669">Transmitidas por vetores</text>
+<text x="570" y="168" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="13" fill="#667085">Picada ou fezes de insetos</text>
+<text x="570" y="200" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="13" fill="#1B2340">Chagas e mal&#225;ria</text>
+</svg>

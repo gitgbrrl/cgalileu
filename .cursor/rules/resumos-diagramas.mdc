@@ -1,0 +1,13 @@
+---
+description: Nos resumos, transformar fluxogramas e esquemas em imagens e manter o texto enviado
+alwaysApply: true
+---
+
+# Diagramas nos resumos
+
+Quando o material de um resumo, atividade ou revisão trouxer fluxograma, esquema em ASCII, árvore, comparação em caixas ou outro gráfico:
+
+- Criar um SVG leve e válido em `img/` (UTF-8, sem `&` solto, com `width` e `height`) e colocá-lo na página com `loading="lazy"`.
+- A imagem substitui só o bloco gráfico, para a leitura ficar mais clara.
+- Manter o texto como foi enviado: parágrafos, listas, tabelas, revisão e quiz. Não resumir nem reescrever o conteúdo.
+- Encaixar no visual que o site já usa (seções, cartões e tabelas). Sem biblioteca extra e sem imagem pesada.
