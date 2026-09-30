@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="200" viewBox="0 0 760 200" role="img" aria-labelledby="t">
+<title id="t">Niveis CEFR de A1 a B2</title>
+<rect width="760" height="200" rx="18" fill="#EEF1FF"/>
+<text x="380" y="34" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="15" font-weight="700" fill="#1B2340">N&#237;veis do CEFR</text>
+<rect x="24" y="58" width="170" height="112" rx="16" fill="#FFFFFF"/>
+<text x="109" y="104" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="22" font-weight="700" fill="#4F46E5">A1</text>
+<text x="109" y="132" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="13" fill="#1B2340">B&#225;sico inicial</text>
+<rect x="206" y="58" width="170" height="112" rx="16" fill="#FFFFFF"/>
+<text x="291" y="104" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="22" font-weight="700" fill="#4F46E5">A2</text>
+<text x="291" y="132" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="13" fill="#1B2340">B&#225;sico</text>
+<text x="291" y="150" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="13" fill="#1B2340">independente</text>
+<rect x="388" y="58" width="170" height="112" rx="16" fill="#FFFFFF"/>
+<text x="473" y="104" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="22" font-weight="700" fill="#4F46E5">B1</text>
+<text x="473" y="132" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="13" fill="#1B2340">Intermedi&#225;rio</text>
+<rect x="570" y="58" width="166" height="112" rx="16" fill="#FFFFFF"/>
+<text x="653" y="104" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="22" font-weight="700" fill="#4F46E5">B2</text>
+<text x="653" y="132" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="13" fill="#1B2340">Intermedi&#225;rio</text>
+<text x="653" y="150" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="13" fill="#1B2340">avan&#231;ado</text>
+</svg>

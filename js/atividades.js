@@ -31,109 +31,207 @@
             due: null,
             status: 'pendente',
             cta: 'Ver resumo',
-            desc: 'Test Ready Mindset: MET Go, A2 Key e B1 Preliminary, com dicas da live.',
+            desc: 'Guia do PES Final Level: níveis CEFR, A2 Key, B1 Preliminary, MET Go e o dia da prova.',
             resumo: {
-                live: {
-                    id: 'Nrr47ZiphYE',
-                    url: 'https://www.youtube.com/live/Nrr47ZiphYE',
-                    title: 'Test Ready Mindset — PES English e Winner Exams'
-                },
                 sections: [
                     {
-                        title: 'Visão geral',
+                        title: 'O guia',
                         paragraphs: [
-                            'Live Test Ready Mindset, do PES English (Arco Educação) com a Winner Exams. O objetivo é orientar o 9º ano para as certificações internacionais de inglês financiadas pelo grupo Arco.'
+                            'Guia do PES Final Level com a live Test Ready Mindset, as dúvidas do Guide oficial da escola e o Student\'s Guide do PES Final Level.',
+                            'O resumo reúne os detalhes da preparação para você não precisar assistir a nenhum vídeo nem procurar em outro material.'
+                        ]
+                    },
+                    {
+                        title: 'O que é o programa e por que fazer a prova',
+                        paragraphs: [
+                            'O PES Final Level é um programa da Arco Educação e do PES English. Ele oferece materiais preparatórios, simulados e custeia exames oficiais de proficiência em inglês.'
                         ],
                         items: [
-                            'Ana — apresentação e mediação.',
-                            'Gabriel (Gabs) — especialista educacional da Arco Educação.',
-                            'Geórgia — Winner Exams, centro autorizado de aplicação.',
-                            'Mariana (Mari) — suporte de bastidores e do chat.'
+                            'Validade vitalícia e reconhecimento global: aceito por mais de 25 mil instituições (universidades, empresas e governos) no mundo. O certificado não expira.',
+                            'Mobilidade acadêmica: pré-requisito para bolsas, High School no exterior e admissão em faculdades internacionais.',
+                            'Marco de conquista: comprova a evolução no idioma ao encerrar o Ensino Fundamental II.',
+                            'Sem custo familiar: a taxa do exame é custeada pelo grupo Arco/PES.'
                         ]
                     },
                     {
-                        title: 'Por que a certificação importa',
+                        title: 'Níveis CEFR e pontuação',
+                        image: {
+                            src: 'img/cam-cefr.svg',
+                            alt: 'Escala CEFR: A1 básico inicial, A2 básico independente, B1 intermediário e B2 intermediário avançado',
+                            w: 760,
+                            h: 200
+                        },
+                        paragraphs: [
+                            'Os exames seguem o CEFR, o Quadro Europeu Comum de Referência para Línguas.'
+                        ],
                         items: [
-                            'Mede o progresso: é uma métrica concreta da evolução no idioma.',
-                            'Abre caminho para High School no exterior, graduação fora do país, intercâmbio e carreira em multinacional.',
-                            'Marca o fim do Ensino Fundamental II com um registro formal.',
-                            'Os exames são 100% custeados pelo Grupo Arco e pelo PES English.'
+                            'A1: básico inicial.',
+                            'A2: básico independente. Compreende frases simples, rotinas e mensagens do dia a dia.',
+                            'B1: intermediário/independente. Compreende pontos principais, produz textos simples e expressa opiniões e planos.',
+                            'B2: intermediário avançado.'
+                        ],
+                        groups: [
+                            {
+                                title: 'Pontuação flexível',
+                                image: {
+                                    src: 'img/cam-pontuacao.svg',
+                                    alt: 'Se superar o nível, A2 pode virar B1 e B1 pode virar B2. Se ficar abaixo, B1 vira A2 e A2 vira A1. Cada habilidade vale 25 por cento.',
+                                    w: 760,
+                                    h: 280
+                                },
+                                paragraphs: [
+                                    'A prova mede o desempenho exato e atesta o nível real.'
+                                ],
+                                items: [
+                                    'Se superar as expectativas: na prova A2, um resultado excepcional pode gerar certificado B1. Na prova B1, um resultado muito bom pode gerar certificado B2.',
+                                    'Se a nota ficar abaixo do mínimo do nível inscrito, o certificado sai no nível imediatamente inferior. Quem faz B1 pode receber A2. Quem faz A2 pode receber A1. Ninguém sai sem certificado.',
+                                    'As quatro habilidades têm o mesmo peso: Reading, Writing, Listening e Speaking valem 25% cada.'
+                                ]
+                            }
                         ]
                     },
                     {
-                        title: 'Exames ofertados',
-                        table: {
-                            headers: ['Exame', 'Formato', 'Nível', 'Como é'],
-                            rows: [
-                                ['MET Go Digital (Michigan)', '100% digital, no computador com fone', 'Multinível: A1, A2 e B1', 'Reading, Writing, Listening e Speaking. O resultado indica o nível atingido.'],
-                                ['A2 Key / KET (Cambridge)', 'Em papel, na escola', 'A2', 'Prova em papel. Parte oral presencial com examinador.'],
-                                ['B1 Preliminary / PET (Cambridge)', 'Em papel, na escola', 'B1', 'Prova mais extensa em papel. Parte oral presencial em duplas.']
-                            ]
-                        }
-                    },
-                    {
-                        title: 'Reading',
-                        paragraphs: ['Textos curtos: avisos, e-mails, placas, anúncios e pequenos artigos.'],
-                        items: [
-                            'Leia a pergunta primeiro, para não travar em palavras desconhecidas.',
-                            'Skimming: leitura rápida para pegar a ideia geral.',
-                            'Scanning: varredura em busca de nomes, datas e números.',
-                            'Não deixe resposta em branco. Se o tempo acabar, chute: erro não tira ponto.'
+                        title: 'Estrutura dos exames',
+                        image: {
+                            src: 'img/cam-exames.svg',
+                            alt: 'A2 Key em cerca de 1 hora e 40, B1 Preliminary em cerca de 2 horas e 10, e MET Go digital em cerca de 2 horas e 30',
+                            w: 760,
+                            h: 250
+                        },
+                        groups: [
+                            {
+                                title: 'Cambridge em papel, na escola',
+                                paragraphs: [
+                                    'A prova em papel acontece na escola quando há no mínimo 15 alunos inscritos. O Speaking é presencial.'
+                                ]
+                            },
+                            {
+                                title: 'A2 Key for Schools (KET)',
+                                paragraphs: ['Duração de cerca de 1h40.'],
+                                items: [
+                                    'Reading e Writing (1 hora, 50% da nota): avisos, e-mails e textos curtos; mensagens simples e uma história a partir de imagens.',
+                                    'Listening (30 minutos, 25% da nota): 5 partes, áudios do dia a dia tocados duas vezes.',
+                                    'Speaking (8 a 10 minutos em dupla, 25% da nota): perguntas pessoais e discussão de imagens com o examinador.'
+                                ]
+                            },
+                            {
+                                title: 'B1 Preliminary for Schools (PET)',
+                                paragraphs: ['Duração de cerca de 2h10.'],
+                                items: [
+                                    'Reading (45 minutos, 25% da nota): artigos, cartas e textos mais elaborados.',
+                                    'Writing (45 minutos, 25% da nota): resposta a um e-mail de cerca de 100 palavras e um artigo ou uma história.',
+                                    'Listening (30 minutos, 25% da nota): conversas e entrevistas mais longas.',
+                                    'Speaking (10 a 12 minutos em dupla, 25% da nota): entrevista individual, descrição de foto e debate sobre uma situação hipotética.'
+                                ]
+                            },
+                            {
+                                title: 'MET Go! Digital (Michigan)',
+                                paragraphs: [
+                                    'Usado quando a escola não tem o mínimo de inscritos da Cambridge, ou no formato 100% digital. É multinível, do A1 ao B1, e dura cerca de 2h30.'
+                                ],
+                                items: [
+                                    'Reading (30 minutos): lacunas de gramática, vocabulário e textos narrativos ou informativos.',
+                                    'Writing (30 minutos): história a partir de tirinha, relato de experiência pessoal e opinião com justificativa.',
+                                    'Listening (30 minutos): identificação de imagens, diálogos e anúncios.',
+                                    'Speaking (10 a 12 minutos): respostas gravadas na plataforma, com aquecimento, comparação de imagens e perguntas de opinião.'
+                                ]
+                            }
                         ]
                     },
                     {
-                        title: 'Writing',
-                        paragraphs: ['Mensagens curtas, e-mails de resposta (cerca de 100 palavras) ou histórias a partir de imagens e tirinhas.'],
-                        items: [
-                            'Faça um esqueleto, não um rascunho longo: começo, meio e fim em tópicos.',
-                            'Use conectores simples: and, but, so, because, then.',
-                            'Varie o vocabulário. Evite repetir nice, interesting e very good.',
-                            'A2 Key usa lápis. B1 Preliminary exige caneta azul ou preta.'
+                        title: 'Estratégias por habilidade',
+                        groups: [
+                            {
+                                title: 'Reading',
+                                items: [
+                                    'Leia a pergunta antes do texto.',
+                                    'Skimming: leitura rápida para a ideia geral. Scanning: busca por nomes, datas e números.',
+                                    'Deduza a palavra desconhecida pelo contexto. Não trave nela.',
+                                    'Chute consciente: não deixe questão em branco. Erro não tira ponto.'
+                                ]
+                            },
+                            {
+                                title: 'Writing',
+                                items: [
+                                    'Faça o esqueleto: início, meio e fim em tópicos, em vez de um rascunho longo.',
+                                    'Use conectores simples: and, but, so, because, then.',
+                                    'Varie o vocabulário. Evite repetir nice, good e interesting.',
+                                    'Cumpra a contagem de palavras pedida para não perder ponto de estrutura.'
+                                ]
+                            },
+                            {
+                                title: 'Listening',
+                                items: [
+                                    'O áudio toca exatamente duas vezes. A primeira para responder, a segunda para confirmar.',
+                                    'O sotaque é sobretudo britânico, com variações internacionais do dia a dia.',
+                                    'Leia o enunciado antes de o áudio começar.'
+                                ]
+                            },
+                            {
+                                title: 'Speaking',
+                                items: [
+                                    'A nota é individual. Na Cambridge em dupla, o desempenho da dupla não muda a sua nota.',
+                                    'Responda com frases completas, não só Yes ou No. Use I think... e In my opinion...',
+                                    'Se travar, peça Could you repeat, please? e continue. O foco é a comunicação fluida.'
+                                ]
+                            }
                         ]
                     },
                     {
-                        title: 'Listening',
-                        paragraphs: ['Diálogos do dia a dia: mãe e filho, professor e aluno, anúncios e entrevistas.'],
-                        items: [
-                            'O áudio toca exatamente duas vezes. A primeira para responder, a segunda para conferir.',
-                            'Pode haver sotaque americano, britânico, australiano e outros.',
-                            'Treine antes com séries, filmes, podcasts e vídeos curtos em inglês.'
+                        title: 'Checklist do dia da prova',
+                        groups: [
+                            {
+                                title: 'Na noite anterior',
+                                items: [
+                                    'Durma bem e faça refeições leves.',
+                                    'Separe roupas confortáveis.'
+                                ]
+                            },
+                            {
+                                title: 'Material obrigatório',
+                                items: [
+                                    'Documento físico original com foto (RG ou passaporte). Cópia, foto e versão no celular não valem, e sem o documento não dá para fazer a prova.',
+                                    'A2 Key: lápis e borracha.',
+                                    'B1 Preliminary: caneta azul ou preta para o Writing, além de lápis e borracha.',
+                                    'Água em garrafa transparente, sem rótulo e sem palavras em inglês.',
+                                    'Não coma durante a prova, para não sujar gabarito ou teclado.'
+                                ]
+                            },
+                            {
+                                title: 'MET Go! em casa (At Home)',
+                                items: [
+                                    'Ambiente silencioso e individual.',
+                                    'Computador com webcam comum. 720p basta para o monitoramento.',
+                                    'Teste microfone, áudio e tenha um fone reserva.'
+                                ]
+                            }
                         ]
                     },
                     {
-                        title: 'Speaking',
+                        title: 'Ferramentas gratuitas',
                         items: [
-                            'Cambridge: em duplas, presencial, de 8 a 12 minutos. Perguntas pessoais, descrição de imagens e debate.',
-                            'MET Go: gravação individual no computador.',
-                            'Responda com frases completas, não só Yes ou No.',
-                            'Se errar, corrija e continue. A fluidez da comunicação é o foco.',
-                            'Se não entender o examinador: Could you repeat, please?',
-                            'Na prova em dupla, cada candidato recebe nota individual.'
+                            'Write & Improve (Cambridge): corrige o texto na hora, de graça.',
+                            'Speak & Improve (Cambridge): o robô Sandi pratica a fala e devolve uma nota na escala CEFR.',
+                            'Learning English: atividades gratuitas de leitura e escuta, separadas por nível.'
                         ]
                     },
                     {
-                        title: 'Antes da prova',
+                        title: 'Prazos, resultados e faltas',
                         items: [
-                            'Faça simulados cronometrados para controlar o tempo.',
-                            'Pratique nas aulas com o Mission English e o Students Guide.',
-                            'Na véspera, durma e se alimente bem.'
+                            'Notas online: cerca de 1 mês a 1 mês e meio depois do exame.',
+                            'Certificado físico da Cambridge: chega à escola em cerca de 2 meses e meio a 3 meses.',
+                            'MET Go!: relatório e certificado digital vão para a coordenação da escola.',
+                            'Falta sem justificativa cancela a inscrição, porque a escola e a Arco pagam o exame.',
+                            'Falta por saúde exige atestado médico para tentar remarcar com a aplicadora.'
                         ]
                     },
                     {
-                        title: 'No dia da prova',
+                        title: 'Plano B se der branco',
                         items: [
-                            'Leve o RG físico original com foto. Cópia, foto de celular e RG digital não são aceitos.',
-                            'A garrafa de água deve ser transparente e sem rótulo, sem texto em inglês.',
-                            'Chegue com antecedência no local indicado pela escola.'
-                        ]
-                    },
-                    {
-                        title: 'Resultados e faltas',
-                        items: [
-                            'Notas online: cerca de 1 mês a 1 mês e meio.',
-                            'Certificado físico da Cambridge: cerca de 2 meses e meio a 3 meses.',
-                            'MET Go: relatório e certificado digital enviados à escola.',
-                            'Falta sem atestado ou justificativa médica: a remarcação fica por conta da família, porque a escola já pagou o exame.'
+                            'Respire e pare por 5 segundos.',
+                            'Releia o comando da questão com calma.',
+                            'Use o contexto para deduzir o significado.',
+                            'Se continuar em dúvida, pule e volte no final. Não deixe questão em branco.'
                         ]
                     }
                 ]
@@ -297,10 +395,23 @@
 
         (resumo.sections || []).forEach(function (section) {
             var body = '';
+            if (section.image) {
+                body += '<img class="ativ-block__img" src="' + esc(section.image.src) + '" alt="' + esc(section.image.alt) + '" width="' + esc(section.image.w) + '" height="' + esc(section.image.h) + '" loading="lazy">';
+            }
             (section.paragraphs || []).forEach(function (paragraph) {
                 body += '<p>' + esc(paragraph) + '</p>';
             });
             body += renderList(section.items);
+            (section.groups || []).forEach(function (group) {
+                body += '<h4>' + esc(group.title) + '</h4>';
+                if (group.image) {
+                    body += '<img class="ativ-block__img" src="' + esc(group.image.src) + '" alt="' + esc(group.image.alt) + '" width="' + esc(group.image.w) + '" height="' + esc(group.image.h) + '" loading="lazy">';
+                }
+                (group.paragraphs || []).forEach(function (paragraph) {
+                    body += '<p>' + esc(paragraph) + '</p>';
+                });
+                body += renderList(group.items);
+            });
             if (section.table) {
                 body += '<div class="ativ-table-wrap"><table class="ativ-table"><thead><tr>' +
                     section.table.headers.map(function (header) {
