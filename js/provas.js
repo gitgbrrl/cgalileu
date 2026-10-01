@@ -348,7 +348,8 @@
         fisica: true,
         geografia: true,
         ingles: true,
-        biologia: true
+        biologia: true,
+        quimica: true
     };
 
     var SUBJECT_EMOJI = {

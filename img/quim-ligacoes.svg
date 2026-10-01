@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="320" viewBox="0 0 760 320" role="img" aria-labelledby="t">
+<title id="t">Tipos de ligacoes quimicas</title>
+<rect width="760" height="320" rx="18" fill="#ECFEFF"/>
+<text x="380" y="36" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="16" font-weight="700" fill="#164E63">Tipos de liga&#231;&#245;es qu&#237;micas</text>
+<line x1="380" y1="48" x2="380" y2="70" stroke="#0891B2" stroke-width="2"/>
+<line x1="130" y1="70" x2="630" y2="70" stroke="#0891B2" stroke-width="2"/>
+<line x1="130" y1="70" x2="130" y2="92" stroke="#0891B2" stroke-width="2"/>
+<line x1="380" y1="70" x2="380" y2="92" stroke="#0891B2" stroke-width="2"/>
+<line x1="630" y1="70" x2="630" y2="92" stroke="#0891B2" stroke-width="2"/>
+<polygon points="124,90 130,100 136,90" fill="#0891B2"/>
+<polygon points="374,90 380,100 386,90" fill="#0891B2"/>
+<polygon points="624,90 630,100 636,90" fill="#0891B2"/>
+<rect x="20" y="108" width="220" height="188" rx="16" fill="#FFFFFF"/>
+<rect x="20" y="108" width="220" height="48" rx="16" fill="#0891B2"/>
+<rect x="20" y="140" width="220" height="16" fill="#0891B2"/>
+<text x="130" y="138" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">Liga&#231;&#227;o i&#244;nica</text>
+<text x="130" y="188" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="14" fill="#164E63">Transfer&#234;ncia de</text>
+<text x="130" y="208" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="14" fill="#164E63">el&#233;trons</text>
+<rect x="40" y="236" width="180" height="40" rx="12" fill="#ECFEFF"/>
+<text x="130" y="261" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="14" font-weight="700" fill="#0891B2">Metal + ametal</text>
+<rect x="270" y="108" width="220" height="188" rx="16" fill="#FFFFFF"/>
+<rect x="270" y="108" width="220" height="48" rx="16" fill="#0E7490"/>
+<rect x="270" y="140" width="220" height="16" fill="#0E7490"/>
+<text x="380" y="138" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">Liga&#231;&#227;o covalente</text>
+<text x="380" y="188" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="14" fill="#164E63">Compartilhamento</text>
+<text x="380" y="208" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="14" fill="#164E63">de pares de el&#233;trons</text>
+<rect x="290" y="236" width="180" height="40" rx="12" fill="#ECFEFF"/>
+<text x="380" y="261" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="14" font-weight="700" fill="#0E7490">Ametal + ametal</text>
+<rect x="520" y="108" width="220" height="188" rx="16" fill="#FFFFFF"/>
+<rect x="520" y="108" width="220" height="48" rx="16" fill="#155E75"/>
+<rect x="520" y="140" width="220" height="16" fill="#155E75"/>
+<text x="630" y="138" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">Liga&#231;&#227;o met&#225;lica</text>
+<text x="630" y="188" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="14" fill="#164E63">Mar de el&#233;trons</text>
+<text x="630" y="208" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="14" fill="#164E63">deslocalizados</text>
+<rect x="540" y="236" width="180" height="40" rx="12" fill="#ECFEFF"/>
+<text x="630" y="261" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="14" font-weight="700" fill="#155E75">Metal + metal</text>
+</svg>

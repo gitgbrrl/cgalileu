@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="320" viewBox="0 0 760 320" role="img" aria-labelledby="t">
+<title id="t">Especies moleculares e redes covalentes</title>
+<rect width="760" height="320" rx="18" fill="#ECFEFF"/>
+<text x="380" y="36" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="16" font-weight="700" fill="#164E63">Subst&#226;ncias covalentes</text>
+<line x1="380" y1="48" x2="380" y2="66" stroke="#0891B2" stroke-width="2"/>
+<line x1="198" y1="66" x2="562" y2="66" stroke="#0891B2" stroke-width="2"/>
+<line x1="198" y1="66" x2="198" y2="84" stroke="#0891B2" stroke-width="2"/>
+<line x1="562" y1="66" x2="562" y2="84" stroke="#0891B2" stroke-width="2"/>
+<polygon points="192,82 198,92 204,82" fill="#0891B2"/>
+<polygon points="556,82 562,92 568,82" fill="#0891B2"/>
+<rect x="24" y="100" width="348" height="196" rx="16" fill="#FFFFFF"/>
+<text x="198" y="136" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="15" font-weight="700" fill="#0891B2">Esp&#233;cies moleculares</text>
+<text x="198" y="170" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="14" fill="#164E63">Unidades isoladas (mol&#233;culas)</text>
+<text x="198" y="196" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="14" fill="#164E63">PF/PE: baixos a moderados</text>
+<text x="198" y="248" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="14" font-weight="700" fill="#164E63">H&#8322;O, CO&#8322;, CH&#8324;, glicose</text>
+<rect x="388" y="100" width="348" height="196" rx="16" fill="#FFFFFF"/>
+<text x="562" y="136" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="15" font-weight="700" fill="#0E7490">Redes covalentes</text>
+<text x="562" y="170" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="14" fill="#164E63">Rede tridimensional infinita</text>
+<text x="562" y="196" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="14" fill="#164E63">PF/PE: extremamente elevados</text>
+<text x="562" y="216" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="14" fill="#164E63">(&gt;1500 &#176;C)</text>
+<text x="562" y="248" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="14" font-weight="700" fill="#164E63">Diamante (C), s&#237;lica (SiO&#8322;)</text>
+</svg>
