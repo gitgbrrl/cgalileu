@@ -340,7 +340,10 @@
 
     /* Resumos com conteúdo publicado no portal. */
     var AVAILABLE_RESUMOS = {
-        filosofia: true
+        filosofia: true,
+        historia: true,
+        biologia: true,
+        redacao: true
     };
 
     var SUBJECT_EMOJI = {

@@ -1,22 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="210" viewBox="0 0 760 210" role="img" aria-labelledby="t">
-<title id="t">Estrutura da narrativa de enigma em quatro etapas</title>
-<rect width="760" height="210" rx="18" fill="#F5F3FF"/>
-<text x="380" y="28" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="15" font-weight="700" fill="#1B2340">O enigma é um quebra-cabeça para o leitor</text>
-<rect x="20" y="52" width="165" height="110" rx="14" fill="#EEF2FF"/>
-<text x="102" y="88" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="13" font-weight="800" fill="#4338CA">1. Mistério</text>
-<text x="102" y="116" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="12" fill="#1B2340">crime ou fato</text>
-<text x="102" y="136" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="12" fill="#667085">inexplicável</text>
-<rect x="205" y="52" width="165" height="110" rx="14" fill="#DBEAFE"/>
-<text x="287" y="88" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="13" font-weight="800" fill="#1D4ED8">2. Investigação</text>
-<text x="287" y="116" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="12" fill="#1B2340">pistas e</text>
-<text x="287" y="136" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="12" fill="#667085">suspeitos</text>
-<rect x="390" y="52" width="165" height="110" rx="14" fill="#FDE68A"/>
-<text x="472" y="88" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="13" font-weight="800" fill="#B45309">3. Clímax</text>
-<text x="472" y="116" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="12" fill="#1B2340">insight ou</text>
-<text x="472" y="136" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="12" fill="#667085">reunião final</text>
-<rect x="575" y="52" width="165" height="110" rx="14" fill="#BBF7D0"/>
-<text x="657" y="88" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="13" font-weight="800" fill="#15803D">4. Desfecho</text>
-<text x="657" y="116" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="12" fill="#1B2340">culpado +</text>
-<text x="657" y="136" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="12" fill="#667085">lógica passo a passo</text>
-<text x="380" y="192" font-family="Poppins,Segoe UI,sans-serif" text-anchor="middle" font-size="12" fill="#667085">Sem magia: a solução precisa caber nas pistas dadas ao leitor.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="250" viewBox="0 0 760 250" role="img" aria-labelledby="t">
+<title id="t">Estrutura da narrativa de enigma em tres etapas</title>
+<rect width="760" height="250" rx="18" fill="#F5F3FF"/>
+<text x="380" y="34" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="15" font-weight="700" fill="#1B2340">Estrutura da narrativa de enigma</text>
+<line x1="380" y1="48" x2="380" y2="68" stroke="#7C3AED" stroke-width="2"/>
+<line x1="130" y1="68" x2="630" y2="68" stroke="#7C3AED" stroke-width="2"/>
+<line x1="130" y1="68" x2="130" y2="84" stroke="#7C3AED" stroke-width="2"/>
+<line x1="380" y1="68" x2="380" y2="84" stroke="#7C3AED" stroke-width="2"/>
+<line x1="630" y1="68" x2="630" y2="84" stroke="#7C3AED" stroke-width="2"/>
+<polygon points="124,84 136,84 130,94" fill="#7C3AED"/>
+<polygon points="374,84 386,84 380,94" fill="#7C3AED"/>
+<polygon points="624,84 636,84 630,94" fill="#7C3AED"/>
+<rect x="24" y="100" width="212" height="122" rx="14" fill="#FFFFFF"/>
+<text x="130" y="128" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="13" font-weight="700" fill="#6D28D9">1. Apresenta&#231;&#227;o</text>
+<text x="130" y="148" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="13" font-weight="700" fill="#6D28D9">do mist&#233;rio</text>
+<text x="130" y="176" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="12" fill="#1B2340">Cen&#225;rio, personagens</text>
+<text x="130" y="196" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="12" fill="#667085">e o crime ou enigma</text>
+<rect x="274" y="100" width="212" height="122" rx="14" fill="#FFFFFF"/>
+<text x="380" y="128" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="13" font-weight="700" fill="#6D28D9">2. Investiga&#231;&#227;o</text>
+<text x="380" y="148" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="13" font-weight="700" fill="#6D28D9">e pistas</text>
+<text x="380" y="176" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="12" fill="#1B2340">Ind&#237;cios, &#225;libis</text>
+<text x="380" y="196" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="12" fill="#667085">e interrogatorios</text>
+<rect x="524" y="100" width="212" height="122" rx="14" fill="#FFFFFF"/>
+<text x="630" y="128" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="13" font-weight="700" fill="#6D28D9">3. Desfecho</text>
+<text x="630" y="148" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="13" font-weight="700" fill="#6D28D9">e revela&#231;&#227;o</text>
+<text x="630" y="176" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="12" fill="#1B2340">Explica&#231;&#227;o l&#243;gica</text>
+<text x="630" y="196" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="12" fill="#667085">e resolu&#231;&#227;o</text>
 </svg>
