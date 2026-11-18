@@ -22,10 +22,10 @@
         <div class="resumo-hero__card">
             <div class="resumo-hero__content">
                 <p class="resumo-hero__eyebrow"><span class="resumo-hero__emoji">🧲</span> Colégio Galileu · Física</p>
-                <h1 class="resumo-hero__title">Resumo — Ondas e acústica</h1>
-                <p class="resumo-hero__sub">O que a onda transporta, como se classifica, equação v = λ · f, som nos meios e o caminho da audição — com esquemas no lugar de exercícios em branco.</p>
+                <h1 class="resumo-hero__title">Física: História da Mecânica, Cinemática e Dinâmica (Forças)</h1>
+                <p class="resumo-hero__sub">De Aristóteles a Newton, conceitos iniciais da cinemática e a dinâmica de força, vetores e peso.</p>
                 <div class="resumo-hero__meta">
-                    <span class="resumo-meta-chip"><strong>Tema:</strong> Ondas e acústica</span>
+                    <span class="resumo-meta-chip"><strong>Tema:</strong> Mecânica, cinemática e dinâmica</span>
                     <span class="resumo-meta-chip"><strong>Trimestre:</strong> 3º Trimestre</span>
                     <span class="resumo-meta-chip"><strong>Matéria:</strong> Física</span>
                 </div>
@@ -37,196 +37,196 @@
         <nav class="resumo-nav" aria-label="Nesta página">
             <p class="resumo-nav__label">Nesta página</p>
             <ul class="resumo-nav__list">
-                <li><a href="#ondas">O que é onda</a></li>
-                <li><a href="#classificacao">Classificação</a></li>
-                <li><a href="#parametros">Parâmetros</a></li>
-                <li><a href="#equacao">Equação</a></li>
-                <li><a href="#som">Som e velocidade</a></li>
-                <li><a href="#audicao">Audição</a></li>
+                <li><a href="#historia">De Aristóteles a Newton</a></li>
+                <li><a href="#cinematica">Cinemática</a></li>
+                <li><a href="#dinamica">Dinâmica</a></li>
+                <li><a href="#revisao">Revisão</a></li>
                 <li><a href="#quiz">Quiz</a></li>
             </ul>
         </nav>
 
         <div class="resumo-content">
-            <article class="resumo-section" id="ondas">
+            <article class="resumo-section" id="historia">
                 <header class="resumo-section__head">
-                    <div class="resumo-section__icon" aria-hidden="true">🌊</div>
+                    <div class="resumo-section__icon" aria-hidden="true">1</div>
                     <div>
-                        <span class="resumo-section__tag">Ideia-chave</span>
-                        <h2 class="resumo-section__title">Ondas: o que se propaga</h2>
-                    </div>
-                </header>
-                <div class="resumo-section__body">
-                    <p>Uma <mark>onda</mark> é uma perturbação periódica que se propaga no espaço ou num meio material. O princípio que não pode falhar na prova: a onda <strong>transporta energia fornecida por uma fonte, sem transportar matéria</strong>.</p>
-
-                    <figure class="resumo-figure resumo-figure--wide">
-                        <img src="../img/fis-corda.svg" alt="Corda naval: o pulso vai até a parede, mas o ponto marcado só sobe e desce" width="760" height="240" loading="lazy">
-                        <figcaption>A atleta mexe as mãos na vertical. O pulso corre na horizontal. A corda não muda de lugar até a parede.</figcaption>
-                    </figure>
-
-                    <p>Na corda naval (<em>battle rope</em>), o movimento das mãos cria um pulso que segue até o ponto fixo. Um ponto pintado na corda só sobe e desce: a matéria oscila; quem viaja é a energia. Quando o movimento se repete em ritmo constante, os pulsos formam uma onda.</p>
-                </div>
-            </article>
-
-            <article class="resumo-section" id="classificacao">
-                <header class="resumo-section__head">
-                    <div class="resumo-section__icon" aria-hidden="true">🗂️</div>
-                    <div>
-                        <span class="resumo-section__tag">Dois eixos</span>
-                        <h2 class="resumo-section__title">Classificação das ondas</h2>
-                    </div>
-                </header>
-                <div class="resumo-section__body">
-                    <p>Os dois critérios são independentes. Uma mesma onda ganha um rótulo de <em>natureza</em> e outro de <em>vibração</em>.</p>
-
-                    <figure class="resumo-figure resumo-figure--wide">
-                        <img src="../img/fis-classificacao.svg" alt="Mecânicas versus eletromagnéticas; transversais versus longitudinais" width="760" height="280" loading="lazy">
-                        <figcaption>Som = mecânico + longitudinal. Luz = eletromagnética + transversal.</figcaption>
-                    </figure>
-
-                    <h3>Quanto à natureza</h3>
-                    <div class="rule-item">
-                        <p class="rule-item__title">Mecânicas</p>
-                        <p class="rule-item__desc">Precisam de meio material (sólido, líquido ou gás). <strong>Não se propagam no vácuo.</strong> Exemplos: som, cordas, lagos, ondas sísmicas.</p>
-                    </div>
-                    <div class="rule-item">
-                        <p class="rule-item__title">Eletromagnéticas</p>
-                        <p class="rule-item__desc">Perturbação de campos elétrico e magnético. Não precisam de meio e <strong>vão no vácuo</strong>. Exemplos: luz visível, raios X, rádio, micro-ondas, infravermelho e ultravioleta.</p>
-                    </div>
-
-                    <h3>Quanto à direção da vibração</h3>
-                    <div class="rule-item">
-                        <p class="rule-item__title">Transversais</p>
-                        <p class="rule-item__desc">A vibração do meio é <mark>perpendicular</mark> (⊥) à propagação. Exemplos: corda, luz.</p>
-                    </div>
-                    <div class="rule-item">
-                        <p class="rule-item__title">Longitudinais</p>
-                        <p class="rule-item__desc">A vibração é <mark>paralela</mark> (∥) à propagação, em zonas de compressão e rarefação. Exemplos: som, mola comprimida, ondas P sísmicas.</p>
-                    </div>
-
-                    <figure class="resumo-figure resumo-figure--wide">
-                        <img src="../img/fis-longitudinal.svg" alt="Moléculas do ar mais juntas na compressão e mais afastadas na rarefação" width="760" height="220" loading="lazy">
-                        <figcaption>No som, ninguém “viaja” com o grito: as moléculas só se aproximam e se afastam no lugar.</figcaption>
-                    </figure>
-                </div>
-            </article>
-
-            <article class="resumo-section" id="parametros">
-                <header class="resumo-section__head">
-                    <div class="resumo-section__icon" aria-hidden="true">📏</div>
-                    <div>
-                        <span class="resumo-section__tag">Medidas</span>
-                        <h2 class="resumo-section__title">Características e parâmetros</h2>
+                        <span class="resumo-section__tag">História</span>
+                        <h2 class="resumo-section__title">De Aristóteles a Newton (A Evolução do Estudo do Movimento)</h2>
                     </div>
                 </header>
                 <div class="resumo-section__body">
                     <figure class="resumo-figure resumo-figure--wide">
-                        <img src="../img/fis-parametros.svg" alt="Onda senoidal com crista, vale, amplitude A e comprimento de onda lambda" width="760" height="250" loading="lazy">
-                        <figcaption>λ é a distância entre dois pontos iguais consecutivos — crista a crista ou vale a vale.</figcaption>
+                        <img src="../img/fis-evolucao.svg" alt="Aristóteles, Galileu e Newton: da observação sem experimentos às três leis do movimento" width="760" height="250" loading="lazy">
                     </figure>
+
+                    <h3>Teoria Aristotélica</h3>
                     <ul>
-                        <li><strong>Crista:</strong> ponto mais alto da onda transversal.</li>
-                        <li><strong>Vale:</strong> ponto mais baixo.</li>
-                        <li><strong>Amplitude (A):</strong> altura a partir do equilíbrio, em metros. Liga-se à energia da oscilação.</li>
-                        <li><strong>Comprimento de onda (λ):</strong> distância horizontal entre dois pontos idênticos consecutivos, em metros.</li>
-                        <li><strong>Período (T):</strong> tempo de <strong>1 ciclo</strong> completo, em segundos.</li>
-                        <li><strong>Frequência (f):</strong> número de ciclos por segundo, em hertz (Hz = 1/s).</li>
-                    </ul>
-                    <p class="resumo-formula">f = 1 / T &nbsp;&nbsp;·&nbsp;&nbsp; f = n / Δt</p>
-                    <p>Se 50 ciclos cabem em 1 segundo, f = 50 Hz e T = 0,02 s. Frequência alta = período curto.</p>
-                </div>
-            </article>
-
-            <article class="resumo-section" id="equacao">
-                <header class="resumo-section__head">
-                    <div class="resumo-section__icon" aria-hidden="true">📐</div>
-                    <div>
-                        <span class="resumo-section__tag">Fórmula</span>
-                        <h2 class="resumo-section__title">Equação fundamental</h2>
-                    </div>
-                </header>
-                <div class="resumo-section__body">
-                    <p>Velocidade é deslocamento sobre tempo: v = ΔS / Δt. Num período, a onda avança exatamente um comprimento de onda. Por isso ΔS = λ e Δt = T. Como f = 1/T:</p>
-                    <p class="resumo-formula">v = λ · f</p>
-                    <figure class="resumo-figure resumo-figure--wide">
-                        <img src="../img/fis-equacao.svg" alt="v em m/s, lambda em metros e f em hertz" width="760" height="200" loading="lazy">
-                        <figcaption>Exemplo da prova: λ = 2 m e f = 50 Hz → v = 100 m/s.</figcaption>
-                    </figure>
-                    <p>v em m/s, λ em m, f em Hz. Se a frequência sobe e o meio não muda a velocidade, o comprimento de onda encolhe.</p>
-                </div>
-            </article>
-
-            <article class="resumo-section" id="som">
-                <header class="resumo-section__head">
-                    <div class="resumo-section__icon" aria-hidden="true">🔊</div>
-                    <div>
-                        <span class="resumo-section__tag">Acústica</span>
-                        <h2 class="resumo-section__title">Onda sonora e velocidade</h2>
-                    </div>
-                </header>
-                <div class="resumo-section__body">
-                    <p>O som é onda <mark>mecânica e longitudinal</mark> de variação de pressão no ar:</p>
-                    <ul>
-                        <li><strong>Compressão:</strong> moléculas mais juntas, pressão local maior.</li>
-                        <li><strong>Rarefação:</strong> moléculas se afastam, pressão menor.</li>
+                        <li><strong>Visão de Mundo:</strong> O mundo terrestre seria formado por quatro elementos (terra, água, ar e fogo) e o mundo celeste pelo éter, onde os astros se moviam em círculos perfeitos.</li>
+                        <li><strong>Conceito de Movimento:</strong> Acreditava que os corpos só continuavam em movimento enquanto uma força estivesse atuando continuamente sobre eles (ex.: um carro de boi para se o boi parar). Distinguia movimentos naturais (queda de objetos buscando o “lugar natural”) e forçados.</li>
                     </ul>
 
-                    <h3>O que muda a velocidade do som</h3>
-                    <div class="rule-item">
-                        <p class="rule-item__title">1. Temperatura</p>
-                        <p class="rule-item__desc">Ar mais quente: moléculas com mais energia cinética, mais colisões, <strong>som mais rápido</strong>.</p>
-                    </div>
-                    <div class="rule-item">
-                        <p class="rule-item__title">2. Estado físico</p>
-                        <p class="rule-item__desc">Quanto mais organizado e rígido o meio, melhor a transmissão da vibração.</p>
-                    </div>
-                    <p class="resumo-formula">v<sub>sólidos</sub> &gt; v<sub>líquidos</sub> &gt; v<sub>gases</sub></p>
-                    <div class="rule-item">
-                        <p class="rule-item__title">3. Ausência de meio</p>
-                        <p class="rule-item__desc">Sem matéria, não há o que vibrar. <strong>O som não se propaga no vácuo</strong> — por isso o espaço sideral é silencioso.</p>
-                    </div>
+                    <h3>Os Experimentos de Galileu Galilei</h3>
+                    <ul>
+                        <li><strong>Planos Inclinados:</strong> Observou que, ao diminuir a inclinação de uma rampa, uma esfera demorava mais para parar. Concluiu que, na ausência de atrito e resistência do ar, um corpo manteria o seu movimento indefinidamente — o embrião do conceito de <mark>inércia</mark>.</li>
+                        <li><strong>Queda dos Corpos:</strong> Demonstrou que, no vácuo (sem resistência do ar), todos os corpos caem com a mesma aceleração, independentemente de suas massas (uma pedra e uma pena atingem o solo juntas).</li>
+                    </ul>
 
-                    <figure class="resumo-figure resumo-figure--wide">
-                        <img src="../img/fis-meios.svg" alt="Som mais rápido no sólido, intermediário no líquido, lento no gás e nulo no vácuo" width="760" height="220" loading="lazy">
-                        <figcaption>A luz atravessa o vácuo; o som, não. São naturezas diferentes.</figcaption>
-                    </figure>
+                    <h3>As Três Leis de Newton</h3>
+                    <ul>
+                        <li><strong>1ª Lei (Lei da Inércia):</strong> Todo corpo permanece em repouso ou em movimento retilíneo uniforme (velocidade constante), a menos que uma força resultante atue sobre ele. <em>(Ex.: O tranco sentido para frente quando um ônibus freia bruscamente)</em>.</li>
+                        <li><strong>2ª Lei (Princípio Fundamental da Dinâmica):</strong> A força resultante (F<sub>R</sub>) aplicada a um corpo é diretamente proporcional ao produto de sua massa (m) pela aceleração (a) adquirida:</li>
+                    </ul>
+                    <p class="resumo-formula">F<sub>R</sub> = m · a</p>
+                    <ul>
+                        <li><strong>3ª Lei (Princípio da Ação e Reação):</strong> Para toda força de ação, existe uma reação de mesma intensidade e direção, mas em sentido contrário. <em>(Ex.: Os gases expelidos para baixo impulsionam o foguete para cima)</em>.</li>
+                    </ul>
                 </div>
             </article>
 
-            <article class="resumo-section" id="audicao">
+            <article class="resumo-section" id="cinematica">
                 <header class="resumo-section__head">
-                    <div class="resumo-section__icon" aria-hidden="true">👂</div>
+                    <div class="resumo-section__icon" aria-hidden="true">2</div>
                     <div>
-                        <span class="resumo-section__tag">Corpo</span>
-                        <h2 class="resumo-section__title">Audição e espectro sonoro</h2>
+                        <span class="resumo-section__tag">Cinemática</span>
+                        <h2 class="resumo-section__title">Conceitos Iniciais da Mecânica (Cinemática)</h2>
                     </div>
                 </header>
                 <div class="resumo-section__body">
-                    <p>A audição transforma vibração mecânica em impulso elétrico. Sete etapas encadeadas:</p>
-                    <figure class="resumo-figure resumo-figure--wide">
-                        <img src="../img/fis-audicao.svg" alt="Sete etapas: pavilhão, canal, tímpano, ossículos, cóclea, nervo e cérebro" width="760" height="250" loading="lazy">
-                        <figcaption>Martelo, bigorna e estribo amplificam. A cóclea converte. O cérebro interpreta.</figcaption>
-                    </figure>
-                    <ol>
-                        <li><strong>Captura:</strong> o pavilhão auricular canaliza a onda.</li>
-                        <li><strong>Condução:</strong> a onda segue pelo canal auditivo até o tímpano.</li>
-                        <li><strong>Vibração do tímpano:</strong> a membrana acompanha as variações de pressão.</li>
-                        <li><strong>Amplificação:</strong> martelo, bigorna e estribo (ouvido médio) transmitem e reforçam a vibração.</li>
-                        <li><strong>Cóclea:</strong> o líquido do ouvido interno mexe as células ciliadas, que viram a energia mecânica em sinal elétrico.</li>
-                        <li><strong>Nervo auditivo:</strong> leva o impulso ao córtex.</li>
-                        <li><strong>Interpretação:</strong> o cérebro reconhece fala, música ou ruído.</li>
-                    </ol>
-
-                    <h3>Espectro sonoro</h3>
-                    <p>A orelha humana adulta ouve só a <mark>faixa audível</mark>, de 20 Hz a 20 000 Hz.</p>
-                    <figure class="resumo-figure resumo-figure--wide">
-                        <img src="../img/fis-espectro.svg" alt="Espectro: infrassom abaixo de 20 Hz, faixa audível até 20 mil Hz e ultrassom acima" width="760" height="200" loading="lazy">
-                        <figcaption>Com a idade, os agudos (perto de 20 kHz) costumam ser os primeiros a sumir.</figcaption>
-                    </figure>
+                    <h3>Referencial, Repouso e Movimento</h3>
                     <ul>
-                        <li><strong>Infrassom:</strong> abaixo de 20 Hz.</li>
-                        <li><strong>Faixa audível:</strong> 20 Hz a 20 000 Hz.</li>
-                        <li><strong>Ultrassom:</strong> acima de 20 000 Hz — cães, gatos, morcegos e golfinhos (estes usam para ecolocalização).</li>
+                        <li><strong>Referencial:</strong> Ponto ou sistema tomado como base para analisar a posição de um corpo.</li>
+                        <li><strong>Relatividade do Movimento:</strong> Um corpo está em <mark>movimento</mark> se sua posição muda ao longo do tempo em relação ao referencial adotado; caso contrário, está em <mark>repouso</mark>. <em>(Ex.: Um passageiro sentado está em repouso em relação ao motorista do carro, mas em movimento em relação a uma pessoa na calçada)</em>.</li>
+                        <li><strong>Trajetória:</strong> Caminho descrito pelas posições ocupadas por um móvel; também depende do referencial (ex.: uma carga solta de um avião cai em linha reta para o piloto, mas descreve uma parábola para quem observa do solo).</li>
+                    </ul>
+
+                    <h3>Posição (S) e Deslocamento (ΔS)</h3>
+                    <ul>
+                        <li><strong>Posição (S):</strong> Localização de um corpo em relação à origem da trajetória.</li>
+                        <li><strong>Deslocamento (ΔS):</strong> Variação entre a posição final (S) e a posição inicial (S<sub>0</sub>):</li>
+                    </ul>
+                    <p class="resumo-formula">ΔS = S − S<sub>0</sub></p>
+
+                    <h3>Velocidade Média (v<sub>m</sub>) e Conversão de Unidades</h3>
+                    <p>A velocidade média relaciona o deslocamento realizado pelo intervalo de tempo (Δt = t − t<sub>0</sub>) gasto:</p>
+                    <p class="resumo-formula">v<sub>m</sub> = ΔS / Δt</p>
+                    <ul>
+                        <li><strong>Unidade no SI:</strong> Metro por segundo (m/s).</li>
+                        <li><strong>Conversão:</strong> Para converter km/h para m/s, divide-se por <strong>3,6</strong>; para converter m/s para km/h, multiplica-se por <strong>3,6</strong>.</li>
+                    </ul>
+                    <figure class="resumo-figure resumo-figure--wide">
+                        <img src="../img/fis-conversao.svg" alt="De km/h para m/s divide por 3,6; de m/s para km/h multiplica por 3,6" width="760" height="180" loading="lazy">
+                    </figure>
+
+                    <h3>Classificação dos Movimentos</h3>
+                    <ul>
+                        <li><strong>Quanto ao valor da velocidade:</strong>
+                            <ul>
+                                <li><em>Movimento Uniforme (MU):</em> Velocidade constante (v = constante).</li>
+                                <li><em>Movimento Variado (MV):</em> Velocidade sofre variação ao longo do tempo (existe aceleração).</li>
+                            </ul>
+                        </li>
+                        <li><strong>Quanto ao sentido da trajetória:</strong>
+                            <ul>
+                                <li><em>Progressivo:</em> O móvel desloca-se a favor da orientação positiva da trajetória (v &gt; 0).</li>
+                                <li><em>Retrógrado:</em> O móvel desloca-se contra a orientação positiva da trajetória (v &lt; 0).</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="resumo-section" id="dinamica">
+                <header class="resumo-section__head">
+                    <div class="resumo-section__icon" aria-hidden="true">3</div>
+                    <div>
+                        <span class="resumo-section__tag">Dinâmica</span>
+                        <h2 class="resumo-section__title">Dinâmica: Força, Vetores e Peso</h2>
+                    </div>
+                </header>
+                <div class="resumo-section__body">
+                    <h3>Conceito e Medida de Força</h3>
+                    <ul>
+                        <li><strong>Força:</strong> Agente físico capaz de alterar o estado de repouso ou movimento de um corpo (mudando sua velocidade ou trajetória) ou de provocar-lhe deformação.</li>
+                        <li><strong>Unidade no SI:</strong> Newton (N). Também se utiliza o quilograma-força (1 kgf ≈ 10 N).</li>
+                        <li><strong>Instrumento de Medida:</strong> Dinamômetro de mola.</li>
+                    </ul>
+
+                    <h3>Grandezas Escalares vs. Vetoriais</h3>
+                    <ul>
+                        <li><strong>Escalares:</strong> Definidas apenas por valor numérico (módulo) e unidade de medida. <em>(Ex.: massa, tempo, comprimento)</em>.</li>
+                        <li><strong>Vetoriais:</strong> Exigem módulo, direção (horizontal, vertical, diagonal) e sentido (direita, esquerda, cima, baixo). Representadas por setas chamadas <mark>vetores</mark>. <em>(Ex.: velocidade, aceleração, força)</em>.</li>
+                    </ul>
+
+                    <h3>Cálculo da Força Resultante (F<sub>R</sub>)</h3>
+                    <ul>
+                        <li><strong>Mesma direção e mesmo sentido:</strong> Somam-se os módulos:</li>
+                    </ul>
+                    <p class="resumo-formula">|F<sub>R</sub>| = |F<sub>1</sub>| + |F<sub>2</sub>|</p>
+                    <ul>
+                        <li><strong>Mesma direção e sentidos opostos:</strong> Subtraem-se os módulos (prevalece o sentido da maior força):</li>
+                    </ul>
+                    <p class="resumo-formula">|F<sub>R</sub>| = |F<sub>1</sub>| − |F<sub>2</sub>|</p>
+                    <ul>
+                        <li><strong>Direções perpendiculares (90°):</strong> Aplica-se o Teorema de Pitágoras:</li>
+                    </ul>
+                    <p class="resumo-formula">|F<sub>R</sub>|<sup>2</sup> = |F<sub>1</sub>|<sup>2</sup> + |F<sub>2</sub>|<sup>2</sup></p>
+                    <ul>
+                        <li><strong>Equilíbrio:</strong> Ocorre quando a força resultante é nula (F<sub>R</sub> = 0), mantendo o corpo em repouso ou em movimento retilíneo uniforme.</li>
+                    </ul>
+
+                    <h3>Diferença entre Massa e Peso</h3>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Característica</th>
+                                    <th>Massa (m)</th>
+                                    <th>Peso (P)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Definição</strong></td>
+                                    <td>Quantidade de matéria; medida da inércia do corpo.</td>
+                                    <td>Força de atração gravitacional exercida sobre a massa (P = m · g).</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Tipo de Grandeza</strong></td>
+                                    <td>Escalar</td>
+                                    <td>Vetorial (aponta para o centro do astro)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Unidade no SI</strong></td>
+                                    <td>Quilograma (kg)</td>
+                                    <td>Newton (N)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Variação no Espaço</strong></td>
+                                    <td>Constante em qualquer lugar do Universo.</td>
+                                    <td>Varia conforme a aceleração da gravidade local (ex.: menor na Lua).</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </article>
+
+            <article class="resumo-section" id="revisao">
+                <header class="resumo-section__head">
+                    <div class="resumo-section__icon" aria-hidden="true">⚡</div>
+                    <div>
+                        <span class="resumo-section__tag">Fechamento</span>
+                        <h2 class="resumo-section__title">Revisão final</h2>
+                    </div>
+                </header>
+                <div class="resumo-section__body">
+                    <ul>
+                        <li><strong>Aristóteles vs. Galileu/Newton:</strong> Aristóteles acreditava que uma força contínua era necessária para manter o movimento. Galileu e Newton provaram que, sem atrito, um corpo mantém seu movimento por <mark>inércia</mark>.</li>
+                        <li><strong>As 3 Leis de Newton:</strong> 1ª (Inércia), 2ª (F<sub>R</sub> = m · a) e 3ª (Ação e Reação — pares de forças atuam sempre em corpos diferentes, com mesma intensidade e sentidos opostos).</li>
+                        <li><strong>Referencial:</strong> Movimento, repouso e trajetória não são absolutos; dependem sempre do ponto de vista (referencial) adotado.</li>
+                        <li><strong>Conversão de Velocidade:</strong> De km/h para m/s, divide por 3,6. De m/s para km/h, multiplica por 3,6.</li>
+                        <li><strong>Força Resultante:</strong> Mesmo sentido = soma; sentidos opostos = subtração; perpendiculares (90°) = Teorema de Pitágoras. Se F<sub>R</sub> = 0, o corpo está em equilíbrio.</li>
+                        <li><strong>Massa vs. Peso:</strong> Massa (kg) é constante em qualquer planeta; Peso (N) é uma força (P = m · g) que muda de acordo com a gravidade.</li>
                     </ul>
                 </div>
             </article>
@@ -234,26 +234,101 @@
             <section class="resumo-quiz" id="quiz">
                 <div class="resumo-quiz__icon" aria-hidden="true">✅</div>
                 <h2 class="resumo-quiz__title">Quiz de revisão</h2>
-                <p class="resumo-quiz__sub">15 questões. Marque uma alternativa e depois corrija.</p>
+                <p class="resumo-quiz__sub">10 questões. Marque uma alternativa e depois corrija.</p>
                 <div id="quizList">
-                    <article class="quiz-q" data-answer="b"><p class="quiz-q__title">1. A característica fundamental que define uma ONDA é que ela:</p><div class="quiz-q__options"><button class="quiz-q__opt" type="button" data-opt="a">a) Transporta matéria e energia de um ponto a outro.</button><button class="quiz-q__opt" type="button" data-opt="b">b) Transporta energia de uma fonte sem transportar matéria.</button><button class="quiz-q__opt" type="button" data-opt="c">c) Necessita sempre do vácuo para se propagar com velocidade máxima.</button><button class="quiz-q__opt" type="button" data-opt="d">d) Move as partículas do meio na horizontal permanentemente.</button></div></article>
-                    <article class="quiz-q" data-answer="c"><p class="quiz-q__title">2. As ondas de luz visível, raios X e micro-ondas são classificadas quanto à sua natureza como:</p><div class="quiz-q__options"><button class="quiz-q__opt" type="button" data-opt="a">a) Mecânicas.</button><button class="quiz-q__opt" type="button" data-opt="b">b) Longitudinais.</button><button class="quiz-q__opt" type="button" data-opt="c">c) Eletromagnéticas.</button><button class="quiz-q__opt" type="button" data-opt="d">d) Compressionais.</button></div></article>
-                    <article class="quiz-q" data-answer="c"><p class="quiz-q__title">3. Qual das seguintes alternativas apresenta um exemplo de onda MECÂNICA?</p><div class="quiz-q__options"><button class="quiz-q__opt" type="button" data-opt="a">a) Ondas de rádio.</button><button class="quiz-q__opt" type="button" data-opt="b">b) Luz ultravioleta.</button><button class="quiz-q__opt" type="button" data-opt="c">c) Som.</button><button class="quiz-q__opt" type="button" data-opt="d">d) Raios gama.</button></div></article>
-                    <article class="quiz-q" data-answer="b"><p class="quiz-q__title">4. Em uma onda TRANSVERSAL, a direção de vibração do meio em relação à direção de propagação da onda é:</p><div class="quiz-q__options"><button class="quiz-q__opt" type="button" data-opt="a">a) Paralela.</button><button class="quiz-q__opt" type="button" data-opt="b">b) Perpendicular (90°).</button><button class="quiz-q__opt" type="button" data-opt="c">c) Oposta.</button><button class="quiz-q__opt" type="button" data-opt="d">d) Nula.</button></div></article>
-                    <article class="quiz-q" data-answer="c"><p class="quiz-q__title">5. A distância entre duas cristas consecutivas de uma onda transversal representa o seu:</p><div class="quiz-q__options"><button class="quiz-q__opt" type="button" data-opt="a">a) Período (T).</button><button class="quiz-q__opt" type="button" data-opt="b">b) Amplitude (A).</button><button class="quiz-q__opt" type="button" data-opt="c">c) Comprimento de onda (λ).</button><button class="quiz-q__opt" type="button" data-opt="d">d) Fator de frequência (f).</button></div></article>
-                    <article class="quiz-q" data-answer="c"><p class="quiz-q__title">6. Uma onda possui frequência de 50 Hz e comprimento de onda igual a 2 m. A sua velocidade de propagação é de:</p><div class="quiz-q__options"><button class="quiz-q__opt" type="button" data-opt="a">a) 25 m/s</button><button class="quiz-q__opt" type="button" data-opt="b">b) 48 m/s</button><button class="quiz-q__opt" type="button" data-opt="c">c) 100 m/s</button><button class="quiz-q__opt" type="button" data-opt="d">d) 200 m/s</button></div></article>
-                    <article class="quiz-q" data-answer="c"><p class="quiz-q__title">7. A unidade de medida da FREQUÊNCIA no Sistema Internacional de Unidades (SI) é o:</p><div class="quiz-q__options"><button class="quiz-q__opt" type="button" data-opt="a">a) Metro (m).</button><button class="quiz-q__opt" type="button" data-opt="b">b) Segundo (s).</button><button class="quiz-q__opt" type="button" data-opt="c">c) Hertz (Hz).</button><button class="quiz-q__opt" type="button" data-opt="d">d) Joule (J).</button></div></article>
-                    <article class="quiz-q" data-answer="b"><p class="quiz-q__title">8. As ondas sonoras são classificadas como:</p><div class="quiz-q__options"><button class="quiz-q__opt" type="button" data-opt="a">a) Eletromagnéticas e transversais.</button><button class="quiz-q__opt" type="button" data-opt="b">b) Mecânicas e longitudinais.</button><button class="quiz-q__opt" type="button" data-opt="c">c) Mecânicas e transversais.</button><button class="quiz-q__opt" type="button" data-opt="d">d) Eletromagnéticas e longitudinais.</button></div></article>
-                    <article class="quiz-q" data-answer="b"><p class="quiz-q__title">9. Sobre a velocidade do som nos diferentes estados físicos da matéria, é correto afirmar que, em geral:</p><div class="quiz-q__options"><button class="quiz-q__opt" type="button" data-opt="a">a) v<sub>gases</sub> &gt; v<sub>líquidos</sub> &gt; v<sub>sólidos</sub></button><button class="quiz-q__opt" type="button" data-opt="b">b) v<sub>sólidos</sub> &gt; v<sub>líquidos</sub> &gt; v<sub>gases</sub></button><button class="quiz-q__opt" type="button" data-opt="c">c) O som se propaga mais rápido no vácuo do que nos sólidos.</button><button class="quiz-q__opt" type="button" data-opt="d">d) A velocidade é idêntica em qualquer meio material.</button></div></article>
-                    <article class="quiz-q" data-answer="c"><p class="quiz-q__title">10. Aumentando a temperatura do ar em um ambiente, a velocidade do som nesse gás:</p><div class="quiz-q__options"><button class="quiz-q__opt" type="button" data-opt="a">a) Diminui, pois as moléculas desaceleram.</button><button class="quiz-q__opt" type="button" data-opt="b">b) Permanece inalterada, pois depende apenas da frequência.</button><button class="quiz-q__opt" type="button" data-opt="c">c) Aumenta, pois eleva a frequência de colisão entre as moléculas.</button><button class="quiz-q__opt" type="button" data-opt="d">d) Cai a zero instantaneamente.</button></div></article>
-                    <article class="quiz-q" data-answer="b"><p class="quiz-q__title">11. A faixa de frequência audível para o ser humano adulto encontra-se entre:</p><div class="quiz-q__options"><button class="quiz-q__opt" type="button" data-opt="a">a) 0 Hz e 10 Hz.</button><button class="quiz-q__opt" type="button" data-opt="b">b) 20 Hz e 20.000 Hz.</button><button class="quiz-q__opt" type="button" data-opt="c">c) 100 Hz e 100.000 Hz.</button><button class="quiz-q__opt" type="button" data-opt="d">d) Acima de 50.000 Hz.</button></div></article>
-                    <article class="quiz-q" data-answer="c"><p class="quiz-q__title">12. Ondas sonoras com frequências SUPERIORES a 20.000 Hz são denominadas:</p><div class="quiz-q__options"><button class="quiz-q__opt" type="button" data-opt="a">a) Infrassons.</button><button class="quiz-q__opt" type="button" data-opt="b">b) Megassons.</button><button class="quiz-q__opt" type="button" data-opt="c">c) Ultrassons.</button><button class="quiz-q__opt" type="button" data-opt="d">d) Ondas de rádio.</button></div></article>
-                    <article class="quiz-q" data-answer="b"><p class="quiz-q__title">13. A estrutura do ouvido médio formada por três pequenos ossículos encarregados de amplificar as vibrações do tímpano inclui:</p><div class="quiz-q__options"><button class="quiz-q__opt" type="button" data-opt="a">a) Cóclea, nervo auditivo e pavilhão.</button><button class="quiz-q__opt" type="button" data-opt="b">b) Martelo, bigorna e estribo.</button><button class="quiz-q__opt" type="button" data-opt="c">c) Córtex auditivo, tímpano e canais semicirculares.</button><button class="quiz-q__opt" type="button" data-opt="d">d) Células ciliadas, janela oval e papila.</button></div></article>
-                    <article class="quiz-q" data-answer="c"><p class="quiz-q__title">14. A estrutura espiralada do ouvido interno cheia de líquido onde as células ciliadas convertem vibrações mecânicas em impulsos elétricos é o(a):</p><div class="quiz-q__options"><button class="quiz-q__opt" type="button" data-opt="a">a) Tímpano.</button><button class="quiz-q__opt" type="button" data-opt="b">b) Pavilhão auricular.</button><button class="quiz-q__opt" type="button" data-opt="c">c) Cóclea.</button><button class="quiz-q__opt" type="button" data-opt="d">d) Canal auditivo externo.</button></div></article>
-                    <article class="quiz-q" data-answer="b"><p class="quiz-q__title">15. O motivo pelo qual o som NÃO se propaga no espaço sideral (vácuo) é porque o som:</p><div class="quiz-q__options"><button class="quiz-q__opt" type="button" data-opt="a">a) É uma onda magnética de alta frequência.</button><button class="quiz-q__opt" type="button" data-opt="b">b) Necessita de um meio material para que a vibração mecânica das moléculas ocorra.</button><button class="quiz-q__opt" type="button" data-opt="c">c) É uma onda transversal que viaja apenas em linha reta.</button><button class="quiz-q__opt" type="button" data-opt="d">d) Sofre refração completa pela luz do Sol.</button></div></article>
+                    <article class="quiz-q" data-answer="b">
+                        <p class="quiz-q__title">1. Segundo a concepção de movimento defendida por Aristóteles na Antiguidade, um objeto em movimento sobre uma superfície horizontal parava quando deixava de ser empurrado porque:</p>
+                        <div class="quiz-q__options">
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) A força de atrito impedia o deslocamento indefinido do objeto.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) Os corpos só permaneciam em movimento enquanto uma força externa estivesse atuando continuamente sobre eles.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) A inércia do corpo anulava a aceleração da gravidade terrestre.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) O mundo terrestre era composto exclusivamente pelo éter imutável.</button>
+                        </div>
+                    </article>
+                    <article class="quiz-q" data-answer="b">
+                        <p class="quiz-q__title">2. A partir dos seus experimentos com planos inclinados, Galileu Galilei concluiu que, se não houvesse resistência do ar ou atrito, uma esfera lançada sobre uma superfície horizontal plana:</p>
+                        <div class="quiz-q__options">
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) Pararia imediatamente após perder o contato com a mão que a lançou.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) Continuaria em movimento retilíneo e com velocidade constante indefinidamente.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) Aceleraria continuamente até atingir a velocidade da luz.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) Retornaria sozinha ao ponto de partida buscando o seu “lugar natural”.</button>
+                        </div>
+                    </article>
+                    <article class="quiz-q" data-answer="a">
+                        <p class="quiz-q__title">3. Quando um ônibus freia bruscamente, os passageiros em pé tendem a ser projetados para a frente. Esse fenômeno cotidiano é explicado diretamente pela:</p>
+                        <div class="quiz-q__options">
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) Primeira Lei de Newton (Lei da Inércia).</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) Segunda Lei de Newton (Princípio Fundamental da Dinâmica).</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) Terceira Lei de Newton (Princípio da Ação e Reação).</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) Teoria dos quatro elementos de Aristóteles.</button>
+                        </div>
+                    </article>
+                    <article class="quiz-q" data-answer="b">
+                        <p class="quiz-q__title">4. Um passageiro está sentado dentro de um trem que viaja a 80 km/h em relação aos trilhos. Considerando os conceitos de referencial, repouso e movimento, é correto afirmar que o passageiro está:</p>
+                        <div class="quiz-q__options">
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) Em movimento em relação ao banco onde está sentado e em repouso em relação aos trilhos.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) Em repouso em relação ao motorista do trem e em movimento em relação a uma árvore fora da ferrovia.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) Em repouso absoluto em relação a qualquer referencial do Universo.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) Em movimento em relação aos outros passageiros sentados ao seu lado.</button>
+                        </div>
+                    </article>
+                    <article class="quiz-q" data-answer="c">
+                        <p class="quiz-q__title">5. Um automóvel percorre uma rodovia a uma velocidade constante de 90 km/h. No Sistema Internacional de Unidades (SI), essa velocidade corresponde a:</p>
+                        <div class="quiz-q__options">
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) 15 m/s</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) 20 m/s</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) 25 m/s</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) 324 m/s</button>
+                        </div>
+                    </article>
+                    <article class="quiz-q" data-answer="b">
+                        <p class="quiz-q__title">6. Duas forças perpendiculares entre si, de módulos F₁ = 6 N e F₂ = 8 N, atuam simultaneamente sobre um bloco apoiado em uma superfície sem atrito. O módulo da força resultante (F<sub>R</sub>) que age sobre esse bloco é:</p>
+                        <div class="quiz-q__options">
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) 2 N</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) 10 N</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) 14 N</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) 48 N</button>
+                        </div>
+                    </article>
+                    <article class="quiz-q" data-answer="c">
+                        <p class="quiz-q__title">7. Um astronauta possui massa igual a 70 kg na superfície da Terra (onde g ≈ 10 m/s²). Ao viajar para a Lua, onde a gravidade é aproximadamente 1,6 m/s², sua massa e seu peso serão, respectivamente:</p>
+                        <div class="quiz-q__options">
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) 70 kg e 700 N</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) 11,2 kg e 112 N</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) 70 kg e 112 N</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) 700 N e 70 kg</button>
+                        </div>
+                    </article>
+                    <article class="quiz-q" data-answer="b">
+                        <p class="quiz-q__title">8. Qual das alternativas a seguir apresenta APENAS grandezas físicas vetoriais (que necessitam de módulo, direção e sentido para serem definidas)?</p>
+                        <div class="quiz-q__options">
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) Massa, tempo e temperatura.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) Velocidade, aceleração e força.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) Comprimento, massa e força.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) Tempo, velocidade e aceleração.</button>
+                        </div>
+                    </article>
+                    <article class="quiz-q" data-answer="b">
+                        <p class="quiz-q__title">9. O funcionamento de um foguete espacial, que expele gases em alta velocidade para trás para ser impulsionado para a frente, ilustra perfeitamente a:</p>
+                        <div class="quiz-q__options">
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) Primeira Lei de Newton.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) Terceira Lei de Newton (Ação e Reação).</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) Relatividade do repouso.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) Conservação da massa em queda livre.</button>
+                        </div>
+                    </article>
+                    <article class="quiz-q" data-answer="b">
+                        <p class="quiz-q__title">10. Quando a força resultante que atua sobre um corpo é igual a zero (F<sub>R</sub> = 0), podemos afirmar com certeza que esse corpo:</p>
+                        <div class="quiz-q__options">
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) Está obrigatoriamente parado em relação a qualquer referencial.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) Encontra-se em equilíbrio, podendo estar em repouso ou em movimento retilíneo uniforme.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) Possui aceleração constante diferente de zero.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) Está sofrendo uma deformação elástica permanente.</button>
+                        </div>
+                    </article>
                 </div>
                 <div class="quiz-result" id="quizResult" hidden>
-                    <p>Você acertou <strong id="quizScoreNum">0</strong> de <strong id="quizTotalNum">15</strong> questões.</p>
+                    <p>Você acertou <strong id="quizScoreNum">0</strong> de <strong id="quizTotalNum">10</strong> questões.</p>
                 </div>
                 <div class="quiz-actions">
                     <button class="resumo-btn" id="quizCheckBtn" type="button">Corrigir respostas</button>

@@ -343,7 +343,8 @@
         filosofia: true,
         historia: true,
         biologia: true,
-        redacao: true
+        redacao: true,
+        fisica: true
     };
 
     var SUBJECT_EMOJI = {

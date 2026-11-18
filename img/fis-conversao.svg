@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="180" viewBox="0 0 760 180" role="img" aria-labelledby="t">
+<title id="t">Conversao entre quilometro por hora e metro por segundo</title>
+<rect width="760" height="180" rx="18" fill="#F1EEFF"/>
+<text x="380" y="32" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="15" font-weight="700" fill="#1B2340">Convers&#227;o de velocidade</text>
+<rect x="70" y="62" width="160" height="72" rx="14" fill="#FFFFFF"/>
+<text x="150" y="104" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="20" font-weight="700" fill="#7C3AED">km/h</text>
+<rect x="530" y="62" width="160" height="72" rx="14" fill="#FFFFFF"/>
+<text x="610" y="104" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="20" font-weight="700" fill="#7C3AED">m/s</text>
+<line x1="250" y1="82" x2="500" y2="82" stroke="#7C3AED" stroke-width="2"/>
+<polygon points="500,76 500,88 512,82" fill="#7C3AED"/>
+<text x="380" y="72" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="14" font-weight="700" fill="#1B2340">&#247; 3,6</text>
+<line x1="512" y1="116" x2="262" y2="116" stroke="#7C3AED" stroke-width="2"/>
+<polygon points="262,110 262,122 250,116" fill="#7C3AED"/>
+<text x="380" y="140" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="14" font-weight="700" fill="#1B2340">&#215; 3,6</text>
+</svg>
