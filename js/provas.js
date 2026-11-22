@@ -346,7 +346,8 @@
         redacao: true,
         fisica: true,
         matematica: true,
-        quimica: true
+        quimica: true,
+        literatura: true
     };
 
     var SUBJECT_EMOJI = {
