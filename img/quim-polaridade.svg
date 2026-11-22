@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="250" viewBox="0 0 760 250" role="img" aria-labelledby="t">
+<title id="t">Molecula apolar e molecula polar</title>
+<rect width="760" height="250" rx="18" fill="#ECFEFF"/>
+<text x="380" y="32" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="15" font-weight="700" fill="#1B2340">Determina&#231;&#227;o da polaridade</text>
+<line x1="380" y1="46" x2="380" y2="62" stroke="#0891B2" stroke-width="2"/>
+<line x1="190" y1="62" x2="570" y2="62" stroke="#0891B2" stroke-width="2"/>
+<line x1="190" y1="62" x2="190" y2="78" stroke="#0891B2" stroke-width="2"/>
+<line x1="570" y1="62" x2="570" y2="78" stroke="#0891B2" stroke-width="2"/>
+<polygon points="184,78 196,78 190,88" fill="#0891B2"/>
+<polygon points="564,78 576,78 570,88" fill="#0891B2"/>
+<rect x="28" y="96" width="324" height="130" rx="14" fill="#FFFFFF"/>
+<text x="190" y="126" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="14" font-weight="700" fill="#0891B2">MOL&#201;CULA APOLAR</text>
+<text x="190" y="154" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="13" fill="#1B2340">Soma dos vetores = 0</text>
+<text x="190" y="174" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="13" fill="#1B2340">Distribui&#231;&#227;o uniforme</text>
+<text x="190" y="194" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="13" fill="#667085">Sem polos el&#233;tricos</text>
+<rect x="408" y="96" width="324" height="130" rx="14" fill="#FFFFFF"/>
+<text x="570" y="126" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="14" font-weight="700" fill="#0891B2">MOL&#201;CULA POLAR</text>
+<text x="570" y="154" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="13" fill="#1B2340">Soma dos vetores &#8800; 0</text>
+<text x="570" y="174" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="13" fill="#1B2340">Desequil&#237;brio de cargas</text>
+<text x="570" y="194" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="13" fill="#667085">Polos &#948;&#8314; e &#948;&#8315; definidos</text>
+</svg>
