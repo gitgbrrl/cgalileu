@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="280" viewBox="0 0 760 280" role="img" aria-labelledby="t">
+<title id="t">Quatro quadrantes do plano cartesiano</title>
+<rect width="760" height="280" rx="18" fill="#E8FBF1"/>
+<text x="380" y="30" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="15" font-weight="700" fill="#1B2340">Os quatro quadrantes</text>
+<line x1="380" y1="52" x2="380" y2="248" stroke="#16A34A" stroke-width="2"/>
+<polygon points="374,52 386,52 380,40" fill="#16A34A"/>
+<line x1="120" y1="150" x2="640" y2="150" stroke="#16A34A" stroke-width="2"/>
+<polygon points="640,144 640,156 652,150" fill="#16A34A"/>
+<text x="396" y="58" font-family="Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#16A34A">y (Ordenadas)</text>
+<text x="628" y="132" font-family="Segoe UI,sans-serif" text-anchor="end" font-size="13" font-weight="700" fill="#16A34A">x (Abscissas)</text>
+<text x="250" y="100" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="14" font-weight="700" fill="#1B2340">2&#186; Quadrante</text>
+<text x="250" y="122" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="14" fill="#667085">(&#8722;, +)</text>
+<text x="510" y="100" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="14" font-weight="700" fill="#1B2340">1&#186; Quadrante</text>
+<text x="510" y="122" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="14" fill="#667085">(+, +)</text>
+<text x="250" y="196" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="14" font-weight="700" fill="#1B2340">3&#186; Quadrante</text>
+<text x="250" y="218" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="14" fill="#667085">(&#8722;, &#8722;)</text>
+<text x="510" y="196" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="14" font-weight="700" fill="#1B2340">4&#186; Quadrante</text>
+<text x="510" y="218" font-family="Segoe UI,sans-serif" text-anchor="middle" font-size="14" fill="#667085">(+, &#8722;)</text>
+</svg>

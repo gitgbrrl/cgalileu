@@ -22,18 +22,12 @@
         <div class="resumo-hero__card">
             <div class="resumo-hero__content">
                 <p class="resumo-hero__eyebrow"><span class="resumo-hero__emoji">➕</span> Colégio Galileu · Matemática</p>
-                <h1 class="resumo-hero__title">Resumo — Porcentagem, juros e funções</h1>
-                <p class="resumo-hero__sub">Fatores de aumento e desconto, juros simples e compostos e o que caracteriza uma função — com gráficos e playlist.</p>
+                <h1 class="resumo-hero__title">Matemática: Polígonos Regulares, Plano Cartesiano e Cálculo de Áreas</h1>
+                <p class="resumo-hero__sub">Ângulos e diagonais, polígonos inscritos e circunscritos, plano cartesiano e áreas.</p>
                 <div class="resumo-hero__meta">
-                    <span class="resumo-meta-chip"><strong>Tema:</strong> Porcentagem, juros e funções</span>
+                    <span class="resumo-meta-chip"><strong>Tema:</strong> Polígonos, plano cartesiano e áreas</span>
                     <span class="resumo-meta-chip"><strong>Trimestre:</strong> 3º Trimestre</span>
                     <span class="resumo-meta-chip"><strong>Matéria:</strong> Matemática</span>
-                </div>
-                <div class="resumo-hero__actions">
-                    <button class="resumo-btn" type="button" data-open-videos>
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-                        Ver vídeos de estudo
-                    </button>
                 </div>
             </div>
         </div>
@@ -43,237 +37,230 @@
         <nav class="resumo-nav" aria-label="Nesta página">
             <p class="resumo-nav__label">Nesta página</p>
             <ul class="resumo-nav__list">
-                <li><a href="#videos">Vídeos de estudo</a></li>
-                <li><a href="#porcentagem">Porcentagem</a></li>
-                <li><a href="#juros">Juros</a></li>
-                <li><a href="#funcoes">Funções</a></li>
-                <li><a href="#crescimento">Crescimento e raízes</a></li>
+                <li><a href="#elementos">Polígonos</a></li>
+                <li><a href="#inscritos">Inscritos e circunscritos</a></li>
+                <li><a href="#metricas">Relações métricas</a></li>
+                <li><a href="#plano">Plano cartesiano</a></li>
+                <li><a href="#areas">Áreas</a></li>
+                <li><a href="#revisao">Revisão</a></li>
                 <li><a href="#quiz">Quiz</a></li>
             </ul>
         </nav>
 
         <div class="resumo-content">
-            <article class="resumo-section video-panel" id="videos">
-                <button class="video-panel__bar" type="button" id="videoToggle" aria-expanded="false" aria-controls="videoPanelBody">
-                    <span class="video-panel__bar-left">
-                        <span class="resumo-section__icon" aria-hidden="true">🎬</span>
-                        <span>
-                            <span class="resumo-section__tag">Playlist</span>
-                            <span class="resumo-section__title">Vídeos de estudo <span class="video-panel__count">4</span></span>
-                            <span class="video-panel__hint">4 vídeos · toque para expandir</span>
-                        </span>
-                    </span>
-                    <svg class="video-panel__chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-                </button>
-                <div class="video-panel__body" id="videoPanelBody" hidden>
-                    <div class="resumo-section__body">
-                        <p>Player à esquerda, playlist à direita. Toque em um item para reproduzir na hora — os quatro vídeos cobrem o que é função, função do 1º grau, gráfico/raiz e domínio.</p>
-
-                        <div class="video-theater">
-                            <div>
-                                <p class="video-now" id="videoNow">Nenhum vídeo selecionado<span>Toque em um item da playlist</span></p>
-                                <div class="video-player" id="videoPlayer">
-                                    <div class="video-player__placeholder" id="videoPlaceholder">
-                                        <span aria-hidden="true">▶</span>
-                                        Escolha um vídeo na playlist para assistir aqui
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="video-playlist" id="videoGrid">
-                                <button class="video-row" type="button" data-video-id="6OkI2V-kUo4" data-video-title="O que é uma Função? Entenda tudo em 18 minutos" data-video-topic="O que é função">
-                                    <span class="video-row__num">1</span>
-                                    <span class="video-row__thumb">
-                                        <img src="https://img.youtube.com/vi/6OkI2V-kUo4/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
-                                        <svg class="video-row__play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-                                    </span>
-                                    <span>
-                                        <span class="video-row__topic">O que é função</span>
-                                        <span class="video-row__title">O que é uma Função? Entenda tudo em 18 minutos</span>
-                                    </span>
-                                </button>
-                                <button class="video-row" type="button" data-video-id="4q2N2HzSivA" data-video-title="FUNÇÃO DO 1º GRAU | FÁCIL e RÁPIDO" data-video-topic="Função afim">
-                                    <span class="video-row__num">2</span>
-                                    <span class="video-row__thumb">
-                                        <img src="https://img.youtube.com/vi/4q2N2HzSivA/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
-                                        <svg class="video-row__play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-                                    </span>
-                                    <span>
-                                        <span class="video-row__topic">Função afim</span>
-                                        <span class="video-row__title">FUNÇÃO DO 1º GRAU | FÁCIL e RÁPIDO</span>
-                                    </span>
-                                </button>
-                                <button class="video-row" type="button" data-video-id="JgGseIonmYI" data-video-title="FUNÇÃO DO 1º GRAU | COMO CONSTRUIR GRÁFICO | RAIZ" data-video-topic="Gráfico e raiz">
-                                    <span class="video-row__num">3</span>
-                                    <span class="video-row__thumb">
-                                        <img src="https://img.youtube.com/vi/JgGseIonmYI/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
-                                        <svg class="video-row__play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-                                    </span>
-                                    <span>
-                                        <span class="video-row__topic">Gráfico e raiz</span>
-                                        <span class="video-row__title">FUNÇÃO DO 1º GRAU | COMO CONSTRUIR GRÁFICO | RAIZ</span>
-                                    </span>
-                                </button>
-                                <button class="video-row" type="button" data-video-id="GkuG8xZrYbs" data-video-title="DOMÍNIO, CONTRADOMÍNIO e IMAGEM" data-video-topic="Domínio e imagem">
-                                    <span class="video-row__num">4</span>
-                                    <span class="video-row__thumb">
-                                        <img src="https://img.youtube.com/vi/GkuG8xZrYbs/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
-                                        <svg class="video-row__play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-                                    </span>
-                                    <span>
-                                        <span class="video-row__topic">Domínio e imagem</span>
-                                        <span class="video-row__title">DOMÍNIO, CONTRADOMÍNIO e IMAGEM</span>
-                                    </span>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </article>
-
-            <article class="resumo-section" id="porcentagem">
+            <article class="resumo-section" id="elementos">
                 <header class="resumo-section__head">
-                    <div class="resumo-section__icon" aria-hidden="true">📊</div>
+                    <div class="resumo-section__icon" aria-hidden="true">1</div>
                     <div>
-                        <span class="resumo-section__tag">Porcentagem</span>
-                        <h2 class="resumo-section__title">Acréscimo e decréscimo</h2>
+                        <span class="resumo-section__tag">Polígonos</span>
+                        <h2 class="resumo-section__title">Elementos e Diagonais de um Polígono</h2>
                     </div>
                 </header>
                 <div class="resumo-section__body">
-                    <p>A <mark>porcentagem</mark> é uma fração de base 100. Para calcular aumentos e descontos rápido, use o <strong>fator multiplicativo</strong> (i na forma decimal):</p>
-                    <p class="resumo-formula">Acréscimo: F = 1 + i &nbsp;&nbsp;·&nbsp;&nbsp; Decréscimo: F = 1 − i</p>
-                    <p class="resumo-formula">Valor final = Valor inicial × (1 ± i)</p>
+                    <p>Um polígono regular é aquele que possui <mark>todos os lados congruentes</mark> (mesma medida) e <mark>todos os ângulos internos congruentes</mark> (mesma abertura).</p>
 
-                    <figure class="resumo-figure resumo-figure--wide">
-                        <img src="../img/mat-percent.svg" alt="Barras mostrando aumento de 20% com fator 1,20 e desconto de 15% com fator 0,85" width="760" height="280" loading="lazy">
-                        <figcaption>+20% multiplica por 1,20. −15% multiplica por 0,85.</figcaption>
-                    </figure>
+                    <h3>Soma dos Ângulos e Ângulos Individuais</h3>
+                    <ul>
+                        <li><strong>Soma dos Ângulos Internos (S<sub>i</sub>):</strong></li>
+                    </ul>
+                    <p class="resumo-formula">S<sub>i</sub> = (n − 2) · 180°</p>
+                    <ul>
+                        <li><strong>Ângulo Interno de um Polígono Regular (a<sub>i</sub>):</strong></li>
+                    </ul>
+                    <p class="resumo-formula">a<sub>i</sub> = S<sub>i</sub> / n = (n − 2) · 180° / n</p>
+                    <ul>
+                        <li><strong>Soma dos Ângulos Externos (S<sub>e</sub>):</strong> Em qualquer polígono convexo, a soma é sempre constante:</li>
+                    </ul>
+                    <p class="resumo-formula">S<sub>e</sub> = 360°</p>
+                    <ul>
+                        <li><strong>Ângulo Externo (a<sub>e</sub>) e Ângulo Central (a<sub>c</sub>):</strong> Em polígonos regulares, ambos possuem o mesmo valor:</li>
+                    </ul>
+                    <p class="resumo-formula">a<sub>e</sub> = a<sub>c</sub> = 360° / n</p>
 
                     <div class="resumo-callout">
-                        <strong>Atenção:</strong> aumento seguido de desconto <em>não</em> volta ao preço original. O desconto incide sobre o valor já aumentado.
+                        <strong>Propriedade importante:</strong> em cada vértice, o ângulo interno e o ângulo externo são suplementares (a<sub>i</sub> + a<sub>e</sub> = 180°). Para pavimentar um plano sem deixar espaços vazios (como uma colmeia ou mosaico), os ângulos internos que se encontram em um vértice devem somar exatamente 360° (apenas triângulos equiláteros, quadrados e hexágonos regulares fazem isso sozinhos).
                     </div>
 
-                    <figure class="resumo-figure resumo-figure--wide">
-                        <img src="../img/mat-percent-seq.svg" alt="R$ 200 sobe 15% para R$ 230 e depois cai 10% para R$ 207" width="760" height="220" loading="lazy">
-                        <figcaption>200 × 1,15 × 0,90 = 207. Os 10% saem de 230, não de 200.</figcaption>
-                    </figure>
+                    <h3>Número de Diagonais (d)</h3>
+                    <p>A diagonal é o segmento de reta que une dois vértices <strong>não consecutivos</strong> de um polígono.</p>
+                    <p class="resumo-formula">d = n · (n − 3) / 2</p>
+                    <p><em>(Onde n é o número de lados e n − 3 representa o número de diagonais que partem de um único vértice).</em></p>
                 </div>
             </article>
 
-            <article class="resumo-section" id="juros">
+            <article class="resumo-section" id="inscritos">
                 <header class="resumo-section__head">
-                    <div class="resumo-section__icon" aria-hidden="true">💰</div>
+                    <div class="resumo-section__icon" aria-hidden="true">2</div>
                     <div>
-                        <span class="resumo-section__tag">Matemática financeira</span>
-                        <h2 class="resumo-section__title">Juros simples e compostos</h2>
+                        <span class="resumo-section__tag">Circunferência</span>
+                        <h2 class="resumo-section__title">Polígonos Inscritos e Circunscritos</h2>
                     </div>
                 </header>
                 <div class="resumo-section__body">
-                    <div class="topic-grid">
-                        <div class="topic-card">
-                            <span class="topic-card__kicker">Simples</span>
-                            <h3>Incide só no capital inicial</h3>
-                            <p>A taxa não “renda sobre renda”. O juro de cada período é o mesmo.</p>
-                        </div>
-                        <div class="topic-card">
-                            <span class="topic-card__kicker">Compostos</span>
-                            <h3>Juros sobre juros</h3>
-                            <p>A taxa incide sobre o montante acumulado do período anterior. É o regime do sistema financeiro real.</p>
-                        </div>
-                    </div>
-
-                    <p class="resumo-formula">Simples: J = C · i · t &nbsp;&nbsp;→&nbsp;&nbsp; M = C · (1 + i · t)</p>
-                    <p class="resumo-formula">Compostos: M = C · (1 + i)<sup>t</sup> &nbsp;&nbsp;→&nbsp;&nbsp; J = M − C</p>
-                    <p><strong>C</strong> capital inicial · <strong>i</strong> taxa decimal · <strong>t</strong> tempo · <strong>M</strong> montante.</p>
-
+                    <p>Todo polígono regular é inscritível e circunscritível a uma circunferência, e ambas as circunferências compartilham exatamente o mesmo centro.</p>
                     <figure class="resumo-figure resumo-figure--wide">
-                        <img src="../img/mat-juros.svg" alt="Gráfico: juros simples formam uma reta e compostos uma curva que sobe mais rápido" width="760" height="340" loading="lazy">
-                        <figcaption>Com C = 100 e i = 10% por período, a curva composta se afasta da reta simples.</figcaption>
+                        <img src="../img/mat-poligono.svg" alt="Polígono inscrito: vértices na circunferência e raio até o vértice. Polígono circunscrito: lados tangentes e apótema até o lado." width="760" height="280" loading="lazy">
                     </figure>
+
+                    <h3>Elementos Métricos Fundamentais</h3>
+                    <ul>
+                        <li><strong>Raio da Circunferência Circunscrita (R ou r):</strong> Segmento que liga o centro do polígono a qualquer um de seus <mark>vértices</mark>.</li>
+                        <li><strong>Apótema (a):</strong> Segmento perpendicular que liga o centro do polígono ao <mark>ponto médio de um de seus lados</mark>. Coincide com o raio da circunferência inscrita.</li>
+                        <li><strong>Relação de Pitágoras Fundamental:</strong> Ao dividir o triângulo central formado por dois raios e um lado (L) pelo apótema, obtém-se um triângulo retângulo:</li>
+                    </ul>
+                    <p class="resumo-formula">R² = a² + (L / 2)²</p>
                 </div>
             </article>
 
-            <article class="resumo-section" id="funcoes">
+            <article class="resumo-section" id="metricas">
                 <header class="resumo-section__head">
-                    <div class="resumo-section__icon" aria-hidden="true">📈</div>
+                    <div class="resumo-section__icon" aria-hidden="true">3</div>
                     <div>
-                        <span class="resumo-section__tag">Funções</span>
-                        <h2 class="resumo-section__title">O que é uma função</h2>
+                        <span class="resumo-section__tag">Lados e apótemas</span>
+                        <h2 class="resumo-section__title">Relações Métricas dos Principais Polígonos Inscritos</h2>
                     </div>
                 </header>
                 <div class="resumo-section__body">
-                    <p>Uma <mark>função</mark> f: A → B é uma regra que associa <strong>cada</strong> elemento de A a um <strong>único</strong> elemento de B.</p>
-
-                    <h3>Formas de representação</h3>
-                    <ul>
-                        <li><strong>Algébrica:</strong> fórmula, como f(x) = 2x + 3.</li>
-                        <li><strong>Diagrama de flechas:</strong> conjuntos com setas de A para B.</li>
-                        <li><strong>Gráfica:</strong> pontos (x, y) no plano cartesiano.</li>
-                    </ul>
-
-                    <figure class="resumo-figure resumo-figure--wide">
-                        <img src="../img/mat-flechas.svg" alt="Diagrama de flechas 1→2, 2→4, 3→6 ao lado do gráfico da reta y = 2x" width="760" height="300" loading="lazy">
-                        <figcaption>Mesma função f(x) = 2x: flechas à esquerda, gráfico à direita.</figcaption>
-                    </figure>
-
-                    <figure class="resumo-figure resumo-figure--wide">
-                        <img src="../img/mat-funcao-afim.svg" alt="Reta crescente f(x) = 2x + 3 cortando o eixo y em 3 e o eixo x em −1,5" width="760" height="300" loading="lazy">
-                        <figcaption>Função afim: reta. Intercepto y = 3; raiz em x = −3/2.</figcaption>
-                    </figure>
-
-                    <h3>Quando o gráfico não é função?</h3>
-                    <p>Use o <mark>teste da reta vertical</mark>: se alguma reta paralela ao eixo y cruzar a curva em <strong>mais de um ponto</strong>, aquele x teria dois y — <strong>não é função</strong>. Clássico: circunferência.</p>
-
-                    <figure class="resumo-figure resumo-figure--wide">
-                        <img src="../img/mat-reta-vertical.svg" alt="À esquerda uma reta cruzada uma vez por uma vertical; à direita uma circunferência cruzada duas vezes" width="760" height="300" loading="lazy">
-                        <figcaption>Um cruzamento: é função. Dois cruzamentos: não é.</figcaption>
-                    </figure>
-
-                    <h3>Domínio, contradomínio e imagem</h3>
-                    <ul>
-                        <li><strong>Domínio (D):</strong> conjunto de partida A — todos os x possíveis.</li>
-                        <li><strong>Contradomínio (CD):</strong> conjunto de chegada B — os y possíveis em tese.</li>
-                        <li><strong>Imagem (Im):</strong> só os y que de fato correspondem a algum x (os atingidos pelas flechas).</li>
-                    </ul>
-
-                    <figure class="resumo-figure resumo-figure--wide">
-                        <img src="../img/mat-dominio.svg" alt="Conjunto domínio à esquerda apontando para a imagem, que fica dentro do contradomínio" width="760" height="260" loading="lazy">
-                        <figcaption>Imagem ⊆ contradomínio. Nem todo elemento de B precisa ser atingido.</figcaption>
-                    </figure>
+                    <p>Para um polígono regular inscrito em uma circunferência de raio r:</p>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Polígono Regular Inscrito</th>
+                                    <th>Ângulo Central (a<sub>c</sub>)</th>
+                                    <th>Medida do Lado (L)</th>
+                                    <th>Medida do Apótema (a)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Triângulo Equilátero</strong></td>
+                                    <td>120°</td>
+                                    <td>L = r√3</td>
+                                    <td>a = r / 2</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Quadrado</strong></td>
+                                    <td>90°</td>
+                                    <td>L = r√2</td>
+                                    <td>a = r√2 / 2</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Hexágono Regular</strong></td>
+                                    <td>60°</td>
+                                    <td>L = r</td>
+                                    <td>a = r√3 / 2</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="resumo-callout">
+                        <strong>Destaque do Hexágono Regular:</strong> como o ângulo central mede 60°, ele pode ser decomposto em <strong>6 triângulos equiláteros</strong> idênticos. Por isso, o lado do hexágono é sempre igual ao raio da circunferência circunscrita (L = r).
+                    </div>
                 </div>
             </article>
 
-            <article class="resumo-section" id="crescimento">
+            <article class="resumo-section" id="plano">
                 <header class="resumo-section__head">
-                    <div class="resumo-section__icon" aria-hidden="true">🔍</div>
+                    <div class="resumo-section__icon" aria-hidden="true">4</div>
                     <div>
-                        <span class="resumo-section__tag">Leitura do gráfico</span>
-                        <h2 class="resumo-section__title">Crescimento e raízes</h2>
+                        <span class="resumo-section__tag">Geometria analítica</span>
+                        <h2 class="resumo-section__title">Geometria Analítica: Plano Cartesiano</h2>
+                    </div>
+                </header>
+                <div class="resumo-section__body">
+                    <p>O plano cartesiano é formado por dois eixos perpendiculares: o eixo horizontal das <mark>abscissas (x)</mark> e o eixo vertical das <mark>ordenadas (y)</mark>, que se cruzam na <mark>origem O(0, 0)</mark>. Todo ponto é localizado por um par ordenado (x, y).</p>
+
+                    <h3>Os Quatro Quadrantes</h3>
+                    <figure class="resumo-figure resumo-figure--wide">
+                        <img src="../img/mat-quadrantes.svg" alt="1º quadrante (+, +), 2º (−, +), 3º (−, −) e 4º (+, −)" width="760" height="280" loading="lazy">
+                    </figure>
+                    <ul>
+                        <li><strong>Sobre os eixos:</strong> Pontos do tipo (x, 0) estão sobre o eixo x; pontos do tipo (0, y) estão sobre o eixo y (não pertencem a nenhum quadrante).</li>
+                    </ul>
+
+                    <h3>Distância entre Dois Pontos A(x<sub>A</sub>, y<sub>A</sub>) e B(x<sub>B</sub>, y<sub>B</sub>)</h3>
+                    <ul>
+                        <li><strong>Segmento paralelo ao eixo x (y<sub>A</sub> = y<sub>B</sub>):</strong></li>
+                    </ul>
+                    <p class="resumo-formula">d(A, B) = |x<sub>B</sub> − x<sub>A</sub>|</p>
+                    <ul>
+                        <li><strong>Segmento paralelo ao eixo y (x<sub>A</sub> = x<sub>B</sub>):</strong></li>
+                    </ul>
+                    <p class="resumo-formula">d(A, B) = |y<sub>B</sub> − y<sub>A</sub>|</p>
+                    <ul>
+                        <li><strong>Segmento inclinado (Teorema de Pitágoras):</strong></li>
+                    </ul>
+                    <p class="resumo-formula">d(A, B) = √[(x<sub>A</sub> − x<sub>B</sub>)² + (y<sub>A</sub> − y<sub>B</sub>)²]</p>
+
+                    <h3>Ponto Médio de um Segmento (M<sub>AB</sub>)</h3>
+                    <p>O ponto médio M(x<sub>M</sub>, y<sub>M</sub>) divide o segmento AB ao meio. Suas coordenadas são a média aritmética das coordenadas dos extremos:</p>
+                    <p class="resumo-formula">M<sub>AB</sub> = ( (x<sub>A</sub> + x<sub>B</sub>) / 2 , (y<sub>A</sub> + y<sub>B</sub>) / 2 )</p>
+                </div>
+            </article>
+
+            <article class="resumo-section" id="areas">
+                <header class="resumo-section__head">
+                    <div class="resumo-section__icon" aria-hidden="true">5</div>
+                    <div>
+                        <span class="resumo-section__tag">Medidas</span>
+                        <h2 class="resumo-section__title">Cálculo de Áreas e Perímetros</h2>
                     </div>
                 </header>
                 <div class="resumo-section__body">
                     <ul>
-                        <li><strong>Crescente:</strong> se x<sub>2</sub> &gt; x<sub>1</sub>, então f(x<sub>2</sub>) &gt; f(x<sub>1</sub>).</li>
-                        <li><strong>Decrescente:</strong> se x<sub>2</sub> &gt; x<sub>1</sub>, então f(x<sub>2</sub>) &lt; f(x<sub>1</sub>).</li>
-                        <li><strong>Constante:</strong> f(x) = k para qualquer x.</li>
+                        <li><strong>Perímetro (2p):</strong> Soma das medidas de todos os lados externos de uma figura poligonal.</li>
+                        <li><strong>Área (A):</strong> Medida da extensão da superfície interna de uma figura plana.</li>
                     </ul>
 
-                    <figure class="resumo-figure resumo-figure--wide">
-                        <img src="../img/mat-crescimento.svg" alt="Três gráficos: reta subindo, reta descendo e reta horizontal" width="760" height="250" loading="lazy">
-                        <figcaption>Olhe da esquerda para a direita: sobe, desce ou fica parado.</figcaption>
-                    </figure>
+                    <h3>Áreas de Polígonos Notáveis</h3>
+                    <ul>
+                        <li><strong>Quadrado (lado ℓ):</strong> A = ℓ²</li>
+                        <li><strong>Retângulo / Paralelogramo (base b, altura h):</strong> A = b · h</li>
+                        <li><strong>Losango (diagonal maior D, diagonal menor d):</strong> A = (D · d) / 2</li>
+                        <li><strong>Trapézio (base maior B, base menor b, altura h):</strong> A = (B + b) · h / 2</li>
+                        <li><strong>Qualquer Polígono Regular (semiperímetro p, apótema a):</strong> A = p · a</li>
+                    </ul>
 
-                    <p>A <mark>raiz (ou zero)</mark> é o x do domínio tal que f(x) = 0. Geometricamente, é onde o gráfico <strong>corta ou toca o eixo x</strong>.</p>
+                    <h3>Fórmulas para Área de Triângulos</h3>
+                    <ol>
+                        <li><strong>Base e Altura:</strong> A = (b · h) / 2</li>
+                        <li><strong>Triângulo Equilátero (lado L):</strong> A = (L² √3) / 4 e altura h = (L √3) / 2</li>
+                        <li><strong>Trigonométrica (dois lados a, b e ângulo θ entre eles):</strong> A = (a · b · sen θ) / 2</li>
+                        <li><strong>Fórmula de Heron (conhecendo os 3 lados a, b, c):</strong> calcula-se o semiperímetro p = (a + b + c) / 2 e aplica-se:</li>
+                    </ol>
+                    <p class="resumo-formula">A = √[p · (p − a) · (p − b) · (p − c)]</p>
+                </div>
+            </article>
 
-                    <figure class="resumo-figure resumo-figure--wide">
-                        <img src="../img/mat-raiz.svg" alt="Reta 3x − 12 cortando o eixo x no ponto x = 4" width="760" height="280" loading="lazy">
-                        <figcaption>Para f(x) = 3x − 12, 3x − 12 = 0 → x = 4.</figcaption>
-                    </figure>
-
-                    <figure class="resumo-figure resumo-figure--wide">
-                        <img src="../img/mat-parabola.svg" alt="Parábola 2x² − 8 cortando o eixo x em −2 e 2" width="760" height="280" loading="lazy">
-                        <figcaption>f(x) = 2x² − 8 = 0 → x = 2 ou x = −2.</figcaption>
-                    </figure>
+            <article class="resumo-section" id="revisao">
+                <header class="resumo-section__head">
+                    <div class="resumo-section__icon" aria-hidden="true">⚡</div>
+                    <div>
+                        <span class="resumo-section__tag">Fechamento</span>
+                        <h2 class="resumo-section__title">Revisão final</h2>
+                    </div>
+                </header>
+                <div class="resumo-section__body">
+                    <ul>
+                        <li><strong>Polígonos Regulares:</strong> Diagonais totais d = n(n − 3) / 2; ângulo externo/central a<sub>e</sub> = a<sub>c</sub> = 360° / n; e a<sub>i</sub> + a<sub>e</sub> = 180°.</li>
+                        <li><strong>Apótema (a) vs. Raio (R):</strong> Raio liga o centro ao <mark>vértice</mark>; apótema liga o centro perpendicularmente ao <mark>meio do lado</mark> (R² = a² + (L/2)²).</li>
+                        <li><strong>Inscritos na Circunferência (raio r):</strong>
+                            <ul>
+                                <li><strong>Triângulo Equilátero:</strong> L = r√3 e a = r / 2.</li>
+                                <li><strong>Quadrado:</strong> L = r√2 e a = r√2 / 2.</li>
+                                <li><strong>Hexágono Regular:</strong> L = r e a = r√3 / 2.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Quadrantes do Plano Cartesiano:</strong> 1º (+, +), 2º (−, +), 3º (−, −) e 4º (+, −). Pontos com coordenada zero ficam sobre os eixos.</li>
+                        <li><strong>Distância e Ponto Médio:</strong>
+                            <ul>
+                                <li>Distância inclinada: d = √[(x<sub>A</sub> − x<sub>B</sub>)² + (y<sub>A</sub> − y<sub>B</sub>)²].</li>
+                                <li>Ponto Médio: M = ( (x<sub>A</sub> + x<sub>B</sub>) / 2 , (y<sub>A</sub> + y<sub>B</sub>) / 2 ).</li>
+                            </ul>
+                        </li>
+                        <li><strong>Áreas:</strong> Polígono regular A = p · a; Trapézio A = (B + b)h / 2; Losango A = (D · d) / 2; Triângulo Equilátero A = (L² √3) / 4.</li>
+                    </ul>
                 </div>
             </article>
 
@@ -282,16 +269,96 @@
                 <h2 class="resumo-quiz__title">Quiz de revisão</h2>
                 <p class="resumo-quiz__sub">10 questões. Marque uma alternativa e depois corrija.</p>
                 <div id="quizList">
-                    <article class="quiz-q" data-answer="b"><p class="quiz-q__title">1. Um produto que custava R$ 200,00 sofreu um aumento de 15% e, em seguida, um desconto de 10%. Qual é o valor final do produto?</p><div class="quiz-q__options"><button class="quiz-q__opt" type="button" data-opt="a">a) R$ 200,00</button><button class="quiz-q__opt" type="button" data-opt="b">b) R$ 207,00</button><button class="quiz-q__opt" type="button" data-opt="c">c) R$ 210,00</button><button class="quiz-q__opt" type="button" data-opt="d">d) R$ 215,00</button></div></article>
-                    <article class="quiz-q" data-answer="a"><p class="quiz-q__title">2. Na aplicação de um capital C a juros simples durante 4 meses com uma taxa de 2% ao mês, o total de juros gerado equivale a:</p><div class="quiz-q__options"><button class="quiz-q__opt" type="button" data-opt="a">a) 8% do capital inicial.</button><button class="quiz-q__opt" type="button" data-opt="b">b) 8,24% do capital inicial.</button><button class="quiz-q__opt" type="button" data-opt="c">c) 16% do capital inicial.</button><button class="quiz-q__opt" type="button" data-opt="d">d) 20% do capital inicial.</button></div></article>
-                    <article class="quiz-q" data-answer="c"><p class="quiz-q__title">3. Qual é a principal característica que diferencia o regime de juros compostos do regime de juros simples?</p><div class="quiz-q__options"><button class="quiz-q__opt" type="button" data-opt="a">a) Os juros compostos incidem sempre sobre o valor do capital inicial fixo.</button><button class="quiz-q__opt" type="button" data-opt="b">b) Os juros compostos utilizam taxas obrigatoriamente negativas.</button><button class="quiz-q__opt" type="button" data-opt="c">c) Os juros compostos fazem com que a taxa incida sobre o montante acumulado no período anterior.</button><button class="quiz-q__opt" type="button" data-opt="d">d) Os juros compostos são aplicados apenas em investimentos de renda variável.</button></div></article>
-                    <article class="quiz-q" data-answer="b"><p class="quiz-q__title">4. Para que uma relação entre dois conjuntos A e B seja classificada como uma FUNÇÃO f: A → B, é OBRIGATÓRIO que:</p><div class="quiz-q__options"><button class="quiz-q__opt" type="button" data-opt="a">a) Todos os elementos do conjunto B recebam ao menos uma flecha.</button><button class="quiz-q__opt" type="button" data-opt="b">b) Todo elemento do conjunto A esteja associado a um único elemento do conjunto B.</button><button class="quiz-q__opt" type="button" data-opt="c">c) O número de elementos de A seja exatamente igual ao número de elementos de B.</button><button class="quiz-q__opt" type="button" data-opt="d">d) A imagem da função seja idêntica ao domínio da função.</button></div></article>
-                    <article class="quiz-q" data-answer="c"><p class="quiz-q__title">5. Utilizando o teste da reta vertical no plano cartesiano, conclui-se que uma curva NÃO é um gráfico de função se uma reta vertical interceptar o gráfico em:</p><div class="quiz-q__options"><button class="quiz-q__opt" type="button" data-opt="a">a) Nenhum ponto.</button><button class="quiz-q__opt" type="button" data-opt="b">b) Exatamente um ponto.</button><button class="quiz-q__opt" type="button" data-opt="c">c) Dois ou mais pontos.</button><button class="quiz-q__opt" type="button" data-opt="d">d) Pontos localizados exclusivamente no eixo x.</button></div></article>
-                    <article class="quiz-q" data-answer="b"><p class="quiz-q__title">6. Em uma função f: A → B, o subconjunto do contradomínio B formado por todos os valores de y que correspondem a algum x do domínio é chamado de:</p><div class="quiz-q__options"><button class="quiz-q__opt" type="button" data-opt="a">a) Domínio principal.</button><button class="quiz-q__opt" type="button" data-opt="b">b) Conjunto imagem.</button><button class="quiz-q__opt" type="button" data-opt="c">c) Raiz da função.</button><button class="quiz-q__opt" type="button" data-opt="d">d) Coeficiente angular.</button></div></article>
-                    <article class="quiz-q" data-answer="d"><p class="quiz-q__title">7. Dada a função f(x) = −3x + 15, a sua raiz ou zero é o número:</p><div class="quiz-q__options"><button class="quiz-q__opt" type="button" data-opt="a">a) −5</button><button class="quiz-q__opt" type="button" data-opt="b">b) 0</button><button class="quiz-q__opt" type="button" data-opt="c">c) 3</button><button class="quiz-q__opt" type="button" data-opt="d">d) 5</button></div></article>
-                    <article class="quiz-q" data-answer="a"><p class="quiz-q__title">8. Uma função é dita DECRESCENTE em um determinado intervalo quando:</p><div class="quiz-q__options"><button class="quiz-q__opt" type="button" data-opt="a">a) Aumentando o valor de x, o valor correspondente de f(x) diminui.</button><button class="quiz-q__opt" type="button" data-opt="b">b) Aumentando o valor de x, o valor correspondente de f(x) também aumenta.</button><button class="quiz-q__opt" type="button" data-opt="c">c) Todos os valores de f(x) se mantêm constantes e iguais a zero.</button><button class="quiz-q__opt" type="button" data-opt="d">d) O seu gráfico no plano cartesiano forma uma reta paralela ao eixo x.</button></div></article>
-                    <article class="quiz-q" data-answer="c"><p class="quiz-q__title">9. A expressão matemática que relaciona cada elemento do domínio ao seu respectivo valor na imagem (como f(x) = ax + b) representa a função de forma:</p><div class="quiz-q__options"><button class="quiz-q__opt" type="button" data-opt="a">a) Tabular.</button><button class="quiz-q__opt" type="button" data-opt="b">b) Diagramática.</button><button class="quiz-q__opt" type="button" data-opt="c">c) Algébrica.</button><button class="quiz-q__opt" type="button" data-opt="d">d) Gráfica.</button></div></article>
-                    <article class="quiz-q" data-answer="a"><p class="quiz-q__title">10. Se a função f(x) = 2x² − 8 tem seu domínio nos números reais, o ponto onde o seu gráfico intercepta o eixo horizontal x ocorre quando x vale:</p><div class="quiz-q__options"><button class="quiz-q__opt" type="button" data-opt="a">a) 2 e −2</button><button class="quiz-q__opt" type="button" data-opt="b">b) 4 e −4</button><button class="quiz-q__opt" type="button" data-opt="c">c) 8 e −8</button><button class="quiz-q__opt" type="button" data-opt="d">d) Apenas 0</button></div></article>
+                    <article class="quiz-q" data-answer="b">
+                        <p class="quiz-q__title">1. Um polígono convexo possui 12 lados (dodecágono). Qual é o número total de diagonais que podem ser traçadas nesse polígono?</p>
+                        <div class="quiz-q__options">
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) 36</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) 54</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) 60</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) 108</button>
+                        </div>
+                    </article>
+                    <article class="quiz-q" data-answer="b">
+                        <p class="quiz-q__title">2. Um hexágono regular está inscrito em uma circunferência de raio igual a 10 cm. As medidas do lado (L) e do apótema (a) desse hexágono são, respectivamente:</p>
+                        <div class="quiz-q__options">
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) 10 cm e 5 cm</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) 10 cm e 5√3 cm</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) 10√3 cm e 5 cm</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) 5 cm e 10√2 cm</button>
+                        </div>
+                    </article>
+                    <article class="quiz-q" data-answer="b">
+                        <p class="quiz-q__title">3. Um triângulo equilátero está inscrito em uma circunferência de raio r = 12 cm. Qual é a medida do apótema desse triângulo?</p>
+                        <div class="quiz-q__options">
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) 4 cm</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) 6 cm</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) 6√3 cm</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) 12√3 cm</button>
+                        </div>
+                    </article>
+                    <article class="quiz-q" data-answer="b">
+                        <p class="quiz-q__title">4. Qual é a área de um polígono regular cujo perímetro mede 60 m e o apótema mede 4 m?</p>
+                        <div class="quiz-q__options">
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) 60 m²</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) 120 m²</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) 240 m²</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) 480 m²</button>
+                        </div>
+                    </article>
+                    <article class="quiz-q" data-answer="c">
+                        <p class="quiz-q__title">5. No plano cartesiano, considere os pontos A(−3, 2), B(2, 4), C(3, −1) e D(1, 0). Qual é o único quadrante que NÃO possui nenhum desses pontos marcados?</p>
+                        <div class="quiz-q__options">
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) 1º quadrante</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) 2º quadrante</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) 3º quadrante</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) 4º quadrante</button>
+                        </div>
+                    </article>
+                    <article class="quiz-q" data-answer="c">
+                        <p class="quiz-q__title">6. Qual é a distância entre os pontos C(−3, 4) e D(5, −2) no plano cartesiano?</p>
+                        <div class="quiz-q__options">
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) 6 u.c.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) 8 u.c.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) 10 u.c.</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) 14 u.c.</button>
+                        </div>
+                    </article>
+                    <article class="quiz-q" data-answer="a">
+                        <p class="quiz-q__title">7. Determine as coordenadas do ponto médio M do segmento cujas extremidades são E(−4, −2) e F(4, 6):</p>
+                        <div class="quiz-q__options">
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) (0, 2)</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) (4, 4)</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) (−2, 2)</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) (0, 4)</button>
+                        </div>
+                    </article>
+                    <article class="quiz-q" data-answer="b">
+                        <p class="quiz-q__title">8. Um terreno no plano cartesiano tem o formato de um trapézio cujas bases medem 12 m e 9 m, e cuja altura mede 7 m. Qual é a área total desse terreno?</p>
+                        <div class="quiz-q__options">
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) 63,0 m²</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) 73,5 m²</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) 105,0 m²</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) 147,0 m²</button>
+                        </div>
+                    </article>
+                    <article class="quiz-q" data-answer="b">
+                        <p class="quiz-q__title">9. Três drones registraram suas posições formando um triângulo de vértices A(−3, −1), B(5, −1) e C(1, 4). Sabendo que cada unidade equivale a 1 km, qual é a área delimitada por eles?</p>
+                        <div class="quiz-q__options">
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) 15 km²</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) 20 km²</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) 32 km²</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) 40 km²</button>
+                        </div>
+                    </article>
+                    <article class="quiz-q" data-answer="b">
+                        <p class="quiz-q__title">10. Qual é a área de um triângulo cujos dois lados medem 10 cm e 12 cm, formando entre si um ângulo de 30°? (Dado: sen 30° = 0,5)</p>
+                        <div class="quiz-q__options">
+                            <button class="quiz-q__opt" type="button" data-opt="a">a) 15 cm²</button>
+                            <button class="quiz-q__opt" type="button" data-opt="b">b) 30 cm²</button>
+                            <button class="quiz-q__opt" type="button" data-opt="c">c) 60 cm²</button>
+                            <button class="quiz-q__opt" type="button" data-opt="d">d) 120 cm²</button>
+                        </div>
+                    </article>
                 </div>
                 <div class="quiz-result" id="quizResult" hidden>
                     <p>Você acertou <strong id="quizScoreNum">0</strong> de <strong id="quizTotalNum">10</strong> questões.</p>
@@ -308,6 +375,5 @@
         <p>Colégio Galileu · Resumo de <strong>Matemática</strong> · <a href="../provas">Voltar às provas</a></p>
     </footer>
     <script src="resumo-quiz.js"></script>
-    <script src="resumo-videos.js"></script>
 </body>
 </html>

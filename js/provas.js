@@ -344,7 +344,9 @@
         historia: true,
         biologia: true,
         redacao: true,
-        fisica: true
+        fisica: true,
+        matematica: true,
+        quimica: true
     };
 
     var SUBJECT_EMOJI = {
