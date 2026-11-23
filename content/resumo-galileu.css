@@ -681,6 +681,79 @@ a { color: inherit; }
     gap: 12px;
 }
 
+.disc-q {
+    margin: 0 0 22px;
+}
+
+.disc-q__title {
+    margin: 0 0 8px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+}
+
+.disc-q .disc-q__title strong {
+    font-weight: 700;
+}
+
+.disc-q ul {
+    margin: 0 0 12px;
+}
+
+.disc-q__input {
+    width: 100%;
+    min-height: 120px;
+    resize: vertical;
+    border: 1.5px solid var(--gray-med);
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--text);
+    background: var(--gray-light);
+}
+
+.disc-q__input:focus {
+    outline: 2px solid var(--subject);
+    outline-offset: 1px;
+    background: var(--white);
+}
+
+.disc-q__input:disabled {
+    cursor: default;
+}
+
+.disc-q__feedback {
+    margin: 10px 0 0;
+    padding: 12px 14px;
+    border-radius: 14px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.disc-q__feedback strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.disc-q__feedback--ok {
+    background: #E8FBF1;
+    color: #16A34A;
+}
+
+.disc-q__feedback--bad {
+    background: #FEECEC;
+    color: #991B1B;
+}
+
+.disc-q__solution {
+    display: block;
+    color: var(--text);
+    font-weight: 500;
+    white-space: pre-line;
+}
+
 /* ── Quiz placeholder ── */
 .resumo-quiz {
     background: var(--white);
@@ -1942,7 +2015,8 @@ body.is-cards .resumo-footer {
     .resumo-hero__actions,
     .resumo-review-note,
     .quiz-actions,
-    .quiz-result {
+    .quiz-result,
+    .disc-q__feedback {
         display: none !important;
     }
 

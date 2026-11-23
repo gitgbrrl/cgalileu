@@ -46,7 +46,6 @@
                 <li><a href="#ciclos">Ciclos</a></li>
                 <li><a href="#quiz">Quiz</a></li>
                 <li><a href="#discursivas">Discursivas</a></li>
-                <li><a href="#gabarito">Gabarito</a></li>
             </ul>
         </nav>
 
@@ -347,7 +346,7 @@
             <section class="resumo-quiz" id="quiz">
                 <div class="resumo-quiz__icon" aria-hidden="true">✅</div>
                 <h2 class="resumo-quiz__title">Quiz de fixação</h2>
-                <p class="resumo-quiz__sub">10 questões objetivas. Marque uma alternativa e depois corrija.</p>
+                <p class="resumo-quiz__sub">10 questões objetivas. Marque uma alternativa e depois verifique.</p>
                 <div id="quizList">
                     <article class="quiz-q" data-answer="b">
                         <p class="quiz-q__title">1. (Fácil) O que é Ecologia?</p>
@@ -440,13 +439,6 @@
                         </div>
                     </article>
                 </div>
-                <div class="quiz-result" id="quizResult" hidden>
-                    <p>Você acertou <strong id="quizScoreNum">0</strong> de <strong id="quizTotalNum">10</strong> questões.</p>
-                </div>
-                <div class="quiz-actions">
-                    <button class="resumo-btn" id="quizCheckBtn" type="button">Corrigir respostas</button>
-                    <button class="resumo-btn resumo-btn--ghost" id="quizResetBtn" type="button" hidden>Tentar novamente</button>
-                </div>
             </section>
 
             <article class="resumo-section" id="discursivas">
@@ -458,45 +450,28 @@
                     </div>
                 </header>
                 <div class="resumo-section__body">
-                    <p><strong>11. (Média)</strong> Explique a diferença entre o ciclo da matéria e o fluxo de energia nos ecossistemas. Por que dizemos que o fluxo de energia é unidirecional?</p>
-                    <p><strong>12. (Difícil)</strong> Classifique as relações abaixo quanto ao tipo (intraespecífica ou interespecífica) e quanto ao efeito (harmônica ou desarmônica). Explique brevemente cada uma:</p>
-                    <ul>
-                        <li>a) Formigas de uma mesma colônia cooperando entre si.</li>
-                        <li>b) Leões e hienas disputando uma presa.</li>
-                        <li>c) Fungo que libera substâncias que prejudicam bactérias.</li>
-                    </ul>
-                </div>
-            </article>
-
-            <article class="resumo-section" id="gabarito">
-                <header class="resumo-section__head">
-                    <div class="resumo-section__icon" aria-hidden="true">✓</div>
-                    <div>
-                        <span class="resumo-section__tag">Respostas</span>
-                        <h2 class="resumo-section__title">Gabarito comentado</h2>
+                    <article class="disc-q" data-accept="materia+circul|reutiliz|recicl+energia+unidirecional|uma direcao|um sentido|nao retorna|nao volta+calor|dissip|perd" data-solution="A matéria circula e pode ser reutilizada nos ciclos biogeoquímicos. A energia tem fluxo unidirecional: entra pela luz solar, é captada pelos produtores e transferida aos consumidores. Parte é dissipada como calor e não retorna ao início da cadeia.">
+                        <p class="disc-q__title" id="disc11label"><strong>11. (Média)</strong> Explique a diferença entre o ciclo da matéria e o fluxo de energia nos ecossistemas. Por que dizemos que o fluxo de energia é unidirecional?</p>
+                        <textarea class="disc-q__input" id="disc11" rows="5" aria-labelledby="disc11label" placeholder="Escreva sua resposta."></textarea>
+                        <p class="disc-q__feedback" hidden></p>
+                    </article>
+                    <article class="disc-q" data-accept="sociedade+intraespecifica+harmonica+competicao+interespecifica+desarmonica+amensalismo" data-solution="a) Sociedade — intraespecífica harmônica (cooperação organizada da mesma espécie). b) Competição interespecífica — interespecífica desarmônica (disputa por recurso entre espécies diferentes). c) Amensalismo — interespecífica desarmônica (uma espécie é prejudicada e a outra não é afetada).">
+                        <p class="disc-q__title" id="disc12label"><strong>12. (Difícil)</strong> Classifique as relações abaixo quanto ao tipo (intraespecífica ou interespecífica) e quanto ao efeito (harmônica ou desarmônica). Explique brevemente cada uma:</p>
+                        <ul>
+                            <li>a) Formigas de uma mesma colônia cooperando entre si.</li>
+                            <li>b) Leões e hienas disputando uma presa.</li>
+                            <li>c) Fungo que libera substâncias que prejudicam bactérias.</li>
+                        </ul>
+                        <textarea class="disc-q__input" id="disc12" rows="6" aria-labelledby="disc12label" placeholder="Escreva sua resposta."></textarea>
+                        <p class="disc-q__feedback" hidden></p>
+                    </article>
+                    <div class="quiz-result" id="quizResult" hidden>
+                        <p>Você acertou <strong id="quizScoreNum">0</strong> de <strong id="quizTotalNum">12</strong> questões.</p>
                     </div>
-                </header>
-                <div class="resumo-section__body">
-                    <ul>
-                        <li><strong>1.</strong> B — Ecologia estuda as relações dos seres vivos entre si e com o ambiente.</li>
-                        <li><strong>2.</strong> C — Temperatura e luz solar são fatores abióticos.</li>
-                        <li><strong>3.</strong> C — População = indivíduos da mesma espécie em uma área.</li>
-                        <li><strong>4.</strong> B — Matéria circula e é reutilizada; energia tem fluxo unidirecional.</li>
-                        <li><strong>5.</strong> C — O sapo come o gafanhoto → consumidor secundário.</li>
-                        <li><strong>6.</strong> B — Cadeia é linear; teia é o conjunto de cadeias interligadas.</li>
-                        <li><strong>7.</strong> C — Mutualismo: ambas as espécies são beneficiadas.</li>
-                        <li><strong>8.</strong> B — Parasitismo: o parasita se beneficia prejudicando o hospedeiro.</li>
-                        <li><strong>9.</strong> B — Bactérias participam da fixação, nitrificação e desnitrificação.</li>
-                        <li><strong>10.</strong> B — Menos vegetação → menos transpiração → alterações na umidade, infiltração e chuvas.</li>
-                    </ul>
-                    <h3>Questão 11</h3>
-                    <p>A matéria circula e pode ser reutilizada nos ciclos biogeoquímicos. A energia tem fluxo unidirecional: entra pela luz solar, é captada pelos produtores e transferida aos consumidores. Parte é dissipada como calor e não retorna ao início da cadeia.</p>
-                    <h3>Questão 12</h3>
-                    <ul>
-                        <li>a) <strong>Sociedade</strong> — intraespecífica harmônica (cooperação organizada da mesma espécie).</li>
-                        <li>b) <strong>Competição interespecífica</strong> — interespecífica desarmônica (disputa por recurso entre espécies diferentes).</li>
-                        <li>c) <strong>Amensalismo</strong> — interespecífica desarmônica (uma espécie é prejudicada e a outra não é afetada).</li>
-                    </ul>
+                    <div class="quiz-actions">
+                        <button class="resumo-btn" id="quizCheckBtn" type="button">Verificar as respostas</button>
+                        <button class="resumo-btn resumo-btn--ghost" id="quizResetBtn" type="button" hidden>Tentar novamente</button>
+                    </div>
                 </div>
             </article>
         </div>
