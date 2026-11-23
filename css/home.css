@@ -447,3 +447,53 @@
     color: var(--text);
     line-height: 1.2;
 }
+
+.flash-progress {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.flash-progress__empty {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--text-sec);
+}
+
+.flash-progress__item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 10px;
+    align-items: center;
+    color: inherit;
+}
+
+.flash-progress__name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    min-width: 0;
+}
+
+.flash-progress__count {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-sec);
+    font-variant-numeric: tabular-nums;
+}
+
+.flash-progress__track {
+    grid-column: 1 / -1;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--gray-med);
+    overflow: hidden;
+}
+
+.flash-progress__fill {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--blue);
+}

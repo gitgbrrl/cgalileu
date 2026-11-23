@@ -132,6 +132,7 @@
                     date: date,
                     when: when,
                     timeText: timeText,
+                    studied: el.classList.contains('prova--estudada'),
                     badge: getProvaWhenLabel(date, now, minutes)
                 };
             })
@@ -157,7 +158,7 @@
         return {
             tag: 'Próxima prova',
             title: next.subject,
-            meta: formatProvaMeta(next.date, next.timeText),
+            meta: formatProvaMeta(next.date, next.timeText) + (next.studied ? ' · revisão feita' : ''),
             badge: next.badge,
             empty: false
         };
@@ -339,13 +340,98 @@
         if (meta) meta.classList.toggle('scard__meta--empty', info.empty);
     }
 
+    function readFlashStore() {
+        try {
+            var data = JSON.parse(localStorage.getItem('galileu-flashcards') || '{}');
+            return data && typeof data === 'object' ? data : {};
+        } catch (err) {
+            return {};
+        }
+    }
+
+    function slugify(value) {
+        return String(value || '')
+            .toLowerCase()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .replace(/[^a-z0-9]+/g, '');
+    }
+
+    function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, function (ch) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+        });
+    }
+
+    function countKnown(known) {
+        var total = 0;
+        if (!known || typeof known !== 'object') return 0;
+        Object.keys(known).forEach(function (key) {
+            if (known[key]) total += 1;
+        });
+        return total;
+    }
+
+    function renderFlashProgress() {
+        var list = document.getElementById('flashProgressList');
+        if (!list) return;
+
+        var store = readFlashStore();
+        var seen = {};
+        var order = [];
+
+        document.querySelectorAll('.prova .prova__name').forEach(function (el) {
+            el.textContent.split('·').forEach(function (part) {
+                var slug = slugify(part);
+                if (!slug || seen[slug]) return;
+                seen[slug] = true;
+                order.push(slug);
+            });
+        });
+
+        Object.keys(store).forEach(function (slug) {
+            if (!seen[slug]) order.push(slug);
+        });
+
+        var items = order.map(function (slug) {
+            var entry = store[slug];
+            if (!entry || !entry.total) return null;
+            var known = countKnown(entry.known);
+            return {
+                slug: slug,
+                label: entry.label || slug,
+                emoji: entry.emoji || '',
+                known: known,
+                total: entry.total,
+                percent: Math.round((known / entry.total) * 100)
+            };
+        }).filter(Boolean);
+
+        if (!items.length) {
+            list.innerHTML = '<p class="flash-progress__empty">Marque Sabia nos cartões de um resumo. O progresso fica salvo neste navegador.</p>';
+            return;
+        }
+
+        list.innerHTML = items.map(function (item) {
+            var name = (item.emoji ? item.emoji + ' ' : '') + item.label;
+            return '<a class="flash-progress__item" href="provas/' + encodeURIComponent(item.slug) + '" aria-label="' + escapeHtml(item.label) + ', ' + item.known + ' de ' + item.total + ' cartões marcados como Sabia">' +
+                '<span class="flash-progress__name">' + escapeHtml(name) + '</span>' +
+                '<span class="flash-progress__count">' + item.known + ' de ' + item.total + '</span>' +
+                '<span class="flash-progress__track" aria-hidden="true"><span class="flash-progress__fill" style="width:' + item.percent + '%"></span></span>' +
+            '</a>';
+        }).join('');
+    }
+
     function renderHomeCards() {
         renderHorariosCard();
         renderProvasCard();
         renderAtividadesCard();
         renderAvisosCard();
+        renderFlashProgress();
         maybeFinishLoading();
     }
+
+    document.addEventListener('galileu:provas-updated', renderProvasCard);
 
     renderHomeCards();
     setInterval(function () {

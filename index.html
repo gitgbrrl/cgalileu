@@ -169,6 +169,10 @@
                         <div class="np-item np-item--breve"><div class="np-item__date"><div class="np-item__day">23</div><div class="np-item__month">Nov</div></div><div class="np-item__info"><div class="np-item__subject">➕ Matemática</div><div class="np-item__sub">3º Trimestre</div></div><span class="badge badge--breve">Em breve</span></div>
                     </div>
                 </section>
+                <section class="panel-card" id="flashProgressPanel">
+                    <div class="panel-card__head"><h2 class="panel-card__title">Flashcards</h2></div>
+                    <div class="flash-progress" id="flashProgressList"></div>
+                </section>
                 <section class="panel-card">
                     <div class="panel-card__head"><h2 class="panel-card__title">Acesso rápido</h2></div>
                     <div class="quick-grid">
@@ -216,7 +220,13 @@
                         <button class="tab" data-filter="realizadas">Realizadas</button>
                     </div>
                     <div class="filterbar__right">
-                        <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="text" id="provaSearch" placeholder="Buscar por matéria..."></label>
+                        <label class="search search--smart">
+                            <span class="search__label">Busca inteligente</span>
+                            <span class="search__field">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+                                <input type="search" id="provaSearch" placeholder="Pesquisar por matéria, título, conteúdo ou palavra-chave." autocomplete="off" aria-label="Pesquisar por matéria, título, conteúdo ou palavra-chave">
+                            </span>
+                        </label>
                     </div>
                 </section>
 
@@ -902,6 +912,7 @@
 
     <script src="js/motion.js"></script>
     <script src="js/app.js"></script>
+    <script src="js/busca.js"></script>
     <script src="js/horarios.js"></script>
     <script src="js/provas.js"></script>
     <script src="js/atividades.js"></script>

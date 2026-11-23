@@ -229,16 +229,18 @@
     let activeFilter = 'todos';
 
     function applyFilters() {
-        const term = (search ? search.value : '').trim().toLowerCase();
+        const term = search ? search.value.trim() : '';
         let visibleCount = 0;
 
         provas.forEach(function (prova) {
             const status = prova.dataset.status || '';
-            const subject = prova.dataset.subject || '';
             const matchStatus = activeFilter === 'todos' || status === activeFilter;
-            const matchSearch = term === '' || subject.indexOf(term) !== -1;
-            const show = matchStatus && matchSearch;
+            const found = window.GalileuBusca
+                ? window.GalileuBusca.match(prova, term)
+                : { ok: term === '' || (prova.dataset.subject || '').toLowerCase().indexOf(term.toLowerCase()) !== -1, snippet: '' };
+            const show = matchStatus && found.ok;
             prova.hidden = !show;
+            if (window.GalileuBusca) window.GalileuBusca.showHit(prova, show ? found.snippet : '');
             if (show) visibleCount++;
         });
 
@@ -246,7 +248,12 @@
             group.hidden = !group.querySelector('.prova:not([hidden])');
         });
 
-        if (empty) empty.hidden = visibleCount !== 0;
+        if (empty) {
+            empty.hidden = visibleCount !== 0;
+            empty.textContent = term
+                ? 'Nenhuma prova encontrada para “' + term + '”.'
+                : 'Nenhuma prova encontrada.';
+        }
     }
 
     tabs.forEach(function (tab) {
@@ -261,6 +268,7 @@
     if (search) search.addEventListener('input', applyFilters);
 
     document.addEventListener('galileu:provas-updated', applyFilters);
+    document.addEventListener('galileu:busca-ready', applyFilters);
 
     recoverGhPagesRoute();
     stripIndexHtmlFromUrl();

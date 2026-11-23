@@ -125,11 +125,13 @@
     .prova__action {
         grid-area: action;
         align-self: center;
+        align-items: stretch;
         max-width: 140px;
     }
 
     .prova__action .btn-resumo,
-    .prova__action .btn-lock {
+    .prova__action .btn-lock,
+    .prova__action .prova-study {
         padding: 9px 12px;
         font-size: 12px;
     }
@@ -317,14 +319,17 @@
 
     .prova__action {
         justify-self: stretch;
+        align-items: stretch;
         width: 100%;
         max-width: none;
         padding-top: 2px;
     }
 
     .prova__action .btn-resumo,
-    .prova__action .btn-lock {
+    .prova__action .btn-lock,
+    .prova__action .prova-study {
         width: 100%;
+        max-width: none;
         justify-content: center;
         white-space: normal;
         text-align: center;

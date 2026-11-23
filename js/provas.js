@@ -270,6 +270,140 @@
         if (nums[3]) nums[3].textContent = hoje;
     }
 
+    var STUDY_KEY = 'galileu-provas-estudadas';
+
+    function studyId(el) {
+        var nameEl = el.querySelector('.prova__name');
+        return (el.dataset.date || '') + '|' + (nameEl ? nameEl.textContent.trim() : '');
+    }
+
+    function readStudied() {
+        try {
+            var raw = localStorage.getItem(STUDY_KEY);
+            var data = raw ? JSON.parse(raw) : {};
+            return data && typeof data === 'object' ? data : {};
+        } catch (err) {
+            return {};
+        }
+    }
+
+    function writeStudied(map) {
+        try {
+            localStorage.setItem(STUDY_KEY, JSON.stringify(map));
+            return true;
+        } catch (err) {
+            return false;
+        }
+    }
+
+    function paintStudy(el, on) {
+        var btn = el.querySelector('.prova-study');
+        if (!btn) return;
+
+        var label = btn.querySelector('.prova-study__label');
+        el.classList.toggle('prova--estudada', !!on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        btn.setAttribute('aria-label', on
+            ? 'Estudada. A revisão do conteúdo está marcada. Isso não altera a realização da prova. Clique para desmarcar.'
+            : 'Marcar como estudada. Registra a revisão do conteúdo e não marca a prova como realizada.');
+        btn.title = on
+            ? 'Revisão marcada. Não altera se a prova já foi realizada.'
+            : 'Revisão do conteúdo. Não marca a prova como realizada.';
+        if (label) label.textContent = on ? 'Estudada' : 'Marcar como estudada';
+    }
+
+    function ensureStudyButton(el) {
+        var action = el.querySelector('.prova__action');
+        if (!action || action.querySelector('.prova-study')) return;
+
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'prova-study';
+        btn.innerHTML =
+            '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+                '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
+                '<path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '</svg>' +
+            '<span class="prova-study__label"></span>';
+        action.appendChild(btn);
+
+        btn.addEventListener('click', function () {
+            var map = readStudied();
+            var id = studyId(el);
+            if (map[id]) delete map[id];
+            else map[id] = true;
+            if (!writeStudied(map)) return;
+            updateAll();
+        });
+    }
+
+    function readFlashStore() {
+        try {
+            var data = JSON.parse(localStorage.getItem('galileu-flashcards') || '{}');
+            return data && typeof data === 'object' ? data : {};
+        } catch (err) {
+            return {};
+        }
+    }
+
+    function countKnownCards(known) {
+        var total = 0;
+        if (!known || typeof known !== 'object') return 0;
+        Object.keys(known).forEach(function (key) {
+            if (known[key]) total += 1;
+        });
+        return total;
+    }
+
+    function flashProgressFor(name) {
+        var entry = readFlashStore()[toSubjectSlug(name)];
+        if (!entry || !entry.total) return null;
+        var known = countKnownCards(entry.known);
+        return {
+            name: name,
+            known: known,
+            total: entry.total,
+            percent: Math.round((known / entry.total) * 100)
+        };
+    }
+
+    function syncFlashProgress() {
+        document.querySelectorAll('.prova').forEach(function (el) {
+            var host = el.querySelector('.prova__subject > span:not(.prova__emoji)');
+            if (!host) return;
+
+            var rows = getProvaSubjects(el).map(flashProgressFor).filter(Boolean);
+            var existing = host.querySelector('.prova-flash');
+            if (!rows.length) {
+                if (existing) existing.remove();
+                return;
+            }
+
+            var html = rows.map(function (row) {
+                var label = rows.length > 1 ? row.name + ' · ' + row.known + ' de ' + row.total : row.known + ' de ' + row.total;
+                return '<span class="prova-flash__row" title="Flashcards marcados como Sabia">' +
+                    '<span class="prova-flash__label">' + label + '</span>' +
+                    '<span class="prova-flash__track" aria-hidden="true"><span class="prova-flash__fill" style="width:' + row.percent + '%"></span></span>' +
+                '</span>';
+            }).join('');
+
+            if (!existing) {
+                existing = document.createElement('div');
+                existing.className = 'prova-flash';
+                host.appendChild(existing);
+            }
+            if (existing.innerHTML !== html) existing.innerHTML = html;
+        });
+    }
+
+    function syncStudyMarks() {
+        var map = readStudied();
+        document.querySelectorAll('.prova').forEach(function (el) {
+            ensureStudyButton(el);
+            paintStudy(el, !!map[studyId(el)]);
+        });
+    }
+
     function updateHomePanel(now) {
         var list = document.querySelector('.np-list');
         if (!list) return;
@@ -298,6 +432,7 @@
                     subject: (emojiEl ? emojiEl.textContent + ' ' : '') +
                         (nameEl ? nameEl.textContent.trim() : ''),
                     trimester: trimEl ? trimEl.textContent.trim() : '',
+                    studied: el.classList.contains('prova--estudada'),
                     info: info
                 };
             })
@@ -319,7 +454,9 @@
                 '</div>' +
                 '<div class="np-item__info">' +
                     '<div class="np-item__subject">' + item.subject + '</div>' +
-                    '<div class="np-item__sub">' + item.trimester + '</div>' +
+                    '<div class="np-item__sub">' + item.trimester +
+                        (item.studied ? '<span class="np-item__studied">Estudada</span>' : '') +
+                    '</div>' +
                 '</div>' +
                 '<span class="' + item.info.badgeClass + '">' + item.info.badgeText + '</span>' +
             '</div>';
@@ -334,6 +471,8 @@
         reorganizeTimeline();
         updateStats(now);
         updateTrimesterProgress();
+        syncStudyMarks();
+        syncFlashProgress();
         updateHomePanel(now);
         document.dispatchEvent(new CustomEvent('galileu:provas-updated'));
     }

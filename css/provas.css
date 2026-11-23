@@ -226,6 +226,72 @@
     flex-shrink: 0;
 }
 
+.search--smart {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    min-width: min(460px, 100%);
+    padding: 0;
+    background: transparent;
+}
+
+.search__label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .02em;
+    color: var(--text);
+}
+
+.search__field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gray-light);
+    border-radius: 12px;
+    padding: 10px 14px;
+}
+
+.search__field svg {
+    width: 18px;
+    height: 18px;
+    color: var(--text-sec);
+    flex-shrink: 0;
+}
+
+.search__field input {
+    border: none;
+    background: none;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--text);
+    width: 100%;
+    min-width: 0;
+}
+
+.search__field input::placeholder {
+    color: var(--text-sec);
+}
+
+.prova__hit {
+    grid-column: 1 / -1;
+    margin: 0 4px 2px;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--text-sec);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.prova__hit mark {
+    background: rgba(63, 79, 243, .16);
+    color: inherit;
+    border-radius: 4px;
+    padding: 0 3px;
+}
+
 /* ----------------------------- Timeline ------------------------------ */
 .timeline {
     background: var(--white);
@@ -348,6 +414,44 @@
     color: var(--text-sec);
 }
 
+.prova-flash {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 6px;
+    max-width: 210px;
+}
+
+.prova-flash__row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.prova-flash__label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #5B4BC4;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.prova-flash__track {
+    flex: 1;
+    min-width: 52px;
+    height: 6px;
+    border-radius: 999px;
+    background: #E4DFF8;
+    overflow: hidden;
+}
+
+.prova-flash__fill {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: #5B4BC4;
+}
+
 .prova__status {
     display: flex;
     flex-direction: column;
@@ -396,6 +500,53 @@
 
 .prova__action {
     justify-self: end;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.prova-study {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    max-width: 11.5rem;
+    padding: 8px 12px;
+    border: 1.5px solid var(--gray-med);
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--text-sec);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+    white-space: normal;
+    cursor: pointer;
+}
+
+.prova-study svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+.prova-study:hover {
+    border-color: #C9BDF5;
+    color: #5B4BC4;
+    background: #F7F5FF;
+}
+
+.prova-study:focus-visible {
+    outline: 2px solid #8A78F0;
+    outline-offset: 2px;
+}
+
+.prova-study[aria-pressed="true"] {
+    background: var(--card-lilas-bg);
+    border-color: transparent;
+    color: #5B4BC4;
 }
 
 .btn-resumo {

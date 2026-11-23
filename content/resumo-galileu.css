@@ -1574,9 +1574,505 @@ a { color: inherit; }
     }
 }
 
+.resumo-btn:disabled {
+    opacity: .72;
+    cursor: progress;
+    transform: none;
+}
+
+/* ── Ferramentas: fonte, cópia, anotações e revisão ── */
+.resumo-content,
+.resumo-notes {
+    zoom: var(--resumo-zoom, 1);
+}
+
+.resumo-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    flex: 1 0 100%;
+}
+
+.resumo-font {
+    display: inline-flex;
+    align-items: center;
+    height: 42px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.resumo-font button {
+    width: 36px;
+    height: 34px;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--subject-dark);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.resumo-font button:hover:not(:disabled) {
+    background: var(--subject-soft);
+}
+
+.resumo-font button:disabled {
+    opacity: .35;
+    cursor: default;
+}
+
+.resumo-font span {
+    min-width: 3rem;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--subject-dark);
+}
+
+.resumo-tools .resumo-btn {
+    padding: 10px 14px;
+    font-size: 13px;
+}
+
+.resumo-btn--saved {
+    box-shadow: inset 0 0 0 2px var(--subject), 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.resumo-notes {
+    max-width: calc(var(--max) + var(--pad) * 2);
+    margin: 0 auto;
+    padding: 0 var(--pad) 8px;
+}
+
+.resumo-notes__card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 18px 20px 20px;
+    box-shadow: var(--shadow-soft);
+}
+
+.resumo-notes__card label {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.resumo-notes__card p {
+    margin: 4px 0 12px;
+    font-size: 13px;
+    color: var(--text-sec);
+}
+
+.resumo-notes__card textarea {
+    width: 100%;
+    min-height: 140px;
+    resize: vertical;
+    border: 1.5px solid var(--gray-med);
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--text);
+    background: var(--gray-light);
+}
+
+.resumo-notes__card textarea:focus {
+    outline: 2px solid var(--subject);
+    outline-offset: 1px;
+    background: var(--white);
+}
+
+.resumo-review-note {
+    max-width: calc(var(--max) + var(--pad) * 2);
+    margin: 0 auto 12px;
+    padding: 0 var(--pad);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--subject-dark);
+}
+
+body.is-review .resumo-section:not(#gabarito):not(#discursivas) .resumo-section__body > p:not(.resumo-formula):not(:has(strong)):not(:has(mark)):not(.resumo-formula + p) {
+    display: none;
+}
+
+body.is-review .is-review-skip,
+body.is-review .is-review-empty {
+    display: none;
+}
+
+body.is-cards .resumo-review-note {
+    display: none;
+}
+
+/* ── Modo flashcards ── */
+body.is-cards .resumo-layout,
+body.is-cards .resumo-footer {
+    display: none;
+}
+
+.resumo-hero__actions .resumo-btn[aria-pressed="true"] {
+    box-shadow: inset 0 0 0 2px var(--subject-dark), 0 8px 20px rgba(0, 0, 0, .12);
+}
+
+.flash-study {
+    max-width: calc(var(--max) + var(--pad) * 2);
+    margin: 0 auto;
+    padding: 0 var(--pad) 72px;
+}
+
+.flash-study__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+    margin-bottom: 16px;
+}
+
+.flash-study__count,
+.flash-study__score {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-sec);
+}
+
+.flash-study__track {
+    flex: 1;
+    min-width: 120px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--gray-med);
+    overflow: hidden;
+}
+
+.flash-study__fill {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: inherit;
+    background: var(--subject);
+    transition: width 250ms ease;
+}
+
+.flash-study__restart {
+    border: 0;
+    background: none;
+    padding: 0;
+    color: var(--subject-dark);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.flash-study__saved {
+    flex-basis: 100%;
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--subject-dark);
+}
+
+.flash-card {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    perspective: 1200px;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+}
+
+.flash-card__inner {
+    display: grid;
+    min-height: 300px;
+    transform-style: preserve-3d;
+    transition: transform 500ms cubic-bezier(.2, .8, .2, 1);
+}
+
+.flash-card.is-flipped .flash-card__inner {
+    transform: rotateY(180deg);
+}
+
+.flash-card__face {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 300px;
+    padding: clamp(24px, 4vw, 36px);
+    border-radius: 28px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    box-shadow: var(--shadow);
+}
+
+.flash-card__face--front {
+    background: var(--white);
+    border: 1px solid var(--gray-med);
+}
+
+.flash-card__face--back {
+    background: var(--subject-grad);
+    color: var(--white);
+    transform: rotateY(180deg);
+}
+
+.flash-card__kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.flash-card__face--front .flash-card__kicker {
+    color: var(--subject);
+}
+
+.flash-card__face--back .flash-card__kicker {
+    color: rgba(255, 255, 255, .82);
+}
+
+.flash-card__text {
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 600;
+    line-height: 1.35;
+    white-space: pre-line;
+}
+
+.flash-card.is-long .flash-card__text {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.55;
+}
+
+.flash-card__hint {
+    margin-top: auto;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-sec);
+}
+
+.flash-study__actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.flash-study__keys,
+.flash-study__empty {
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-sec);
+    margin: 14px 0 0;
+}
+
+.flash-done {
+    background: var(--white);
+    border-radius: 28px;
+    padding: clamp(28px, 5vw, 48px) 24px;
+    text-align: center;
+    box-shadow: var(--shadow);
+}
+
+.flash-done__title {
+    margin: 0 0 8px;
+    font-size: clamp(24px, 4vw, 32px);
+    font-weight: 700;
+    color: var(--text);
+}
+
+.flash-done p {
+    margin: 0;
+    color: var(--text-sec);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .flash-card__inner,
+    .flash-study__fill { transition: none; }
+
+    .flash-card__face--back { transform: none; }
+
+    .flash-card:not(.is-flipped) .flash-card__face--back,
+    .flash-card.is-flipped .flash-card__face--front { visibility: hidden; }
+}
+
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .resumo-section:hover,
     .resumo-back:hover,
     .resumo-btn:hover { transform: none; }
+}
+
+/* ── PDF / impressão: mesma identidade, em folha A4 ── */
+@page {
+    size: A4;
+    margin: 14mm 12mm 16mm;
+}
+
+@media print {
+    html,
+    body {
+        background: #fff !important;
+        color: var(--text);
+    }
+
+    *,
+    *::before,
+    *::after {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    .resumo-back,
+    .resumo-nav,
+    .resumo-hero__actions,
+    .resumo-review-note,
+    .quiz-actions,
+    .quiz-result {
+        display: none !important;
+    }
+
+    .resumo-hero {
+        max-width: none;
+        padding: 0 0 8mm;
+        overflow: visible;
+    }
+
+    .resumo-hero__card,
+    .resumo-section,
+    .resumo-quiz,
+    .resumo-figure img {
+        box-shadow: none !important;
+    }
+
+    .resumo-hero__card {
+        border-radius: 18px;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .resumo-layout {
+        display: block;
+        max-width: none;
+        padding: 0;
+    }
+
+    .resumo-content {
+        gap: 12px;
+    }
+
+    .resumo-section,
+    .resumo-quiz {
+        border: 1px solid var(--gray-med);
+        break-inside: auto;
+        page-break-inside: auto;
+    }
+
+    .resumo-section:hover,
+    .resumo-back:hover,
+    .resumo-btn:hover {
+        transform: none;
+    }
+
+    .resumo-section__head,
+    h2,
+    h3,
+    h4 {
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+
+    .resumo-callout,
+    .resumo-quote,
+    .resumo-formula,
+    .rule-item,
+    .quiz-q,
+    .topic-card,
+    .case-card,
+    .pair-ex__ok,
+    .pair-ex__bad,
+    img,
+    svg,
+    tr,
+    blockquote {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    p,
+    li {
+        orphans: 3;
+        widows: 3;
+    }
+
+    .resumo-section__body img,
+    .resumo-figure img {
+        display: block;
+        max-width: 100% !important;
+        height: auto !important;
+        margin: 10px auto;
+        border: 1px solid var(--gray-med);
+        border-radius: 12px;
+        background: #fff;
+    }
+
+    .table-wrap {
+        overflow: visible;
+    }
+
+    .table-wrap table,
+    .resumo-section__body table {
+        min-width: 0 !important;
+        width: 100%;
+        font-size: 12px;
+    }
+
+    .resumo-section__body th,
+    .resumo-section__body td {
+        padding: 8px 10px;
+    }
+
+    .quiz-q__options {
+        grid-template-columns: 1fr;
+    }
+
+    .quiz-q__opt {
+        cursor: default;
+    }
+
+    a {
+        text-decoration: none;
+    }
+
+    .resumo-footer {
+        max-width: none;
+        padding: 8mm 0 0;
+    }
+
+    .resumo-footer a {
+        display: none;
+    }
+
+    .flash-study {
+        display: none !important;
+    }
+
+    body.is-cards .resumo-layout,
+    body.is-cards .resumo-footer {
+        display: block !important;
+    }
 }
