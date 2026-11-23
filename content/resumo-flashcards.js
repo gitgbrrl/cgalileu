@@ -256,6 +256,42 @@
         return plain(strong).replace(/:\s*$/, '').trim();
     }
 
+    function lowerFirst(text) {
+        var value = String(text || '').trim();
+        if (!value) return '';
+        return value.charAt(0).toLowerCase() + value.slice(1);
+    }
+
+    function isPlural(text) {
+        var clean = String(text || '').replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
+        if (/\s+e\s+/i.test(clean)) return true;
+        return clean.split(/\s+/).some(function (word) {
+            return /(oes|aes|ais|eis|ies|ores|antes|entes|icos|icas|iveis|aveis|coes|arios|arias)$/.test(norm(word));
+        });
+    }
+
+    function asQuestion(label) {
+        var text = String(label || '').replace(/[:.\s]+$/g, '').trim();
+        if (!text) return '';
+        if (/\?\s*$/.test(text)) return text.replace(/\s+$/, '');
+        var key = norm(text);
+        if (key === 'aviso' || key === 'exemplo' || key === 'exemplos') return '';
+        if (key === 'importancia') return '';
+        if (key === 'ordem crescente') return 'Qual é a ordem crescente?';
+        if (key === 'duracao') return 'Qual é a duração?';
+        if (/^(o que|qual|quais|como|por que|quando|onde|quem)\b/.test(key)) {
+            return /\?$/.test(text) ? text : text + '?';
+        }
+        if (text.length > 110) return text;
+        return 'O que ' + (isPlural(text) ? 'são' : 'é') + ' ' + lowerFirst(text) + '?';
+    }
+
+    function formulaQuestion(label) {
+        var text = String(label || '').replace(/[:.\s]+$/g, '').trim();
+        if (!text) return '';
+        return 'Qual é a fórmula de ' + lowerFirst(text) + '?';
+    }
+
     function restOf(el, strong) {
         var clone = el.cloneNode(true);
         var target = clone.querySelector('strong');
@@ -290,7 +326,7 @@
             }
             if (!label) return;
             bits.push(plain(formula));
-            add(label, bits.filter(Boolean).join('\n'));
+            add(formulaQuestion(label), bits.filter(Boolean).join('\n'));
             consumed.forEach(function (el) { el.dataset.flashUsed = '1'; });
         });
     }
@@ -301,11 +337,16 @@
             if (el.closest('[data-flash-used="1"]')) return;
             var strong = el.firstElementChild;
             if (!strong || strong.tagName !== 'STRONG') return;
+            var first = el.firstChild;
+            while (first && first.nodeType === 3 && !first.textContent.trim()) first = first.nextSibling;
+            if (first !== strong) return;
             var label = labelOf(strong);
             if (!label || label.length > 80) return;
             var rest = restOf(el, strong);
             if (rest.length < 8) return;
-            add(label, /:\s*$/.test(plain(strong)) ? rest : plain(el));
+            var question = asQuestion(label);
+            if (!question) return;
+            add(question, /:\s*$/.test(plain(strong)) ? rest : plain(el));
         });
     }
 
@@ -318,14 +359,16 @@
             if (!title || !desc) return;
             var back = plain(desc);
             if (example) back += '\n' + plain(example);
-            add(plain(title), back);
+            var question = asQuestion(plain(title));
+            if (question) add(question, back);
         });
         layout.querySelectorAll('.topic-card').forEach(function (card) {
             if (skipZone(card)) return;
             var title = card.querySelector('h3, .topic-card__title');
             var body = card.querySelector('p');
             if (!title || !body) return;
-            add(plain(title), plain(body));
+            var question = asQuestion(plain(title));
+            if (question) add(question, plain(body));
         });
     }
 
@@ -338,7 +381,9 @@
             if (!label || /^aviso$/i.test(norm(label))) return;
             var rest = restOf(box, strong);
             if (rest.length < 12) return;
-            add(label, rest);
+            var question = asQuestion(label);
+            if (!question) return;
+            add(question, rest);
         });
     }
 
@@ -349,7 +394,7 @@
             var clone = quote.cloneNode(true);
             var citeClone = clone.querySelector('cite');
             if (citeClone) citeClone.remove();
-            add('Citação · ' + plain(cite), plain(clone));
+            add('Qual é a citação de ' + plain(cite) + '?', plain(clone));
         });
     }
 
@@ -365,37 +410,67 @@
                     return cell.length > 0;
                 });
                 if (cells.length < 2) return;
-                var front = cells[0];
-                if (topic && cells.length > 2) front = topic + ': ' + front;
+                var name = cells[0];
+                var phrase = name;
+                var topicAt = topic ? topic.toLowerCase().indexOf(name.toLowerCase()) : -1;
+                if (topic && topicAt !== -1) {
+                    var words = topic.slice(0, topicAt).trim().split(/\s+/);
+                    var lead = words.filter(Boolean).pop() || '';
+                    if (/^(e|ou)$/i.test(lead)) lead = words[0] || '';
+                    if (/^(de|da|do|das|dos)$/i.test(lead) && words.length > 1) {
+                        lead = words[words.length - 2] + ' ' + lead;
+                    }
+                    if (lead && !/^(e|ou|de|da|do|das|dos)$/i.test(lead)) {
+                        phrase = lead + ' ' + lowerFirst(name);
+                    }
+                }
                 var lines = cells.slice(1).map(function (cell, i) {
                     var head = headers[i + 1];
                     return head ? head + ': ' + cell : cell;
                 });
-                add(front, lines.join('\n'));
+                var question = asQuestion(phrase);
+                if (question) add(question, lines.join('\n'));
             });
         });
     }
 
-    function collectQuiz() {
-        document.querySelectorAll('#quizList .quiz-q').forEach(function (question) {
-            var answer = question.dataset.answer;
-            if (!answer) return;
-            var title = question.querySelector('.quiz-q__title');
-            var opt = question.querySelector('.quiz-q__opt[data-opt="' + answer + '"]');
-            if (!title || !opt) return;
-            add(plain(title), plain(opt));
+    function collectSections() {
+        layout.querySelectorAll('.resumo-section').forEach(function (section) {
+            if (section.id === 'gabarito' || section.id === 'discursivas' || section.classList.contains('resumo-quiz')) return;
+            var heading = section.querySelector('.resumo-section__title');
+            var body = section.querySelector('.resumo-section__body');
+            if (!heading || !body) return;
+            var title = plain(heading);
+            if (/^introdu/i.test(norm(title))) return;
+            var lines = [];
+            body.querySelectorAll('table tbody tr').forEach(function (row) {
+                var cells = Array.prototype.map.call(row.cells, plain).filter(Boolean);
+                if (cells.length < 2) return;
+                lines.push(cells[0] + ': ' + cells.slice(1).join('. '));
+            });
+            body.querySelectorAll('li, p, .resumo-callout, .resumo-formula').forEach(function (el) {
+                if (el.closest('table, .disc-q, .quiz-q, .resumo-figure')) return;
+                var text = plain(el);
+                if (text.length < 12) return;
+                if (lines.some(function (line) { return line.indexOf(text) !== -1; })) return;
+                lines.push(text);
+            });
+            var back = lines.join('\n');
+            if (back.length > 850) back = back.slice(0, 850).replace(/\s+\S*$/, '') + '…';
+            var question = asQuestion(title);
+            if (question && back) add(question, back);
         });
     }
 
     function buildDeck() {
         if (deck.length) return deck;
+        collectSections();
         collectFormulas();
         collectLabeled();
         collectRules();
         collectCallouts();
         collectQuotes();
         collectTables();
-        collectQuiz();
         return deck;
     }
 
