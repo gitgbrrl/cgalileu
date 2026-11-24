@@ -7,7 +7,7 @@
     var ATIVIDADES = [];
 
     var AVISOS = [
-        { title: 'Período de NR', meta: '19 a 23 de agosto', isNew: true },
+        { title: 'Fim das provas', meta: 'Quinta, 3 de dezembro', isNew: true },
         { title: 'Gingalileu', meta: '11 de julho', isNew: false },
         { title: 'Férias escolares', meta: '15/jul a 3/ago', isNew: false },
         { title: 'Semana do saco cheio', meta: '12 a 15 de outubro', isNew: false }

@@ -227,14 +227,13 @@
         if (row.type === 'break') cls += ' horario-row--break';
         if (now) cls += ' horario-row--now';
 
-        var dotStyle = row.type === 'break'
-            ? ''
-            : ' style="background:' + row.dot + '"';
+        var color = row.type === 'break' ? '' : ' style="--slot-color:' + row.dot + '"';
+        var dotStyle = row.type === 'break' ? '' : ' style="background:' + row.dot + '"';
 
         var dotClass = 'horario-row__dot' + (row.type === 'break' ? ' horario-row__dot--break' : '');
         var name = row.type === 'break' ? 'Intervalo' : row.subject;
 
-        return '<div class="' + cls + '">' +
+        return '<div class="' + cls + '"' + color + '>' +
             '<time class="horario-row__time">' +
                 '<span>' + row.slot.start + '</span>' +
                 '<span>' + row.slot.end + '</span>' +
@@ -242,6 +241,7 @@
             '<div class="horario-row__body">' +
                 '<span class="' + dotClass + '"' + dotStyle + '></span>' +
                 '<span class="horario-row__name">' + name + '</span>' +
+                (now ? '<span class="horario-row__now">Agora</span>' : '') +
             '</div>' +
             '</div>';
     }
@@ -374,55 +374,92 @@
     if (!dayTabs || !dayList) return;
 
     var activeDayId = getDefaultDayId();
+    var dayPill = null;
 
-    function renderDayTabs() {
-        dayTabs.innerHTML = DAYS.map(function (day) {
-            var isActive = day.id === activeDayId;
-            return '<button type="button" class="horario-day' +
-                (isActive ? ' horario-day--active' : '') +
-                '" data-day="' + day.id + '" role="tab" aria-selected="' + isActive + '">' +
-                day.label +
-                '</button>';
-        }).join('');
+    function ensureDayTabs() {
+        if (dayTabs.querySelector('[data-day]')) return;
+        dayTabs.innerHTML = '<span class="horario-days__pill" aria-hidden="true"></span>' +
+            DAYS.map(function (day) {
+                return '<button type="button" class="horario-day" data-day="' + day.id +
+                    '" role="tab" aria-selected="false">' + day.label + '</button>';
+            }).join('');
+        dayPill = dayTabs.querySelector('.horario-days__pill');
+        if (window.ResizeObserver) {
+            var observer = new ResizeObserver(function () { moveDayPill(false); });
+            observer.observe(dayTabs);
+        } else {
+            window.addEventListener('resize', function () { moveDayPill(false); });
+        }
     }
 
-    function renderDayList(animate) {
+    function moveDayPill(animate) {
+        var tab = dayTabs.querySelector('.horario-day--active');
+        if (!dayPill || !tab || !tab.offsetWidth) return;
+        var reduce = window.GalileuMotion && window.GalileuMotion.reduced;
+        if (!animate || reduce) {
+            dayPill.style.transition = 'none';
+            dayPill.style.transform = 'translateX(' + tab.offsetLeft + 'px)';
+            dayPill.style.width = tab.offsetWidth + 'px';
+            void dayPill.offsetWidth;
+            dayPill.style.transition = '';
+            return;
+        }
+        dayPill.style.transform = 'translateX(' + tab.offsetLeft + 'px)';
+        dayPill.style.width = tab.offsetWidth + 'px';
+    }
+
+    function renderDayTabs(animatePill) {
+        ensureDayTabs();
+        var buttons = dayTabs.querySelectorAll('[data-day]');
+        buttons.forEach(function (btn) {
+            var on = btn.dataset.day === activeDayId;
+            btn.classList.toggle('horario-day--active', on);
+            btn.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        moveDayPill(!!animatePill);
+    }
+
+    function renderDayList(animate, direction) {
         var day = DAYS.find(function (d) { return d.id === activeDayId; }) || DAYS[0];
         var rows = buildDayRows(day);
         dayList.innerHTML = rows.map(function (row) {
             return renderRow(row, day.id);
         }).join('');
 
+        dayList.classList.remove('horario-day-list--enter', 'horario-day-list--next', 'horario-day-list--prev');
         if (!animate || (window.GalileuMotion && window.GalileuMotion.reduced)) return;
 
-        dayList.classList.remove('horario-day-list--enter');
         void dayList.offsetWidth;
 
-        var classRows = dayList.querySelectorAll('.horario-row:not(.horario-row--break)');
+        var classRows = dayList.querySelectorAll('.horario-row');
         classRows.forEach(function (row, index) {
-            row.style.animationDelay = (index * 0.055) + 's';
+            row.style.animationDelay = (Math.min(index, 6) * 0.04) + 's';
         });
 
         dayList.classList.add('horario-day-list--enter');
+        dayList.classList.add(direction === 'prev' ? 'horario-day-list--prev' : 'horario-day-list--next');
 
         window.setTimeout(function () {
-            dayList.classList.remove('horario-day-list--enter');
+            dayList.classList.remove('horario-day-list--enter', 'horario-day-list--next', 'horario-day-list--prev');
             classRows.forEach(function (row) {
                 row.style.animationDelay = '';
             });
-        }, 520);
+        }, 560);
     }
 
     function setActiveDay(dayId) {
         if (!DAYS.some(function (d) { return d.id === dayId; })) return;
+        var prevIndex = DAYS.findIndex(function (d) { return d.id === activeDayId; });
+        var nextIndex = DAYS.findIndex(function (d) { return d.id === dayId; });
         var changed = dayId !== activeDayId;
         activeDayId = dayId;
-        renderDayTabs();
-        renderDayList(changed);
+        renderDayTabs(changed);
+        renderDayList(changed, nextIndex < prevIndex ? 'prev' : 'next');
     }
 
     dayTabs.addEventListener('click', function (e) {
-        var btn = e.target.closest('[data-day]');
+        var el = e.target.nodeType === 1 ? e.target : e.target.parentElement;
+        var btn = el && el.closest('[data-day]');
         if (!btn) return;
         setActiveDay(btn.dataset.day);
     });

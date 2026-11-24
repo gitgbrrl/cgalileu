@@ -15,22 +15,22 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/home.css">
-    <link rel="stylesheet" href="css/provas.css">
+    <link rel="stylesheet" href="css/style.css?v=sidebar">
+    <link rel="stylesheet" href="css/home.css?v=search">
+    <link rel="stylesheet" href="css/provas.css?v=resumo">
     <link rel="stylesheet" href="css/chat.css">
-    <link rel="stylesheet" href="css/horarios.css">
-    <link rel="stylesheet" href="css/atividades.css">
-    <link rel="stylesheet" href="css/calendario.css">
-    <link rel="stylesheet" href="css/avisos.css">
+    <link rel="stylesheet" href="css/horarios.css?v=motion">
+    <link rel="stylesheet" href="css/atividades.css?v=modern">
+    <link rel="stylesheet" href="css/calendario.css?v=detail2">
+    <link rel="stylesheet" href="css/avisos.css?v=modern2">
     <link rel="stylesheet" href="css/utils.css">
-    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/animations.css?v=motion">
     <link rel="stylesheet" href="css/dicas.css">
     <link rel="stylesheet" href="css/suporte.css">
-    <link rel="stylesheet" href="css/biblioteca.css">
+    <link rel="stylesheet" href="css/biblioteca.css?v=capa">
     <link rel="stylesheet" href="css/frequencia.css">
     <link rel="stylesheet" href="css/financeiro.css">
-    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/responsive.css?v=cards3">
 
     <script src="config.js"></script>
 </head>
@@ -75,6 +75,18 @@
                 </a>
             </nav>
 
+            <div class="nav-tools">
+                <p class="nav-tools__label">Acesso rápido</p>
+                <a class="nav-tools__item" href="#" data-open-utils="dict">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M8 7h6M8 11h8"/></svg>
+                    <span>Dicionário</span>
+                </a>
+                <a class="nav-tools__item" href="#" data-open-utils="notas">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="11" width="3" height="6"/><rect x="12" y="7" width="3" height="10"/><rect x="17" y="13" width="3" height="4"/></svg>
+                    <span>Notas</span>
+                </a>
+            </div>
+
             <a class="profile profile--mb" href="https://mb4.bernoulli.com.br" target="_blank" rel="noopener noreferrer" aria-label="Abrir Meu Bernoulli">
                 <img class="profile__img" src="img/mb4.png" alt="Meu Bernoulli" width="220" height="56" loading="lazy" decoding="async">
             </a>
@@ -103,46 +115,62 @@
 
                 <section class="shortcuts">
                     <article class="scard scard--lilas scard--loading" data-home-card="horarios">
-                        <div class="scard__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-                        <h3 class="scard__title">Horários</h3>
+                        <div class="scard__top">
+                            <div class="scard__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+                            <div class="scard__head">
+                                <h3 class="scard__title">Horários</h3>
+                                <p class="scard__tag" data-home-tag>Carregando…</p>
+                            </div>
+                            <a class="scard__go" href="#" data-goto="horarios" aria-label="Abrir horários"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        </div>
                         <div class="scard__skel" aria-hidden="true"><span class="sk-line sk-line--xs"></span><span class="sk-line sk-line--lg"></span><span class="sk-line sk-line--sm"></span></div>
-                        <p class="scard__tag" data-home-tag>Carregando…</p>
                         <div class="scard__body"><p class="scard__highlight" data-home-highlight>—</p><p class="scard__meta" data-home-meta></p></div>
-                        <a class="scard__go" href="#" data-goto="horarios" aria-label="Abrir horários"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                     </article>
                     <article class="scard scard--rosa scard--loading" data-home-card="provas">
-                        <div class="scard__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
-                        <h3 class="scard__title">Provas</h3>
+                        <div class="scard__top">
+                            <div class="scard__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+                            <div class="scard__head">
+                                <h3 class="scard__title">Provas</h3>
+                                <p class="scard__tag" data-home-tag>Carregando…</p>
+                            </div>
+                            <a class="scard__go" href="#" data-goto="provas" aria-label="Abrir provas"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        </div>
                         <div class="scard__skel" aria-hidden="true"><span class="sk-line sk-line--xs"></span><span class="sk-line sk-line--lg"></span><span class="sk-line sk-line--sm"></span></div>
-                        <p class="scard__tag" data-home-tag>Carregando…</p>
                         <div class="scard__body"><p class="scard__highlight" data-home-highlight>—</p><span class="badge scard__badge" data-home-badge hidden></span><p class="scard__meta" data-home-meta hidden></p></div>
-                        <a class="scard__go" href="#" data-goto="provas" aria-label="Abrir provas"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                     </article>
                     <article class="scard scard--verde scard--loading" data-home-card="atividades">
-                        <div class="scard__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></div>
-                        <h3 class="scard__title">Atividades</h3>
+                        <div class="scard__top">
+                            <div class="scard__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></div>
+                            <div class="scard__head">
+                                <h3 class="scard__title">Atividades</h3>
+                                <p class="scard__tag" data-home-tag>Carregando…</p>
+                            </div>
+                            <a class="scard__go" href="#" data-goto="atividades" aria-label="Abrir atividades"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        </div>
                         <div class="scard__skel" aria-hidden="true"><span class="sk-line sk-line--xs"></span><span class="sk-line sk-line--lg"></span><span class="sk-line sk-line--sm"></span></div>
-                        <p class="scard__tag" data-home-tag>Carregando…</p>
                         <div class="scard__body"><ul class="scard__list" data-home-list hidden></ul><p class="scard__meta scard__meta--empty" data-home-empty hidden></p></div>
-                        <a class="scard__go" href="#" data-goto="atividades" aria-label="Abrir atividades"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                     </article>
                     <article class="scard scard--amarelo scard--loading" data-home-card="avisos">
-                        <div class="scard__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>
-                        <h3 class="scard__title">Avisos</h3>
+                        <div class="scard__top">
+                            <div class="scard__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>
+                            <div class="scard__head">
+                                <h3 class="scard__title">Avisos</h3>
+                                <p class="scard__tag" data-home-tag>Carregando…</p>
+                            </div>
+                            <a class="scard__go" href="#" data-goto="avisos" aria-label="Abrir avisos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        </div>
                         <div class="scard__skel" aria-hidden="true"><span class="sk-line sk-line--xs"></span><span class="sk-line sk-line--lg"></span><span class="sk-line sk-line--sm"></span></div>
-                        <p class="scard__tag" data-home-tag>Carregando…</p>
                         <div class="scard__body"><p class="scard__highlight" data-home-highlight>—</p><p class="scard__meta" data-home-meta></p></div>
-                        <a class="scard__go" href="#" data-goto="avisos" aria-label="Abrir avisos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                     </article>
                 </section>
 
                 <section class="info-row">
                     <article class="info-card">
-                        <div class="info-card__icon info-card__icon--bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>
+                        <div class="info-card__icon info-card__icon--book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5a2 2 0 0 1 2-2h6v18H4a2 2 0 0 1-2-2z"/><path d="M22 5a2 2 0 0 0-2-2h-6v18h6a2 2 0 0 0 2-2z"/></svg></div>
                         <div>
-                            <h3 class="info-card__title">Aviso importante</h3>
-                            <p class="info-card__text">Período de NR de 19 a 23 de agosto.</p>
-                            <a class="info-card__link" href="#" data-goto="avisos">Ver todos os avisos <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></a>
+                            <h3 class="info-card__title">Biblioteca</h3>
+                            <p class="info-card__text">Vidas Secas, de Graciliano Ramos.</p>
+                            <a class="info-card__link" href="#" data-goto="biblioteca">Abrir biblioteca <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></a>
                         </div>
                     </article>
                     <article class="info-card">
@@ -166,8 +194,15 @@
             </main>
 
             <aside class="right-col">
-                <section class="panel-card">
-                    <div class="panel-card__head"><h2 class="panel-card__title">Próximas provas</h2><a class="panel-card__link" href="#" data-goto="provas">Ver todas <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></a></div>
+                <section class="panel-card panel-card--exams">
+                    <div class="panel-card__head">
+                        <div class="scard__icon panel-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+                        <div class="scard__head">
+                            <h2 class="panel-card__title">Próximas provas</h2>
+                            <p class="scard__tag">As que vêm por aí</p>
+                        </div>
+                        <a class="scard__go" href="#" data-goto="provas" aria-label="Ver todas as provas"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                    </div>
                     <div class="np-list">
                         <div class="np-item np-item--hoje"><div class="np-item__date"><div class="np-item__day">12</div><div class="np-item__month">Nov</div></div><div class="np-item__info"><div class="np-item__subject">📝 Prova de Proficiência</div><div class="np-item__sub">3º Trimestre</div></div><span class="badge badge--hoje">Hoje</span></div>
                         <div class="np-item np-item--amanha"><div class="np-item__date"><div class="np-item__day">13</div><div class="np-item__month">Nov</div></div><div class="np-item__info"><div class="np-item__subject">🧠 Filosofia</div><div class="np-item__sub">3º Trimestre</div></div><span class="badge badge--amanha">Amanhã</span></div>
@@ -179,23 +214,6 @@
                 <section class="panel-card" id="flashProgressPanel">
                     <div class="panel-card__head"><h2 class="panel-card__title">Flashcards</h2></div>
                     <div class="flash-progress" id="flashProgressList"></div>
-                </section>
-                <section class="panel-card">
-                    <div class="panel-card__head"><h2 class="panel-card__title">Acesso rápido</h2></div>
-                    <div class="quick-grid">
-                        <a class="quick-item" href="#" data-open-utils="dict"><span class="quick-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M8 7h6M8 11h8"/></svg></span><span class="quick-item__label">Dicionário</span></a>
-                        <a class="quick-item" href="#" data-unavailable="Biblioteca"><span class="quick-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5a2 2 0 0 1 2-2h6v18H4a2 2 0 0 1-2-2z"/><path d="M22 5a2 2 0 0 0-2-2h-6v18h6a2 2 0 0 0 2-2z"/></svg></span><span class="quick-item__label">Biblioteca</span></a>
-                        <a class="quick-item" href="#" data-open-utils="notas"><span class="quick-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="11" width="3" height="6"/><rect x="12" y="7" width="3" height="10"/><rect x="17" y="13" width="3" height="4"/></svg></span><span class="quick-item__label">Notas</span></a>
-                        <a class="quick-item" href="#" data-unavailable="Frequência"><span class="quick-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><span class="quick-item__label">Frequência</span></a>
-                        <a class="quick-item" href="#" data-unavailable="Financeiro"><span class="quick-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.9-2.5 2s1.1 2 2.5 2 2.5.9 2.5 2-1.1 2-2.5 2c-1 0-2-.5-2.5-1.5"/><path d="M12 6.5v11"/></svg></span><span class="quick-item__label">Financeiro</span></a>
-                        <a class="quick-item" href="#" data-open-suporte><span class="quick-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></span><span class="quick-item__label">Suporte</span></a>
-                    </div>
-                </section>
-                <section class="ai-card">
-                    <div><span class="ai-card__title">Galileu AI</span><span class="ai-card__badge">Manutenção</span></div>
-                    <p class="ai-card__text">O assistente está em manutenção e volta em breve.</p>
-                    <a class="ai-card__btn" href="#" data-goto="chat">Ver status <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5Z"/></svg></a>
-                    <img class="ai-card__robot" src="assets/illustrations/robot.svg" alt="">
                 </section>
             </aside>
         </div>
@@ -337,8 +355,8 @@
                     <span class="aviso-highlight__icon" aria-hidden="true">📌</span>
                     <div class="aviso-highlight__text">
                         <span class="aviso-highlight__tag">Aviso importante</span>
-                        <h2 class="aviso-highlight__title">Período de NR</h2>
-                        <p class="aviso-highlight__sub">De <strong>19 a 23 de agosto</strong></p>
+                        <h2 class="aviso-highlight__title">Fim das provas</h2>
+                        <p class="aviso-highlight__sub">Última prova na <strong>quinta-feira, 3 de dezembro</strong></p>
                     </div>
                     <div class="aviso-highlight__countdown" id="avisoCountdown">
                         <span class="aviso-highlight__countdown-num" id="avisoCountdownNum">—</span>
@@ -363,16 +381,16 @@
                 </section>
 
                 <section class="aviso-list" id="avisoList">
-                    <article class="aviso-card aviso-card--importante" data-avtype="importante">
+                    <article class="aviso-card aviso-card--importante" data-avtype="importante" style="--aviso-color:#F0455C">
                         <div class="aviso-card__icon">📌</div>
                         <div class="aviso-card__body">
-                            <div class="aviso-card__top"><h3 class="aviso-card__title">Período de NR</h3><span class="aviso-card__badge aviso-card__badge--importante">Importante</span></div>
-                            <p class="aviso-card__text">Notas de Recuperação de 19 a 23 de agosto. Consulte a coordenação para saber o cronograma por matéria.</p>
+                            <div class="aviso-card__top"><h3 class="aviso-card__title">Fim das provas</h3><span class="aviso-card__badge aviso-card__badge--importante">Importante</span></div>
+                            <p class="aviso-card__text">A última prova do trimestre é na quinta-feira, 3 de dezembro.</p>
                         </div>
-                        <div class="aviso-card__date"><span class="aviso-card__date-day">19–23</span><span class="aviso-card__date-month">Ago</span></div>
+                        <div class="aviso-card__date"><span class="aviso-card__date-day">3</span><span class="aviso-card__date-month">Dez</span></div>
                     </article>
 
-                    <article class="aviso-card aviso-card--evento" data-avtype="evento">
+                    <article class="aviso-card aviso-card--evento" data-avtype="evento" style="--aviso-color:#3F4FF3">
                         <div class="aviso-card__icon">🏆</div>
                         <div class="aviso-card__body">
                             <div class="aviso-card__top"><h3 class="aviso-card__title">Gingalileu</h3><span class="aviso-card__badge aviso-card__badge--evento">Evento</span></div>
@@ -381,7 +399,7 @@
                         <div class="aviso-card__date"><span class="aviso-card__date-day">11</span><span class="aviso-card__date-month">Jul</span></div>
                     </article>
 
-                    <article class="aviso-card aviso-card--evento" data-avtype="evento">
+                    <article class="aviso-card aviso-card--evento" data-avtype="evento" style="--aviso-color:#3F4FF3">
                         <div class="aviso-card__icon">🏖️</div>
                         <div class="aviso-card__body">
                             <div class="aviso-card__top"><h3 class="aviso-card__title">Férias escolares</h3><span class="aviso-card__badge aviso-card__badge--evento">Evento</span></div>
@@ -390,7 +408,7 @@
                         <div class="aviso-card__date"><span class="aviso-card__date-day">15/Jul–3/Ago</span><span class="aviso-card__date-month">2026</span></div>
                     </article>
 
-                    <article class="aviso-card aviso-card--evento" data-avtype="evento">
+                    <article class="aviso-card aviso-card--evento" data-avtype="evento" style="--aviso-color:#3F4FF3">
                         <div class="aviso-card__icon">🎒</div>
                         <div class="aviso-card__body">
                             <div class="aviso-card__top"><h3 class="aviso-card__title">Semana do saco cheio</h3><span class="aviso-card__badge aviso-card__badge--evento">Evento</span></div>
@@ -445,6 +463,7 @@
                         <span class="cal-legend__item"><span class="cal-legend__dot cal-legend__dot--feriado"></span>Feriado</span>
                         <span class="cal-legend__item"><span class="cal-legend__dot cal-legend__dot--ferias"></span>Férias</span>
                     </div>
+                    <div class="cal-detail" id="calDetail" hidden></div>
                 </section>
 
                 <section class="cal-events" id="calEvents">
@@ -911,17 +930,17 @@
     <script src="js/motion.js"></script>
     <script src="js/app.js"></script>
     <script src="js/busca.js"></script>
-    <script src="js/horarios.js"></script>
+    <script src="js/horarios.js?v=motion"></script>
     <script src="js/provas.js"></script>
-    <script src="js/atividades.js"></script>
-    <script src="js/home.js"></script>
-    <script src="js/calendario.js"></script>
-    <script src="js/avisos.js"></script>
+    <script src="js/atividades.js?v=modern"></script>
+    <script src="js/home.js?v=fim"></script>
+    <script src="js/calendario.js?v=detail3"></script>
+    <script src="js/avisos.js?v=fim"></script>
     <script src="js/chat.js"></script>
     <script src="js/utils.js"></script>
     <script src="js/dicas.js"></script>
     <script src="js/suporte.js"></script>
-    <script src="js/biblioteca.js"></script>
+    <script src="js/biblioteca.js?v=pdf"></script>
     <script src="js/frequencia.js"></script>
     <script src="js/financeiro.js"></script>
 </body>

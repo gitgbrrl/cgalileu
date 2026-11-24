@@ -1,11 +1,11 @@
-/* Fonte, cópia, anotações e modo de revisão do resumo. */
+/* Fonte, cópia e anotações do resumo. */
 (function () {
     'use strict';
 
     var hero = document.querySelector('.resumo-hero__content');
     var layout = document.querySelector('.resumo-layout');
     var content = document.querySelector('.resumo-content');
-    if (!hero || !layout || !content || document.getElementById('resumoReviewBtn')) return;
+    if (!hero || !layout || !content || document.getElementById('resumoNotesBtn')) return;
 
     var actions = hero.querySelector('.resumo-hero__actions');
     if (!actions) {
@@ -17,9 +17,9 @@
     var subject = document.documentElement.getAttribute('data-subject') || location.pathname;
     var FONT_KEY = 'galileu-resumo-fonte';
     var NOTES_KEY = 'galileu-resumo-notas';
-    var REVIEW_KEY = 'galileu-resumo-revisao';
-    var STEPS = [0.9, 1, 1.1, 1.25, 1.4];
-    var fontIndex = 1;
+    var OLD_STEPS = [0.9, 1, 1.1, 1.25, 1.4];
+    var STEPS = [0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.25, 1.4, 1.6, 1.8, 2];
+    var fontIndex = STEPS.indexOf(1);
 
     var tools = document.createElement('div');
     tools.className = 'resumo-tools';
@@ -32,8 +32,7 @@
             '<button type="button" id="resumoFontUp" aria-label="Aumentar a fonte">A+</button>' +
         '</div>' +
         '<button type="button" class="resumo-btn" id="resumoCopyBtn">Copiar</button>' +
-        '<button type="button" class="resumo-btn" id="resumoNotesBtn" aria-pressed="false">Anotações</button>' +
-        '<button type="button" class="resumo-btn" id="resumoReviewBtn" aria-pressed="false" title="Mostra conceitos, fórmulas e questões.">Revisão</button>';
+        '<button type="button" class="resumo-btn" id="resumoNotesBtn" aria-pressed="false">Anotações</button>';
     actions.insertBefore(tools, actions.firstChild);
 
     var notes = document.createElement('section');
@@ -47,21 +46,13 @@
             '<textarea id="resumoNotesText" rows="6" placeholder="Escreva o que quiser lembrar deste resumo."></textarea>' +
         '</div>';
 
-    var reviewNote = document.createElement('p');
-    reviewNote.className = 'resumo-review-note';
-    reviewNote.id = 'resumoReviewNote';
-    reviewNote.hidden = true;
-    reviewNote.textContent = 'Modo de revisão: conceitos, fórmulas e questões.';
-
     layout.parentNode.insertBefore(notes, layout);
-    layout.parentNode.insertBefore(reviewNote, layout);
 
     var fontDown = document.getElementById('resumoFontDown');
     var fontUp = document.getElementById('resumoFontUp');
     var fontValue = document.getElementById('resumoFontValue');
     var copyBtn = document.getElementById('resumoCopyBtn');
     var notesBtn = document.getElementById('resumoNotesBtn');
-    var reviewBtn = document.getElementById('resumoReviewBtn');
     var notesText = document.getElementById('resumoNotesText');
 
     function readMap(key) {
@@ -82,15 +73,6 @@
         }
     }
 
-    function norm(value) {
-        return String(value || '')
-            .toLowerCase()
-            .normalize('NFD')
-            .replace(/[\u0300-\u036f]/g, '')
-            .replace(/[:.\s]+/g, ' ')
-            .trim();
-    }
-
     function applyFont() {
         var zoom = STEPS[fontIndex];
         document.documentElement.style.setProperty('--resumo-zoom', String(zoom));
@@ -99,9 +81,25 @@
         fontUp.disabled = fontIndex === STEPS.length - 1;
     }
 
+    function percentOf(zoom) {
+        return Math.round(zoom * 100);
+    }
+
+    function saveFont() {
+        try { localStorage.setItem(FONT_KEY, String(percentOf(STEPS[fontIndex]))); } catch (err) {}
+    }
+
     function loadFont() {
-        var saved = parseInt(localStorage.getItem(FONT_KEY), 10);
-        if (!isNaN(saved) && saved >= 0 && saved < STEPS.length) fontIndex = saved;
+        var raw = localStorage.getItem(FONT_KEY);
+        var saved = parseFloat(raw);
+        if (!isNaN(saved)) {
+            if (String(parseInt(raw, 10)) === String(raw).trim() && saved >= 0 && saved < OLD_STEPS.length) {
+                saved = percentOf(OLD_STEPS[saved]);
+            }
+            for (var i = 0; i < STEPS.length; i++) {
+                if (percentOf(STEPS[i]) === Math.round(saved)) fontIndex = i;
+            }
+        }
         applyFont();
     }
 
@@ -109,14 +107,14 @@
         if (fontIndex === 0) return;
         fontIndex -= 1;
         applyFont();
-        try { localStorage.setItem(FONT_KEY, String(fontIndex)); } catch (err) {}
+        saveFont();
     });
 
     fontUp.addEventListener('click', function () {
         if (fontIndex === STEPS.length - 1) return;
         fontIndex += 1;
         applyFont();
-        try { localStorage.setItem(FONT_KEY, String(fontIndex)); } catch (err) {}
+        saveFont();
     });
 
     function noteMap() {
@@ -153,54 +151,6 @@
         notes.hidden = !open;
         notesBtn.setAttribute('aria-pressed', open ? 'true' : 'false');
         if (open) notesText.focus();
-    });
-
-    function markAviso() {
-        Array.prototype.forEach.call(document.querySelectorAll('.resumo-callout'), function (el) {
-            var label = el.querySelector('strong');
-            var name = norm(label ? label.textContent : '');
-            if (name === 'aviso' || name.indexOf('aviso ') === 0) el.classList.add('is-review-skip');
-        });
-    }
-
-    function sectionHasReview(section) {
-        if (section.id === 'gabarito' || section.id === 'discursivas' || section.classList.contains('resumo-quiz')) {
-            return true;
-        }
-        var body = section.querySelector('.resumo-section__body') || section;
-        return !!body.querySelector(
-            '.resumo-formula, .resumo-callout:not(.is-review-skip), table, figure, .rule-item, blockquote, ul, ol, p strong, p mark, .quiz-q'
-        );
-    }
-
-    function paintReview(on) {
-        document.body.classList.toggle('is-review', on);
-        reviewBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-        reviewBtn.textContent = on ? 'Resumo completo' : 'Revisão';
-        reviewNote.hidden = !on;
-        if (!on) return;
-
-        markAviso();
-        Array.prototype.forEach.call(document.querySelectorAll('.resumo-section'), function (section) {
-            var empty = !sectionHasReview(section);
-            section.classList.toggle('is-review-empty', empty);
-        });
-        Array.prototype.forEach.call(document.querySelectorAll('.resumo-nav a'), function (link) {
-            var id = link.getAttribute('href') || '';
-            var target = id.charAt(0) === '#' ? document.getElementById(id.slice(1)) : null;
-            if (link.parentElement) {
-                link.parentElement.classList.toggle('is-review-empty', !!(target && target.classList.contains('is-review-empty')));
-            }
-        });
-    }
-
-    reviewBtn.addEventListener('click', function () {
-        var on = !document.body.classList.contains('is-review');
-        paintReview(on);
-        try {
-            if (on) sessionStorage.setItem(REVIEW_KEY, subject);
-            else sessionStorage.removeItem(REVIEW_KEY);
-        } catch (err) {}
     });
 
     function copyPayload() {
@@ -270,7 +220,4 @@
     });
 
     loadFont();
-    try {
-        if (sessionStorage.getItem(REVIEW_KEY) === subject) paintReview(true);
-    } catch (err) {}
 })();

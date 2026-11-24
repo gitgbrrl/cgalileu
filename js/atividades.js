@@ -394,6 +394,40 @@
     var search = document.getElementById('ativSearch');
     var empty = document.getElementById('ativEmpty');
     var activeFilter = 'todos';
+    var listAnimate = false;
+    var tabPill = null;
+
+    function moveTabPill(animate) {
+        var bar = document.getElementById('ativTabs');
+        if (!bar || !tabPill) return;
+        var tab = bar.querySelector('.tab--active');
+        if (!tab || !tab.offsetWidth) return;
+        var reduce = window.GalileuMotion && window.GalileuMotion.reduced;
+        if (!animate || reduce) {
+            tabPill.style.transition = 'none';
+            tabPill.style.transform = 'translateX(' + tab.offsetLeft + 'px)';
+            tabPill.style.width = tab.offsetWidth + 'px';
+            void tabPill.offsetWidth;
+            tabPill.style.transition = '';
+            return;
+        }
+        tabPill.style.transform = 'translateX(' + tab.offsetLeft + 'px)';
+        tabPill.style.width = tab.offsetWidth + 'px';
+    }
+
+    (function setupTabPill() {
+        var bar = document.getElementById('ativTabs');
+        if (!bar || !tabs.length) return;
+        tabPill = document.createElement('span');
+        tabPill.className = 'tabs__pill';
+        tabPill.setAttribute('aria-hidden', 'true');
+        bar.insertBefore(tabPill, bar.firstChild);
+        if (window.ResizeObserver) {
+            var tabObserver = new ResizeObserver(function () { moveTabPill(false); });
+            tabObserver.observe(bar);
+        }
+        moveTabPill(false);
+    })();
 
     function matchesFilter(status) {
         if (activeFilter === 'todos') return true;
@@ -496,11 +530,18 @@
 
         if (detailTitle) detailTitle.textContent = item.emoji + ' ' + item.title;
         if (detailSub) detailSub.textContent = item.subject + ' · ' + item.type;
-        if (detailBody) detailBody.innerHTML = item.resumo ? renderResumo(item.resumo) : renderAnswers(item);
+        if (detailBody) {
+            detailBody.innerHTML = item.resumo ? renderResumo(item.resumo) : renderAnswers(item);
+            detailBody.classList.remove('ativ-answers--in');
+        }
 
         if (browse) browse.hidden = true;
         if (pageHead) pageHead.hidden = true;
         detail.hidden = false;
+        if (detailBody && !(window.GalileuMotion && window.GalileuMotion.reduced)) {
+            void detailBody.offsetWidth;
+            detailBody.classList.add('ativ-answers--in');
+        }
         window.scrollTo(0, 0);
     }
 
@@ -535,6 +576,7 @@
             var cls = 'ativ-card';
             if (status === 'entregue') cls += ' ativ-card--entregue';
             if (urgent) cls += ' ativ-card--urgente';
+            if (listAnimate) cls += ' ativ-card--in';
 
             var prazo = formatDue(date, now, status);
 
@@ -564,6 +606,19 @@
         }).join('');
 
         list.innerHTML = html;
+        if (listAnimate && !(window.GalileuMotion && window.GalileuMotion.reduced)) {
+            var fresh = list.querySelectorAll('.ativ-card--in');
+            fresh.forEach(function (card, index) {
+                card.style.animationDelay = (Math.min(index, 6) * 0.04) + 's';
+            });
+            window.setTimeout(function () {
+                fresh.forEach(function (card) {
+                    card.classList.remove('ativ-card--in');
+                    card.style.animationDelay = '';
+                });
+            }, 520);
+        }
+        listAnimate = false;
         if (empty) empty.hidden = visible !== 0;
 
         var nums = document.querySelectorAll('[data-view="atividades"] .stats .stat__num');
@@ -578,6 +633,8 @@
             tabs.forEach(function (t) { t.classList.remove('tab--active'); });
             tab.classList.add('tab--active');
             activeFilter = tab.dataset.filter || 'todos';
+            moveTabPill(true);
+            listAnimate = true;
             render();
         });
     });
@@ -585,7 +642,8 @@
     if (search) search.addEventListener('input', render);
 
     list.addEventListener('click', function (e) {
-        var card = e.target.closest('[data-ativ-id]');
+        var el = e.target.nodeType === 1 ? e.target : e.target.parentElement;
+        var card = el && el.closest('[data-ativ-id]');
         if (!card) return;
         openDetail(card.getAttribute('data-ativ-id'));
     });

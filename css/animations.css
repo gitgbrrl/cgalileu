@@ -191,9 +191,39 @@
 .view--enter .ativ-card:nth-child(4) { animation-delay: 0.16s; }
 .view--enter .ativ-card:nth-child(n+5) { animation-delay: 0.2s; }
 
-/* Animação ao trocar dia — só linhas de aula (não intervalo) */
-.horario-day-list--enter .horario-row:not(.horario-row--break) {
-    animation: gal-fade-up 0.34s var(--motion-ease) both;
+/* Troca de dia: a lista entra pelo lado de onde veio o clique */
+@keyframes horario-row-next {
+    from {
+        opacity: 0;
+        transform: translate3d(8px, 0, 0);
+        filter: blur(2px);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+        filter: blur(0);
+    }
+}
+
+@keyframes horario-row-prev {
+    from {
+        opacity: 0;
+        transform: translate3d(-8px, 0, 0);
+        filter: blur(2px);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+        filter: blur(0);
+    }
+}
+
+.horario-day-list--enter.horario-day-list--next .horario-row {
+    animation: horario-row-next 250ms var(--motion-ease) both;
+}
+
+.horario-day-list--enter.horario-day-list--prev .horario-row {
+    animation: horario-row-prev 250ms var(--motion-ease) both;
 }
 
 .view--enter .cal-panel,

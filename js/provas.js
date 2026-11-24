@@ -270,71 +270,6 @@
         if (nums[3]) nums[3].textContent = hoje;
     }
 
-    var STUDY_KEY = 'galileu-provas-estudadas';
-
-    function studyId(el) {
-        var nameEl = el.querySelector('.prova__name');
-        return (el.dataset.date || '') + '|' + (nameEl ? nameEl.textContent.trim() : '');
-    }
-
-    function readStudied() {
-        try {
-            var raw = localStorage.getItem(STUDY_KEY);
-            var data = raw ? JSON.parse(raw) : {};
-            return data && typeof data === 'object' ? data : {};
-        } catch (err) {
-            return {};
-        }
-    }
-
-    function writeStudied(map) {
-        try {
-            localStorage.setItem(STUDY_KEY, JSON.stringify(map));
-            return true;
-        } catch (err) {
-            return false;
-        }
-    }
-
-    function paintStudy(el, on) {
-        var btn = el.querySelector('.prova-study');
-        if (!btn) return;
-
-        var label = btn.querySelector('.prova-study__label');
-        el.classList.toggle('prova--estudada', !!on);
-        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-        btn.setAttribute('aria-label', on
-            ? 'Estudada. A revisão do conteúdo está marcada. Isso não altera a realização da prova. Clique para desmarcar.'
-            : 'Marcar como estudada. Registra a revisão do conteúdo e não marca a prova como realizada.');
-        btn.title = on ? 'Desmarcar revisão' : 'Marcar como estudada';
-        if (label) label.textContent = on ? 'Estudada' : 'Estudar';
-    }
-
-    function ensureStudyButton(el) {
-        var action = el.querySelector('.prova__action');
-        if (!action || action.querySelector('.prova-study')) return;
-
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'prova-study';
-        btn.innerHTML =
-            '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
-                '<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/>' +
-                '<path class="prova-study__check" d="M8.2 12.3 10.8 14.9 15.8 9.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
-            '</svg>' +
-            '<span class="prova-study__label"></span>';
-        action.appendChild(btn);
-
-        btn.addEventListener('click', function () {
-            var map = readStudied();
-            var id = studyId(el);
-            if (map[id]) delete map[id];
-            else map[id] = true;
-            if (!writeStudied(map)) return;
-            updateAll();
-        });
-    }
-
     function readFlashStore() {
         try {
             var data = JSON.parse(localStorage.getItem('galileu-flashcards') || '{}');
@@ -394,14 +329,6 @@
         });
     }
 
-    function syncStudyMarks() {
-        var map = readStudied();
-        document.querySelectorAll('.prova').forEach(function (el) {
-            ensureStudyButton(el);
-            paintStudy(el, !!map[studyId(el)]);
-        });
-    }
-
     function updateHomePanel(now) {
         var list = document.querySelector('.np-list');
         if (!list) return;
@@ -430,7 +357,6 @@
                     subject: (emojiEl ? emojiEl.textContent + ' ' : '') +
                         (nameEl ? nameEl.textContent.trim() : ''),
                     trimester: trimEl ? trimEl.textContent.trim() : '',
-                    studied: el.classList.contains('prova--estudada'),
                     info: info
                 };
             })
@@ -452,9 +378,7 @@
                 '</div>' +
                 '<div class="np-item__info">' +
                     '<div class="np-item__subject">' + item.subject + '</div>' +
-                    '<div class="np-item__sub">' + item.trimester +
-                        (item.studied ? '<span class="np-item__studied">Estudada</span>' : '') +
-                    '</div>' +
+                    '<div class="np-item__sub">' + item.trimester + '</div>' +
                 '</div>' +
                 '<span class="' + item.info.badgeClass + '">' + item.info.badgeText + '</span>' +
             '</div>';
@@ -469,7 +393,6 @@
         reorganizeTimeline();
         updateStats(now);
         updateTrimesterProgress();
-        syncStudyMarks();
         syncFlashProgress();
         updateHomePanel(now);
         document.dispatchEvent(new CustomEvent('galileu:provas-updated'));

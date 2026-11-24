@@ -32,29 +32,46 @@
     text-align: left;
     font: inherit;
     color: inherit;
-    background: var(--white);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    padding: 20px 20px 18px 22px;
+    background: linear-gradient(165deg, #fff 0%, color-mix(in srgb, var(--ativ-color) 16%, #fff) 100%);
+    border: 0;
+    border-radius: 20px;
+    box-shadow: 0 12px 32px rgba(65, 90, 255, .07);
+    padding: 16px;
     min-width: 0;
     overflow: hidden;
     cursor: pointer;
-    transition: transform .22s ease, box-shadow .22s ease;
-}
-
-.ativ-card::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 5px;
-    background: var(--ativ-color);
+    transition:
+        transform 280ms cubic-bezier(0.34, 1.36, 0.64, 1),
+        box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .ativ-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 26px 70px rgba(65, 90, 255, .12);
+    transform: translateY(-4px) scale(1.012);
+    box-shadow: 0 18px 36px rgba(65, 90, 255, .13);
+    transition-duration: 180ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ativ-card:active {
+    transform: translateY(-1px) scale(0.995);
+    transition-duration: 80ms;
+}
+
+.ativ-card--in {
+    animation: ativ-card-in 250ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes ativ-card-in {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 8px, 0);
+        filter: blur(2px);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+        filter: blur(0);
+    }
 }
 
 .ativ-card__top {
@@ -75,17 +92,12 @@
     width: 44px;
     height: 44px;
     border-radius: 14px;
-    background: #EEF1FF;
+    background: rgba(255, 255, 255, .92);
+    box-shadow: 0 6px 16px rgba(27, 35, 64, .05);
     display: grid;
     place-items: center;
     font-size: 1.25rem;
     flex-shrink: 0;
-}
-
-@supports (background: color-mix(in srgb, red 10%, white)) {
-    .ativ-card__emoji {
-        background: color-mix(in srgb, var(--ativ-color) 14%, #fff);
-    }
 }
 
 .ativ-card__meta {
@@ -125,8 +137,7 @@
     justify-content: space-between;
     gap: 10px;
     margin-top: auto;
-    padding-top: 10px;
-    border-top: 1px solid var(--gray-med);
+    padding-top: 2px;
 }
 
 .ativ-card__prazo {
@@ -150,9 +161,13 @@
     align-items: center;
     gap: 6px;
     margin-left: auto;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 6px 16px rgba(27, 35, 64, .05);
     font-size: 13px;
     font-weight: 700;
-    color: var(--blue);
+    color: var(--ativ-color, var(--blue));
 }
 
 .ativ-card--urgente .ativ-card__prazo {
@@ -163,8 +178,8 @@
     opacity: .82;
 }
 
-.ativ-card--entregue::before {
-    background: var(--status-realizada, #35C97B);
+.ativ-card--urgente {
+    box-shadow: 0 0 0 2px rgba(239, 68, 68, .28), 0 12px 32px rgba(65, 90, 255, .07);
 }
 
 .ativ-empty {
@@ -214,10 +229,24 @@
     gap: 16px;
     align-items: flex-start;
     background: var(--white);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    padding: 20px 22px;
+    border-radius: 20px;
+    box-shadow: 0 12px 32px rgba(65, 90, 255, .07);
+    padding: 18px;
 }
+
+.ativ-answers--in .ativ-q,
+.ativ-answers--in .ativ-block {
+    animation: ativ-card-in 250ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ativ-answers--in .ativ-q:nth-child(2),
+.ativ-answers--in .ativ-block:nth-child(2) { animation-delay: 40ms; }
+.ativ-answers--in .ativ-q:nth-child(3),
+.ativ-answers--in .ativ-block:nth-child(3) { animation-delay: 80ms; }
+.ativ-answers--in .ativ-q:nth-child(4),
+.ativ-answers--in .ativ-block:nth-child(4) { animation-delay: 120ms; }
+.ativ-answers--in .ativ-q:nth-child(n+5),
+.ativ-answers--in .ativ-block:nth-child(n+5) { animation-delay: 160ms; }
 
 .ativ-q__num {
     width: 36px;
@@ -246,7 +275,7 @@
 }
 
 .ativ-q__answer {
-    background: var(--gray-light);
+    background: #F4F6FF;
     border-radius: 16px;
     padding: 14px 16px;
 }
@@ -269,9 +298,59 @@
 
 .ativ-block {
     background: var(--white);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    padding: 20px 22px;
+    border-radius: 20px;
+    box-shadow: 0 12px 32px rgba(65, 90, 255, .07);
+    padding: 18px 20px;
+}
+
+#ativTabs {
+    position: relative;
+}
+
+#ativTabs .tabs__pill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0;
+    border-radius: 12px;
+    background: var(--grad-sidebar-active, linear-gradient(135deg, #5A68F7, #3F4FF3));
+    box-shadow: 0 10px 20px rgba(63, 79, 243, .25);
+    transform: translateX(0);
+    transition:
+        transform 250ms cubic-bezier(0.22, 1, 0.36, 1),
+        width 250ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform, width;
+    z-index: 0;
+    pointer-events: none;
+}
+
+#ativTabs .tab {
+    position: relative;
+    z-index: 1;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    transition:
+        color 250ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#ativTabs .tab:hover {
+    background: transparent;
+    color: var(--text);
+}
+
+#ativTabs .tab:active {
+    transform: scale(0.96);
+}
+
+#ativTabs .tab--active,
+#ativTabs .tab--active:hover {
+    background: transparent;
+    color: var(--white);
+    box-shadow: none;
+    animation: none;
 }
 
 .ativ-block h3 {

@@ -55,7 +55,9 @@
 
     .brand__name,
     .brand__tag,
-    .nav__item span {
+    .nav__item span,
+    .nav-tools__label,
+    .nav-tools__item span {
         display: none;
     }
 
@@ -68,6 +70,18 @@
     .nav__item {
         justify-content: center;
         padding: 14px;
+    }
+
+    .nav-tools {
+        width: 100%;
+        margin: 8px 0 12px;
+        padding-top: 8px;
+        align-items: center;
+    }
+
+    .nav-tools__item {
+        justify-content: center;
+        padding: 12px;
     }
 
     .profile--mb {
@@ -123,15 +137,19 @@
     }
 
     .scard {
-        min-height: 152px;
-        padding: 14px 12px 46px;
+        min-height: 0;
+        padding: 12px;
+    }
+
+    .scard__top {
+        gap: 8px;
     }
 
     .scard__icon {
-        width: 40px;
-        height: 40px;
-        border-radius: 12px;
-        margin-bottom: 10px;
+        width: 32px;
+        height: 32px;
+        border-radius: 11px;
+        margin: 0;
     }
 
     .scard__icon svg {
@@ -140,13 +158,19 @@
     }
 
     .scard__title {
-        font-size: 14px;
+        font-size: 12.5px;
+        line-height: 1.2;
     }
 
     .scard__tag {
-        font-size: 10px;
-        margin-top: 4px;
-        line-height: 1.35;
+        font-size: 11px;
+        margin-top: 2px;
+        line-height: 1.3;
+    }
+
+    .scard__body {
+        margin-top: 10px;
+        padding: 10px 12px;
     }
 
     .scard__highlight {
@@ -161,9 +185,8 @@
     .scard__meta {
         font-size: 11px;
         margin-top: 2px;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        line-height: 1.35;
+        white-space: normal;
     }
 
     .scard__list {
@@ -186,10 +209,9 @@
     }
 
     .scard__go {
-        width: 34px;
-        height: 34px;
-        right: 10px;
-        bottom: 10px;
+        position: static;
+        width: 28px;
+        height: 28px;
     }
 
     .scard__go svg {
@@ -268,7 +290,8 @@
     }
 
     .brand,
-    .profile {
+    .profile,
+    .nav-tools {
         display: none;
     }
 

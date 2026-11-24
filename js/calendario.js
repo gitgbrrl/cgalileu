@@ -93,6 +93,8 @@
     var nextBtn = document.getElementById('calNext');
     var eventsTitle = document.getElementById('calEventsTitle');
     var eventsList = document.getElementById('calEventsList');
+    var detail = document.getElementById('calDetail');
+    var WEEKDAYS = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
     var vacationBanner = document.getElementById('calVacationBanner');
     var vacationTitle = document.getElementById('calVacationTitle');
     var vacationSub = document.getElementById('calVacationSub');
@@ -102,6 +104,7 @@
     var currentMonth = new Date().getMonth();
     var currentYear = new Date().getFullYear();
     var selectedDate = null;
+    var slideDir = null;
     var labelRotateTimer = null;
     var resizeTimer = null;
 
@@ -186,8 +189,7 @@
     function renderCalendar() {
         title.textContent = MONTHS_PT[currentMonth] + ' ' + currentYear;
 
-        grid.classList.remove('cal-grid--ready');
-        grid.classList.add('cal-grid--loading');
+        grid.classList.remove('cal-grid--ready', 'cal-grid--loading', 'cal-grid--next', 'cal-grid--prev');
 
         var firstDay = new Date(currentYear, currentMonth, 1).getDay();
         var daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
@@ -227,51 +229,32 @@
             if (ferias && !cell.other) cls += ' cal-cell--ferias';
             if (today) cls += ' cal-cell--today';
             if (isSelected) cls += ' cal-cell--selected';
-            if (evs.length) cls += ' cal-cell--event';
+            if (evs.length) {
+                cls += ' cal-cell--event cal-cell--' + evs[0].type;
+            }
 
             var aria = evs.length
                 ? ' aria-label="' + escapeHtml(cell.day + ', ' + evs.map(function (ev) { return ev.title; }).join(', ')) + '"'
                 : '';
 
-            return '<div class="' + cls + '" data-date="' + key + '"' + aria + '>' +
+            return '<button type="button" class="' + cls + '" data-date="' + key + '"' + aria + '>' +
                 '<span class="cal-cell__num">' + cell.day + '</span>' +
                 renderCellLabels(evs) +
-                '</div>';
+                '</button>';
         }).join('');
 
-        window.setTimeout(function () {
-            grid.classList.remove('cal-grid--loading');
-            grid.classList.add('cal-grid--ready');
-            window.requestAnimationFrame(function () {
-                enhanceCellLabels();
-            });
+        if (slideDir && !(window.GalileuMotion && window.GalileuMotion.reduced)) {
+            void grid.offsetWidth;
+            grid.classList.add(slideDir === 'prev' ? 'cal-grid--prev' : 'cal-grid--next');
             window.setTimeout(function () {
-                grid.classList.remove('cal-grid--ready');
-            }, 420);
-        }, window.GalileuMotion && window.GalileuMotion.reduced ? 0 : 180);
-    }
-
-    function setupMarquee(label) {
-        var track = label.querySelector('.cal-cell__label-track');
-        var text = label.querySelector('.cal-cell__label-text:not(.cal-cell__label-text--clone)');
-        if (!track || !text) return;
-
-        var clone = label.querySelector('.cal-cell__label-text--clone');
-        if (clone) clone.parentNode.removeChild(clone);
-        label.classList.remove('cal-cell__label--marquee');
-        track.style.removeProperty('--cal-marquee-duration');
-
-        if (window.GalileuMotion && window.GalileuMotion.reduced) return;
-        if (label.clientWidth < 8) return;
-
-        if (text.scrollWidth > label.clientWidth + 2) {
-            clone = text.cloneNode(true);
-            clone.classList.add('cal-cell__label-text--clone');
-            clone.setAttribute('aria-hidden', 'true');
-            track.appendChild(clone);
-            label.classList.add('cal-cell__label--marquee');
-            track.style.setProperty('--cal-marquee-duration', Math.max(4.8, text.scrollWidth / 16) + 's');
+                grid.classList.remove('cal-grid--next', 'cal-grid--prev');
+            }, 280);
         }
+        slideDir = null;
+
+        window.requestAnimationFrame(function () {
+            enhanceCellLabels();
+        });
     }
 
     function enhanceCellLabels() {
@@ -279,9 +262,6 @@
             clearInterval(labelRotateTimer);
             labelRotateTimer = null;
         }
-
-        var labels = grid.querySelectorAll('.cal-cell__label.is-active');
-        Array.prototype.forEach.call(labels, setupMarquee);
 
         var rotating = grid.querySelectorAll('.cal-cell__labels--rotate');
         if (!rotating.length || (window.GalileuMotion && window.GalileuMotion.reduced)) return;
@@ -296,7 +276,6 @@
                 current.classList.remove('is-active');
                 var next = items[(idx + 1) % items.length];
                 next.classList.add('is-active');
-                setupMarquee(next);
             });
         }, 4200);
     }
@@ -329,8 +308,9 @@
                 : 'Feriado';
 
             var dotType = ev.type === 'ferias' ? 'feriado' : ev.type;
+            var colors = { prova: '#FF5C97', evento: '#3F4FF3', feriado: '#22C55E', ferias: '#16A34A' };
 
-            return '<div class="cal-event">' +
+            return '<div class="cal-event" style="--event-color:' + (colors[ev.type] || '#3F4FF3') + '">' +
                 '<span class="cal-event__dot cal-event__dot--' + dotType + '"></span>' +
                 '<div class="cal-event__info">' +
                     '<div class="cal-event__name">' + ev.title + '</div>' +
@@ -339,6 +319,91 @@
                 '<span class="cal-event__badge cal-event__badge--' + ev.type + '">' + typeLabel + '</span>' +
                 '</div>';
         }).join('');
+
+        playEventsEnter();
+    }
+
+    function typeLabelOf(type) {
+        if (type === 'prova') return 'Prova';
+        if (type === 'evento') return 'Evento';
+        if (type === 'ferias') return 'Férias';
+        return 'Feriado';
+    }
+
+    function closeDetail() {
+        if (!detail) return;
+        detail.hidden = true;
+        detail.classList.remove('cal-detail--in');
+    }
+
+    function placeDetail(cell) {
+        if (!detail || !cell) return;
+        var panel = cell.closest('.cal-panel');
+        if (!panel) return;
+        var cellRect = cell.getBoundingClientRect();
+        var panelRect = panel.getBoundingClientRect();
+        var width = detail.offsetWidth;
+        var height = detail.offsetHeight;
+        var left = cellRect.left - panelRect.left + (cellRect.width - width) / 2;
+        left = Math.max(6, Math.min(left, panel.clientWidth - width - 6));
+        var top = cellRect.bottom - panelRect.top + 8;
+        if (cellRect.bottom + height + 16 > window.innerHeight && cellRect.top - height > 72) {
+            top = cellRect.top - panelRect.top - height - 8;
+        }
+        detail.style.left = left + 'px';
+        detail.style.top = top + 'px';
+    }
+
+    function showDetail(key, cell) {
+        detail = document.getElementById('calDetail');
+        if (!detail || !key) return;
+        var parts = key.split('-');
+        var day = parseInt(parts[2], 10);
+        var month = parseInt(parts[1], 10) - 1;
+        var year = parseInt(parts[0], 10);
+        var date = new Date(year, month, day);
+        var evs = getEventsForDate(key).slice();
+        if (isFerias(year, month, day)) {
+            evs.push({ type: 'ferias', title: 'Férias escolares', meta: 'Sem aulas' });
+        }
+        var colors = { prova: '#C2185B', evento: '#2436D4', feriado: '#15803D', ferias: '#15803D' };
+        var body = evs.length
+            ? evs.map(function (ev) {
+                return '<div class="cal-detail__item" style="--event-color:' + (colors[ev.type] || '#2436D4') + '">' +
+                    '<span class="cal-detail__type">' + typeLabelOf(ev.type) + '</span>' +
+                    '<div class="cal-detail__name">' + escapeHtml(ev.title) + '</div>' +
+                    (ev.meta ? '<div class="cal-detail__meta">' + escapeHtml(ev.meta) + '</div>' : '') +
+                '</div>';
+            }).join('')
+            : '<p class="cal-detail__empty">Nada marcado neste dia.</p>';
+
+        detail.innerHTML =
+            '<div class="cal-detail__top">' +
+                '<div class="cal-detail__date">' + WEEKDAYS[date.getDay()] + ', ' + day + ' de ' + MONTHS_PT[month] + '</div>' +
+                '<button type="button" class="cal-detail__close" aria-label="Fechar">×</button>' +
+            '</div>' + body;
+        detail.hidden = false;
+        if (!(window.GalileuMotion && window.GalileuMotion.reduced)) {
+            detail.classList.remove('cal-detail--in');
+            void detail.offsetWidth;
+            detail.classList.add('cal-detail--in');
+        }
+        placeDetail(cell);
+    }
+
+    function playEventsEnter() {
+        if (!eventsList || (window.GalileuMotion && window.GalileuMotion.reduced)) return;
+        var items = eventsList.querySelectorAll('.cal-event');
+        eventsList.classList.remove('cal-events__list--enter');
+        void eventsList.offsetWidth;
+        items.forEach(function (item, index) {
+            item.style.animationDelay = (Math.min(index, 6) * 0.04) + 's';
+        });
+        eventsList.classList.add('cal-events__list--enter');
+        window.setTimeout(function () {
+            eventsList.classList.remove('cal-events__list--enter');
+            items.forEach(function (item) { item.style.animationDelay = ''; });
+        }, 520);
     }
 
     function updateSelection() {
@@ -352,6 +417,8 @@
         currentMonth--;
         if (currentMonth < 0) { currentMonth = 11; currentYear--; }
         selectedDate = null;
+        slideDir = 'prev';
+        closeDetail();
         renderCalendar();
         eventsList.innerHTML = '<p class="cal-events__empty">Selecione um dia para ver os eventos.</p>';
         eventsTitle.textContent = 'Eventos do dia';
@@ -361,13 +428,16 @@
         currentMonth++;
         if (currentMonth > 11) { currentMonth = 0; currentYear++; }
         selectedDate = null;
+        slideDir = 'next';
+        closeDetail();
         renderCalendar();
         eventsList.innerHTML = '<p class="cal-events__empty">Selecione um dia para ver os eventos.</p>';
         eventsTitle.textContent = 'Eventos do dia';
     });
 
     grid.addEventListener('click', function (e) {
-        var cell = e.target.closest('.cal-cell');
+        var el = e.target.nodeType === 1 ? e.target : e.target.parentElement;
+        var cell = el && el.closest('.cal-cell');
         if (!cell || cell.classList.contains('cal-cell--empty')) return;
 
         var key = cell.dataset.date;
@@ -376,11 +446,35 @@
         selectedDate = key;
         updateSelection();
         renderEvents(key);
+        showDetail(key, cell);
+    });
+
+    if (detail) {
+        detail.addEventListener('click', function (e) {
+            var el = e.target.nodeType === 1 ? e.target : e.target.parentElement;
+            if (!el || !el.closest('.cal-detail__close')) return;
+            e.stopPropagation();
+            closeDetail();
+        });
+    }
+
+    document.addEventListener('click', function (e) {
+        if (!detail || detail.hidden) return;
+        var el = e.target.nodeType === 1 ? e.target : e.target.parentElement;
+        if (!el) return;
+        if (el.closest('.cal-detail') || el.closest('.cal-cell')) return;
+        closeDetail();
     });
 
     window.addEventListener('resize', function () {
         clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(enhanceCellLabels, 180);
+        resizeTimer = setTimeout(function () {
+            enhanceCellLabels();
+            if (detail && !detail.hidden && selectedDate) {
+                var opened = grid.querySelector('[data-date="' + selectedDate + '"]');
+                if (opened) placeDetail(opened);
+            }
+        }, 180);
     });
 
     function openDate(key) {
@@ -393,6 +487,8 @@
         renderCalendar();
         renderEvents(key);
         updateSelection();
+        var opened = grid.querySelector('[data-date="' + key + '"]');
+        if (opened) showDetail(key, opened);
     }
 
     window.GalileuCalendario = {

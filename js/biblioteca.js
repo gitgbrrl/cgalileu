@@ -1,10 +1,6 @@
 /* =====================================================================
    Colégio Galileu — Biblioteca (PDFs de livros lidos na escola)
-   =====================================================================
-   Para adicionar um livro novo:
-   1. Coloque o arquivo PDF dentro da pasta content/biblioteca/
-   2. Adicione um objeto no array BOOKS abaixo, com o campo "file"
-      apontando para "content/biblioteca/nome-do-arquivo.pdf"
+   Só entra livro que o estudante enviar, com o PDF e a capa.
    ===================================================================== */
 (function () {
     'use strict';
@@ -16,14 +12,13 @@
     };
 
     var BOOKS = [
-        { title: 'Vidas Secas', author: 'Graciliano Ramos', category: 'literatura', grade: '2º ano', cover: '📗', file: 'content/biblioteca/vidas-secas.pdf' },
-        { title: 'Dom Casmurro', author: 'Machado de Assis', category: 'literatura', grade: '3º ano', cover: '📘', file: 'content/biblioteca/dom-casmurro.pdf' },
-        { title: 'Capitães da Areia', author: 'Jorge Amado', category: 'literatura', grade: '2º ano', cover: '📙', file: 'content/biblioteca/capitaes-da-areia.pdf' },
-        { title: 'O Cortiço', author: 'Aluísio Azevedo', category: 'literatura', grade: '3º ano', cover: '📕', file: 'content/biblioteca/o-cortico.pdf' },
-        { title: 'Iracema', author: 'José de Alencar', category: 'literatura', grade: '1º ano', cover: '📔', file: 'content/biblioteca/iracema.pdf' },
-        { title: '1984', author: 'George Orwell', category: 'paradidatico', grade: 'Todos os anos', cover: '📓', file: 'content/biblioteca/1984.pdf' },
-        { title: 'O Pequeno Príncipe', author: 'Antoine de Saint-Exupéry', category: 'paradidatico', grade: 'Todos os anos', cover: '📒', file: 'content/biblioteca/o-pequeno-principe.pdf' },
-        { title: 'Guia de Redação ENEM', author: 'Coleção Galileu', category: 'didatico', grade: '3º ano', cover: '📚', file: 'content/biblioteca/guia-redacao-enem.pdf' }
+        {
+            title: 'Vidas Secas',
+            author: 'Graciliano Ramos',
+            category: 'literatura',
+            cover: 'content/biblioteca/vidas-secas.jpg',
+            file: 'content/biblioteca/vidas-secas.pdf'
+        }
     ];
 
     var grid = document.getElementById('bibliotecaGrid');
@@ -72,13 +67,17 @@
 
         grid.innerHTML = filtered.map(function (book) {
             var categoryLabel = CATEGORY_LABELS[book.category] || book.category;
+            var cover = String(book.cover || '');
+            var coverHtml = cover.indexOf('/') !== -1
+                ? '<img class="book-card__img" src="' + encodeURI(cover) + '" alt="Capa de ' + escapeHtml(book.title) + '">'
+                : escapeHtml(cover);
             return '<article class="book-card book-card--' + book.category + '">' +
-                '<div class="book-card__cover">' + book.cover + '</div>' +
+                '<div class="book-card__cover">' + coverHtml + '</div>' +
                 '<div class="book-card__body">' +
                     '<span class="book-card__badge">' + escapeHtml(categoryLabel) + '</span>' +
                     '<h3 class="book-card__title">' + escapeHtml(book.title) + '</h3>' +
                     '<p class="book-card__author">' + escapeHtml(book.author) + '</p>' +
-                    '<p class="book-card__meta">' + escapeHtml(book.grade) + '</p>' +
+                    (book.grade ? '<p class="book-card__meta">' + escapeHtml(book.grade) + '</p>' : '') +
                 '</div>' +
                 '<a class="book-card__btn" href="' + encodeURI(book.file) + '" target="_blank" rel="noopener noreferrer">' +
                     'Abrir PDF ' +
