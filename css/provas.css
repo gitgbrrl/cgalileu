@@ -297,10 +297,18 @@
     background: var(--white);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
-    padding: 8px 24px 16px;
+    padding: 8px 16px 16px;
+    container-type: inline-size;
+}
+
+.tl-group {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
 }
 
 .tl-group__label {
+    grid-column: 1 / -1;
     display: flex;
     align-items: center;
     gap: 10px;
@@ -309,7 +317,7 @@
     letter-spacing: .08em;
     text-transform: uppercase;
     color: var(--text-sec);
-    padding: 20px 0 8px;
+    padding: 16px 4px 0;
 }
 
 .tl-group__label::before {
@@ -332,32 +340,46 @@
     display: none;
 }
 
-/* Linha de prova */
+/* Cartão de prova */
 .prova {
     display: grid;
-    grid-template-columns: 70px minmax(170px, 1.2fr) auto minmax(220px, 1.4fr) auto;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+        "date subject"
+        "status status"
+        "action action";
     align-items: center;
-    gap: 18px;
-    padding: 14px 16px;
-    border-radius: var(--radius-sm);
+    gap: 10px 12px;
+    min-width: 0;
+    padding: 16px;
+    border-radius: 18px;
+    background: var(--gray-light);
     transition: background .2s ease, transform .25s ease, box-shadow .25s ease;
-}
-
-.prova + .prova {
-    margin-top: 6px;
 }
 
 .prova:hover {
     transform: translateY(-3px);
+    background: var(--white);
     box-shadow: var(--shadow-soft);
+}
+
+.prova--estudada {
+    background: #F6F3FF;
+    box-shadow: inset 0 0 0 1.5px #DDD4FA;
+}
+
+.prova--found {
+    box-shadow: 0 0 0 2px var(--blue);
 }
 
 /* Caixa de data com barra colorida à esquerda */
 .prova__date {
+    grid-area: date;
     position: relative;
     text-align: center;
     border-radius: 12px;
-    padding: 12px 8px;
+    padding: 10px 8px;
+    min-width: 64px;
 }
 
 .prova__date::before {
@@ -386,6 +408,7 @@
 }
 
 .prova__subject {
+    grid-area: subject;
     display: flex;
     align-items: center;
     gap: 10px;
@@ -453,10 +476,12 @@
 }
 
 .prova__status {
+    grid-area: status;
     display: flex;
-    flex-direction: column;
-    gap: 6px;
-    align-items: flex-start;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
 }
 
 .prova__time {
@@ -499,11 +524,13 @@
 }
 
 .prova__action {
-    justify-self: end;
+    grid-area: action;
     display: flex;
-    flex-direction: column;
-    align-items: flex-end;
+    flex-direction: row;
+    align-items: center;
     gap: 8px;
+    width: 100%;
+    min-width: 0;
 }
 
 .prova-study {
@@ -511,30 +538,32 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
-    max-width: 11.5rem;
-    padding: 8px 12px;
-    border: 1.5px solid var(--gray-med);
-    border-radius: 999px;
+    flex: 0 0 auto;
+    height: 40px;
+    padding: 0 12px;
+    border: 1.5px solid #D9D0FA;
+    border-radius: 12px;
     background: var(--white);
-    color: var(--text-sec);
+    color: #5B4BC4;
     font-family: inherit;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
-    line-height: 1.25;
-    text-align: center;
-    white-space: normal;
+    line-height: 1;
+    white-space: nowrap;
     cursor: pointer;
 }
 
 .prova-study svg {
-    width: 14px;
-    height: 14px;
+    width: 16px;
+    height: 16px;
     flex-shrink: 0;
 }
 
+.prova-study__check {
+    opacity: 0;
+}
+
 .prova-study:hover {
-    border-color: #C9BDF5;
-    color: #5B4BC4;
     background: #F7F5FF;
 }
 
@@ -544,20 +573,27 @@
 }
 
 .prova-study[aria-pressed="true"] {
-    background: var(--card-lilas-bg);
+    background: #5B4BC4;
     border-color: transparent;
-    color: #5B4BC4;
+    color: var(--white);
+}
+
+.prova-study[aria-pressed="true"] .prova-study__check {
+    opacity: 1;
 }
 
 .btn-resumo {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 7px;
+    flex: 1;
+    min-width: 0;
     background: #EEF1FF;
     color: var(--blue);
     font-size: 13px;
     font-weight: 600;
-    padding: 10px 16px;
+    padding: 10px 14px;
     border-radius: 12px;
     transition: background .2s ease, transform .2s ease;
     white-space: nowrap;
@@ -576,13 +612,19 @@
 .btn-lock {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    flex: 1;
+    min-width: 0;
     font-size: 12px;
     font-weight: 500;
     color: #94A3B8;
-    padding: 8px 14px;
-    border-radius: 10px;
-    background: var(--gray-light);
-    white-space: nowrap;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--white);
+    border: 1px solid var(--gray-med);
+    white-space: normal;
+    text-align: center;
+    line-height: 1.25;
 }
 
 /* ---- Modal: escolher resumo (provas combinadas) ---- */
@@ -808,7 +850,25 @@ body.resumo-pick-open {
 
 /* Linha de prova já realizada (esmaecida) */
 .tl-group--done .prova {
-    opacity: .72;
+    opacity: .78;
+}
+
+@media (min-width: 1100px) {
+    .tl-group {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@container (min-width: 680px) {
+    .tl-group {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@container (min-width: 1040px) {
+    .tl-group {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
 }
 
 /* esconder linha por filtro/busca */

@@ -338,8 +338,47 @@
             .map(function (item) { return item.subject + ': ' + item.title; });
     }
 
+    function activityText(item) {
+        var parts = [];
+        function walk(value) {
+            if (value == null) return;
+            if (typeof value === 'string' || typeof value === 'number') {
+                parts.push(String(value));
+                return;
+            }
+            if (Array.isArray(value)) {
+                value.forEach(walk);
+                return;
+            }
+            if (typeof value === 'object') {
+                ['title', 'desc', 'alt', 'paragraphs', 'items', 'prompt', 'answer', 'text', 'groups', 'sections', 'questions'].forEach(function (key) {
+                    if (value[key] != null) walk(value[key]);
+                });
+            }
+        }
+        walk(item.desc);
+        walk(item.resumo);
+        walk(item.questions);
+        return parts.join(' ');
+    }
+
+    function searchItems() {
+        return ATIVIDADES.filter(function (item) { return !item.demo; }).map(function (item) {
+            return {
+                id: item.id,
+                title: item.title,
+                subject: item.subject,
+                emoji: item.emoji,
+                type: item.type,
+                text: activityText(item)
+            };
+        });
+    }
+
     window.GalileuAtividades = {
-        getPendingTitles: getPendingTitles
+        getPendingTitles: getPendingTitles,
+        searchItems: searchItems,
+        open: openDetail
     };
 
     var list = document.getElementById('ativList');

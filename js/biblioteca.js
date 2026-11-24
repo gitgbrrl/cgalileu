@@ -99,6 +99,27 @@
 
     if (searchInput) searchInput.addEventListener('input', renderBooks);
 
+    window.GalileuBiblioteca = {
+        searchItems: function () {
+            return BOOKS.map(function (book) {
+                return {
+                    title: book.title,
+                    author: book.author,
+                    category: CATEGORY_LABELS[book.category] || book.category,
+                    grade: book.grade
+                };
+            });
+        },
+        focus: function (term) {
+            if (searchInput) searchInput.value = term || '';
+            activeFilter = 'todos';
+            tabs.forEach(function (tab) {
+                tab.classList.toggle('tab--active', (tab.dataset.bibfilter || 'todos') === 'todos');
+            });
+            renderBooks();
+        }
+    };
+
     renderStats();
     renderBooks();
 })();

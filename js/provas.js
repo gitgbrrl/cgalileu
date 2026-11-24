@@ -306,10 +306,8 @@
         btn.setAttribute('aria-label', on
             ? 'Estudada. A revisão do conteúdo está marcada. Isso não altera a realização da prova. Clique para desmarcar.'
             : 'Marcar como estudada. Registra a revisão do conteúdo e não marca a prova como realizada.');
-        btn.title = on
-            ? 'Revisão marcada. Não altera se a prova já foi realizada.'
-            : 'Revisão do conteúdo. Não marca a prova como realizada.';
-        if (label) label.textContent = on ? 'Estudada' : 'Marcar como estudada';
+        btn.title = on ? 'Desmarcar revisão' : 'Marcar como estudada';
+        if (label) label.textContent = on ? 'Estudada' : 'Estudar';
     }
 
     function ensureStudyButton(el) {
@@ -321,8 +319,8 @@
         btn.className = 'prova-study';
         btn.innerHTML =
             '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
-                '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
-                '<path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
+                '<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/>' +
+                '<path class="prova-study__check" d="M8.2 12.3 10.8 14.9 15.8 9.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
             '</svg>' +
             '<span class="prova-study__label"></span>';
         action.appendChild(btn);

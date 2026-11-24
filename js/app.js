@@ -220,27 +220,22 @@
         }
     });
 
-    /* ---- Filtros e busca de provas ---- */
+    /* ---- Filtros das provas ---- */
     const tabs = document.querySelectorAll('#provaTabs .tab');
-    const search = document.getElementById('provaSearch');
     const provas = Array.from(document.querySelectorAll('.prova'));
     const groups = Array.from(document.querySelectorAll('.tl-group'));
     const empty = document.getElementById('timelineEmpty');
     let activeFilter = 'todos';
 
     function applyFilters() {
-        const term = search ? search.value.trim() : '';
         let visibleCount = 0;
 
         provas.forEach(function (prova) {
             const status = prova.dataset.status || '';
-            const matchStatus = activeFilter === 'todos' || status === activeFilter;
-            const found = window.GalileuBusca
-                ? window.GalileuBusca.match(prova, term)
-                : { ok: term === '' || (prova.dataset.subject || '').toLowerCase().indexOf(term.toLowerCase()) !== -1, snippet: '' };
-            const show = matchStatus && found.ok;
+            const show = activeFilter === 'todos' || status === activeFilter;
             prova.hidden = !show;
-            if (window.GalileuBusca) window.GalileuBusca.showHit(prova, show ? found.snippet : '');
+            var hit = prova.querySelector(':scope > .prova__hit');
+            if (hit) hit.remove();
             if (show) visibleCount++;
         });
 
@@ -250,9 +245,7 @@
 
         if (empty) {
             empty.hidden = visibleCount !== 0;
-            empty.textContent = term
-                ? 'Nenhuma prova encontrada para “' + term + '”.'
-                : 'Nenhuma prova encontrada.';
+            empty.textContent = 'Nenhuma prova encontrada.';
         }
     }
 
@@ -265,10 +258,7 @@
         });
     });
 
-    if (search) search.addEventListener('input', applyFilters);
-
     document.addEventListener('galileu:provas-updated', applyFilters);
-    document.addEventListener('galileu:busca-ready', applyFilters);
 
     recoverGhPagesRoute();
     stripIndexHtmlFromUrl();

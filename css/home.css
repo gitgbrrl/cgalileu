@@ -2,6 +2,120 @@
    Colégio Galileu — Estilos da página inicial (index.html)
    ===================================================================== */
 
+/* --------------------------- Busca do site --------------------------- */
+.site-search {
+    grid-column: 1 / -1;
+    position: relative;
+    z-index: 30;
+}
+
+.site-search__bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--white);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    padding: 16px 18px;
+}
+
+.site-search__bar svg {
+    width: 20px;
+    height: 20px;
+    color: var(--blue);
+    flex-shrink: 0;
+}
+
+.site-search__bar input {
+    border: none;
+    outline: none;
+    background: none;
+    width: 100%;
+    min-width: 0;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--text);
+}
+
+.site-search__bar input::placeholder {
+    color: var(--text-sec);
+}
+
+.site-search__panel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 8px);
+    background: var(--white);
+    border-radius: 18px;
+    box-shadow: 0 24px 60px rgba(27, 35, 64, .16);
+    padding: 8px;
+    max-height: min(420px, 62vh);
+    overflow: auto;
+}
+
+.site-search__item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+        "kind title"
+        "kind snippet";
+    column-gap: 12px;
+    row-gap: 2px;
+    align-items: center;
+    width: 100%;
+    text-align: left;
+    padding: 10px 12px;
+    border-radius: 12px;
+}
+
+.site-search__item:hover,
+.site-search__item--active {
+    background: var(--gray-light);
+}
+
+.site-search__kind {
+    grid-area: kind;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--blue);
+    background: #EEF1FF;
+    border-radius: 999px;
+    padding: 4px 8px;
+}
+
+.site-search__title {
+    grid-area: title;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.site-search__snippet {
+    grid-area: snippet;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--text-sec);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.site-search__snippet mark {
+    background: rgba(63, 79, 243, .16);
+    color: inherit;
+    border-radius: 4px;
+    padding: 0 2px;
+}
+
+.site-search__empty {
+    padding: 16px 12px;
+    text-align: center;
+    color: var(--text-sec);
+    font-size: 14px;
+}
+
 /* ------------------------------ Hero --------------------------------- */
 .hero {
     position: relative;

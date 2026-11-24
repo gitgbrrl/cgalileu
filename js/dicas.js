@@ -34,7 +34,7 @@
         setActiveNav(active);
     }
 
-    function openDicas() {
+    function openDicas(anchorId) {
         if (!overlay) return;
         if (typeof window.closeChat === 'function') window.closeChat();
         if (typeof window.closeUtils === 'function') window.closeUtils();
@@ -43,8 +43,16 @@
         overlay.setAttribute('aria-hidden', 'false');
         document.body.classList.add('dicas-open');
 
+        var target = anchorId ? document.getElementById(anchorId) : null;
         if (body) body.scrollTop = 0;
-        setActiveNav('dicas-tempo');
+        if (target) {
+            setActiveNav(target.id);
+            window.requestAnimationFrame(function () {
+                if (body) body.scrollTop = Math.max(0, offsetInBody(target) - 12);
+            });
+        } else {
+            setActiveNav('dicas-tempo');
+        }
         if (closeBtn) closeBtn.focus();
     }
 

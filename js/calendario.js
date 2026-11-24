@@ -383,6 +383,37 @@
         resizeTimer = setTimeout(enhanceCellLabels, 180);
     });
 
+    function openDate(key) {
+        if (!key || !grid) return;
+        var parts = String(key).split('-');
+        if (parts.length < 3) return;
+        currentYear = parseInt(parts[0], 10);
+        currentMonth = parseInt(parts[1], 10) - 1;
+        selectedDate = key;
+        renderCalendar();
+        renderEvents(key);
+        updateSelection();
+    }
+
+    window.GalileuCalendario = {
+        searchItems: function () {
+            var seen = {};
+            var items = [];
+            EVENTS.forEach(function (ev) {
+                if (!ev || seen[ev.title]) return;
+                seen[ev.title] = true;
+                items.push({
+                    title: ev.title,
+                    meta: ev.meta || '',
+                    date: ev.date,
+                    type: ev.type || ''
+                });
+            });
+            return items;
+        },
+        openDate: openDate
+    };
+
     updateVacationBanner();
     renderCalendar();
 

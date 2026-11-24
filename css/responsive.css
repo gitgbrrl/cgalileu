@@ -90,51 +90,6 @@
     .stats {
         grid-template-columns: 1fr 1fr;
     }
-
-    /* Linha de prova reorganizada (tablet) */
-    .prova {
-        grid-template-columns: 64px minmax(0, 1fr) auto;
-        grid-template-areas:
-            "date subject action"
-            "date status action";
-        row-gap: 6px;
-        column-gap: 14px;
-        align-items: start;
-    }
-
-    .prova__date {
-        grid-area: date;
-    }
-
-    .prova__subject {
-        grid-area: subject;
-    }
-
-    .prova__status {
-        grid-area: status;
-        flex-direction: row;
-        align-items: center;
-        gap: 12px;
-        flex-wrap: wrap;
-    }
-
-    .prova__resumo {
-        display: none;
-    }
-
-    .prova__action {
-        grid-area: action;
-        align-self: center;
-        align-items: stretch;
-        max-width: 140px;
-    }
-
-    .prova__action .btn-resumo,
-    .prova__action .btn-lock,
-    .prova__action .prova-study {
-        padding: 9px 12px;
-        font-size: 12px;
-    }
 }
 
 /* --------------------- Celular grande (≤ 768px) ---------------------- */
@@ -273,66 +228,20 @@
         flex-wrap: wrap;
     }
 
-    .filterbar__right {
-        width: 100%;
-        margin-left: 0;
-    }
-
     .search {
         flex: 1;
     }
 
-    /* Provas: layout em cartão (evita sobreposição do botão) */
     .timeline {
         padding: 8px 12px 16px;
-    }
-
-    .prova {
-        grid-template-columns: 58px minmax(0, 1fr);
-        grid-template-areas:
-            "date subject"
-            "date status"
-            "action action";
-        gap: 10px 12px;
-        padding: 12px;
-        align-items: start;
-    }
-
-    .prova__date {
-        padding: 10px 6px;
-    }
-
-    .prova__subject {
-        align-items: flex-start;
     }
 
     .prova__name {
         word-break: break-word;
     }
 
-    .prova__status {
-        flex-direction: row;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 8px;
-    }
-
-    .prova__action {
-        justify-self: stretch;
-        align-items: stretch;
-        width: 100%;
-        max-width: none;
-        padding-top: 2px;
-    }
-
-    .prova__action .btn-resumo,
-    .prova__action .btn-lock,
-    .prova__action .prova-study {
-        width: 100%;
-        max-width: none;
-        justify-content: center;
-        white-space: normal;
-        text-align: center;
+    .site-search__bar {
+        padding: 12px 14px;
     }
 }
 

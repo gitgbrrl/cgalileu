@@ -337,12 +337,35 @@
         return items.length ? items[0].time : null;
     }
 
+    function searchItems() {
+        var seen = {};
+        var items = [];
+        DAYS.forEach(function (day) {
+            day.schedule.forEach(function (slot, index) {
+                if (!slot || slot.type !== 'class' || !slot.subject) return;
+                if (!seen[slot.subject]) {
+                    seen[slot.subject] = { subject: slot.subject, when: [] };
+                    items.push(seen[slot.subject]);
+                }
+                var time = SLOTS[index] ? SLOTS[index].start : '';
+                seen[slot.subject].when.push(day.label + (time ? ' ' + time : ''));
+            });
+        });
+        return items.map(function (item) {
+            return {
+                title: item.subject,
+                text: 'aula horário ' + item.when.join(', ')
+            };
+        });
+    }
+
     window.GalileuHorarios = {
         getNextClassInfo: getNextClassInfo,
         getSubjectStartTime: getSubjectStartTime,
         getExamTimeForSubjects: getExamTimeForSubjects,
         getExamTimesForSubjects: getExamTimesForSubjects,
-        normalizeSubject: normalizeSubject
+        normalizeSubject: normalizeSubject,
+        searchItems: searchItems
     };
 
     var dayTabs = document.getElementById('horarioDays');
@@ -403,6 +426,18 @@
         if (!btn) return;
         setActiveDay(btn.dataset.day);
     });
+
+    window.GalileuHorarios.focusSubject = function (subject) {
+        var target = null;
+        DAYS.some(function (day) {
+            var hit = day.schedule.some(function (slot) {
+                return slot && slot.type === 'class' && slot.subject === subject;
+            });
+            if (hit) target = day.id;
+            return hit;
+        });
+        if (target) setActiveDay(target);
+    };
 
     renderDayTabs();
     renderDayList(false);

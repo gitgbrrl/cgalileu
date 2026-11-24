@@ -84,6 +84,13 @@
              VIEW: INÍCIO
         ══════════════════════════════════════════════════════════════════════ -->
         <div class="page view view--active" data-view="inicio">
+            <form class="site-search" id="siteSearch" role="search">
+                <label class="site-search__bar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+                    <input type="search" id="siteSearchInput" placeholder="Pesquisar no site e nos conteúdos" autocomplete="off" aria-label="Pesquisar no site e nos conteúdos" aria-controls="siteSearchPanel" aria-expanded="false" aria-autocomplete="list">
+                </label>
+                <div class="site-search__panel" id="siteSearchPanel" hidden></div>
+            </form>
             <main class="main-col">
                 <section class="hero">
                     <div class="hero__content">
@@ -218,15 +225,6 @@
                         <button class="tab tab--active" data-filter="todos">Todos</button>
                         <button class="tab" data-filter="proximas">Próximas</button>
                         <button class="tab" data-filter="realizadas">Realizadas</button>
-                    </div>
-                    <div class="filterbar__right">
-                        <label class="search search--smart">
-                            <span class="search__label">Busca inteligente</span>
-                            <span class="search__field">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-                                <input type="search" id="provaSearch" placeholder="Pesquisar por matéria, título, conteúdo ou palavra-chave." autocomplete="off" aria-label="Pesquisar por matéria, título, conteúdo ou palavra-chave">
-                            </span>
-                        </label>
                     </div>
                 </section>
 
