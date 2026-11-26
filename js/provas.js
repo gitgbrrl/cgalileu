@@ -407,7 +407,8 @@
         fisica: true,
         matematica: true,
         quimica: true,
-        literatura: true
+        literatura: true,
+        ingles: true
     };
 
     var SUBJECT_EMOJI = {
