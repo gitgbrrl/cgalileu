@@ -6,7 +6,7 @@
     'use strict';
 
     var VIEW_IDS = [
-        'inicio', 'horarios', 'provas', 'atividades', 'avisos',
+        'inicio', 'horarios', 'provas', 'atividades', 'apostila', 'avisos',
         'calendario', 'biblioteca', 'frequencia', 'financeiro'
     ];
 
@@ -15,6 +15,7 @@
         horarios: 'Horários',
         provas: 'Provas',
         atividades: 'Atividades',
+        apostila: 'Apostila',
         avisos: 'Avisos',
         calendario: 'Calendário',
         biblioteca: 'Biblioteca',

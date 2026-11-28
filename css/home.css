@@ -374,7 +374,7 @@
 /* ----------------------- Linha de info (aviso/calendário) ------------ */
 .info-row {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: var(--gap);
 }
 
@@ -411,6 +411,11 @@
 .info-card__icon--book {
     background: var(--card-verde-bg);
     color: var(--card-verde);
+}
+
+.info-card__icon--note {
+    background: #EEF1FF;
+    color: var(--blue);
 }
 
 .info-card__icon--cal {
@@ -643,8 +648,6 @@
     border-radius: 999px;
     padding: 12px 18px;
     box-shadow: 0 10px 28px rgba(27, 35, 64, .06);
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
 }
 
 .site-search__panel {
@@ -670,8 +673,7 @@
 }
 
 .hero::before {
-    background: rgba(255, 255, 255, .18);
-    filter: blur(8px);
+    background: radial-gradient(circle, rgba(255, 255, 255, .28) 0%, transparent 72%);
 }
 
 .scard,
@@ -681,8 +683,6 @@
     background: rgba(255, 255, 255, .66);
     border: 1px solid rgba(255, 255, 255, .82);
     box-shadow: 0 12px 32px rgba(27, 35, 64, .06);
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
     transition:
         transform 280ms cubic-bezier(0.34, 1.36, 0.64, 1),
         box-shadow 280ms ease;
@@ -711,14 +711,13 @@
 .scard::after {
     content: "";
     position: absolute;
-    width: 140px;
-    height: 140px;
-    right: -40px;
-    top: -50px;
+    width: 190px;
+    height: 190px;
+    right: -64px;
+    top: -74px;
     border-radius: 50%;
-    background: currentColor;
-    opacity: .14;
-    filter: blur(8px);
+    background: radial-gradient(circle, currentColor 0%, transparent 70%);
+    opacity: .32;
     pointer-events: none;
 }
 
@@ -821,6 +820,7 @@
 }
 
 .info-card__icon--book,
+.info-card__icon--note,
 .info-card__icon--cal {
     background: rgba(255, 255, 255, .88);
     box-shadow: 0 8px 16px rgba(27, 35, 64, .06);
@@ -865,14 +865,13 @@
 [data-view="inicio"] .panel-card--exams::after {
     content: "";
     position: absolute;
-    width: 140px;
-    height: 140px;
-    right: -40px;
-    top: -50px;
+    width: 190px;
+    height: 190px;
+    right: -64px;
+    top: -74px;
     border-radius: 50%;
-    background: currentColor;
-    opacity: .14;
-    filter: blur(8px);
+    background: radial-gradient(circle, currentColor 0%, transparent 70%);
+    opacity: .32;
     pointer-events: none;
 }
 
@@ -908,8 +907,6 @@
     border-radius: 16px;
     background: rgba(255, 255, 255, .78);
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
 }
 
 [data-view="inicio"] .panel-card--exams .np-item:hover {
@@ -947,8 +944,6 @@
 .quick-item {
     background: rgba(255, 255, 255, .62);
     border: 1px solid rgba(255, 255, 255, .8);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
 }
 
 .quick-item:hover {

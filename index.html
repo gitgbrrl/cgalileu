@@ -15,22 +15,23 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="css/style.css?v=sidebar">
-    <link rel="stylesheet" href="css/home.css?v=search">
+    <link rel="stylesheet" href="css/style.css?v=apostila">
+    <link rel="stylesheet" href="css/home.css?v=leve">
     <link rel="stylesheet" href="css/provas.css?v=resumo">
     <link rel="stylesheet" href="css/chat.css">
     <link rel="stylesheet" href="css/horarios.css?v=motion">
-    <link rel="stylesheet" href="css/atividades.css?v=modern">
-    <link rel="stylesheet" href="css/calendario.css?v=detail2">
-    <link rel="stylesheet" href="css/avisos.css?v=modern2">
+    <link rel="stylesheet" href="css/atividades.css?v=leve">
+    <link rel="stylesheet" href="css/calendario.css?v=leve">
+    <link rel="stylesheet" href="css/avisos.css?v=leve">
     <link rel="stylesheet" href="css/utils.css">
-    <link rel="stylesheet" href="css/animations.css?v=motion">
+    <link rel="stylesheet" href="css/animations.css?v=leve">
     <link rel="stylesheet" href="css/dicas.css">
     <link rel="stylesheet" href="css/suporte.css">
     <link rel="stylesheet" href="css/biblioteca.css?v=capa">
+    <link rel="stylesheet" href="css/apostila.css?v=7">
     <link rel="stylesheet" href="css/frequencia.css">
     <link rel="stylesheet" href="css/financeiro.css">
-    <link rel="stylesheet" href="css/responsive.css?v=cards3">
+    <link rel="stylesheet" href="css/responsive.css?v=bibstats">
 
     <script src="config.js"></script>
 </head>
@@ -64,6 +65,10 @@
                 <a class="nav__item" href="#" data-page="atividades">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                     <span>Atividades</span>
+                </a>
+                <a class="nav__item" href="#" data-page="apostila">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
+                    <span>Apostila</span>
                 </a>
                 <a class="nav__item" href="#" data-page="avisos">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
@@ -171,6 +176,14 @@
                             <h3 class="info-card__title">Biblioteca</h3>
                             <p class="info-card__text">Vidas Secas, de Graciliano Ramos.</p>
                             <a class="info-card__link" href="#" data-goto="biblioteca">Abrir biblioteca <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></a>
+                        </div>
+                    </article>
+                    <article class="info-card">
+                        <div class="info-card__icon info-card__icon--note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M8 7h8M8 11h6"/></svg></div>
+                        <div>
+                            <h3 class="info-card__title">Apostila</h3>
+                            <p class="info-card__text">Resumo do Bernoulli, com marca-texto e anotações.</p>
+                            <a class="info-card__link" href="#" data-goto="apostila">Abrir apostila <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></a>
                         </div>
                     </article>
                     <article class="info-card">
@@ -470,6 +483,83 @@
                     <h3 class="cal-events__title" id="calEventsTitle">Eventos do dia</h3>
                     <div class="cal-events__list" id="calEventsList">
                         <p class="cal-events__empty">Selecione um dia para ver os eventos.</p>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- ══════════════════════════════════════════════════════════════════════
+             VIEW: APOSTILA
+        ══════════════════════════════════════════════════════════════════════ -->
+        <div class="page view" data-view="apostila" style="grid-template-columns:minmax(0,1fr)">
+            <main class="main-col apostila-page" id="apostilaPage" data-screen="home">
+                <header class="page-head" id="apostilaHead">
+                    <a class="page-head__back" href="#" aria-label="Voltar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></a>
+                    <div><h1 class="page-head__title">Componentes curriculares</h1></div>
+                </header>
+
+                <section id="apostilaHome">
+                    <label class="apostila-search">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+                        <input type="search" id="apostilaSearch" placeholder="Pesquisar matéria, tópico ou palavra-chave" autocomplete="off">
+                    </label>
+                    <div class="apostila-hits" id="apostilaHits" hidden></div>
+                    <div class="apostila-grid" id="apostilaGrid"></div>
+                    <p class="apostila-none" id="apostilaNone" hidden>Nenhuma matéria encontrada.</p>
+                </section>
+
+                <section id="apostilaSubject" hidden>
+                    <div class="apostila-top">
+                        <button type="button" class="apostila-back-btn" id="apostilaBackGrid" aria-label="Voltar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button>
+                        <p class="apostila-crumb">
+                            <span>Apostila</span>
+                            <span aria-hidden="true">›</span>
+                            <span id="apostilaCrumbName">Matéria</span>
+                        </p>
+                    </div>
+                    <div class="apostila-banner" id="apostilaBanner"></div>
+                    <label class="apostila-search">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+                        <input type="search" id="apostilaChapterSearch" placeholder="Buscar tópico ou palavra-chave" autocomplete="off">
+                    </label>
+                    <div class="apostila-lessons" id="apostilaChapters"></div>
+                    <p class="apostila-wait" id="apostilaWait" hidden>Os capítulos desta matéria entram aqui quando você mandar as páginas da apostila do Bernoulli.</p>
+                </section>
+
+                <section class="apostila-read" id="apostilaRead" hidden>
+                    <button type="button" class="apostila-back" id="apostilaBackChapters">Voltar aos capítulos</button>
+                    <div class="apostila-study">
+                        <aside class="apostila-rail">
+                            <button type="button" class="apostila-info" id="apostilaInfoBtn" aria-expanded="false" aria-controls="apostilaVideo">
+                                <span class="apostila-info__icon" aria-hidden="true">i</span>
+                                Videoaula
+                            </button>
+                            <div class="apostila-video" id="apostilaVideo" hidden>
+                                <p class="apostila-video__label">Videoaula</p>
+                                <div class="apostila-video__frame" id="apostilaVideoFrame"></div>
+                                <p class="apostila-video__empty" id="apostilaVideoEmpty" hidden>A videoaula deste capítulo entra aqui quando você mandar o link.</p>
+                            </div>
+                            <nav class="apostila-topics" id="apostilaTopics" aria-label="Tópicos" hidden></nav>
+                        </aside>
+                        <div class="apostila-study__main">
+                    <div class="apostila-tools">
+                        <span class="apostila-tools__label">Marca-texto</span>
+                        <div class="apostila-swatches">
+                            <button type="button" class="apostila-swatch apostila-swatch--amarelo" data-color="amarelo" aria-label="Marcar de amarelo"></button>
+                            <button type="button" class="apostila-swatch apostila-swatch--verde" data-color="verde" aria-label="Marcar de verde"></button>
+                            <button type="button" class="apostila-swatch apostila-swatch--rosa" data-color="rosa" aria-label="Marcar de rosa"></button>
+                            <button type="button" class="apostila-swatch apostila-swatch--lilas" data-color="lilas" aria-label="Marcar de lilás"></button>
+                        </div>
+                        <button type="button" class="apostila-notes-btn" id="apostilaNotesBtn" aria-pressed="false" aria-controls="apostilaNotes">Anotações</button>
+                        <p class="apostila-hint" id="apostilaHint">Selecione um trecho e escolha a cor. Clique na marca para apagar.</p>
+                    </div>
+                    <article class="apostila-article" id="apostilaArticle"></article>
+                    <section class="apostila-notes" id="apostilaNotes" hidden>
+                        <label for="apostilaNotesText">Anotações deste capítulo</label>
+                        <p>Salvas só neste navegador.</p>
+                        <textarea id="apostilaNotesText" rows="5" placeholder="Escreva o que quiser lembrar."></textarea>
+                        </section>
+                        </div>
                     </div>
                 </section>
             </main>
@@ -928,8 +1018,8 @@
     </div>
 
     <script src="js/motion.js"></script>
-    <script src="js/app.js"></script>
-    <script src="js/busca.js"></script>
+    <script src="js/app.js?v=apostila"></script>
+    <script src="js/busca.js?v=leve"></script>
     <script src="js/horarios.js?v=motion"></script>
     <script src="js/provas.js?v=ingles"></script>
     <script src="js/atividades.js?v=modern"></script>
@@ -941,6 +1031,7 @@
     <script src="js/dicas.js"></script>
     <script src="js/suporte.js"></script>
     <script src="js/biblioteca.js?v=pdf"></script>
+    <script src="js/apostila.js?v=9"></script>
     <script src="js/frequencia.js"></script>
     <script src="js/financeiro.js"></script>
 </body>

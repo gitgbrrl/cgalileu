@@ -161,6 +161,7 @@ svg {
     padding: 28px 20px;
     z-index: 50;
     border-right: 1px solid rgba(232, 235, 245, .7);
+    overflow-y: auto;
 }
 
 /* Logo */

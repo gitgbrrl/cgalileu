@@ -1,0 +1,633 @@
+/* Apostila no formato do Bernoulli: grade de matérias e capítulos. */
+
+.apostila-page {
+    min-width: 0;
+}
+
+[data-view="apostila"] {
+    position: relative;
+}
+
+[data-view="apostila"]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(460px 280px at 8% 0%, rgba(79, 91, 255, .16), transparent 70%),
+        radial-gradient(380px 260px at 96% 18%, rgba(255, 92, 151, .12), transparent 72%),
+        radial-gradient(340px 240px at 70% 100%, rgba(47, 192, 121, .1), transparent 70%);
+}
+
+[data-view="apostila"] > * {
+    position: relative;
+    z-index: 1;
+}
+
+.apostila-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    padding: 12px 18px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .72);
+    border: 1px solid rgba(255, 255, 255, .85);
+    box-shadow: 0 10px 28px rgba(27, 35, 64, .06);
+    color: #98A2B3;
+}
+
+.apostila-search input {
+    width: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 15px;
+}
+
+.apostila-search input::-webkit-search-cancel-button {
+    cursor: pointer;
+}
+
+.apostila-grid,
+.apostila-lessons {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: var(--gap);
+}
+
+.apostila-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    min-height: 132px;
+    padding: 16px;
+    border: 1px solid rgba(255, 255, 255, .9);
+    border-radius: 22px;
+    background: linear-gradient(165deg, rgba(255, 255, 255, .96), color-mix(in srgb, var(--cc) 24%, rgba(255, 255, 255, .7)));
+    color: var(--cc);
+    overflow: hidden;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(27, 35, 64, .06);
+    transition:
+        transform 280ms cubic-bezier(0.34, 1.36, 0.64, 1),
+        box-shadow 280ms ease;
+}
+
+.apostila-card::after {
+    content: "";
+    position: absolute;
+    width: 128px;
+    height: 128px;
+    right: -40px;
+    bottom: -48px;
+    border-radius: 50%;
+    background: radial-gradient(circle, currentColor 0%, transparent 70%);
+    opacity: .34;
+    pointer-events: none;
+}
+
+.apostila-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 36px rgba(27, 35, 64, .1);
+    transition-duration: 180ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.apostila-card:active {
+    transform: scale(0.985);
+}
+
+.apostila-card:focus-visible {
+    outline: 3px solid var(--text);
+    outline-offset: 3px;
+}
+
+.apostila-card__top {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.apostila-card__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    background: #fff;
+    color: var(--cc);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    box-shadow: 0 8px 16px rgba(27, 35, 64, .08);
+}
+
+.apostila-card__icon svg {
+    width: 24px;
+    height: 24px;
+    display: block;
+}
+
+.apostila-card__go {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .88);
+    color: var(--cc);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    box-shadow: 0 6px 14px rgba(27, 35, 64, .06);
+}
+
+.apostila-card__go svg {
+    width: 16px;
+    height: 16px;
+}
+
+.apostila-card__name {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--text);
+}
+
+.apostila-none,
+.apostila-wait {
+    margin: 8px 0 0;
+    padding: 28px 22px;
+    border-radius: 18px;
+    background: var(--white);
+    color: var(--text-sec);
+    box-shadow: 0 8px 24px rgba(27, 35, 64, .05);
+}
+
+.apostila-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.apostila-back-btn {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 14px;
+    background: var(--white);
+    box-shadow: var(--shadow-soft);
+    display: grid;
+    place-items: center;
+    color: var(--text);
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.apostila-back-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+
+.apostila-crumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-sec);
+}
+
+.apostila-banner {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 16px;
+    padding: 18px 22px;
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--cc, #8A78F0) 14%, rgba(255, 255, 255, .74));
+    border: 1px solid rgba(255, 255, 255, .82);
+    box-shadow: 0 12px 32px rgba(27, 35, 64, .06);
+}
+
+.apostila-banner__art {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    border-radius: 18px;
+    background: var(--cc);
+    color: #fff;
+    display: grid;
+    place-items: center;
+}
+
+.apostila-banner__art svg {
+    width: 30px;
+    height: 30px;
+}
+
+.apostila-banner h2 {
+    margin: 0;
+    font-size: 32px;
+    letter-spacing: -0.03em;
+}
+
+.apostila-lesson {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    min-height: 156px;
+    padding: 16px;
+    border: 0;
+    border-radius: 16px;
+    background: var(--white);
+    color: var(--text);
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(27, 35, 64, .05);
+    transition: transform .18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow .18s ease;
+}
+
+.apostila-lesson:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px rgba(27, 35, 64, .08);
+}
+
+.apostila-lesson__num {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #3B82F6;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.apostila-lesson__title {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.apostila-lesson__meta {
+    font-size: 12px;
+    color: var(--text-sec);
+}
+
+.apostila-back {
+    margin-bottom: 14px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--blue);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.apostila-hits {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: -6px 0 16px;
+}
+
+.apostila-hit {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid rgba(255, 255, 255, .82);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, .82);
+    color: var(--text);
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(27, 35, 64, .05);
+}
+
+.apostila-hit:hover {
+    transform: translateY(-2px);
+}
+
+.apostila-hit__kind {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--blue);
+}
+
+.apostila-hit__title {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.apostila-hit__meta {
+    font-size: 12px;
+    color: var(--text-sec);
+}
+
+.apostila-read {
+    padding: 18px 20px 24px;
+    border-radius: 22px;
+    background: var(--white);
+    box-shadow: 0 12px 32px rgba(65, 90, 255, .07);
+}
+
+.apostila-study {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+}
+
+.apostila-rail {
+    position: sticky;
+    top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.apostila-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 16px;
+    background: #EEF1FF;
+    color: var(--blue);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.apostila-info__icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: var(--blue);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.apostila-info[aria-expanded="true"] {
+    background: var(--blue);
+    color: #fff;
+}
+
+.apostila-info[aria-expanded="true"] .apostila-info__icon {
+    background: #fff;
+    color: var(--blue);
+}
+
+.apostila-video {
+    padding: 12px;
+    border-radius: 16px;
+    background: #F7F8FC;
+}
+
+.apostila-video__label {
+    margin: 0 0 8px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.apostila-video__frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #1B2340;
+}
+
+.apostila-video__frame:empty {
+    display: none;
+}
+
+.apostila-video__frame iframe,
+.apostila-video__frame video {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.apostila-video__empty {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--text-sec);
+}
+
+.apostila-topics {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.apostila-topic-btn {
+    width: 100%;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--text);
+    text-align: left;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.apostila-topic-btn:hover,
+.apostila-topic-btn--active {
+    background: #EEF1FF;
+    color: var(--blue);
+}
+
+.apostila-topic {
+    scroll-margin-top: 16px;
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 12px;
+}
+
+.apostila-topic--found {
+    background: #EEF1FF;
+}
+
+.apostila-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(27, 35, 64, .08);
+}
+
+.apostila-tools__label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-sec);
+}
+
+.apostila-swatches {
+    display: flex;
+    gap: 8px;
+}
+
+.apostila-swatch {
+    width: 28px;
+    height: 28px;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.apostila-swatch--amarelo { background: #FFE08A; }
+.apostila-swatch--verde { background: #B6F3D0; }
+.apostila-swatch--rosa { background: #FFD0E2; }
+.apostila-swatch--lilas { background: #DDD4FA; }
+
+.apostila-swatch:hover,
+.apostila-swatch:focus-visible {
+    border-color: var(--text);
+}
+
+.apostila-notes-btn {
+    margin-left: auto;
+    border: 0;
+    border-radius: 999px;
+    padding: 8px 14px;
+    background: #EEF1FF;
+    color: var(--blue);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.apostila-notes-btn[aria-pressed="true"],
+.apostila-notes-btn--saved {
+    background: var(--blue);
+    color: #fff;
+}
+
+.apostila-hint {
+    flex-basis: 100%;
+    margin: 0;
+    font-size: 12px;
+    color: var(--text-sec);
+}
+
+.apostila-article h2 {
+    margin: 0 0 8px;
+    font-size: 26px;
+    letter-spacing: -0.03em;
+}
+
+.apostila-article h3 {
+    margin: 18px 0 8px;
+    font-size: 16px;
+}
+
+.apostila-article p,
+.apostila-article li {
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--text);
+}
+
+.apostila-article ul {
+    margin: 8px 0 0;
+    padding-left: 1.2rem;
+}
+
+.apostila-mark {
+    border-radius: 4px;
+    padding: 0 2px;
+    cursor: pointer;
+}
+
+.apostila-mark--amarelo { background: #FFE08A; }
+.apostila-mark--verde { background: #B6F3D0; }
+.apostila-mark--rosa { background: #FFD0E2; }
+.apostila-mark--lilas { background: #DDD4FA; }
+
+.apostila-notes {
+    margin-top: 18px;
+    padding: 16px;
+    border-radius: 16px;
+    background: #F7F8FC;
+}
+
+.apostila-notes label {
+    display: block;
+    font-weight: 700;
+}
+
+.apostila-notes p {
+    margin: 4px 0 10px;
+    font-size: 13px;
+    color: var(--text-sec);
+}
+
+.apostila-notes textarea {
+    width: 100%;
+    min-height: 120px;
+    border: 0;
+    border-radius: 12px;
+    padding: 12px;
+    resize: vertical;
+    font: inherit;
+    color: var(--text);
+    background: #fff;
+    box-shadow: inset 0 0 0 1px rgba(27, 35, 64, .08);
+}
+
+@media (max-width: 860px) {
+    .apostila-study {
+        grid-template-columns: 1fr;
+    }
+
+    .apostila-rail {
+        position: static;
+    }
+}
+
+@media (max-width: 720px) {
+    .apostila-banner h2 {
+        font-size: 24px;
+    }
+
+    .apostila-notes-btn {
+        margin-left: 0;
+    }
+}

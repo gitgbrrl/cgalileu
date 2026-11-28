@@ -23,7 +23,7 @@
     };
 
     var VIEWS = [
-        'inicio', 'horarios', 'provas', 'atividades', 'avisos',
+        'inicio', 'horarios', 'provas', 'atividades', 'apostila', 'avisos',
         'calendario', 'biblioteca', 'frequencia', 'financeiro'
     ];
 
@@ -32,6 +32,7 @@
         { kind: 'Página', title: 'Horários', text: 'grade de aulas da semana horário', view: 'horarios' },
         { kind: 'Página', title: 'Provas', text: 'provas resumos trimestre avaliação', view: 'provas' },
         { kind: 'Página', title: 'Atividades', text: 'deveres listas tarefas atividades', view: 'atividades' },
+        { kind: 'Página', title: 'Apostila', text: 'apostila bernoulli resumo marca texto anotações matéria', view: 'apostila' },
         { kind: 'Página', title: 'Avisos', text: 'comunicados recados avisos da escola', view: 'avisos' },
         { kind: 'Página', title: 'Calendário', text: 'datas eventos feriados férias', view: 'calendario' },
         { kind: 'Página', title: 'Biblioteca', text: 'livros pdf leitura biblioteca', view: 'biblioteca' },
@@ -90,9 +91,13 @@
         };
     }
 
+    var summariesState = 'idle';
+
     function loadSummaries() {
+        if (summariesState !== 'idle') return;
+        summariesState = 'loading';
         var base = siteBase();
-        return Promise.all(FILES.map(function (slug) {
+        Promise.all(FILES.map(function (slug) {
             return fetch(base + 'content/' + slug + '.html')
                 .then(function (res) { return res.ok ? res.text() : null; })
                 .then(function (html) {
@@ -107,6 +112,7 @@
                 })
                 .catch(function () { return null; });
         })).then(function () {
+            summariesState = 'ready';
             if (input && input.value.trim()) showResults(input.value);
         });
     }
@@ -279,6 +285,21 @@
             });
         });
 
+        if (window.GalileuApostila && typeof window.GalileuApostila.searchItems === 'function') {
+            window.GalileuApostila.searchItems().forEach(function (item) {
+                items.push({
+                    kind: 'Apostila',
+                    title: item.title,
+                    meta: item.meta || 'Apostila',
+                    text: item.text || '',
+                    run: function () {
+                        if (typeof window.showGalileuView === 'function') window.showGalileuView('apostila');
+                        window.GalileuApostila.open(item.subjectId, item.chapterId, item.topicId);
+                    }
+                });
+            });
+        }
+
         if (window.GalileuBiblioteca && typeof window.GalileuBiblioteca.searchItems === 'function') {
             window.GalileuBiblioteca.searchItems().forEach(function (book) {
                 items.push({
@@ -403,6 +424,7 @@
             closePanel();
             return;
         }
+        if (summariesState === 'idle') loadSummaries();
         if (!results.length) {
             panel.innerHTML = '<p class="site-search__empty">Nada encontrado para “' + esc(term.trim()) + '”.</p>';
         } else {
@@ -460,5 +482,7 @@
         closePanel();
     });
 
-    loadSummaries();
+    var scheduleSummaries = function () { loadSummaries(); };
+    if (typeof requestIdleCallback === 'function') requestIdleCallback(scheduleSummaries, { timeout: 1800 });
+    else setTimeout(scheduleSummaries, 600);
 })();
