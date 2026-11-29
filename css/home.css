@@ -356,6 +356,19 @@
     background: var(--card-amarelo);
 }
 
+.scard--azul {
+    background: #EEF1FF;
+}
+
+.scard--azul .scard__icon {
+    background: #D9E0FF;
+    color: #3F4FF3;
+}
+
+.scard--azul .scard__go {
+    background: #3F4FF3;
+}
+
 /* Badge HOJE dentro do card de provas */
 .scard__badge {
     display: inline-block;
@@ -421,6 +434,11 @@
 .info-card__icon--cal {
     background: var(--card-lilas-bg);
     color: var(--card-lilas);
+}
+
+.info-card__icon--bell {
+    background: var(--card-amarelo-bg);
+    color: #E39A1A;
 }
 
 .info-card__title {
@@ -811,6 +829,9 @@
 .scard--verde .scard__go { background: var(--card-verde); color: #fff; }
 .scard--amarelo .scard__icon,
 .scard--amarelo .scard__go { background: #E39A1A; color: #fff; }
+.scard--azul { color: #3F4FF3; background: color-mix(in srgb, #3F4FF3 16%, rgba(255, 255, 255, .72)); }
+.scard--azul .scard__icon,
+.scard--azul .scard__go { background: #3F4FF3; color: #fff; }
 
 .panel-card--exams .scard__icon,
 .panel-card--exams .scard__go {
@@ -821,7 +842,8 @@
 
 .info-card__icon--book,
 .info-card__icon--note,
-.info-card__icon--cal {
+.info-card__icon--cal,
+.info-card__icon--bell {
     background: rgba(255, 255, 255, .88);
     box-shadow: 0 8px 16px rgba(27, 35, 64, .06);
 }

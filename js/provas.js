@@ -408,7 +408,8 @@
         matematica: true,
         quimica: true,
         literatura: true,
-        ingles: true
+        ingles: true,
+        geografia: true
     };
 
     var SUBJECT_EMOJI = {

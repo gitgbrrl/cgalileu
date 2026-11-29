@@ -330,14 +330,8 @@
         if (!card) return;
 
         var info = getAvisosSummary();
-        setText(card.querySelector('[data-home-tag]'), info.tag);
-        setText(card.querySelector('[data-home-highlight]'), info.title);
-        setText(card.querySelector('[data-home-meta]'), info.meta);
-
-        var highlight = card.querySelector('[data-home-highlight]');
-        var meta = card.querySelector('[data-home-meta]');
-        if (highlight) highlight.classList.toggle('scard__highlight--empty', info.empty);
-        if (meta) meta.classList.toggle('scard__meta--empty', info.empty);
+        var text = card.querySelector('[data-home-text]');
+        if (text) text.textContent = info.title + '. ' + info.meta;
     }
 
     function readFlashStore() {
