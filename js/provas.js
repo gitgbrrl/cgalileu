@@ -409,7 +409,8 @@
         quimica: true,
         literatura: true,
         ingles: true,
-        geografia: true
+        geografia: true,
+        portugues: true
     };
 
     var SUBJECT_EMOJI = {
