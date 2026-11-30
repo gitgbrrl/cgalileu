@@ -10,4 +10,5 @@ Quando o material de um resumo, atividade ou revisão trouxer fluxograma, esquem
 - Criar um SVG leve e válido em `img/` (UTF-8, sem `&` solto, com `width` e `height`) e colocá-lo na página com `loading="lazy"`.
 - A imagem substitui só o bloco gráfico, para a leitura ficar mais clara.
 - Manter o texto como foi enviado: parágrafos, listas, tabelas, revisão e quiz. Não resumir nem reescrever o conteúdo.
+- A Revisão final que o aluno mandar fica na página, logo antes do quiz. Não apagar essa seção ao atualizar o resumo.
 - Encaixar no visual que o site já usa (seções, cartões e tabelas). Sem biblioteca extra e sem imagem pesada.
