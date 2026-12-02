@@ -410,7 +410,8 @@
         literatura: true,
         ingles: true,
         geografia: true,
-        portugues: true
+        portugues: true,
+        arte: true
     };
 
     var SUBJECT_EMOJI = {
